@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Creating at the speed of thought"
+title: "Creating at the speed of thought: the third generation of my motto"
 permalink: /motto
 redirect_from:
   - /speed-of-thought
@@ -11,7 +11,7 @@ tags:
 imagefeature: https://github.com/idvorkin/blob/raw/master/raccoon-imagination-executed-sustainably.webp
 ---
 
-My motto has changed twice, each time after my focus did. Before I had kids it was "ideas executed brilliantly." Once I was a manager with kids it became "imagination executed sustainably." Now AI is powerful, I'm an IC, my kids are growing up, and the words I keep saying are "creating at the speed of thought." Each motto put words to what I was focused on. The banners and shirts in git only show when.
+"Creating at the speed of thought" is the third generation of my motto. It has changed twice, each time after my focus did. Before I had kids it was "ideas executed brilliantly." Once I was a manager with kids it became "imagination executed sustainably." Now AI is powerful, I'm an IC, my kids are growing up, and the words I keep saying are "creating at the speed of thought." Each motto put words to what I was focused on. The banners and shirts in git only show when.
 
 {% include ai-slop.html percent="90" %}
 
