@@ -8,6 +8,7 @@ redirect_from:
 tags:
   - how igor ticks
   - ai
+  - building at the speed of thought
 imagefeature: https://github.com/idvorkin/blob/raw/master/raccoon-imagination-executed-sustainably.webp
 ---
 
