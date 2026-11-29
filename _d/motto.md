@@ -62,19 +62,23 @@ The first two commit messages say "Add files via upload." The third commit messa
 
 In July 2025 the blog's [raccoon mascot](/raccoon-history) got the motto on its green shirt, and the raccoon replaced the bunny ears as the site's default image. It still is. Share a page from this blog that has no picture of its own and the preview shows the old motto.
 
+<div style="clear: both;"></div>
+
 ## Creating at the speed of thought
 
 Now AI is powerful, I'm an IC, and my kids are growing up. The motto I say out loud is "creating at the speed of thought."
 
 I've already written what it looks like. [What I love about AI](/ai-optimism#ai-lets-you-create-at-the-speed-of-thought) has the raccoons, which used to need an illustrator. My AI journal has the [screenshot tool](/ai-journal#igsnap-writing-my-own-screenshot-app-was-faster-than-installing-one) that took 45 minutes and about 140 words from me.
 
-Look at the words. The first change swapped one adverb. This one drops "imagination," "executed" and "sustainably." What's left measures one thing: the time from having the idea to holding the thing.
-
 {% include blob_image_float_right.html src="blog/raccoon-second-brain-shirt-v3-transparent.webp" alt="Raccoon mascot in a green shirt reading 2ND BRAIN, next to a holographic AI raccoon" %}
+
+Look at the words. The first change swapped one adverb. This one drops "imagination," "executed" and "sustainably." What's left measures one thing: the time from having the idea to holding the thing.
 
 The shirts are behind. In March 2026 one raccoon's shirt said [2ND BRAIN](/ai-second-brain), the first shirt about AI. There is no speed-of-thought shirt yet.
 
 <!-- TODO(Igor): pick art for a raccoon whose shirt says CREATING AT THE SPEED OF THOUGHT, then decide whether it replaces the site default image. -->
+
+<div style="clear: both;"></div>
 
 ## What I haven't worked out
 
