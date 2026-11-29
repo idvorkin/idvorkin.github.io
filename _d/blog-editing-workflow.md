@@ -15,14 +15,13 @@ A core part of creating at the speed of thought is giving as much context as pos
 
 {% include ai-slop.html percent="90" %}
 
-<!-- TODO: once the "Building at the speed of thought" post merges (PR 1166), link its input section from "Demo". -->
-
 <!-- prettier-ignore-start -->
 <!-- vim-markdown-toc-start -->
 
 - [My updated workflow](#my-updated-workflow)
   - [Examples of changes](#examples-of-changes)
 - [The previewer](#the-previewer)
+- [Merge](#merge)
 - [What one hour produced](#what-one-hour-produced)
 - [Usage analytics](#usage-analytics)
 
@@ -54,9 +53,15 @@ A core part of creating at the speed of thought is giving as much context as pos
 
 Select content, press one button, and voice input pops up. Speak, press one more button, and it goes to Larry. That's the whole input side.
 
+<video src="https://github.com/idvorkin/blob/raw/master/blog/edit-blog-at-speed-of-thought.mp4" poster="/images/edit-blog-at-speed-of-thought-poster.webp" controls playsinline preload="metadata" width="1644" height="1080" style="display:block;width:100%;height:auto;"></video>
+
+_Edit at the Speed of Thought: what it's like to edit my blog, in 70 seconds._
+
 Voice comes first. It's Wispr Flow and a lapel mic, and both are written up in [Voice Input - The Primary Interface](/ai-cockpit#voice-input---the-primary-interface).
 
-The new part is an [Alfred](/ai-cockpit#alfred---the-session-switcher) hotkey. I demoed it this morning, and my dictated description was: "Starts up Wispr Flow and sends the active page that I'm on to my agent." The note lands in [my chat with Larry](/larry-cockpit) with the page I was on, and the text I had selected, attached.
+The button is an [Alfred](/ai-cockpit#alfred---the-session-switcher) hotkey. My dictated description of it: "Starts up Wispr Flow and sends the active page that I'm on to my agent." The note lands in [my chat with Larry](/larry-cockpit) with the page I was on, and the text I had selected, attached.
+
+The button doesn't have to be a key. With Hand Control, a held fist plus a pinch fires the same hotkey. One of the notes on this post went out that way.
 
 ### Examples of changes
 
@@ -69,22 +74,14 @@ The page is what lets the notes be tiny. Four from this morning, word for word:
 | "Make this herder the new Tmux."   | the [AI Cockpit](/ai-cockpit) post |
 | "Give me a preview build of this." | a pull request on GitHub           |
 
-Without the page, each of those is a paragraph: which post, which section, which sentence. Wispr heard "herder" for Herdr, and it didn't matter.
-
-Two passes from this morning:
-
-- **A one-liner.** At 10:20, on [/about](/about), I said "Let's add an idvorkin-ai-tools link." The PR opened at 10:21 and I merged it 38 seconds later.
-- **A rewrite.** At 10:29 I said "Make this herder the new Tmux." The PR opened about five minutes later with a preview. I read it and merged at 10:42.
-
-A small edit Larry makes himself. For a whole post he starts a writer agent, and I still get the same two things back: a PR and a preview.
+Without the page, each of those is a paragraph: which post, which section, which sentence. Wispr heard "herder" for Herdr, and it didn't matter. Why the page counts as input is in [Picking up context](/building-at-the-speed-of-thought#picking-up-context).
 
 ## The previewer
 
 Most people review an edit as a rich diff of the change. I built a previewer instead. It's the post itself, served from the PR's branch, with the review tools on the page:
 
 - **The rich diff.** "Diff vs main" in the banner swaps the post for a rendered diff: new words green, cut words struck through. Adding `?diff=1` to a preview link opens it that way.
-- **Voice.** The Alfred key works here like on any page, and so does dictating into a note.
-- **Select and comment.** I select a line, tap the Comment bubble, and say what's wrong. The note goes straight to my chat with Larry, quote attached.
+- **Comments.** I select a line, tap the Comment bubble, and say what's wrong. The note goes straight to my chat with Larry, quote attached. Or I let notes pile up: the Review pill counts them, and Send to Larry ships the batch as one card with a chip per note.
 - **Chat.** A Chat panel on the page is a thread with Larry about that page. The same thread shows up in my Cockpit.
 
 <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:flex-start">
@@ -95,17 +92,20 @@ Most people review an edit as a rich diff of the change. I built a previewer ins
 
 Those three are this morning's motto edits: the diff, a note on three selected words, and the page's chat.
 
-The diff tells me what changed. The page tells me whether it reads right. I want both in the place where I can say the next thing.
+Each note carries the quote plus a few words on each side, which is what lets Larry find the exact spot in the markdown. A selection made in the diff drops the struck-out words first, so it anchors like one made on the page. Readers on idvork.in get none of this: no button, no bubble, no network call. The [changelog entry](/changelog#blog-annotate-highlight-and-comment-review-tool) has the mechanics, including the secret-gist fallback and [`blog_review.py`](https://github.com/idvorkin/idvorkin.github.io/blob/main/scripts/blog_review.py), which maps each note to a line.
 
-Comments can also go as a batch: the Review pill counts my notes, and Send to Larry ships them with the page and the branch attached. They land in [my chat](/larry-cockpit) as one card with a chip per note. Larry revises the branch and pushes, and I read the new diff and go again.
-
-It's step one of my evals recipe, a human reading real output before any automation, pointed at my own writing. Each note carries the quote plus a few words on each side, which is what lets Larry find the exact spot in the markdown, and a selection made in the diff drops the struck-out words first, so it anchors like one made on the page. Readers on idvork.in get none of this: no button, no bubble, no network call. The [changelog entry](/changelog#blog-annotate-highlight-and-comment-review-tool) has the mechanics, including the secret-gist fallback and [`blog_review.py`](https://github.com/idvorkin/idvorkin.github.io/blob/main/scripts/blog_review.py), which maps each note to a line.
+It's step one of my evals recipe, a human reading real output before any automation, pointed at my own writing.
 
 {% include alert.html content="TODO for Igor: (1) One sentence on what this changed for you: how many notes is a typical pass, how many rounds before a post is done? (2) [My AI policy](/ai-policy#the-sort) says new AI enabling-environment tools are a no: “No practice underneath. The fun is the building, not the using.” This one has a practice under it, writing, and gets used on every post, but it is still a tool I keep improving. Reconcile here, or update the policy line?" style="warning" %}
 
-<video src="https://github.com/idvorkin/blob/raw/master/blog/edit-blog-at-speed-of-thought.mp4" poster="/images/edit-blog-at-speed-of-thought-poster.webp" controls playsinline preload="metadata" width="1644" height="1080" style="display:block;width:100%;height:auto;"></video>
+## Merge
 
-_Edit at the Speed of Thought: what it's like to edit my blog, in 70 seconds._
+Larry revises the branch and pushes, I read the new diff, and I go again. When it reads right, I merge. Two passes from this morning:
+
+- **A one-liner.** At 10:20, on [/about](/about), I said "Let's add an idvorkin-ai-tools link." The PR opened at 10:21 and I merged it 38 seconds later.
+- **A rewrite.** The Herdr note above went out at 10:29. The PR opened about five minutes later with a preview. I read it and merged at 10:42.
+
+A small edit Larry makes himself. For a whole post he starts a writer agent, and I still get the same two things back: a PR and a preview.
 
 ## What one hour produced
 

@@ -198,7 +198,7 @@ What gets picked up today:
 
 The last row is the one I feel most. What I'm looking at is what I'm thinking about, and the agent can't see it. I describe it, or I paste a screenshot.
 
-My bridge for now is an Alfred share. It sends the page I'm on, plus the text I've selected, to the agent. That replaces a paragraph of "go to this page, find the part that says…". It's still me pushing. Sensing the screen without being asked is the open part.
+My bridge for now is an Alfred share. One key sends the page I'm on, plus the text I've selected, to the agent. It's how I [edit this blog](/blog-editing-workflow). It's still me pushing. Sensing the screen without being asked is the open part.
 
 ### Review surfaces for input
 
@@ -232,7 +232,7 @@ The other starts from the fact that my reaction to any output is the next input.
 Today I review in three places, each its own door:
 
 - **Notes on a page.** I annotate a [Lavish](/how-igor-chops#the-review-board-lavish) page and send the batch.
-- **The red pen.** I mark up a blog post and [send it to Larry](/how-igor-chops#the-red-pen-send-to-larry).
+- **The red pen.** I mark up a blog post's diff in [the previewer](/blog-editing-workflow#the-previewer) and send it to Larry.
 - **Board ink.** I draw on an iPad board and Larry draws back.
 
 I don't know what a dedicated surface is yet. The questions I can't answer:

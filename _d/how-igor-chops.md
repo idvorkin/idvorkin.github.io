@@ -165,7 +165,7 @@ When a plan, diff or report is too big to read in a chat scroll, the agent turns
 
 ### The Red Pen: Send to Larry
 
-I don't review my blog's PRs on GitHub. Every edit gets a live preview with a rendered diff, and I select a line, say what's wrong, and it goes straight to [Larry](/larry), who revises and pushes. The whole loop, with screenshots and a 70-second video, is in [My blog editing workflow](/blog-editing-workflow#the-previewer). [Lavish](#the-review-board-lavish) reviews what an agent made for me; this reviews what I wrote.
+I don't review my blog's PRs on GitHub. Every edit gets a live preview with a rendered diff, and I select a line, say what's wrong, and it goes straight to [Larry](/larry), who revises and pushes. The whole loop, with screenshots and a 70-second video, is in [My blog editing workflow](/blog-editing-workflow). [Lavish](#the-review-board-lavish) reviews what an agent made for me; this reviews what I wrote.
 
 ### The Gate: no-mistakes
 
