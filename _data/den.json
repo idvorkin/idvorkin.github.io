@@ -1,5 +1,19 @@
 [
   {
+    "num": 22,
+    "title": "What Board?",
+    "blurb": "Igor wants an ear, not an answer, and then a bigger ear. Larry gives him exactly that.",
+    "date": "November 29, 2026",
+    "img": "/images/den/den-022.webp",
+    "alt": "The Den #22: What Board? — four panels in the plush-render house style, all in the lamp-lit attic den. 1: Larry — the grey-bearded raccoon in wire-rim spectacles and a tweed waistcoat, one arm ending in a giant red lobster claw — is up on his feet in the green armchair, a marker raised: 'MY TURN TO DRAW.' Igor, a raccoon in rainbow glasses, a green TECHNOLOGIST tee, denim shorts and one blue and one yellow croc, keeps drawing boxes and arrows on a whiteboard and holds a paw out behind him: 'WAIT. NOT YET.' 2: Igor, still drawing: 'DON'T ANSWER. JUST SHOW ME AN EAR.' Larry, back in the armchair, holds up a small paddle with a felt ear on it. 3: The board is nearly full. Igor points his marker back at Larry: 'BIGGER. SO I KNOW YOU'RE LISTENING.' Two little blue robots carry in a felt ear as tall as Larry. 4: The board is covered edge to edge, and an ear as tall as the room stands in front of it. Igor holds the marker out: 'DONE! YOUR TURN ON THE BOARD.' Larry peers round the far side of the ear: 'WHAT BOARD?'",
+    "panels": [
+      "/images/den/den-022-p1.webp",
+      "/images/den/den-022-p2.webp",
+      "/images/den/den-022-p3.webp",
+      "/images/den/den-022-p4.webp"
+    ]
+  },
+  {
     "num": 21,
     "title": "Thinner",
     "blurb": "Igor wants thinner lines on the whiteboard and a way to delete. Larry has one tool for both.",
