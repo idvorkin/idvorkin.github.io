@@ -3,7 +3,7 @@
 matters: /x 301s to /x/ (http.server does this already), and a miss serves
 /404.html with status 404.
 
-usage: serve.py <dir> <port> [--reload <stamp file>]
+usage: serve.py <dir> <port> [--reload <stamp file>] [--diff-base <dir>]
        (binds $SERVE_HOST, default 127.0.0.1; `just serve` sets 0.0.0.0 on
        the dev VM so the tailnet reaches it, as `jekyll serve` did)
 
@@ -17,6 +17,11 @@ one: a held request per tab would eat HTTP/1.1's six connections per host
 and keep Playwright's networkidle from ever settling. It is added
 as the page is served, so the files on disk stay the build's own and the
 verify gate sees no difference.
+
+--diff-base (previews only): serve that directory, main's copy of the site
+(diff_base.py), at /_diff-base/<path> for the banner's "Diff vs main". Until
+it exists (the first base build is still running) those requests get 503,
+not 404, so rich-diff does not call every page new.
 """
 
 import functools
@@ -27,7 +32,17 @@ import sys
 from pathlib import Path
 
 root, port = Path(sys.argv[1]).resolve(), int(sys.argv[2])
-stamp = Path(sys.argv[4]) if sys.argv[3:4] == ["--reload"] else None
+opts = dict(zip(sys.argv[3::2], sys.argv[4::2]))
+stamp = Path(opts["--reload"]) if "--reload" in opts else None
+diff_base = Path(opts["--diff-base"]) if "--diff-base" in opts else None
+DIFF = "/_diff-base"
+
+
+def under_diff(path: str) -> bool:
+    path = path.split("?")[0]
+    return diff_base is not None and (path == DIFF or path.startswith(DIFF + "/"))
+
+
 RELOAD = b"""<script>(() => {
   let seen = null;
   setInterval(async () => {
@@ -49,13 +64,27 @@ def build_id() -> str:
 
 class Handler(http.server.SimpleHTTPRequestHandler):
     def translate_path(self, path):
-        p = super().translate_path(path)
+        if under_diff(path):
+            # Same rules, other root: resolve under root, then re-root.
+            rel = Path(super().translate_path(path[len(DIFF) :] or "/"))
+            p = str(diff_base.resolve() / rel.relative_to(root))
+        else:
+            p = super().translate_path(path)
         # Pages serves /x from x.html for any file (static pages too).
         if not Path(p).exists() and Path(p + ".html").exists():
             return p + ".html"
         return p
 
     def do_GET(self):
+        if under_diff(self.path) and not diff_base.exists():
+            body = b"main's copy is still building; try again in a few seconds\n"
+            self.send_response(503)
+            self.send_header("Content-Type", "text/plain")
+            self.send_header("Retry-After", "5")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
         if stamp and self.path.startswith("/__reload"):
             body = build_id().encode()
             self.send_response(200)

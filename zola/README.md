@@ -54,6 +54,7 @@ A difference that Jekyll gets wrong and Zola gets right goes in
 | `preview.sh`       | Serve a checkout, rebuild when it changes, reload open pages                                              |
 | `watch.py`         | The preview loop: inotify, page cache across builds, the build stamp                                      |
 | `serve.py`         | Static server that answers `/x` from `x.html`, as GitHub Pages does; `--reload` for previews              |
+| `diff_base.py`     | Preview banner: changed pages, the PR, and main's build served at `/_diff-base/` for "Diff vs main"       |
 
 ## Known differences from Jekyll
 
@@ -62,3 +63,8 @@ own output is broken (Zola renders the post's intent, Igor's call), one
 invisible nesting difference, and generated files whose entry order follows
 Ruby's sort. Code blocks lack rouge's token spans, which nobody sees:
 `hljs.highlightAll()` re-highlights every block in the browser.
+
+The preview's "Diff vs main" base (`/_diff-base/<path>`) is the merge-base
+built whole with main's own layouts, where Jekyll rendered main's post through
+the branch's layouts. So a branch that edits an include shows that change in
+the diff too.
