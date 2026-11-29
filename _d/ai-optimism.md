@@ -72,6 +72,8 @@ The current version of this project: I write a prompt, generate a batch, look at
 
 And it's not just images. The hyper-personal thread doesn't stop at words. Songs in your voice, a podcast where you interview your favorite dead philosopher, a bedtime story where your kid is the hero, a five-minute animated explainer of the boring concept you're trying to teach. The medium isn't the bottleneck anymore. _Taste_ is the bottleneck. The skill is in knowing what's good — what to pick from the choice sheet, what to throw away, what to push back on. AI multiplies whatever taste you bring. If you bring none, you get slop. If you bring some, you get more interesting work than you could have made any other way.
 
+Writing works the same way. Here's what it's like to edit this blog now, in 70 seconds: select a line, say the change out loud, and watch the diff land. The [video and the whole workflow](/blog-editing-workflow) are in their own post.
+
 That's the second thing I love. The creative ceiling for one person with taste just lifted by an order of magnitude.
 
 ## Democratization of art
