@@ -286,37 +286,9 @@ let's see if we can simulate him, step #1, let's bring the site down into markdo
 
 #### Jekyll to Zola in One Evening: Why, How Easy, and What I Got
 
-- **TOP Takeaway**: Agents moved this blog off Jekyll in one evening, after 12 years, without editing a single post ([PR #1146](https://github.com/idvorkin/idvorkin.github.io/pull/1146)). I could trust it because of the gate: every output file diffed against the Jekyll build. On the first night the only clear win was RAM: the preview server used less than half. Speed came the next morning, when a second round made the full build about 3x faster. Saving one post did not get faster.
-- **Why**: I asked about incremental builds. Jekyll felt heavy: gems, a Ruby compatibility patch, and a full build plus a back-links pass before a new worktree can preview. The first Zola port came back with 8 of 500 pages matching the live site, and I said "Zola looks borked".
-- **How easy**: one evening of agent work. My part was deciding what to do where Jekyll itself was wrong.
-  - **A shim**: Jekyll's own Liquid templates and my posts run unchanged. The shim copies kramdown's quirks, like list looseness and header-less tables, so Zola's Markdown renders them the same way.
-  - **The gate**: build both sites from the same commit, drop what a browser can't see (whitespace, attribute order), and diff every file. Matching pages went 8 → 418 → 481 of 500 over two passes, ending at 1,623 of 1,647 files. The other 24 are a checked-in list, each with its reason: 6 hold the same entries in a different order (feed, sitemap, search), 1 looks identical in a screenshot, and 17 are my decision below. Phone-width screenshots of the live site against a Zola mirror backed up the diff.
-  - **My decision**: on 17 pages Jekyll was the broken one, showing a stray `</div>` or a link nested inside a TOC link. Zola renders what I meant, so I kept Zola's.
-  - **Rollback**: the old Jekyll build is still there as a workflow I run by hand.
-- **Benefit, night one**: measured on my dev VM at the cutover commit, while other agents kept the box busy, so the times are rough.
-
-  | Measured                           | Jekyll | Zola   |
-  | ---------------------------------- | ------ | ------ |
-  | Full build, time                   | 7.1 s  | 9.6 s  |
-  | Full build, peak RAM               | 300 MB | 189 MB |
-  | Rebuild after saving a post        | 2.0 s  | 1.8 s  |
-  | Preview server RAM, idle           | 290 MB | 124 MB |
-  | Fresh worktree to a served preview | 23 s   | 19 s   |
-  | Disk a previewed worktree adds     | 440 MB | 583 MB |
-
-- **What didn't, on night one**: speed. The full build got slower, because the shim is Python and took 8.5 of the 9.6 s (Zola itself needs 0.3 s). The edit loop was a tie with `jekyll serve --incremental`, a new worktree was only 4 s quicker, and deploys took about the same time. Zola uses more disk, because its build cache sits outside the worktree. Readers get the same pages and the same search.
-- **Round 2, the next morning**: agents went after the slow parts. Each PR measured against its own starting point, so the rows don't add up into one series.
-
-  | PR                                                                | Change                          | Before → after                                                                                | Status                                  |
-  | ----------------------------------------------------------------- | ------------------------------- | --------------------------------------------------------------------------------------------- | --------------------------------------- |
-  | [#1151](https://github.com/idvorkin/idvorkin.github.io/pull/1151) | Fix the Playwright tests        | 15 failed → 178 passed, 3 skipped, over three full runs                                       | Merged                                  |
-  | [#1152](https://github.com/idvorkin/idvorkin.github.io/pull/1152) | Convert on 4 workers, hot spots | Full build 7.8 → 2.5 s; with back-links and Pagefind 12.9 → 6.8 s; include edit 8 → under 3 s | Merged                                  |
-  | [#1153](https://github.com/idvorkin/idvorkin.github.io/pull/1153) | Back-links in Rust              | That step 2.3 → 0.38 s; full build 11.8 → 9.0 s on a busy VM                                  | PR open; its code reached main in #1154 |
-  | [#1154](https://github.com/idvorkin/idvorkin.github.io/pull/1154) | kramdown fixes in Rust          | Full build 3.78 → 2.67 s; include edit 2.35 → 1.63 s; one-post edit 0.96 → 0.93 s             | Merged                                  |
-  - **Where the time went**: `/weeks` re-parsed 50k dates, smart quotes were rescanned, and regexes were compiled per line. About half the back-links gain was calling git differently, not Rust. Liquid stayed in Python: matching it byte for byte would mean rewriting the engine to save about 0.25 s.
-  - **Same gate**: every step writes all 1,647 files byte-identical to before, with a Python fallback. The tests came back without touching site code or loosening an assertion; the failures were pages that changed on purpose, two test bugs and eight flaky waits.
-  - **What's left**: a full build, back-links and Pagefind included, is now about 2.7 s. Jekyll's 7.1 s on night one left both out, though the runs were on different days and loads. The time is spread evenly: convert, back-links, Pagefind and finish take 0.4 to 0.9 s each. Saving one post still takes about 0.9 s, because it re-renders listings and feeds and rewrites every page. Caching those is next, not more porting.
-  - **A miss**: the parity gate reported false differences on a branch with an open PR, because Jekyll embeds the dev server's branch info (`__GIT_BRANCH__`) and Zola doesn't. It cost a scare; the gate should ignore that line.
+- **TOP Takeaway**: Agents moved this blog off Jekyll in one evening, after 12 years, without editing a single post ([PR #1146](https://github.com/idvorkin/idvorkin.github.io/pull/1146)). I could trust it because of the gate: every output file diffed against the Jekyll build.
+- **What I got**: the preview server uses less than half the RAM, and after a second round the full build is about 3x faster. Saving one post did not get faster.
+- **The whole story**: [Jekyll to Zola: Was It Worth It?](/jekyll-to-zola) has the shim, the gate, the numbers, and why I'm not sure it was.
 
 ### 2026-11-21
 
