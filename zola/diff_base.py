@@ -65,10 +65,12 @@ def changed(src: Path, branch: str) -> tuple[str | None, list[tuple[str, str]]]:
     if branch in NO_DIFF:
         return None, []
     base = merge_base(src)
-    files = git(src, "diff", "--name-only", base, "--", *TREES).split() if base else []
+    files = (
+        git(src, "diff", "--name-only", base, "--", *TREES).splitlines() if base else []
+    )
     files += git(
         src, "ls-files", "-m", "-o", "--exclude-standard", "--", *TREES
-    ).split()
+    ).splitlines()
     out = []
     for f in sorted(set(files)):
         p = src / f
@@ -126,6 +128,9 @@ class BaseSite:
         self.built: str | None = None
         self.lock = threading.Lock()
         self.busy = False
+        # $WORK outlives a restart, maybe on another branch: never serve its
+        # base. 503 until this process has built its own.
+        self.current.unlink(missing_ok=True)
 
     def build(self, sha: str | None) -> None:
         with self.lock:
