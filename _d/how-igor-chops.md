@@ -167,6 +167,10 @@ When a plan, diff or report is too big to read in a chat scroll, the agent turns
 
 I don't review my blog's PRs on GitHub. Every edit gets a live preview with a rendered diff, and I select a line, say what's wrong, and it goes straight to [Larry](/larry), who revises and pushes. The whole loop, with screenshots and a 70-second video, is in [My blog editing workflow](/blog-editing-workflow). [Lavish](#the-review-board-lavish) reviews what an agent made for me; this reviews what I wrote.
 
+<!--
+TODO for Igor: (1) One sentence on what this changed for you: how many notes is a typical pass, how many rounds before a post is done? (2) [My AI policy](/ai-policy#the-sort) says new AI enabling-environment tools are a no: “No practice underneath. The fun is the building, not the using.” This one has a practice under it, writing, and gets used on every post, but it is still a tool I keep improving. Reconcile here, or update the policy line?
+-->
+
 ### The Gate: no-mistakes
 
 Nothing an agent writes reaches a PR without passing [no-mistakes](https://github.com/kunchenguid/no-mistakes), Kun's other tool I use daily. The agent pushes to a `no-mistakes` remote instead of `origin`; it checks the branch out in a throwaway worktree, runs review, tests, docs and lint with a model, then pushes, opens the PR and watches CI. Safe fixes it makes itself; anything else stops and comes back as a finding, so the PR I get is already clean.
