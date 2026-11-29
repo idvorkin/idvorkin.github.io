@@ -15,13 +15,13 @@ A core part of creating at the speed of thought is giving as much context as pos
 
 {% include ai-slop.html percent="90" %}
 
-<!-- TODO: once the "Building at the speed of thought" post merges (PR 1166), link its input section from "Input: one key". -->
+<!-- TODO: once the "Building at the speed of thought" post merges (PR 1166), link its input section from "Demo". -->
 
 <!-- prettier-ignore-start -->
 <!-- vim-markdown-toc-start -->
 
-- [Input: one key](#input-one-key)
 - [Demo](#demo)
+  - [Examples of changes](#examples-of-changes)
 - [The previewer](#the-previewer)
 - [What one hour produced](#what-one-hour-produced)
 - [Usage analytics](#usage-analytics)
@@ -29,7 +29,7 @@ A core part of creating at the speed of thought is giving as much context as pos
 <!-- vim-markdown-toc-end -->
 <!-- prettier-ignore-end -->
 
-## Input: one key
+## Demo
 
 <figure style="margin:1.5em auto;max-width:560px;">
 <svg viewBox="0 0 420 150" role="img" aria-labelledby="bew-in-t bew-in-d" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" style="display:block;width:100%;height:auto;">
@@ -50,24 +50,11 @@ A core part of creating at the speed of thought is giving as much context as pos
 </svg>
 </figure>
 
+Select content, press one button, and voice input pops up. Speak, press one more button, and it goes to Larry. That's the whole input side.
+
 Voice comes first. It's Wispr Flow and a lapel mic, and both are written up in [Voice Input - The Primary Interface](/ai-cockpit#voice-input---the-primary-interface).
 
 The new part is an [Alfred](/ai-cockpit#alfred---the-session-switcher) hotkey. I demoed it this morning, and my dictated description was: "Starts up Wispr Flow and sends the active page that I'm on to my agent." The note lands in [my chat with Larry](/larry-cockpit) with the page I was on, and the text I had selected, attached.
-
-The page is what lets the notes be tiny. Four from this morning, word for word:
-
-| I said                             | I was looking at                   |
-| ---------------------------------- | ---------------------------------- |
-| "One image here is plenty."        | a live preview of the motto post   |
-| "AI-native IC"                     | the same preview, a heading        |
-| "Make this herder the new Tmux."   | the [AI Cockpit](/ai-cockpit) post |
-| "Give me a preview build of this." | a pull request on GitHub           |
-
-Without the page, each of those is a paragraph: which post, which section, which sentence. Wispr heard "herder" for Herdr, and it didn't matter.
-
-## Demo
-
-Select content, press one button, and voice input pops up. Speak, press one more button, and it goes to Larry. That's the whole input side.
 
 <figure style="margin:1.5em auto;max-width:520px;">
 <svg viewBox="0 0 380 216" role="img" aria-labelledby="bew-loop-t bew-loop-d" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" style="display:block;width:100%;height:auto;">
@@ -86,6 +73,19 @@ Select content, press one button, and voice input pops up. Speak, press one more
 <rect x="262" y="150" width="104" height="52" rx="8" fill="#eaf6f0" stroke="#1f7a55" stroke-width="1.5"/><text x="272" y="172" font-size="13" fill="#1d1d1b" font-weight="650">4. Merge</text><text x="272" y="189" font-size="10.5" fill="#6b6a65">it reads right</text>
 </svg>
 </figure>
+
+### Examples of changes
+
+The page is what lets the notes be tiny. Four from this morning, word for word:
+
+| I said                             | I was looking at                   |
+| ---------------------------------- | ---------------------------------- |
+| "One image here is plenty."        | a live preview of the motto post   |
+| "AI-native IC"                     | the same preview, a heading        |
+| "Make this herder the new Tmux."   | the [AI Cockpit](/ai-cockpit) post |
+| "Give me a preview build of this." | a pull request on GitHub           |
+
+Without the page, each of those is a paragraph: which post, which section, which sentence. Wispr heard "herder" for Herdr, and it didn't matter.
 
 Two passes from this morning:
 
