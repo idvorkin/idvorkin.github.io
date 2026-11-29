@@ -31,6 +31,11 @@ A core part of creating at the speed of thought is giving as much context as pos
 
 ## Input: one key
 
+1. Select something.
+2. Press a key.
+3. Start talking.
+4. Watch for the diff.
+
 Voice comes first. It's Wispr Flow and a lapel mic, and both are written up in [Voice Input - The Primary Interface](/ai-cockpit#voice-input---the-primary-interface).
 
 The new part is an [Alfred](/ai-cockpit#alfred---the-session-switcher) hotkey. I demoed it this morning, and my dictated description was: "Starts up Wispr Flow and sends the active page that I'm on to my agent." The note lands in [my chat with Larry](/larry-cockpit) with the page I was on, and the text I had selected, attached.
