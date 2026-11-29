@@ -8,7 +8,7 @@ https://idvork.in (source: https://github.com/idvorkin/idvorkin.github.io)
 
 Igor's blog is a set of evergreen notes, not a chronological feed: ~300 pages that are revised for years, densely cross-linked, each with a short permalink (`/eulogy`, `/health`, `/chop`). It is the source of truth for everything in this skill. Good entry points: https://idvork.in/eulogy (who he wants to be), https://idvork.in/mortality-software (the system), https://idvork.in/health#the-four-dimensions (the four kinds of health), https://idvork.in/manager-book (engineering management), https://idvork.in/chop (working with AI coding agents), https://idvork.in/ai (all AI posts), https://idvork.in/ai-interests-map (a tappable map of how his AI topics fit together), https://idvork.in/changelog (what changed recently).
 
-To find a post, search the site or read https://idvork.in/all. Pages carry a table of contents, "Related" links, and often an "AI slop" percentage telling you how much of the page a model drafted.
+Since November 2026 it builds with Zola over the unchanged Jekyll sources, ported by agents in one evening behind a gate that diffs every output file (https://idvork.in/ai-journal#jekyll-to-zola-in-one-evening-why-how-easy-and-what-i-got). To find a post, search the site or read https://idvork.in/all. Pages carry a table of contents, "Related" links, and often an "AI slop" percentage telling you how much of the page a model drafted.
 
 The blog is also his review surface (https://idvork.in/how-igor-chops#the-red-pen-send-to-larry): every edit is a PR with a preview whose dev banner can swap the post for a rendered diff against main; he selects a line, dictates a note tagged fix, cut, rewrite or question, and sends the batch to Larry, who revises the branch. Readers on idvork.in get none of it.
 
@@ -24,7 +24,7 @@ It solves "let the agent read Igor's blog" without scraping. Hosted on FastMCP C
 
 https://github.com/idvorkin/chop-conventions
 
-Igor's codified conventions for AI-assisted development (CHOP, chat-oriented programming): dev inner loop, repo modes, testing and verification expectations, and a set of reusable agent skills. It is meant to be pulled into other projects (copy, symlink, or reference) as the specifications layer that keeps vibe coding reliable.
+Igor's codified conventions for AI-assisted development (CHOP, chat-oriented programming): dev inner loop, repo modes, testing and verification expectations, and a set of reusable agent skills (`ios-codev`, for one, is the command-line kit his agents use to build iOS apps: https://idvork.in/how-igor-chops#ios-what-the-agents-use). It is meant to be pulled into other projects (copy, symlink, or reference) as the specifications layer that keeps vibe coding reliable.
 
 It solves the fragility of "AI infers intent from a one-line prompt": specifications plus verification. Read `dev-inner-loop/a_readme_first.md` first. Background: https://idvork.in/chop#rules-of-engagement-dry-chop and https://idvork.in/how-igor-chops#the-chop-conventions-repo.
 
