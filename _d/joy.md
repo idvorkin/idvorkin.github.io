@@ -75,7 +75,7 @@ _Making cards change colors at a spectators command or passing coins through a s
 
 ### Smile Startup
 
-- [Smile Startup w/in Microsoft](https://igsmilebox.blogspot.com)
+- [The Story of Smile](/smile), my Smile startup w/in Microsoft ([the original blog](https://igsmilebox.blogspot.com))
 
 ### Juggling Fire
 
