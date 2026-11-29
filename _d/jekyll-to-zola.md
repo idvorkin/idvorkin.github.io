@@ -5,6 +5,7 @@ permalink: /jekyll-to-zola
 ai_default_image: true
 tags:
   - ai
+  - building at the speed of thought
   - tools
 ---
 

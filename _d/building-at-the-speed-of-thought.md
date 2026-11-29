@@ -5,6 +5,7 @@ permalink: /building-at-the-speed-of-thought
 tags:
   - ai
   - tools
+  - building at the speed of thought
   - how
 ---
 
