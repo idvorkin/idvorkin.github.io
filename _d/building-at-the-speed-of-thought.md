@@ -211,7 +211,7 @@ The other starts from the fact that my reaction to any output is the next input.
 <figure style="margin:1.5em auto;max-width:560px;">
 <svg viewBox="-10 -10 380 254" role="img" aria-labelledby="sot-rev-t sot-rev-d" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" style="display:block;width:100%;height:auto;">
 <title id="sot-rev-t">Reviewing output is one kind of input</title>
-<desc id="sot-rev-d">A loop: output, I review it, my reaction becomes the next input, which goes back to the agent. Today I review in three places: page notes, the red pen on blog diffs, and board ink. A dedicated review surface is an open question.</desc>
+<desc id="sot-rev-d">A loop: output, I review it, my reaction becomes the next input, which goes back to the agent. Today I review in three places: page notes, blog and website diffs, and board ink. A dedicated review surface is an open question.</desc>
 <rect x="-10" y="-10" width="380" height="254" rx="12" fill="#fbfaf7" stroke="#d9d5ca"/>
 <defs><marker id="sot-rev-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#6b6a65"/></marker></defs>
 <rect x="8" y="8" width="104" height="44" rx="8" fill="#eaf6f0" stroke="#1f7a55" stroke-width="1.5"/><text x="18" y="27.0" font-size="13" fill="#1d1d1b" font-weight="650">Output</text><text x="18" y="43.0" font-size="11" fill="#6b6a65">what was built</text>
@@ -223,7 +223,7 @@ The other starts from the fact that my reaction to any output is the next input.
 <text x="180" y="90" font-size="11" fill="#6b6a65" text-anchor="middle">back to the agent</text>
 <text x="8" y="116" font-size="10" fill="#6b6a65" font-weight="650">WHERE I REVIEW TODAY</text>
 <rect x="8" y="124" width="108" height="44" rx="8" fill="#eaf6f0" stroke="#1f7a55" stroke-width="1.5"/><text x="18" y="143.0" font-size="13" fill="#1d1d1b" font-weight="650">Page notes</text><text x="18" y="159.0" font-size="11" fill="#6b6a65">Lavish</text>
-<rect x="126" y="124" width="108" height="44" rx="8" fill="#eaf6f0" stroke="#1f7a55" stroke-width="1.5"/><text x="136" y="143.0" font-size="13" fill="#1d1d1b" font-weight="650">The red pen</text><text x="136" y="159.0" font-size="11" fill="#6b6a65">blog diffs</text>
+<rect x="126" y="124" width="108" height="44" rx="8" fill="#eaf6f0" stroke="#1f7a55" stroke-width="1.5"/><text x="136" y="143.0" font-size="13" fill="#1d1d1b" font-weight="650">Blog + site</text><text x="136" y="159.0" font-size="11" fill="#6b6a65">live diffs</text>
 <rect x="244" y="124" width="108" height="44" rx="8" fill="#eaf6f0" stroke="#1f7a55" stroke-width="1.5"/><text x="254" y="143.0" font-size="13" fill="#1d1d1b" font-weight="650">Board ink</text><text x="254" y="159.0" font-size="11" fill="#6b6a65">iPad + Pencil</text>
 <rect x="8" y="182" width="344" height="44" rx="8" fill="#f3ecfa" stroke="#7a4fa8" stroke-width="1.5" stroke-dasharray="5 4"/><text x="18" y="201.0" font-size="13" fill="#1d1d1b" font-weight="650">? A dedicated review surface</text><text x="18" y="217.0" font-size="11" fill="#6b6a65">open: what I gave, what came back, or both</text>
 </svg>
@@ -232,7 +232,7 @@ The other starts from the fact that my reaction to any output is the next input.
 Today I review in three places, each its own door:
 
 - **Notes on a page.** I annotate a [Lavish](/how-igor-chops#the-review-board-lavish) page and send the batch.
-- **The red pen.** I mark up a blog post's diff in [the previewer](/blog-editing-workflow#the-previewer) and send it to Larry.
+- **Blog and website.** I mark up a blog post's or a site page's diff in [the previewer](/blog-editing-workflow#the-previewer) and send it to Larry.
 - **Board ink.** I draw on an iPad board and Larry draws back.
 
 I don't know what a dedicated surface is yet. The questions I can't answer:
