@@ -48,6 +48,8 @@ Without the page, each of those is a paragraph: which post, which section, which
 
 ## The loop
 
+Select content, press one button, and voice input pops up. Speak, press one more button, and it goes to Larry. That's the whole input side.
+
 <figure style="margin:1.5em auto;max-width:520px;">
 <svg viewBox="0 0 380 216" role="img" aria-labelledby="bew-loop-t bew-loop-d" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" style="display:block;width:100%;height:auto;">
 <title id="bew-loop-t">Speak, edit, preview, merge</title>
