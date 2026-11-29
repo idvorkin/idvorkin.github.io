@@ -143,7 +143,7 @@ Ink is the slow channel, and I still use it. An iPad and a Pencil are how I draw
 
 What's missing:
 
-- **The trigger is manual.** I tap, then I say what I want. I'd like the tap to carry the intent.
+- **The trigger is manual.** I tap, then I say everything I want.
 - **Ink, chat and output are separate turns.** I want one surface where I can write, talk and see the answer at once.
 
 ### Picking up context
@@ -187,13 +187,13 @@ The cheapest bytes are the ones I don't send. Input has two sources. I say thing
 
 What gets picked up today:
 
-| Reality                         | State                         | Saves me saying         |
-| ------------------------------- | ----------------------------- | ----------------------- |
-| Location, from my phone         | exists                        | where I am              |
-| Machines: load, battery, builds | exists                        | which build box is busy |
-| Time and weather                | exists                        | nothing, it's free      |
-| Calendar                        | partial, read only when asked | "I have a thing at 3"   |
-| What's on my screen             | missing                       | "I'm looking at…"       |
+| Reality                         | State   | Saves me saying         |
+| ------------------------------- | ------- | ----------------------- |
+| Location, from my phone         | exists  | where I am              |
+| Machines: load, battery, builds | exists  | which build box is busy |
+| Time and weather                | exists  | nothing, it's free      |
+| Calendar                        | partial | "I have a thing at 3"   |
+| What's on my screen             | missing | "I'm looking at…"       |
 
 The last row is the one I feel most. What I'm looking at is what I'm thinking about, and the agent can't see it. I describe it, or I paste a screenshot.
 
@@ -201,11 +201,15 @@ My bridge for now is an Alfred share. It sends the page I'm on, plus the text I'
 
 ### Review surfaces for input
 
-My reaction to any output is the next input. So most of what I give an agent, I give while reviewing something it made.
+This part is an open question. I want dedicated review surfaces for input, and I can't yet say which of two things I mean.
+
+One is a place to look over everything I've offered: what I said, drew, tapped and shared, in one view, so I can see what the agent has from me.
+
+The other starts from the fact that my reaction to any output is the next input. Wherever I review what an agent made, I'm giving input.
 
 <figure style="margin:1.5em auto;max-width:560px;">
 <svg viewBox="-10 -10 380 254" role="img" aria-labelledby="sot-rev-t sot-rev-d" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" style="display:block;width:100%;height:auto;">
-<title id="sot-rev-t">Review is input</title>
+<title id="sot-rev-t">Reviewing output is one kind of input</title>
 <desc id="sot-rev-d">A loop: output, I review it, my reaction becomes the next input, which goes back to the agent. Today I review in three places: page notes, the red pen on blog diffs, and board ink. A dedicated review surface is an open question.</desc>
 <rect x="-10" y="-10" width="380" height="254" rx="12" fill="#fbfaf7" stroke="#d9d5ca"/>
 <defs><marker id="sot-rev-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#6b6a65"/></marker></defs>
@@ -220,21 +224,21 @@ My reaction to any output is the next input. So most of what I give an agent, I 
 <rect x="8" y="124" width="108" height="44" rx="8" fill="#eaf6f0" stroke="#1f7a55" stroke-width="1.5"/><text x="18" y="143.0" font-size="13" fill="#1d1d1b" font-weight="650">Page notes</text><text x="18" y="159.0" font-size="11" fill="#6b6a65">Lavish</text>
 <rect x="126" y="124" width="108" height="44" rx="8" fill="#eaf6f0" stroke="#1f7a55" stroke-width="1.5"/><text x="136" y="143.0" font-size="13" fill="#1d1d1b" font-weight="650">The red pen</text><text x="136" y="159.0" font-size="11" fill="#6b6a65">blog diffs</text>
 <rect x="244" y="124" width="108" height="44" rx="8" fill="#eaf6f0" stroke="#1f7a55" stroke-width="1.5"/><text x="254" y="143.0" font-size="13" fill="#1d1d1b" font-weight="650">Board ink</text><text x="254" y="159.0" font-size="11" fill="#6b6a65">iPad + Pencil</text>
-<rect x="8" y="182" width="344" height="44" rx="8" fill="#f3ecfa" stroke="#7a4fa8" stroke-width="1.5" stroke-dasharray="5 4"/><text x="18" y="201.0" font-size="13" fill="#1d1d1b" font-weight="650">? A dedicated review surface</text><text x="18" y="217.0" font-size="11" fill="#6b6a65">open: I don't know what it is yet</text>
+<rect x="8" y="182" width="344" height="44" rx="8" fill="#f3ecfa" stroke="#7a4fa8" stroke-width="1.5" stroke-dasharray="5 4"/><text x="18" y="201.0" font-size="13" fill="#1d1d1b" font-weight="650">? A dedicated review surface</text><text x="18" y="217.0" font-size="11" fill="#6b6a65">open: what I gave, what came back, or both</text>
 </svg>
 </figure>
 
-Today I review in three places:
+Today I review in three places, each its own door:
 
 - **Notes on a page.** I annotate a [Lavish](/how-igor-chops#the-review-board-lavish) page and send the batch.
-- **The red pen.** I mark up a blog diff and [send it to Larry](/how-igor-chops#the-red-pen-send-to-larry).
+- **The red pen.** I mark up a blog post and [send it to Larry](/how-igor-chops#the-red-pen-send-to-larry).
 - **Board ink.** I draw on an iPad board and Larry draws back.
 
-Each one is its own door, and I have to pick a door before I can say anything. I think input needs dedicated review surfaces. I don't know what they are yet. The questions I can't answer:
+I don't know what a dedicated surface is yet. The questions I can't answer:
 
-- Is it one surface, or one per kind of thing I review?
+- Is it a view of what I gave, a place to react to what came back, or both?
+- Is it one surface, or one per kind of thing?
 - Does it take ink, voice and typing at the same time?
-- Does it show me what I've already said, so I stop repeating it?
 
 ## Processing (next)
 
@@ -313,5 +317,5 @@ There are five channels, from least attention to most. The same answer should be
 
 Next for this section:
 
-- **Pick the channel from my attention.** Today I mostly get text, wherever I am.
+- **Pick the channel from my attention.** It should follow where I am, without me asking.
 - **Send only the delta.** "Done, the second one too" beats a status report, because I already know the rest.
