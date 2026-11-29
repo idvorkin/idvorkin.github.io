@@ -94,7 +94,7 @@ Those three are this morning's motto edits: the diff, a note on three selected w
 
 Each note carries the quote plus a few words on each side, which is what lets Larry find the exact spot in the markdown. A selection made in the diff drops the struck-out words first, so it anchors like one made on the page. Readers on idvork.in get none of this: no button, no bubble, no network call. The [changelog entry](/changelog#blog-annotate-highlight-and-comment-review-tool) has the mechanics, including the secret-gist fallback and [`blog_review.py`](https://github.com/idvorkin/idvorkin.github.io/blob/main/scripts/blog_review.py), which maps each note to a line.
 
-It's step one of my evals recipe, a human reading real output before any automation, pointed at my own writing.
+Reviewing this way is step one of my evals recipe, a human reading real output before any automation, pointed at my own writing.
 
 {% include alert.html content="TODO for Igor: (1) One sentence on what this changed for you: how many notes is a typical pass, how many rounds before a post is done? (2) [My AI policy](/ai-policy#the-sort) says new AI enabling-environment tools are a no: “No practice underneath. The fun is the building, not the using.” This one has a practice under it, writing, and gets used on every post, but it is still a tool I keep improving. Reconcile here, or update the policy line?" style="warning" %}
 
