@@ -24,7 +24,7 @@ The live site is built by **Zola from these unchanged Jekyll sources** (`zola/bu
 
 - Install once: `just setup` (pinned Zola from `zola/ZOLA_VERSION`, uv, the shim's deps, node_modules).
 - Preview: `just serve` (old name `just jekyll-serve` still works): Zola on :4000, drifting to a free port if another checkout holds it, rebuilds on save and reloads open pages, reachable over Tailscale on the dev VM. `just zola-serve` is the same preview on loopback :4471.
-- Build `_site/` and `./back-links.json` as CI does: `just build` (~15 s). That is what the commit hooks read.
+- Build `_site/` (with `_site/back-links.json`) as CI does: `just zola-build` (~15 s). That is what the commit hooks read. `just build` runs the same build and also copies the index to `./back-links.json` for the tools that read it there.
 - A page renders differently from Jekyll: fix the shim, never the post. `just zola-parity` lists every unexpected difference; `zola/README.md` says which file owns which kind of render.
 - Update Zola or the shim's deps: `just zola-update [version]`. It ends with the parity gate; commit the pin only if the gate passes.
 - Rollback: run the "Deploy to GitHub Pages (Jekyll rollback)" workflow by hand (`pages-jekyll.yml`), or revert the `pages.yml` change.
@@ -37,10 +37,10 @@ Use beads (`bd` commands) for task tracking. See the Beads Integration section b
 
 ## First commit in a fresh worktree
 
-The `anchor-checker` pre-commit hook reads `_site/*.html` **and** `back-links.json` to validate markdown anchors and resolve permalinks/redirects. A freshly cloned worktree has neither — `back-links.json` is gitignored and CI-generated, not checked out — and the hook hard-fails with `Error: _site not found. Run 'jekyll build' first.` or `Error: back-links.json not found. Run build_back_links.py first.` (the messages predate Zola; the Zola `_site/` satisfies the hook). Run once before your first commit:
+The `anchor-checker` and `skill-link-checker` pre-commit hooks read `_site/*.html` **and** `_site/back-links.json` to validate markdown anchors and resolve permalinks/redirects. A freshly cloned worktree has neither — `_site/` and `back-links.json` are gitignored and CI-generated, not checked out — and the hook hard-fails with `Error: _site not found. Run 'just zola-build' first.` or `Error: _site/back-links.json not found. Run 'just zola-build' first.` Lychee's `check-internal-links` hook reads the same `_site/back-links.json` to map staged files to URLs. Run once before your first commit:
 
 ```bash
-just build   # Zola: _site/ + ./back-links.json + search index, ~15 s
+just build   # Zola: _site/ (incl. _site/back-links.json) + search index, plus a ./back-links.json copy, ~15 s
 ```
 
 `just serve` does not help here: the preview builds into `~/.cache/zola-port/preview-<port>/`, never into the checkout.
@@ -61,7 +61,7 @@ Repo-mode distinctions (AI-Tools vs Human-Supervised) and the fork-push workflow
 
 ### Backlinks index is CI-generated — never commit it
 
-`back-links.json` is **not tracked in git**. `.github/workflows/pages.yml` builds it fresh (`zola/build.sh` runs `tools/backlinks`, a Rust port of `build_back_links.py` that writes the same bytes, with `BACKLINKS=1`; `BACKLINKS_PY=1` runs the Python instead) after every site build on every push to `main`, then ships it in the Pages deploy artifact. Nothing in Jekyll itself consumes the file — no `_plugins`/`_includes`/layout reads it — the browser fetches `/back-links.json` at runtime, so the deployed copy can never go stale and there is nothing to rebuild before opening a PR.
+`back-links.json` is **not tracked in git**. `.github/workflows/pages.yml` builds it fresh (`zola/build.sh` runs `tools/backlinks`, a Rust port of `build_back_links.py` that writes the same bytes, with `BACKLINKS=1`; `BACKLINKS_PY=1` runs the Python instead) after every site build on every push to `main`, then ships it in the Pages deploy artifact. Nothing in the site build consumes the file — no `_plugins`/`_includes`/layout reads it — the browser fetches `/back-links.json` at runtime, so the deployed copy can never go stale and there is nothing to rebuild before opening a PR.
 
 **Do not run `just update-backlinks` (or `just back-links`/`bbl`) as a pre-PR step, and never `git add` its output.** The file is gitignored specifically so an accidental `git add -A` can't catch it. (This used to be required — "rebuild before opening a new-post PR, commit the regenerated file" — and it was the single biggest source of merge conflicts between concurrent content PRs, since every PR touched the same generated file. Removed 2026-08; see the PR that removed this section for the history.)
 
@@ -73,7 +73,8 @@ Why it matters at all: the browser fetches `/back-links.json` at runtime and **t
 
 - `/content`, `/ai-content`, `/spiritual-content`, `/find-content`, `/ai-feed` all `jq` against `back-links.json` to find real cross-link candidates.
 - `build_topics.py` (see `docs/topics-index.md`) reads it as an input to `topics.json`.
-- The `anchor-checker` pre-commit hook — see "First commit in a fresh worktree" above (`just worktree-init` covers this for new worktrees).
+
+The commit hooks don't need this copy: they read `_site/back-links.json`, which every build writes (see "First commit in a fresh worktree" above).
 
 #### Ruby version requirement (Jekyll-only recipes)
 
@@ -176,7 +177,7 @@ For content/visual PRs, include a rendered screenshot in the PR description. Pro
 
 **Before working on any blog content, invoke the appropriate skill.** Skills load full guidelines, set up branches, and enforce correct workflows. Skipping them leads to mistakes (wrong ai-slop placement, missing cross-links, AI voice tells that will be rejected).
 
-**Before editing any file in `_d/`, `_td/`, or `_posts/`** — prose, includes, or frontmatter — stop and load `content_guidelines.md` (via `/content`, `/ai-content`, or directly). Two classes of silent failure: AI voice patterns in unguided prose (§ Avoiding AI Writing Patterns), and includes like `blob_image_float_right`/`ai-slop` placed above the opening paragraph, which breaks Jekyll excerpts for indexes, RSS, and social cards (§ Opening Paragraphs). Cost of skipping: rework on review, or silently broken excerpts in production.
+**Before editing any file in `_d/`, `_td/`, or `_posts/`** — prose, includes, or frontmatter — stop and load `content_guidelines.md` (via `/content`, `/ai-content`, or directly). Two classes of silent failure: AI voice patterns in unguided prose (§ Avoiding AI Writing Patterns), and includes like `blob_image_float_right`/`ai-slop` placed above the opening paragraph, which breaks post excerpts for indexes, RSS, and social cards (§ Opening Paragraphs). Cost of skipping: rework on review, or silently broken excerpts in production.
 
 | Task                      | Skill                             | What it does                                                         |
 | ------------------------- | --------------------------------- | -------------------------------------------------------------------- |
@@ -233,7 +234,7 @@ Run pre-commit to check: `prek run --files <your-files>`
 
 ## Working Notes for Blog Posts
 
-Drop scratch files (planning docs, content backups) in **`<repo-root>/tmp/`** — gitignored (`tmp/` rule in `.gitignore`) and `prek` honors gitignore, so the anchor-checker skips them. Avoid putting scratch files in `_d/`: a backup with a matching `permalink:` silently collides on Jekyll build, and untracked markdown with broken anchors blocks commits.
+Drop scratch files (planning docs, content backups) in **`<repo-root>/tmp/`** — gitignored (`tmp/` rule in `.gitignore`) and `prek` honors gitignore, so the anchor-checker skips them. Avoid putting scratch files in `_d/`: a backup with a matching `permalink:` silently collides in the site build, and untracked markdown with broken anchors blocks commits.
 
 ## Finding Related Blog Content
 
@@ -265,7 +266,7 @@ Blog posts use a TOC block between HTML fence markers. Igor's convention comes f
 <!-- prettier-ignore-end -->
 ```
 
-**Important:** Do NOT use the `vim-markdown-toc GFM` / `vim-markdown-toc` markers (from the unrelated `mzlogin/vim-markdown-toc` plugin) — Igor's setup won't update those, and there is no Jekyll-side hook that regenerates TOCs. The only working path is the `-start` / `-end` markers.
+**Important:** Do NOT use the `vim-markdown-toc GFM` / `vim-markdown-toc` markers (from the unrelated `mzlogin/vim-markdown-toc` plugin) — Igor's setup won't update those, and there is no build-side hook that regenerates TOCs. The only working path is the `-start` / `-end` markers.
 
 **Any `_d/*.md` edit → regen the TOC via `.claude/skills/toc/toc.py` BEFORE commit.** Default levels are 2..3; use `--max 4` for journal-style posts with `#### Entry Title` subsections (ai-journal, life-journal). Never leave `:Mtoc update` as a task for the human — the skill is headless and byte-identical to the nvim plugin.
 
@@ -288,7 +289,7 @@ Both paths emit identical output — kramdown-compatible slugs (lowercase, punct
 
 ## Claude-Facing Instructions in Blog Posts
 
-**Instructions for Claude inside a blog post go in HTML comments, not visible H2 sections.** Pattern: `<!-- INSTRUCTIONS FOR CLAUDE — ... -->` placed between the frontmatter and the first visible section. Jekyll renders nothing; agents parsing the markdown source still find them. **Never leave an `## Instructions for Claude` visible heading in a published post** — it ships to the public page.
+**Instructions for Claude inside a blog post go in HTML comments, not visible H2 sections.** Pattern: `<!-- INSTRUCTIONS FOR CLAUDE — ... -->` placed between the frontmatter and the first visible section. The page shows nothing; agents parsing the markdown source still find them. **Never leave an `## Instructions for Claude` visible heading in a published post** — it ships to the public page.
 
 ```markdown
 ---

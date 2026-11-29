@@ -111,7 +111,7 @@ class AnchorChecker:
         """Load valid URLs and redirects from back-links.json."""
         if not self.backlinks_path.exists():
             console.print(
-                f"[red]Error:[/] {self.backlinks_path} not found. Run build_back_links.py first."
+                f"[red]Error:[/] {self.backlinks_path} not found. Run 'just zola-build' first."
             )
             raise typer.Exit(1)
 
@@ -249,7 +249,10 @@ class AnchorChecker:
         for line in content.splitlines():
             stripped = line.strip()
             if "vim-markdown-toc" in line:
-                if "vim-markdown-toc-end" in line or stripped == "<!-- vim-markdown-toc -->":
+                if (
+                    "vim-markdown-toc-end" in line
+                    or stripped == "<!-- vim-markdown-toc -->"
+                ):
                     in_toc_block = False
                 else:
                     in_toc_block = True
@@ -284,7 +287,10 @@ class AnchorChecker:
 
     @lru_cache(maxsize=512)
     def get_normalized_anchors_for_markdown(self, md_path_str: str) -> set[str]:
-        return {normalize_anchor(anchor) for anchor in self.get_anchors_for_markdown(Path(md_path_str))}
+        return {
+            normalize_anchor(anchor)
+            for anchor in self.get_anchors_for_markdown(Path(md_path_str))
+        }
 
     def _get_anchors_from_frontmatter(self, md_path: Path) -> set[str]:
         """
@@ -314,7 +320,9 @@ class AnchorChecker:
         except Exception:
             return set()
 
-    def check_file(self, md_path: Path, stats: CheckStats, verbose: bool = False) -> None:
+    def check_file(
+        self, md_path: Path, stats: CheckStats, verbose: bool = False
+    ) -> None:
         """Check a single markdown file for broken links."""
         try:
             content = md_path.read_text(encoding="utf-8")
@@ -342,7 +350,9 @@ class AnchorChecker:
                 stats.links_checked += 1
 
                 if verbose:
-                    console.print(f"  [dim]{md_path}:{line_num}[/] -> {target_page}#{anchor}")
+                    console.print(
+                        f"  [dim]{md_path}:{line_num}[/] -> {target_page}#{anchor}"
+                    )
 
                 # First check if page exists
                 if not self.is_valid_page(target_page):
@@ -362,7 +372,9 @@ class AnchorChecker:
                 # Page exists, check anchor
                 valid_anchors = self.get_anchors_for_page(target_page)
                 if anchor not in valid_anchors:
-                    normalized_anchors = self.get_normalized_anchors_for_page(target_page)
+                    normalized_anchors = self.get_normalized_anchors_for_page(
+                        target_page
+                    )
                     normalized_anchor = normalize_anchor(anchor)
                     if normalized_anchor in normalized_anchors:
                         continue
@@ -390,7 +402,9 @@ class AnchorChecker:
                 if not valid_anchors:
                     valid_anchors = self.get_anchors_for_markdown(md_path)
                 if anchor not in valid_anchors:
-                    normalized_anchors = self.get_normalized_anchors_for_markdown(str(md_path))
+                    normalized_anchors = self.get_normalized_anchors_for_markdown(
+                        str(md_path)
+                    )
                     normalized_anchor = normalize_anchor(anchor)
                     if normalized_anchor in normalized_anchors:
                         continue
@@ -419,15 +433,23 @@ def find_markdown_files(base_dir: Path) -> list[Path]:
 @app.command()
 def check(
     files: Optional[list[Path]] = typer.Argument(
-        None, help="Specific markdown files to check (default: all in _d/, _posts/, _td/)"
+        None,
+        help="Specific markdown files to check (default: all in _d/, _posts/, _td/)",
     ),
-    verbose: bool = typer.Option(False, "--verbose", "-v", help="Show all links being checked"),
-    simple: bool = typer.Option(False, "--simple", help="Simple output format (no table)"),
+    verbose: bool = typer.Option(
+        False, "--verbose", "-v", help="Show all links being checked"
+    ),
+    simple: bool = typer.Option(
+        False, "--simple", help="Simple output format (no table)"
+    ),
     site_dir: Path = typer.Option(
-        Path("_site"), "--site-dir", "-s", help="Path to Jekyll _site directory"
+        Path("_site"), "--site-dir", "-s", help="Path to the built _site directory"
     ),
     backlinks: Path = typer.Option(
-        Path("back-links.json"), "--backlinks", "-b", help="Path to back-links.json"
+        Path("_site/back-links.json"),
+        "--backlinks",
+        "-b",
+        help="Path to back-links.json",
     ),
 ) -> None:
     """Check markdown files for broken anchor links."""
@@ -435,7 +457,9 @@ def check(
 
     # Validate _site exists
     if not site_dir.exists():
-        console.print(f"[red]Error:[/] {site_dir} not found. Run 'jekyll build' first.")
+        console.print(
+            f"[red]Error:[/] {site_dir} not found. Run 'just zola-build' first."
+        )
         raise typer.Exit(1)
 
     checker = AnchorChecker(site_dir, backlinks)
@@ -462,7 +486,9 @@ def check(
     if stats.broken_links:
         if simple:
             for bl in stats.broken_links:
-                print(f"{bl.error_type.upper()}\t{bl.source_file}:{bl.line_number}\t{bl.link}")
+                print(
+                    f"{bl.error_type.upper()}\t{bl.source_file}:{bl.line_number}\t{bl.link}"
+                )
         else:
             table = Table(title="Broken Links Found")
             table.add_column("Type", style="red")
@@ -485,7 +511,7 @@ def check(
     if checker._missing_html:
         console.print(
             f"[yellow]Warning:[/] {len(checker._missing_html)} pages have no HTML in _site/ "
-            "(run 'jekyll build' to update):"
+            "(run 'just zola-build' to update):"
         )
         for url in sorted(checker._missing_html)[:10]:
             console.print(f"  [dim]{url}[/]")
@@ -494,7 +520,7 @@ def check(
         console.print()
 
     # Summary
-    console.print(f"[bold]Summary:[/]")
+    console.print("[bold]Summary:[/]")
     console.print(f"  Files checked: {stats.files_checked}")
     console.print(f"  Links checked: {stats.links_checked}")
 
@@ -503,7 +529,7 @@ def check(
         console.print(f"  [red]Broken anchors: {stats.broken_anchors}[/]")
         raise typer.Exit(1)
     else:
-        console.print(f"  [green]All links valid![/]")
+        console.print("  [green]All links valid![/]")
 
 
 if __name__ == "__main__":

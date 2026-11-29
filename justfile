@@ -262,7 +262,7 @@ build: zola-build
     # rm first: the build hard-links the root copy into its staging dir.
     rm -f back-links.json && cp _site/back-links.json back-links.json
 
-# Populates _site/ and back-links.json so the anchor-checker pre-commit hook
+# Populates _site/ (with _site/back-links.json) so the anchor-checker pre-commit hook
 # passes by the time the first commit lands, and node_modules so the `test`
 # hook can run. Without node_modules that hook dies on missing vitest, which
 # aborts `git commit` SILENTLY (no [branch sha] line) while a chained
@@ -285,8 +285,9 @@ worktree-init:
 #
 # back-links.json is gitignored and CI-generated, so a fresh clone or a fresh
 # worktree has no copy. `just serve` does not need one (the preview builds its
-# own index into its output), but things that read the file off disk do: the
-# anchor-checker hook, the /content-style jq lookups, build_topics.py.
+# own index into its output), but things that read ./back-links.json off disk do:
+# the /content-style jq lookups, build_topics.py. (The commit hooks read
+# _site/back-links.json, which every build writes.)
 #
 # Missing-only, deliberately: refreshing costs a full build. After adding or
 # renaming a permalink, refresh by hand: just update-backlinks

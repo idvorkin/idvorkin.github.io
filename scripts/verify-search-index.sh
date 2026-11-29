@@ -9,7 +9,7 @@
 # a Liquid typo in _includes/pagefind-attrs.html would silently start indexing
 # every family journal entry with no other visible symptom.
 #
-# Run against _site/ after `jekyll build` + `pagefind`.
+# Run against _site/ after `just build-search` (Zola build + pagefind).
 
 set -euo pipefail
 
@@ -23,7 +23,7 @@ err() {
 ok() { echo "✓ $*"; }
 
 if [ ! -d "$SITE" ]; then
-    echo "✗ $SITE not found. Run 'bundle exec jekyll build' first." >&2
+    echo "✗ $SITE not found. Run 'just build-search' first." >&2
     exit 1
 fi
 

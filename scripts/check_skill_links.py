@@ -7,7 +7,7 @@ the rendered page. A deep link must point at the canonical permalink: the
 redirect stubs drop the fragment. Page-level links to posts are listed so the
 "deep-link to the section" rule stays visible; only broken links fail.
 
-Needs `_site/` and `back-links.json` (see AGENTS.md, "First commit in a fresh
+Needs `_site/` and `_site/back-links.json` from `just zola-build` (see AGENTS.md, "First commit in a fresh
 worktree"). Usage: scripts/check_skill_links.py [--list]
 """
 
@@ -30,11 +30,9 @@ def main() -> int:
     args = ap.parse_args()
 
     site = REPO / "_site"
-    index = REPO / "back-links.json"
+    index = site / "back-links.json"
     if not site.is_dir() or not index.is_file():
-        print(
-            "Error: needs _site/ and back-links.json; run jekyll build and build_back_links.py build"
-        )
+        print("Error: needs _site/ and _site/back-links.json; run just zola-build")
         return 2
     data = json.loads(index.read_text())
     redirects, url_info = data["redirects"], data["url_info"]
