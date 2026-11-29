@@ -95,9 +95,13 @@ Most people review an edit as a rich diff of the change. I built a previewer ins
 
 Those three are this morning's motto edits: the diff, a note on three selected words, and the page's chat.
 
-<!-- TODO(Igor): "Diff vs main" is missing from the Zola preview. zola/build.py writes changed_pages as an empty list and nothing serves /_diff-base, so the banner never shows the button and ?diff=1 does nothing. These shots came from the legacy Jekyll preview (just jekyll-serve-legacy) of the motto follow-up branch. Port the diff base to Zola, or say here that the diff needs the Jekyll preview. -->
+The diff tells me what changed. The page tells me whether it reads right. I want both in the place where I can say the next thing.
 
-The diff tells me what changed. The page tells me whether it reads right. I want both in the place where I can say the next thing. How the notes anchor to the markdown is in [The Red Pen: Send to Larry](/how-igor-chops#the-red-pen-send-to-larry).
+Comments can also go as a batch: the Review pill counts my notes, and Send to Larry ships them with the page and the branch attached. They land in [my chat](/larry-cockpit) as one card with a chip per note. Larry revises the branch and pushes, and I read the new diff and go again.
+
+It's step one of my evals recipe, a human reading real output before any automation, pointed at my own writing. Each note carries the quote plus a few words on each side, which is what lets Larry find the exact spot in the markdown, and a selection made in the diff drops the struck-out words first, so it anchors like one made on the page. Readers on idvork.in get none of this: no button, no bubble, no network call. The [changelog entry](/changelog#blog-annotate-highlight-and-comment-review-tool) has the mechanics, including the secret-gist fallback and [`blog_review.py`](https://github.com/idvorkin/idvorkin.github.io/blob/main/scripts/blog_review.py), which maps each note to a line.
+
+{% include alert.html content="TODO for Igor: (1) One sentence on what this changed for you: how many notes is a typical pass, how many rounds before a post is done? (2) [My AI policy](/ai-policy#the-sort) says new AI enabling-environment tools are a no: “No practice underneath. The fun is the building, not the using.” This one has a practice under it, writing, and gets used on every post, but it is still a tool I keep improving. Reconcile here, or update the policy line?" style="warning" %}
 
 <video src="https://github.com/idvorkin/blob/raw/master/blog/edit-blog-at-speed-of-thought.mp4" poster="/images/edit-blog-at-speed-of-thought-poster.webp" controls playsinline preload="metadata" width="1644" height="1080" style="display:block;width:100%;height:auto;"></video>
 
