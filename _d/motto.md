@@ -20,7 +20,7 @@ imagefeature: https://github.com/idvorkin/blob/raw/master/raccoon-imagination-ex
 
 - [Before kids: ideas executed brilliantly](#before-kids-ideas-executed-brilliantly)
 - [Manager with kids: imagination executed sustainably](#manager-with-kids-imagination-executed-sustainably)
-- [IC with AI, kids growing up: creating at the speed of thought](#ic-with-ai-kids-growing-up-creating-at-the-speed-of-thought)
+- [AI-native IC, kids growing up: creating at the speed of thought](#ai-native-ic-kids-growing-up-creating-at-the-speed-of-thought)
 - [What I haven't worked out](#what-i-havent-worked-out)
 
 <!-- vim-markdown-toc-end -->
@@ -54,7 +54,7 @@ Git shows when it went on things:
 
 <div style="clear: both;"></div>
 
-## IC with AI, kids growing up: creating at the speed of thought
+## AI-native IC, kids growing up: creating at the speed of thought
 
 My focus is making things myself again.
 
