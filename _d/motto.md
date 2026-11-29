@@ -68,7 +68,7 @@ I've already written what this one looks like. [What I love about AI](/ai-optimi
 
 {% include blob_image_float_right.html src="blog/raccoon-second-brain-shirt-v3-transparent.webp" alt="Raccoon mascot in a green shirt reading 2ND BRAIN, next to a holographic AI raccoon" %}
 
-Look at the words. The first change swapped one adverb. This one drops "imagination," "executed" and "sustainably." What's left measures one thing: the time from having the idea to holding the thing.
+Look at the words. The first change swapped one adverb. This one drops "imagination," "executed" and "sustainably." What's left measures one thing: the time from having the idea to holding the thing. Once the thing is in hand, the work moves to the job it was built for: ship it, watch what people do with it, adjust. That's [job 1 of what's left in engineering](/whats-left#job-1-iterate-on-the-job-to-be-done).
 
 The shirts are behind. In March 2026 one raccoon's shirt said [2ND BRAIN](/ai-second-brain) on one post. There is no speed-of-thought shirt yet.
 
