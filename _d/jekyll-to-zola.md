@@ -69,7 +69,7 @@ I didn't read the shim. I trust it because of the gate: build both sites from th
 <text x="408" y="97" font-weight="600">481</text>
 </g>
 </svg>
-<figcaption><small><em>Pages matching the Jekyll build, out of 500, on the night of 2026-11-24.</em></small></figcaption>
+<figcaption><small><em>Pages matching the Jekyll build, out of 500, over two passes of fixes.</em></small></figcaption>
 </figure>
 
 It ended at 1,623 of 1,647 files. The other 24 went on a checked-in list, each with its reason:
@@ -82,7 +82,7 @@ Phone-width screenshots of the live site against a Zola mirror backed up the dif
 
 ## What I got on night one
 
-I measured on my dev VM at the cutover commit, while other agents kept the box busy, so the times are rough.
+Measured on my dev VM at the cutover commit, while other agents kept the box busy, so the times are rough.
 
 | Measured                           | Jekyll | Zola   |
 | ---------------------------------- | ------ | ------ |
@@ -141,21 +141,27 @@ Agents went after the slow parts. Each PR measured against its own starting poin
 
 I'm not sure it was.
 
-Readers got nothing: same pages, same search. I got a preview server that uses less than half the RAM and, after round 2, a full build about 3x faster. The thing I do most is save one post and look at it, and that was a tie on night one.
+Readers got nothing new: same pages, same search. I got a preview server that uses less than half the RAM and, after round 2, a full build about 3x faster. Saving one post did not get faster.
 
 <!-- TODO(Igor): does writing feel any different day to day since the move? One sentence here if so. -->
 
 Here's what I said when I asked for this post:
 
-> Was it actually worth it? I'm not sure it was, but when everything's cheap and it's cheap experiments, I don't know that it matters, and you shouldn't worry about the implementation details.
+> "Was it actually worth it? I'm not sure it was, but when everything's cheap and it's cheap experiments, I don't know that it matters, and you shouldn't worry about the implementation details."
 
-Which generator builds my blog is an implementation detail. I write Markdown, a page comes out, and the gate says it's the same page. When a port costs weeks of my own evenings, "was it worth it?" gets answered before starting. This one cost an evening of agent time, so I'm asking afterwards.
+Which generator builds my blog is an implementation detail. I write Markdown, a page comes out, and the gate says it's the same page.
 
 What I haven't worked out:
 
-- **What does "worth it" mean when the cost was one evening of agent time?** The old math was hours in against benefit out. The hours weren't mine.
-- **What did it really cost?** Not the typing. My attention that evening, the review, a judgment call on 17 pages, a round 2, and the risk of breaking a blog I've kept for 12 years. The gate took most of the risk, and it still gave me one scare.
-- **Is cheap enough?** I've argued against myself here before. Cheap [isn't free](/ai-journal#the-230-week-when-cheap-coding-isnt), and free [doesn't save you from the wrong problem](/ai-journal#free-doesnt-save-you-from-the-wrong-problem). Was the Jekyll build even a problem worth an evening?
-- **If it doesn't matter, why am I measuring it?** [Code is cattle, not pets](/ai-journal#code-as-cattle-not-pets), and I still made a table.
+- **What does "worth it" mean** when the cost was one evening of agent time?
+- **What did it really cost?** The review? My attention? The risk to a blog I've kept for 12 years?
+- **Is cheap enough?** I've written that cheap [isn't free](/ai-journal#the-230-week-when-cheap-coding-isnt), and that free [doesn't save you from the wrong problem](/ai-journal#free-doesnt-save-you-from-the-wrong-problem). Was the Jekyll build the right problem?
+- **If the implementation details don't matter**, do the numbers above?
 
-<!-- TODO(Igor): the verdict is yours. Would you do it again? Does "it doesn't matter" hold up, or is it a way to skip the question? Answer here or leave the questions open. -->
+<!--
+TODO(Igor): the verdict is yours. The agent drafted questions and no answers. Things it could not say for you:
+- Would you do it again?
+- How much of your evening did it take, and did the gate make the risk feel small?
+- Is saving a post the loop you care about most?
+- Does "it doesn't matter" hold up, or is it a way to skip the question?
+-->
