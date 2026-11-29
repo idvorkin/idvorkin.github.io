@@ -161,7 +161,7 @@ The worktree-and-draft-PR workflow went in on 2025-07-30, the first version of [
 
 **The Future: Multi-Agent Dashboard** (2026-01-01): I was surprised when Steve Yegge mentioned this is the future - orchestrating multiple specialized agents. Surprised because I'd been accidentally building toward this. The Agent Dashboard I mentioned earlier? By the way, I didn't build that at all. I just gave the requirements and Claude built it itself.
 
-**The Upgrade: Herdr**, before Herdr (2026-01 to 2026-08): "the multiplexer" meant tmux plus duct tape - a [hand-written Rust picker](/ai-cockpit#tmux-on-super-steroids---the-multiplexer), windows that auto-rename to the running agent, Stream Deck keys for pane hopping.
+**The Upgrade: Herdr**, before Herdr (2026-01 to 2026-08): "the multiplexer" meant tmux plus duct tape - a [hand-written Rust picker](/ai-cockpit#herdr---the-multiplexer), windows that auto-rename to the running agent, Stream Deck keys for pane hopping.
 
 **MCP Servers and Skills** (2026-01-04): At the end of the day, I don't use much of this. Often I'll install something, try it out, and it just gets left running in the background. GitHub MCP for issue/PR management, maybe some doc fetching. That's about it. This stuff changes so fast, and with models getting smarter, we'll just get to it later. Two or three max.
 

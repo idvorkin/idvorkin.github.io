@@ -25,14 +25,15 @@ Agents are slow. Not slow like "wait a second," slow like "go make coffee and co
 - [Why You Need a Cockpit](#why-you-need-a-cockpit)
 - [The Cockpit Today](#the-cockpit-today)
   - [Voice Input - The Primary Interface](#voice-input---the-primary-interface)
-  - [Tmux on Super Steroids - The Multiplexer](#tmux-on-super-steroids---the-multiplexer)
+  - [Herdr - The Multiplexer](#herdr---the-multiplexer)
   - [Alfred - The Session Switcher](#alfred---the-session-switcher)
   - [Agent Dashboard - The Radar Screen](#agent-dashboard---the-radar-screen)
   - [GitHub Views - The Triage Queue](#github-views---the-triage-queue)
-  - [Stream Deck - The Physical Buttons](#stream-deck---the-physical-buttons)
   - [Tailscale - The Network](#tailscale---the-network)
 - [How the Pieces Fit Together](#how-the-pieces-fit-together)
 - [What I'm Still Building](#what-im-still-building)
+- [Historical Artifacts](#historical-artifacts)
+  - [Stream Deck - The Physical Buttons](#stream-deck---the-physical-buttons)
 - [The Meta-Question](#the-meta-question)
 
 <!-- vim-markdown-toc-end -->
@@ -60,7 +61,7 @@ A cockpit solves this. Not with one tool, but with a stack of tools that each ha
 
 I talk to my agents. It sounds ridiculous until you try it - then you can't go back. Talking to Claude is just like talking to another engineer - and that's the real insight. It's not about voice-as-input-method. It's that **talking** changes how you think. You do more stream of consciousness back and forth. You say things you'd never bother typing. Half-formed thoughts, rough directions, "actually wait, no, try this instead" - the kind of thing you'd say to a colleague at a whiteboard.
 
-**Why voice for the cockpit specifically?** Two reasons. First, hands-free: I can look at the dashboard, glance at a Stream Deck button, switch tmux panes - all while giving instructions. Voice doesn't compete with the other interfaces. Second, mobility: voice works from a phone, from the couch, from a treadmill. When agents are slow and you're waiting anyway, you don't need to be at a keyboard.
+**Why voice for the cockpit specifically?** Two reasons. First, hands-free: I can look at the dashboard and switch agents - all while giving instructions. Voice doesn't compete with the other interfaces. Second, mobility: voice works from a phone, from the couch, from a treadmill. When agents are slow and you're waiting anyway, you don't need to be at a keyboard.
 
 At home I use [Wispr Flow](https://wisprflow.ai/) for its speed and filler-word cleanup. At work, [SuperWhisper](https://superwhisper.com/) runs local models on M4 Max chips - no cloud, no privacy concerns.
 
@@ -105,31 +106,27 @@ The ring's model is the **D06 Pro** (ZTYTO is the seller brand); its [user manua
 
 For the full deep dive on why voice changes how you work with AI, see [You Need to Use Voice](/ai-operator#you-need-to-use-voice).
 
-### Tmux on Super Steroids - The Multiplexer
+### Herdr - The Multiplexer
 
-Tmux is the backbone. Every agent runs in a tmux session inside a Docker container. The problem is: stock tmux navigation is painful when you have 8+ sessions across multiple containers.
+[Herdr](https://herdr.dev) is the backbone. It's a multiplexer that knows what an agent is: tmux persists terminals, Herdr persists agent workspaces and understands agent state. Same terminal, same SSH, same detach and reattach.
 
-So I built a [hand-written Rust picker](https://github.com/idvorkin/settings/tree/main/rust/tmux_helper) that's hyper-optimized for this exact use case:
+- **Agent state** - every workspace shows blocked / working / done / idle. Tmux knows a pane produced output. Herdr knows the agent is stuck on a permission prompt, so I go to the one that needs me.
+- **An API the agents can use** - `herdr agent read | prompt | send-keys | wait`. `wait` blocks until an agent reaches the state you name, so a supervisor, human or agent, polls nothing.
+- **Worktrees in one move** - `herdr worktree create` is branch, git worktree and workspace together.
 
-- **Token-based fuzzy matching** - type "cl set" and it finds panes with both terms
-- **Visual markers** - `◀` for current pane, `◁` for previous (Tab toggles between them)
-- **Auto-layout switching** - horizontal/vertical based on terminal size
-- **Window auto-rename** - every 10 seconds, windows rename based on running process ("claude" becomes "cl")
-- **14ms response time** - ported from Python (100ms) to Rust. I don't even know Rust, but AI made it trivial
+The pen is not the herd. Herdr keeps N agents alive; the shared [chop-conventions skills](https://github.com/idvorkin/chop-conventions/tree/main/skills) are why they behave like one team. The full story is in [my journal](/ai-journal#herdr-the-agent-multiplexer-my-tmux-rig-was-trying-to-become), and [How Igor CHOPs](/how-igor-chops#the-upgrade-herdr) has a picture of the herd.
 
-**Why it matters for the cockpit:** This is the "stick" that steers. One keystroke opens the picker. Another keystroke lands you in the right agent session. No thinking, no typing paths, no remembering which container is which.
+**Before Herdr** I spent a year teaching tmux about agents by hand: a [Rust picker](/ai-journal#rust-tmux_helper-10x-speedup-from-python) I ported from Python to get from 100ms to 14ms, [windows that rename to the running process](/ai-journal#tmux-config-overhaul), and `pick-links`. Herdr is what that rig was trying to become.
 
-**`pick-links` — pulling URLs out of scrollback.** `rmux_helper pick-links` scans the current pane's scrollback and surfaces every PR URL, running server address, and IP as a TUI picker.
+**`pick-links` made the move.** `rmux_helper pick-links` scans the current pane's scrollback and surfaces every PR URL, running server address, and IP as a TUI picker. It [works under both tmux and Herdr](https://github.com/idvorkin/Settings/commit/e28ed540f).
 
 {% include image_float_right.html src="https://raw.githubusercontent.com/idvorkin/ipaste/main/20260417_111056.webp" %}
 
 Pick an item and the URL lands on the Mac's clipboard. An Alfred hotkey — wired through [`y.py`](https://github.com/idvorkin/settings/blob/main/py/y.py), my yabai helper, to bring the browser window forward — reads the clipboard and opens the page. One pick in the picker, one hotkey on the Mac, and I'm on the URL. (Eventually this moves onto the [Agent Dashboard](#agent-dashboard---the-radar-screen) as a clickable row; then even the hotkey goes away.)
 
-Full story: [Rust tmux_helper - 10x speedup from Python](/ai-journal#rust-tmux_helper-10x-speedup-from-python)
-
 ### Alfred - The Session Switcher
 
-Alfred is the layer above tmux. Where tmux handles sessions within a terminal, Alfred handles the broader context: which application, which workspace, which container environment.
+Alfred is the layer above the terminal. Herdr handles the agents; Alfred handles the rest of the Mac: which application, which window.
 
 I use Alfred for:
 
@@ -138,7 +135,7 @@ I use Alfred for:
 - **Window navigation** - jump between terminal windows, browsers, dashboards
 - **Clipboard history** - copy from one agent's output, paste into another's context
 
-The integration I want to build next: an Alfred workflow that shows all running agent sessions with their current status, lets me pick one, and drops me directly into that tmux pane. Right now I do this manually through tmux. Alfred could make it one hotkey from anywhere on the system.
+I used to want an Alfred workflow that listed every agent session with its status and dropped me into the one I picked. [Herdr](#herdr---the-multiplexer) ships that, so I never built it.
 
 ### Agent Dashboard - The Radar Screen
 
@@ -166,25 +163,11 @@ The Agent Dashboard knows what my agents are _doing_ right now. GitHub knows wha
 
 One tab, one glance, full triage queue. Before I had these, agent PRs on stale branches just vanished from my attention; now the staleness is the sort key. For the long view, how much of that queue actually merges month over month, I check [Build Stats](/build-stats).
 
-### Stream Deck - The Physical Buttons
-
-{% include image_float_right.html src="https://raw.githubusercontent.com/idvorkin/ipaste/main/20260101_070739.webp" link="https://github.com/idvorkin/streamdeck-igor-vibe" %}
-
-The [Stream Deck plugin](https://github.com/idvorkin/streamdeck-igor-vibe) gives me physical buttons for:
-
-- **Tmux navigation** - previous/next pane without touching the keyboard
-- **Voice activation** - toggle Wispr Flow on/off
-- **Utility keys** - common actions I'd otherwise have to type
-
-Physical buttons matter because they don't require visual attention. I can hit "next agent" by feel while reading code on screen. It's the same reason cars have physical knobs for volume instead of touchscreen sliders - you don't want to look away from the road.
-
-Built the plugin in 30 minutes with AI. See the [journal entry](/ai-journal#stream-deck-plugin-in-30-minutes).
-
 ### Tailscale - The Network
 
 Every agent runs on a Linux dev VM in my closet. Tailscale puts that VM on a private network that follows me across devices — same hostname, same URLs, from the couch or the treadmill or a coffee shop.
 
-What this buys in the cockpit: every server an agent launches is reachable from wherever I am. Agent runs `jekyll serve` on the dev VM, the preview is at `http://c-5001:4000` from my phone browser. The [link picker](#tmux-on-super-steroids---the-multiplexer) catches server URLs out of the agent's stdout; one tap and the rendered page is on whatever device I have out. No port-forwarding. No ngrok tunnel. No SSH gymnastics.
+What this buys in the cockpit: every server an agent launches is reachable from wherever I am. Agent runs `jekyll serve` on the dev VM, the preview is at `http://c-5001:4000` from my phone browser. The [link picker](#herdr---the-multiplexer) catches server URLs out of the agent's stdout; one tap and the rendered page is on whatever device I have out. No port-forwarding. No ngrok tunnel. No SSH gymnastics.
 
 Without Tailscale, every agent-launched server is a negotiation. With it, servers are just URLs.
 
@@ -192,14 +175,13 @@ Without Tailscale, every agent-launched server is a negotiation. With it, server
 
 Here's a typical multi-agent scenario and how the cockpit helps:
 
-**Setup:** Three agents running - one on a blog feature, one fixing tests, one updating docs. Each in its own tmux session inside a Docker container.
+**Setup:** Three agents running - one on a blog feature, one fixing tests, one updating docs. Each in its own Herdr workspace.
 
 1. **Agent Dashboard** (browser tab) shows me all three agents, their git branches, and PR status. I see the test-fixer just opened a PR.
-2. I hit a **Stream Deck button** to jump to that agent's tmux pane.
-3. **Tmux picker** (14ms) lands me in the right session instantly.
-4. I review the PR, **voice** my feedback: "The test for the edge case with empty arrays is missing, add that."
-5. While that agent works, I glance at the dashboard - the docs agent needs a merge. Hit another Stream Deck button.
-6. Repeat.
+2. **Herdr** shows that agent as done. I jump to its workspace.
+3. I review the PR, **voice** my feedback: "The test for the edge case with empty arrays is missing, add that."
+4. While that agent works, Herdr shows the docs agent is blocked on a permission prompt. I jump there.
+5. Repeat.
 
 The cockpit turns multi-agent orchestration from "constantly lost and confused" into "air traffic control with good radar." It's not perfect yet, but it's the difference between Stage 5 and Stage 7. In [orchestrator](/ai-orchestrator) terms, the cockpit is the overview brick.
 
@@ -209,17 +191,28 @@ The cockpit is my side of the glass. The agents have instruments of their own �
 
 The cockpit is a work in progress. Here's what's on the list:
 
-- **Alfred integration for agent sessions** - one hotkey from anywhere to pick and jump to an agent. Show status inline in the Alfred picker.
 - **Dashboard notifications** - push alerts when an agent finishes or gets stuck, instead of me polling
 - **Voice routing** - tell the _system_ which agent to talk to, not just talk into whichever terminal is focused. "Hey agent-2, run the tests."
 - **Better merge coordination** - when two agents touch related files, detect the conflict before it happens
 - **Session recording** - capture what each agent did in a session for later review. Some of this exists in [published CHOP logs](/ai-journal), but it's manual.
 
+## Historical Artifacts
+
+Parts of the cockpit I built, used and retired.
+
+<!-- TODO(Igor): you asked for "the keyboard app" here too. Nothing in this post goes by that name - which one did you mean? -->
+
+### Stream Deck - The Physical Buttons
+
+{% include image_float_right.html src="https://raw.githubusercontent.com/idvorkin/ipaste/main/20260101_070739.webp" link="https://github.com/idvorkin/streamdeck-igor-vibe" %}
+
+A [Stream Deck plugin](https://github.com/idvorkin/streamdeck-igor-vibe) gave me physical buttons for tmux pane hopping, toggling Wispr Flow, and a few utility keys. Buttons work by feel, the same reason cars have a volume knob. It was built for the tmux rig, and the [ring](#a-button-for-the-voice) took over the voice toggle. I built it in 30 minutes with AI: [journal entry](/ai-journal#stream-deck-plugin-in-30-minutes).
+
 ## The Meta-Question
 
 Is all this cockpit infrastructure a waste? Every month, models get smarter. Maybe in six months, a single agent can handle what three do today, and I won't need parallel orchestration at all.
 
-Maybe. But the meta-skill here isn't "how to configure tmux" - it's **how to build a human interface for AI delegation**. That problem isn't going away. The specific tools will change (tmux might become something else, Alfred might not exist), but the pattern of needing visibility, fast switching, and ambient awareness when orchestrating autonomous systems? That's permanent.
+Maybe. But the meta-skill here isn't "how to configure tmux" - it's **how to build a human interface for AI delegation**. That problem isn't going away. The specific tools will change (tmux already became Herdr, Alfred might not exist), but the pattern of needing visibility, fast switching, and ambient awareness when orchestrating autonomous systems? That's permanent.
 
 Same thing I said about [CHOP tools in general](/how-igor-chops#is-this-a-waste): learn the transferable skills, hold the specific tools loosely.
 
