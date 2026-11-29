@@ -14,6 +14,7 @@ This [blog](https://idvork.in) contains my [evergreen notes](https://notes.andym
 <!-- prettier-ignore-start -->
 <!-- vim-markdown-toc GFM -->
 
+- [Build and preview](#build-and-preview)
 - [Key user features](#key-user-features)
     - [Permalink](#permalink)
     - [Table of Contents](#table-of-contents)
@@ -38,11 +39,25 @@ This [blog](https://idvork.in) contains my [evergreen notes](https://notes.andym
     - [Useful scripts](#useful-scripts)
     - [Re-writing from scratch](#re-writing-from-scratch)
     - [Compilation workflow](#compilation-workflow)
-    - [Site build](#site-build)
+- [Legacy Jekyll build (rollback only)](#legacy-jekyll-build-rollback-only)
     - [Jekyll setup](#jekyll-setup)
+    - [Jekyll downloading instead of rendering page](#jekyll-downloading-instead-of-rendering-page)
 
 <!-- vim-markdown-toc -->
 <!-- prettier-ignore-end -->
+
+## Build and preview
+
+The site is built and deployed by [Zola](https://www.getzola.org) from Jekyll-style sources: posts, includes and layouts are written as they always were, and a shim renders them (see [zola/README.md](zola/README.md) and [zola/DESIGN.md](zola/DESIGN.md)).
+
+```bash
+just setup       # once: pinned Zola, uv, the shim's deps, node_modules, commit hooks
+just serve       # preview on :4000 with rebuild-on-save
+just zola-build  # _site/ and _site/back-links.json, exactly as the Pages workflow builds it
+just build       # zola-build, plus a ./back-links.json copy
+```
+
+The Pages workflow (`.github/workflows/pages.yml`) runs the same build. Jekyll is kept only for the rollback and for comparing renders; see [Legacy Jekyll build](#legacy-jekyll-build-rollback-only).
 
 ## Key user features
 
@@ -81,7 +96,7 @@ Something that seems good (for developers), is direct linking to the page on Git
 
 ### Author: Markdown based editing and version control
 
-A Jekyll blog stored in markdown
+Markdown files in Jekyll's layout (`_d/`, `_posts/`, Liquid includes and layouts), built by Zola and version-controlled in git.
 
 ### Author: Permalinks
 
@@ -144,7 +159,7 @@ just js-test-html
 
 ### Useful scripts
 
-- js.sh - Run the development server with live reload and excluding spurious Jekyll warnings
+- js.sh - Legacy Jekyll dev server; the everyday preview is `just serve`
 - prettier - Opinionated consistent formatting, auto run on git commit
 - vim-toc-generator - Auto generate TOCs, auto run on save
 - checklinks.sh- Check for [broken links](https://github.com/idvorkin/LinqPadSnippets/blob/master/python/checklinks.sh) - Runs manually from other repo
@@ -155,13 +170,13 @@ See some of my notes at [https://github.com/idvorkin/idvorkin.github.io/blob/mas
 
 ### Compilation workflow
 
-It's pretty complicated, rendered with [excalidraw](/tools#excalidraw):
+It's pretty complicated, rendered with [excalidraw](/tools#excalidraw). The drawing predates the Zola build; [zola/DESIGN.md](zola/DESIGN.md) describes the current pipeline.
 
 ![Build workflow](/images/build-workflow.png)
 
-### Site build
+## Legacy Jekyll build (rollback only)
 
-The site deploys from a Zola build of these Jekyll sources: `just setup` once, `just serve` to preview on :4000, `just build` for CI's `_site/` and `back-links.json`. See [zola/README.md](zola/README.md). The Jekyll setup below is only for the Jekyll-only recipes (`jekyll-build`, `jekyll-serve-legacy`, `zola-parity`) and the rollback build (`pages-jekyll.yml`).
+The live site does not use Jekyll. It is kept only for the Jekyll-only recipes (`jekyll-build`, `jekyll-serve-legacy`, `zola-parity`) and the rollback workflow (`.github/workflows/pages-jekyll.yml`, run by hand). AGENTS.md covers the Ruby 4 shim those recipes need.
 
 ### Jekyll setup
 
@@ -179,9 +194,7 @@ export RUBY_CONFIGURE_OPTS="--with-openssl-dir=$(brew --prefix openssl@1.1)"    
 rbenv install  2.7.3
 ```
 
-### Tech issues
-
-#### Jekyll downloading instead of rendering page
+### Jekyll downloading instead of rendering page
 
 - Symptom: Visiting pages triggers a file download instead of rendering HTML.
 - Likely cause: A stray root-level file without an extension (e.g., `1`) with YAML front matter causes incorrect content-type handling. See the cleanup in this commit: [Remove junk file causing downloads](https://github.com/idvorkin/idvorkin.github.io/commit/65e940e2cfa83ab0e6fd084380bfc3ee094138f5).

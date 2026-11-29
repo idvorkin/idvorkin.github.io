@@ -65,7 +65,7 @@ def get_staged_markdown_files() -> List[str]:
 
 
 def check_jekyll_server() -> bool:
-    """Check if Jekyll server is running on localhost:4000."""
+    """Check if the preview server (just serve) is running on localhost:4000."""
     try:
         response = requests.get("http://localhost:4000/", timeout=1)
         return response.status_code == 200
@@ -84,13 +84,13 @@ def check_lychee_installed() -> bool:
 
 def translate_files_to_urls(files: List[str]) -> Tuple[List[str], List[str]]:
     """
-    Translate markdown file paths to their corresponding URLs using backlinks.json.
+    Translate markdown file paths to their corresponding URLs using _site/back-links.json.
     Returns tuple of (translated_urls, files_not_in_backlinks).
     """
     translated_urls = []
     files_not_in_backlinks = []
 
-    backlinks_path = Path("back-links.json")
+    backlinks_path = Path("_site/back-links.json")
     if backlinks_path.exists():
         try:
             with open(backlinks_path, "r") as f:
@@ -194,7 +194,7 @@ def check(
     Check internal links in staged markdown files.
 
     This command checks all staged markdown files for broken links using lychee.
-    It requires Jekyll server to be running and lychee to be installed.
+    It requires the preview server (just serve) to be running and lychee to be installed.
     """
     # Get staged markdown files
     staged_files = get_staged_markdown_files()
@@ -203,14 +203,12 @@ def check(
         console.print("📝 No markdown files to check")
         raise typer.Exit(0)
 
-    # Check if Jekyll server is running
+    # Check if the preview server is running
     if not check_jekyll_server():
         console.print(
-            "[yellow]⚠️  Jekyll server not running - skipping link check ✅[/yellow]"
+            "[yellow]⚠️  Preview server not running - skipping link check ✅[/yellow]"
         )
-        console.print(
-            "[yellow]   💡 Run 'just jekyll-serve' to enable link checking[/yellow]"
-        )
+        console.print("[yellow]   💡 Run 'just serve' to enable link checking[/yellow]")
         raise typer.Exit(0)
 
     # Check if lychee is installed
@@ -231,7 +229,7 @@ def check(
     # Warn about files not in backlinks
     if files_not_in_backlinks:
         console.print(
-            "[yellow]⚠️  Warning: The following files are not in back-links.json:[/yellow]"
+            "[yellow]⚠️  Warning: The following files are not in _site/back-links.json:[/yellow]"
         )
         for file in files_not_in_backlinks:
             console.print(f"[yellow]   - {file}[/yellow]")

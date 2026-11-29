@@ -13,10 +13,10 @@ if [ -z "$STAGED_FILES" ]; then
     exit 0
 fi
 
-# Quick check if Jekyll server is running on localhost:4000
+# Quick check if the preview server (just serve) is running on localhost:4000
 if ! curl -s --connect-timeout 1 http://localhost:4000/ > /dev/null 2>&1; then
-    echo "⚠️  Jekyll server not running - skipping link check ✅"
-    echo "   💡 Run 'just jekyll-serve' to enable link checking"
+    echo "⚠️  Preview server not running - skipping link check ✅"
+    echo "   💡 Run 'just serve' to enable link checking"
     exit 0
 fi
 
