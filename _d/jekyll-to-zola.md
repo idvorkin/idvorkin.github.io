@@ -8,7 +8,7 @@ tags:
   - tools
 ---
 
-This blog ran on Jekyll for 12 years. In one evening, agents moved it to Zola, and the port did not edit a single post. Was it worth it? I'm not sure it was. I'm also not sure that matters.
+Every agent session that works on this blog runs its own preview server, and with lots of Jekyll sessions that was a lot of RAM. So in one evening, agents moved the blog from Jekyll to Zola, after 12 years. I thought there might be other wins as well. That was mostly false. Was it worth it?
 
 {% include ai-slop.html percent="80" %}
 
@@ -17,20 +17,22 @@ This blog ran on Jekyll for 12 years. In one evening, agents moved it to Zola, a
 <!-- prettier-ignore-start -->
 <!-- vim-markdown-toc-start -->
 
-- [Why](#why)
+- [Why: RAM](#why-ram)
 - [How: a shim and a gate](#how-a-shim-and-a-gate)
   - [The shim](#the-shim)
   - [The gate](#the-gate)
-- [What I got on night one](#what-i-got-on-night-one)
-- [Round 2, the next morning](#round-2-the-next-morning)
+- [What I got: half the RAM](#what-i-got-half-the-ram)
+- [What I didn't get](#what-i-didnt-get)
 - [Was it worth it?](#was-it-worth-it)
 
 <!-- vim-markdown-toc-end -->
 <!-- prettier-ignore-end -->
 
-## Why
+## Why: RAM
 
-I asked about incremental builds. Jekyll felt heavy: gems, a Ruby compatibility patch, and a full build plus a back-links pass before a new worktree could preview.
+I run many agents on this blog at once. Each works in its own worktree and serves its own preview, so I can read the page before I merge. Each of those previews was a Jekyll server, idle most of the time and holding about 290 MB.
+
+I expected more than RAM. Jekyll felt heavy: gems, a Ruby compatibility patch, and a full build plus a back-links pass before a new worktree could preview. I asked about incremental builds.
 
 The first Zola port came back with 8 of 500 pages matching the live site. I said "Zola looks borked".
 
@@ -80,88 +82,79 @@ It ended at 1,623 of 1,647 files. The other 24 went on a checked-in list, each w
 
 Phone-width screenshots of the live site against a Zola mirror backed up the diff. The old Jekyll build is still there as a workflow I can run by hand.
 
-## What I got on night one
+## What I got: half the RAM
 
 Measured on my dev VM at the cutover commit, while other agents kept the box busy, so the times are rough.
 
 | Measured                           | Jekyll | Zola   |
 | ---------------------------------- | ------ | ------ |
-| Full build, time                   | 7.1 s  | 9.6 s  |
-| Full build, peak RAM               | 300 MB | 189 MB |
-| Rebuild after saving a post        | 2.0 s  | 1.8 s  |
 | Preview server RAM, idle           | 290 MB | 124 MB |
+| Full build, peak RAM               | 300 MB | 189 MB |
+| Full build, time                   | 7.1 s  | 9.6 s  |
+| Rebuild after saving a post        | 2.0 s  | 1.8 s  |
 | Fresh worktree to a served preview | 23 s   | 19 s   |
 | Disk a previewed worktree adds     | 440 MB | 583 MB |
 
-- **Better**: RAM. The preview server used less than half.
-- **Worse**: the full build. The shim is Python and took 8.5 of the 9.6 s; Zola itself needs 0.3 s. Disk too, because Zola's build cache sits outside the worktree.
-- **A tie**: the edit loop against `jekyll serve --incremental`, a new worktree (4 s quicker), and deploys.
-- **The same**: what readers get. Same pages, same search.
-
-So I swapped the engine under a 12-year-old blog and, that night, the build was slower.
-
-## Round 2, the next morning
-
-Agents went after the slow parts. Each PR measured against its own starting point, so the rows don't add up into one series.
-
-| PR                                                                | Change                          | Before → after                                                                                | Status                                 |
-| ----------------------------------------------------------------- | ------------------------------- | --------------------------------------------------------------------------------------------- | -------------------------------------- |
-| [#1151](https://github.com/idvorkin/idvorkin.github.io/pull/1151) | Fix the Playwright tests        | 15 failed → 178 passed, 3 skipped, over three full runs                                       | Merged                                 |
-| [#1152](https://github.com/idvorkin/idvorkin.github.io/pull/1152) | Convert on 4 workers, hot spots | Full build 7.8 → 2.5 s; with back-links and Pagefind 12.9 → 6.8 s; include edit 8 → under 3 s | Merged                                 |
-| [#1153](https://github.com/idvorkin/idvorkin.github.io/pull/1153) | Back-links in Rust              | That step 2.3 → 0.38 s; full build 11.8 → 9.0 s on a busy VM                                  | Closed; its code reached main in #1154 |
-| [#1154](https://github.com/idvorkin/idvorkin.github.io/pull/1154) | kramdown fixes in Rust          | Full build 3.78 → 2.67 s; include edit 2.35 → 1.63 s; one-post edit 0.96 → 0.93 s             | Merged                                 |
-
 <figure style="margin:1.5em auto;max-width:520px;">
-<svg viewBox="0 0 480 112" role="img" aria-labelledby="zola-build-title zola-build-desc" style="display:block;width:100%;height:auto;">
-<title id="zola-build-title">Full build time</title>
-<desc id="zola-build-desc">Three bars. Jekyll on night one took 7.1 seconds. Zola on night one took 9.6 seconds, of which 8.5 seconds was the Python shim. Zola after round 2 takes about 2.7 seconds.</desc>
-<rect x="140" y="10" width="213" height="20" fill="rgba(128,128,128,.55)"/>
-<rect x="140" y="46" width="288" height="20" fill="rgba(52,168,83,.65)"/>
-<rect x="140" y="46" width="255" height="20" fill="rgba(244,160,0,.75)"/>
-<rect x="140" y="82" width="81" height="20" fill="rgba(52,168,83,.65)"/>
+<svg viewBox="0 0 480 76" role="img" aria-labelledby="zola-ram-title zola-ram-desc" style="display:block;width:100%;height:auto;">
+<title id="zola-ram-title">Idle RAM per preview server</title>
+<desc id="zola-ram-desc">Two bars. An idle Jekyll preview server held 290 MB. An idle Zola preview server holds 124 MB.</desc>
+<rect x="60" y="10" width="290" height="20" fill="rgba(128,128,128,.55)"/>
+<rect x="60" y="46" width="124" height="20" fill="rgba(52,168,83,.65)"/>
 <g fill="currentColor" font-size="13">
-<text x="0" y="25">Jekyll, night one</text>
-<text x="0" y="61">Zola, night one</text>
-<text x="0" y="97">Zola, after round 2</text>
-<text x="359" y="25" font-weight="600">7.1 s</text>
-<text x="434" y="61" font-weight="600">9.6 s</text>
-<text x="227" y="97" font-weight="600">about 2.7 s</text>
-<text x="147" y="61" font-size="12">Python shim, 8.5 s</text>
+<text x="0" y="25">Jekyll</text>
+<text x="0" y="61">Zola</text>
+<text x="356" y="25" font-weight="600">290 MB</text>
+<text x="190" y="61" font-weight="600">124 MB</text>
 </g>
 </svg>
-<figcaption><small><em>Full build on my dev VM, 2026-11-24 and 11-25. The runs were on different days and loads, and Jekyll's 7.1 s left out back-links and Pagefind, which the 2.7 s includes.</em></small></figcaption>
+<figcaption><small><em>Idle RAM per preview server, measured at the cutover on 2026-11-24.</em></small></figcaption>
 </figure>
 
-- **Where the time went**: `/weeks` re-parsed 50k dates, smart quotes were rescanned, and regexes were compiled per line. About half the back-links gain was calling git differently, not Rust. Liquid stayed in Python: matching it byte for byte would mean rewriting the engine to save about 0.25 s.
-- **Same gate**: every step writes all 1,647 files byte-identical to before, with a Python fallback. The tests came back without touching site code or loosening an assertion. The failures were pages that changed on purpose, two test bugs and eight flaky waits.
-- **What's left**: the time is spread evenly. Convert, back-links, Pagefind and finish take 0.4 to 0.9 s each. Saving one post still takes about 0.9 s, because it re-renders listings and feeds and rewrites every page. Caching those is next, not more porting.
-- **A miss**: the gate reported false differences on a branch with an open PR, because Jekyll embeds the dev server's branch info and Zola doesn't. It cost a scare. The gate should ignore that line.
+That is 166 MB less per server, and it adds up by the session. A snapshot from the VM as I write this, 2026-11-29: five previews are in use and hold 704 MB between them, about 140 MB each. Five idle Jekyll servers at 290 MB would be 1,450 MB. Another five old previews are still up and hold 65 MB in total.
+
+## What I didn't get
+
+- **Speed**: on night one the full build got slower. The shim is Python and took 8.5 of the 9.6 s; Zola itself needs 0.3 s. The edit loop was a tie with `jekyll serve --incremental`, a new worktree was only 4 s quicker, and deploys took about the same time.
+- **Disk**: worse. Zola's build cache sits outside the worktree.
+- **Anything for readers**: same pages, same search.
+
+Then agents tuned it. The next morning four PRs went after the slow parts, through the same gate: every step writes all 1,647 files byte-identical to before.
+
+| PR                                                                | Change                          | Before → after                                            |
+| ----------------------------------------------------------------- | ------------------------------- | --------------------------------------------------------- |
+| [#1151](https://github.com/idvorkin/idvorkin.github.io/pull/1151) | Fix the Playwright tests        | 15 failed → 178 passed, 3 skipped                         |
+| [#1152](https://github.com/idvorkin/idvorkin.github.io/pull/1152) | Convert on 4 workers, hot spots | Full build 7.8 → 2.5 s                                    |
+| [#1153](https://github.com/idvorkin/idvorkin.github.io/pull/1153) | Back-links in Rust              | That step 2.3 → 0.38 s (closed; the code landed in #1154) |
+| [#1154](https://github.com/idvorkin/idvorkin.github.io/pull/1154) | kramdown fixes in Rust          | Full build 3.78 → 2.67 s; one-post edit 0.96 → 0.93 s     |
+
+Each PR measured against its own starting point, so the rows aren't one series. A full build, back-links and Pagefind included, is now about 2.7 s. Saving one post still takes about 0.9 s.
+
+One miss: the gate reported false differences on a branch with an open PR, because Jekyll embeds the dev server's branch info and Zola doesn't. It cost a scare.
 
 ## Was it worth it?
 
 I'm not sure it was.
 
-Readers got nothing new: same pages, same search. I got a preview server that uses less than half the RAM and, after round 2, a full build about 3x faster. Saving one post did not get faster.
+I went in for RAM and thought there might be other wins as well. That was mostly false. What I did get: RAM usage cut about in half. When I have lots of sessions, that, I guess, is valuable.
 
-<!-- TODO(Igor): does writing feel any different day to day since the move? One sentence here if so. -->
+<!-- TODO(Igor): is the RAM a real constraint? Did the VM run out or swap with many Jekyll previews, or did it just look like a lot? One sentence here. -->
 
-Here's what I said when I asked for this post:
+And I'm not sure the question matters:
 
 > "Was it actually worth it? I'm not sure it was, but when everything's cheap and it's cheap experiments, I don't know that it matters, and you shouldn't worry about the implementation details."
 
-Which generator builds my blog is an implementation detail. I write Markdown, a page comes out, and the gate says it's the same page.
+That's what I said when I asked for this post. Which generator builds my blog is an implementation detail. I write Markdown, a page comes out, and the gate says it's the same page.
 
 What I haven't worked out:
 
 - **What does "worth it" mean** when the cost was one evening of agent time?
 - **What did it really cost?** The review? My attention? The risk to a blog I've kept for 12 years?
-- **Is cheap enough?** I've written that cheap [isn't free](/ai-journal#the-230-week-when-cheap-coding-isnt), and that free [doesn't save you from the wrong problem](/ai-journal#free-doesnt-save-you-from-the-wrong-problem). Was the Jekyll build the right problem?
-- **If the implementation details don't matter**, do the numbers above?
+- **Is cheap enough?** I've written that cheap [isn't free](/ai-journal#the-230-week-when-cheap-coding-isnt), and that free [doesn't save you from the wrong problem](/ai-journal#free-doesnt-save-you-from-the-wrong-problem). Was RAM the right problem?
 
 <!--
 TODO(Igor): the verdict is yours. The agent drafted questions and no answers. Things it could not say for you:
-- Would you do it again?
+- Would you do it again, knowing RAM was the only win?
 - How much of your evening did it take, and did the gate make the risk feel small?
-- Is saving a post the loop you care about most?
 - Does "it doesn't matter" hold up, or is it a way to skip the question?
 -->
