@@ -68,7 +68,7 @@ The team is the part that didn't come along. I wrote that I [got the manager's l
 
 The shirts are behind. In March 2026 one raccoon's shirt said [2ND BRAIN](/ai-second-brain). There is no speed-of-thought shirt yet.
 
-As for the kids: I get as much time as they'll give me, and they won't give me that much, because they don't have that much.
+As for the kids: I get as much time as they'll give me, and they won't give me that much, because they don't have that much. That's the [same asymmetry I hit planning a gap year](/gap-year-igor#the-family-paradox-dialog-when-dragons-attack-what-you-love-most): more hours for me doesn't mean more hours from them. So the question is the incremental hour. When creating gets faster, the hour it frees [defaults to consumption](/time-allocation#where-the-time-goes) unless I point it somewhere, and the relationships can only take so much of it.
 
 <!-- TODO(Igor): pick art for a raccoon whose shirt says CREATING AT THE SPEED OF THOUGHT, then decide whether it replaces the site default image. -->
 
