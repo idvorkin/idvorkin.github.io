@@ -68,7 +68,7 @@ The team is the part that didn't come along. I wrote that I [got the manager's l
 
 The shirts are behind. In March 2026 one raccoon's shirt said [2ND BRAIN](/ai-second-brain). There is no speed-of-thought shirt yet.
 
-<!-- TODO(Igor): "kids growing up" is in your description of this era, but the only thing on the blog to ground it is the driving line. What does it change about your focus? -->
+As for the kids: I get as much time as they'll give me, and they won't give me that much, because they don't have that much.
 
 <!-- TODO(Igor): pick art for a raccoon whose shirt says CREATING AT THE SPEED OF THOUGHT, then decide whether it replaces the site default image. -->
 
