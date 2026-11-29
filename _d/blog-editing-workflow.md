@@ -11,6 +11,8 @@ tags:
 
 I edit this blog by reading it and talking. I read a page, tap one key, and say what's wrong. [Larry](/larry), my AI agent, makes the edit and hands back a pull request with a live preview. I read the preview and talk again. This morning I spoke 30 notes in 64 minutes that way, and the last one asked for this post. It's [creating at the speed of thought](/motto), pointed at my own writing.
 
+A core part of creating at the speed of thought is giving as much context as possible, on the way in and on the way out. On the way in, looking at the page, selecting something and saying what I want should be enough, and it should go straight to my agents. On the way out, a diff is good and a smart Markdown render is better. Better still is the diff shown in the fully rendered website, so that's what I do.
+
 {% include ai-slop.html percent="90" %}
 
 <!-- TODO: once the "Building at the speed of thought" post merges (PR 1166), link its input section from "Input: one key". -->
