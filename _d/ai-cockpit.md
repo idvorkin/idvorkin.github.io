@@ -135,7 +135,7 @@ I use Alfred for:
 - **Window navigation** - jump between terminal windows, browsers, dashboards
 - **Clipboard history** - copy from one agent's output, paste into another's context
 
-I used to want an Alfred workflow that listed every agent session with its status and dropped me into the one I picked. [Herdr](#herdr---the-multiplexer) ships that, so I never built it.
+I used to want an Alfred workflow that listed every agent session with its status and dropped me into the one I picked. [Herdr](#herdr---the-multiplexer) ships that.
 
 ### Agent Dashboard - The Radar Screen
 
@@ -199,8 +199,6 @@ The cockpit is a work in progress. Here's what's on the list:
 ## Historical Artifacts
 
 Parts of the cockpit I built, used and retired.
-
-<!-- TODO(Igor): you asked for "the keyboard app" here too. Nothing in this post goes by that name - which one did you mean? -->
 
 ### Stream Deck - The Physical Buttons
 
