@@ -31,10 +31,24 @@ A core part of creating at the speed of thought is giving as much context as pos
 
 ## Input: one key
 
-1. Select something.
-2. Press a key.
-3. Start talking.
-4. Watch for the diff.
+<figure style="margin:1.5em auto;max-width:560px;">
+<svg viewBox="0 0 420 150" role="img" aria-labelledby="bew-in-t bew-in-d" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" style="display:block;width:100%;height:auto;">
+<title id="bew-in-t">Input in four steps</title>
+<desc id="bew-in-d">Four steps in a row: select something, press a key, start talking, watch for the diff. Larry makes the edit between talking and the diff, and what I see in the diff becomes the next selection.</desc>
+<rect x="0" y="0" width="420" height="150" rx="12" fill="#fbfaf7" stroke="#d9d5ca"/>
+<defs><marker id="bew-in-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#6b6a65"/></marker></defs>
+<rect x="12" y="22" width="86" height="56" rx="8" fill="#e9f0f7" stroke="#2f5d8a" stroke-width="1.5"/><text x="22" y="45" font-size="13" fill="#1d1d1b" font-weight="650">1. Select</text><text x="22" y="63" font-size="10.5" fill="#6b6a65">something</text>
+<path d="M98 50 L114 50" fill="none" stroke="#6b6a65" stroke-width="1.5" marker-end="url(#bew-in-a)"/>
+<rect x="116" y="22" width="86" height="56" rx="8" fill="#e9f0f7" stroke="#2f5d8a" stroke-width="1.5"/><text x="126" y="45" font-size="13" fill="#1d1d1b" font-weight="650">2. Press</text><text x="126" y="63" font-size="10.5" fill="#6b6a65">a key</text>
+<path d="M202 50 L218 50" fill="none" stroke="#6b6a65" stroke-width="1.5" marker-end="url(#bew-in-a)"/>
+<rect x="220" y="22" width="86" height="56" rx="8" fill="#e9f0f7" stroke="#2f5d8a" stroke-width="1.5"/><text x="230" y="45" font-size="13" fill="#1d1d1b" font-weight="650">3. Talk</text><text x="230" y="63" font-size="10.5" fill="#6b6a65">out loud</text>
+<path d="M306 50 L322 50" fill="none" stroke="#6b6a65" stroke-width="1.5" marker-end="url(#bew-in-a)"/>
+<rect x="324" y="22" width="86" height="56" rx="8" fill="#eaf6f0" stroke="#1f7a55" stroke-width="1.5"/><text x="334" y="45" font-size="13" fill="#1d1d1b" font-weight="650">4. Watch</text><text x="334" y="63" font-size="10.5" fill="#6b6a65">for the diff</text>
+<text x="314" y="16" font-size="10" fill="#6b6a65" text-anchor="middle">Larry edits</text>
+<path d="M367 78 L367 112 L55 112 L55 81" fill="none" stroke="#6b6a65" stroke-width="1.5" marker-end="url(#bew-in-a)"/>
+<text x="211" y="132" font-size="11" fill="#6b6a65" text-anchor="middle">what I see in the diff is the next selection</text>
+</svg>
+</figure>
 
 Voice comes first. It's Wispr Flow and a lapel mic, and both are written up in [Voice Input - The Primary Interface](/ai-cockpit#voice-input---the-primary-interface).
 
