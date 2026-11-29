@@ -30,7 +30,7 @@ imagefeature: https://github.com/idvorkin/blob/raw/master/raccoon-imagination-ex
 
 Before kids I was in a startup incubator, working on [Smile](http://igsmilebox.blogspot.com). Back then it was all about the idea and the execution, and as we say in the startup world, it's 1% inspiration and 99% perspiration. I was also a little more arrogant. I wanted to run a lab one day, and this was going to be its motto. "Brilliantly" grades the result, and it grades me. It doesn't ask what the work costs or who pays for it.
 
-The only trace is a line in a [notes file](/random-idea#igors-uvp) I committed in February 2016, under "Igor's UVP": "Ideas Executed Brilliantly." The other two lines in that list are "People cry when I move on" and "Growing teams." By then two of the three were about people.
+The motto itself shows up in a [notes file](/random-idea#igors-uvp) I committed in February 2016, under "Igor's UVP": "Ideas Executed Brilliantly." The other two lines in that list are "People cry when I move on" and "Growing teams." By then two of the three were about people.
 
 ## Manager with kids: imagination executed sustainably
 
