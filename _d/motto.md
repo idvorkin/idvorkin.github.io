@@ -49,6 +49,9 @@ So the motto changed. The work had to be something I could keep doing, and somet
 Git shows when it went on things:
 
 - **March 2020.** During [two months off](/timeoff-2020-03#-new-logo) I made a bunny-ears banner for the blog. It took three uploads in 48 minutes: [a typo ("Sustainability")](https://github.com/idvorkin/blob/blob/ec723c9313540ffe3cb526b26d7ad5c3e4403ff9/idvorkin-bunny-ears-ar-2020-with-motto-1200-628.png), then [the words shuffled](https://github.com/idvorkin/blob/blob/90bd17936ca9d1338137d81b162842574e3b0cbe/idvorkin-bunny-ears-ar-2020-with-motto-1200-628.png), then [the motto, spelled right](https://github.com/idvorkin/blob/blob/9a19356839b8cc1d0e3c7dfe5f796bebd860ea74/idvorkin-bunny-ears-ar-2020-with-motto-1200-628.png). Three tries to typeset three words about executing well.
+
+  <div style="max-width: 360px; margin: 0.5em 0;"><img src="https://raw.githubusercontent.com/idvorkin/blob/ec723c9313540ffe3cb526b26d7ad5c3e4403ff9/idvorkin-bunny-ears-ar-2020-with-motto-1200-628.png" alt="Bunny-ears banner reading Imagination Executed Sustainability" style="width: 100%; border-radius: 8px;" /></div>
+
 - **July 2025.** The blog's [raccoon mascot](/raccoon-history) got it on a green shirt. A raccoon in that shirt is still the site's default image.
 
 <div style="clear: both;"></div>
