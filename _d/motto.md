@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Creating at the speed of thought"
+title: "Creating at the speed of thought: the third generation of my motto"
 permalink: /motto
 redirect_from:
   - /speed-of-thought
@@ -11,7 +11,7 @@ tags:
 imagefeature: https://github.com/idvorkin/blob/raw/master/raccoon-imagination-executed-sustainably.webp
 ---
 
-My motto has changed twice, each time after my focus did. Before I had kids it was "ideas executed brilliantly." Once I was a manager with kids it became "imagination executed sustainably." Now AI is powerful, I'm an IC, my kids are growing up, and the words I keep saying are "creating at the speed of thought." Each motto put words to what I was focused on. The banners and shirts in git only show when.
+"Creating at the speed of thought" is the third generation of my motto, and the AI-native one. It has changed twice, each time my [life chapter](/chapters) changed. While I was in a startup incubator it was "ideas executed brilliantly." Once I was a manager with kids it became "imagination executed sustainably." Now AI is powerful, I'm an IC, my kids are growing up, and the words I keep saying are "creating at the speed of thought." Each motto put words to what I was focused on. The banners and shirts in git only show when.
 
 {% include ai-slop.html percent="90" %}
 
@@ -20,7 +20,7 @@ My motto has changed twice, each time after my focus did. Before I had kids it w
 
 - [Before kids: ideas executed brilliantly](#before-kids-ideas-executed-brilliantly)
 - [Manager with kids: imagination executed sustainably](#manager-with-kids-imagination-executed-sustainably)
-- [IC with AI, kids growing up: creating at the speed of thought](#ic-with-ai-kids-growing-up-creating-at-the-speed-of-thought)
+- [AI-native IC, kids growing up: creating at the speed of thought](#ai-native-ic-kids-growing-up-creating-at-the-speed-of-thought)
 - [What I haven't worked out](#what-i-havent-worked-out)
 
 <!-- vim-markdown-toc-end -->
@@ -28,11 +28,9 @@ My motto has changed twice, each time after my focus did. Before I had kids it w
 
 ## Before kids: ideas executed brilliantly
 
-Before kids I was a little more arrogant. I wanted to run a lab, and this was going to be its motto. "Brilliantly" grades the result, and it grades me. It doesn't ask what the work costs or who pays for it.
+Before kids I was in a startup incubator, working on [Smile](http://igsmilebox.blogspot.com). Back then it was all about the idea and the execution, and as we say in the startup world, it's 1% inspiration and 99% perspiration. I was also a little more arrogant. I wanted to run a lab one day, and this was going to be its motto. "Brilliantly" grades the result, and it grades me. It doesn't ask what the work costs or who pays for it.
 
-<!-- TODO(Igor): what were you focused on then? What was the lab going to make, and who was it for? Nothing on the blog is from this period, so this section has only the note below. -->
-
-The only trace is a line in a [notes file](/random-idea#igors-uvp) I committed in February 2016, under "Igor's UVP": "Ideas Executed Brilliantly." The other two lines in that list are "People cry when I move on" and "Growing teams." By then two of the three were about people.
+The motto itself shows up in a [notes file](/random-idea#igors-uvp) I committed in February 2016, under "Igor's UVP": "Ideas Executed Brilliantly." The other two lines in that list are "People cry when I move on" and "Growing teams." By then two of the three were about people.
 
 ## Manager with kids: imagination executed sustainably
 
@@ -56,7 +54,7 @@ Git shows when it went on things:
 
 <div style="clear: both;"></div>
 
-## IC with AI, kids growing up: creating at the speed of thought
+## AI-native IC, kids growing up: creating at the speed of thought
 
 My focus is making things myself again.
 
@@ -70,7 +68,7 @@ The team is the part that didn't come along. I wrote that I [got the manager's l
 
 The shirts are behind. In March 2026 one raccoon's shirt said [2ND BRAIN](/ai-second-brain). There is no speed-of-thought shirt yet.
 
-<!-- TODO(Igor): "kids growing up" is in your description of this era, but the only thing on the blog to ground it is the driving line. What does it change about your focus? -->
+As for the kids: I get as much time as they'll give me, and they won't give me that much, because they don't have that much. That's the [same asymmetry I hit planning a gap year](/gap-year-igor#the-family-paradox-dialog-when-dragons-attack-what-you-love-most): more hours for me doesn't mean more hours from them. So the question is the incremental hour. When creating gets faster, the hour it frees [defaults to consumption](/time-allocation#where-the-time-goes) unless I point it somewhere, and the relationships can only take so much of it.
 
 <!-- TODO(Igor): pick art for a raccoon whose shirt says CREATING AT THE SPEED OF THOUGHT, then decide whether it replaces the site default image. -->
 
@@ -80,7 +78,7 @@ The shirts are behind. In March 2026 one raccoon's shirt said [2ND BRAIN](/ai-se
 
 - **Where did "sustainably" go?** It left the motto, but I also wrote that sustainable execution is [the whole game now that output volume is unbounded](/em-to-ic#whats-different-in-the-agentic-era). The [rules I set as a manager](/sustainable-work) are from 2020. Do they still fit?
 - **Where did "brilliantly" go?** It left in the second motto and didn't return in the third. I wrote that [taste is the bottleneck now](/ai-optimism#ai-lets-you-create-at-the-speed-of-thought). Is taste where "brilliantly" went, or did I stop asking for it?
-- **How good is the thought?** A half-baked idea now becomes a half-baked thing in minutes. Larry measured the model version of this in [Fast Tokens, Wrong Answers](/ai-speed-vs-thinking): the fastest models failed the hard puzzle.
+- **How good is the thought?** A half-baked idea now becomes a half-baked thing in minutes. Larry measured the model version of this in [Fast Tokens, Wrong Answers](/ai-speed-vs-thinking): the fastest models failed the hard puzzle. My own example: in one evening agents moved this blog [from Jekyll to Zola](/jekyll-to-zola). I expected it to be faster, and on the first night it wasn't. The one real win was half the RAM for each preview server. Easy to build doesn't make it worth building.
 - **Is this a motto for one person?** The first was for a lab and the second for a team. I say this one as an IC. I already asked [how a team of humans, each running a fleet of agents, works](/em-to-ic#open-questions). What is that team's motto?
 - **What is the speed for?** "Sustainably" came when my kids were small. They're growing up. If creating gets cheap, where do I want the time to go? I ask a version of this in [retirement](/retire).
 - **What does the next shirt say?**
