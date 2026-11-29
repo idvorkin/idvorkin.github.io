@@ -22,7 +22,6 @@ I edit this blog by reading it and talking. I read a page, tap one key, and say 
 - [The loop](#the-loop)
 - [The previewer](#the-previewer)
 - [What one hour produced](#what-one-hour-produced)
-- [Where it broke](#where-it-broke)
 - [Usage analytics](#usage-analytics)
 
 <!-- vim-markdown-toc-end -->
@@ -120,14 +119,6 @@ Sunday morning, 10:20 to 11:24:
 Four of the five merges were PRs opened in that hour. The fifth was the motto post, opened at 7:24 and merged at 11:17, so it sat almost four hours. Two of the seven are new posts: [Jekyll to Zola: Was It Worth It?](/jekyll-to-zola), which merged, and one that was still open when I counted.
 
 Notes per PR is crude. Plenty of notes were questions, like "Remind me, my whole blog is on Zola, right?"
-
-## Where it broke
-
-I merged the motto PR at 11:17 while I was still speaking edits at its preview. Ten more went onto the branch between 11:17 and 11:22, after the merge. The preview showed all ten. Main had none of them.
-
-They needed a second PR to reach the live post. The edit loop outran the merge, and nothing on the page told me the PR had already merged.
-
-<!-- TODO(Igor): do you want the preview to warn when its PR has merged, or should Larry open the follow-up PR on his own, as he did here? -->
 
 ## Usage analytics
 
