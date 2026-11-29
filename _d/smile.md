@@ -57,7 +57,7 @@ Original: <https://igsmilebox.blogspot.com/2012/12/what-is-smilebox.html>. That 
 
 ## 2014-10-15 · Smile Take 1: SmileBox Resurrected!
 
-{% include blob_image_float_right.html src="smile/smilebox-resurrected.webp" alt="SmileBox demo: a webcam view of Igor frowning, with green face-tracking lines drawn on his face, on top of a big photo of a woman in a striped hoodie smiling" %}
+{% include blob_image.html src="smile/smilebox-resurrected.webp" alt="SmileBox demo: a webcam view of Igor frowning, with green face-tracking lines drawn on his face, on top of a big photo of a woman in a striped hoodie smiling" %}
 
 Welcome back - for two years the SmileBox concept was dormant, but now I'm switching teams at Microsoft, and the new team has some interest in having computers understand and act on human emotion (this is called affective computing for the geeks out there).
 
@@ -69,20 +69,16 @@ That picture is the current SmileBox concept and you can see the live demo [here
 
 Original: <https://igsmilebox.blogspot.com/2014/10/smilebox-resurrected.html>
 
-<div style="clear: both;"></div>
-
 ## 2014-12-01 · SmileBox - Archeology: The first sketch of a SmileBox
 
-{% include blob_image_float_right.html src="smile/first-sketch.webp" alt="Spiral notebook page dated 12/17/12, headed SmileBox: a stick figure looking at a screen with a smiley face, the words Smiling? Record Me, and notes on how to keep out of legal trouble and how to keep it from being stolen" %}
+{% include blob_image.html src="smile/first-sketch.webp" alt="Spiral notebook page dated 12/17/12, headed SmileBox: a stick figure looking at a screen with a smiley face, the words Smiling? Record Me, and notes on how to keep out of legal trouble and how to keep it from being stolen" %}
+
+_The first sketch of a SmileBox_
 
 I was going through my old notebooks and found and early reference to SmileBox, The notes are very scattered,
 but you can clearly see a SmileBox :)
 
-_The first sketch of a SmileBox_
-
 Original: <https://igsmilebox.blogspot.com/2015/03/smilebox-archeology-my-first-sketch-of.html>
-
-<div style="clear: both;"></div>
 
 ## 2014-12-22 · Smile Take 2: How do you want to feel?
 
@@ -110,7 +106,7 @@ Original: <https://igsmilebox.blogspot.com/2015/01/smile-take-25-design-power.ht
 
 _Running a project from scratch is incredibly hard. I'll go so far as to call it soul crushing. But once in a while, you get feedback that completely recharges your resilience and sense of purpose - here's such feedback from a Buddhist Monk:_
 
-{% include blob_image_float_right.html src="smile/monk.webp" alt="Web page bio of Gen Kelsang Khedrub, a Western Buddhist monk, next to a photo of him in yellow robes standing outside a blue meditation center" %}
+{% include blob_image.html src="smile/monk.webp" alt="Web page bio of Gen Kelsang Khedrub, a Western Buddhist monk, next to a photo of him in yellow robes standing outside a blue meditation center" %}
 
 [Gen Kelsang Khedrub:](http://meditateinseattle.org/spiritual-community/resident-teacher) I find it inspiring to learn that someone under the Microsoft umbrella is looking at something so similar to what I have pondered and focused on my entire life.
 
@@ -118,11 +114,9 @@ Igor: I don't want to be “competitive ”, but I find your statement even more
 
 Original: <https://igsmilebox.blogspot.com/2015/03/a-buddhist-monks-feedback-on-smile.html>
 
-<div style="clear: both;"></div>
-
 ## 2015-04-28 · This made me smile.
 
-{% include blob_image_float_right.html src="smile/lilacs.webp" alt="A painting of purple and pink lilac blossoms against dark green leaves" %}
+{% include blob_image.html src="smile/lilacs.webp" alt="A painting of purple and pink lilac blossoms against dark green leaves" %}
 
 Yesterday I was in my office, and a coworker stopped by with a bouquet of lilacs. I looked at her confused and she said:
 
@@ -132,11 +126,9 @@ She was right - I had a huge smile on my face for the rest of the day.
 
 Original: <https://igsmilebox.blogspot.com/2015/04/awww-that-made-me-smile.html>
 
-<div style="clear: both;"></div>
-
 ## 2015-04-29 · Smile Take 3:Happiness Drip
 
-{% include blob_image_float_right.html src="smile/happiness-drip.webp" alt="Two phone screenshots of the Smile sign-up page: Be Happier, Being happy is hard, We help, with a Sign up for Smile button over a sunrise, and then Quotes remind you to be positive, and Puppies, kittens, and pandas put a smile on your face" %}
+{% include blob_image.html src="smile/happiness-drip.webp" alt="Two phone screenshots of the Smile sign-up page: Be Happier, Being happy is hard, We help, with a Sign up for Smile button over a sunrise, and then Quotes remind you to be positive, and Puppies, kittens, and pandas put a smile on your face" %}
 
 In [Smile Take 2](#2014-12-22--smile-take-2-how-do-you-want-to-feel), we thought if users told us how they felt, and how they wanted to feel, then we could give them an activity to make them feel better.
 
@@ -152,11 +144,9 @@ To address these issues, we're trying to figure out what you could press if you 
 
 Original: <https://igsmilebox.blogspot.com/2015/04/smile-take-3happiness-drip.html>
 
-<div style="clear: both;"></div>
-
 ## 2015-05-15 · A happy day for the Smile team
 
-{% include blob_image_float_right.html src="smile/feedback-keith.webp" alt="Chat window with three messages from Keith: Your Smile service has honestly helped me improve my life. Scientifically it may only be a component but it's definitely been a contributing factor. I hope this finds you well. Cheers!" %}
+{% include blob_image.html src="smile/feedback-keith.webp" alt="Chat window with three messages from Keith: Your Smile service has honestly helped me improve my life. Scientifically it may only be a component but it's definitely been a contributing factor. I hope this finds you well. Cheers!" %}
 
 The Smile team runs on the energy of its users.
 
@@ -168,14 +158,10 @@ Smile!
 
 Original: <https://igsmilebox.blogspot.com/2015/05/a-happy-day-for-smile-team.html>
 
-<div style="clear: both;"></div>
-
 ## 2015-05-18 · Another happy day for the Smile team.
 
-{% include blob_image_float_right.html src="smile/feedback-facebook.webp" alt="Facebook post by Igor: It feels so good when Smile users reach out and tell me the impact Smile has had on their life, it's great to be able to help others! A comment under it reads: It makes a difference for me almost every day" %}
+{% include blob_image.html src="smile/feedback-facebook.webp" alt="Facebook post by Igor: It feels so good when Smile users reach out and tell me the impact Smile has had on their life, it's great to be able to help others! A comment under it reads: It makes a difference for me almost every day" %}
 
 It's wonderful to see the positive impact Smile can have on its users. As Smile gets tough, feedback like this keeps me going!
 
 Original: <https://igsmilebox.blogspot.com/2015/05/another-happy-day-for-smile-team.html>
-
-<div style="clear: both;"></div>
