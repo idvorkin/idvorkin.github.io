@@ -21,7 +21,7 @@ A core part of creating at the speed of thought is giving as much context as pos
 <!-- vim-markdown-toc-start -->
 
 - [Input: one key](#input-one-key)
-- [The loop](#the-loop)
+- [Demo](#demo)
 - [The previewer](#the-previewer)
 - [What one hour produced](#what-one-hour-produced)
 - [Usage analytics](#usage-analytics)
@@ -46,7 +46,7 @@ The page is what lets the notes be tiny. Four from this morning, word for word:
 
 Without the page, each of those is a paragraph: which post, which section, which sentence. Wispr heard "herder" for Herdr, and it didn't matter.
 
-## The loop
+## Demo
 
 Select content, press one button, and voice input pops up. Speak, press one more button, and it goes to Larry. That's the whole input side.
 
