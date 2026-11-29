@@ -15,12 +15,12 @@ A core part of creating at the speed of thought is giving as much context as pos
 
 {% include ai-slop.html percent="90" %}
 
-<!-- TODO: once the "Building at the speed of thought" post merges (PR 1166), link its input section from "Demo". -->
+<!-- TODO: once the "Building at the speed of thought" post merges (PR 1166), link its input section from "The workflow". -->
 
 <!-- prettier-ignore-start -->
 <!-- vim-markdown-toc-start -->
 
-- [Demo 3](#demo-3)
+- [The workflow](#the-workflow)
   - [Examples of changes](#examples-of-changes)
 - [The previewer](#the-previewer)
 - [What one hour produced](#what-one-hour-produced)
@@ -29,7 +29,7 @@ A core part of creating at the speed of thought is giving as much context as pos
 <!-- vim-markdown-toc-end -->
 <!-- prettier-ignore-end -->
 
-## Demo 3
+## The workflow
 
 <figure style="margin:1.5em auto;max-width:560px;">
 <svg viewBox="0 0 420 220" role="img" aria-labelledby="bew-in-t bew-in-d" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" style="display:block;width:100%;height:auto;">
