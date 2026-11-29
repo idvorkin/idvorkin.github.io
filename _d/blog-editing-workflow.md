@@ -99,15 +99,9 @@ Those three are this morning's motto edits: the diff, a note on three selected w
 
 The diff tells me what changed. The page tells me whether it reads right. I want both in the place where I can say the next thing. How the notes anchor to the markdown is in [The Red Pen: Send to Larry](/how-igor-chops#the-red-pen-send-to-larry).
 
-<!--
-TODO(Igor): the video goes here. Shot list:
-1) highlight a line in a live preview, tap Alfred and speak the change;
-2) the note lands in the Cockpit chat with the page and the selection;
-3) Larry pushes and the preview reloads;
-4) "Diff vs main" shows the rich diff;
-5) select a word and chat with Larry on the page;
-6) merge, and the post is live.
--->
+<video src="https://github.com/idvorkin/blob/raw/master/blog/edit-blog-at-speed-of-thought.mp4" poster="/images/edit-blog-at-speed-of-thought-poster.webp" controls playsinline preload="metadata" width="1644" height="1080" style="display:block;width:100%;height:auto;"></video>
+
+_Edit at the Speed of Thought: what it's like to edit my blog, in 70 seconds._
 
 ## What one hour produced
 
