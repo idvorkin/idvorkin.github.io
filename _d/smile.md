@@ -9,7 +9,7 @@ tags:
 imagefeature: https://github.com/idvorkin/blob/raw/master/smile/take-2-5-design.webp
 ---
 
-Smile was the project I worked on in a startup incubator, back when my [motto](/motto#before-kids-ideas-executed-brilliantly) was "ideas executed brilliantly." It started in 2012 as a box that captures smiles, and by 2015 it was texting people things to make them happy. I wrote it up as I went on [Blogger](https://igsmilebox.blogspot.com). This is that blog, copied here with its pictures so it doesn't get lost. The words are as I wrote them then, typos included.
+Smile was the project I worked on in a startup incubator, back when my [motto](/motto#before-kids-ideas-executed-brilliantly) was "ideas executed brilliantly." It started in 2012 as a box that captures smiles, and by 2015 it was texting people things to make them happy. I wrote it up as I went on [Blogger](https://igsmilebox.blogspot.com), and this is that blog, copied here with its pictures and its typos so it doesn't get lost.
 
 <!-- prettier-ignore-start -->
 <!-- vim-markdown-toc-start -->
@@ -53,7 +53,7 @@ Future directions will be:
 - Share smileboxes between locations (both sides of a playground)
 - Social features (in your house, grandma can subscribe to your kids smilebox)
 
-Original: <https://igsmilebox.blogspot.com/2012/12/what-is-smilebox.html>. That demo is gone. The smile box that works today is at [/smilebox](/smilebox).
+Original: <https://igsmilebox.blogspot.com/2012/12/what-is-smilebox.html>. That demo is gone. There is a newer smile box at [/smilebox](/smilebox).
 
 ## 2014-10-15 · Smile Take 1: SmileBox Resurrected!
 
