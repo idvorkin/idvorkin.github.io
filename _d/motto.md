@@ -11,14 +11,14 @@ tags:
 imagefeature: https://github.com/idvorkin/blob/raw/master/raccoon-imagination-executed-sustainably.webp
 ---
 
-My motto has changed twice. Before I had kids it was "imagination executed brilliantly." Once I was a manager with kids it became "imagination executed sustainably." Now AI is powerful, I'm an IC, my kids are growing up, and the words I keep saying are "creating at the speed of thought." I'm writing this to work out what each motto asked for and what each one left out.
+My motto has changed twice. Before I had kids it was "ideas executed brilliantly." Once I was a manager with kids it became "imagination executed sustainably." Now AI is powerful, I'm an IC, my kids are growing up, and the words I keep saying are "creating at the speed of thought." I'm writing this to work out what each motto asked for and what each one left out.
 
 {% include ai-slop.html percent="90" %}
 
 <!-- prettier-ignore-start -->
 <!-- vim-markdown-toc-start -->
 
-- [Imagination executed brilliantly](#imagination-executed-brilliantly)
+- [Ideas executed brilliantly](#ideas-executed-brilliantly)
 - [Imagination executed sustainably](#imagination-executed-sustainably)
   - [48 minutes to typeset three words](#48-minutes-to-typeset-three-words)
   - [On the raccoon's shirt](#on-the-raccoons-shirt)
@@ -28,11 +28,11 @@ My motto has changed twice. Before I had kids it was "imagination executed brill
 <!-- vim-markdown-toc-end -->
 <!-- prettier-ignore-end -->
 
-## Imagination executed brilliantly
+## Ideas executed brilliantly
 
 This one is from before kids, when I was a little more arrogant. I wanted to run a lab, and this was going to be its motto.
 
-The oldest trace I can find is a line in a [notes file](/random-idea#igors-uvp) I committed in February 2016: "Ideas Executed Brilliantly." I say "imagination" when I tell the story now. The note says "ideas."
+The oldest trace is a line in a [notes file](/random-idea#igors-uvp) I committed in February 2016: "Ideas Executed Brilliantly." I tell the story with "imagination" now, but ideas is where it started.
 
 "Brilliantly" grades the result, and it grades me. It doesn't ask what the work costs or who pays for it.
 
@@ -83,5 +83,4 @@ The shirts are behind. In March 2026 one raccoon's shirt said [2ND BRAIN](/ai-se
 - **How good is the thought?** A half-baked idea now becomes a half-baked thing in minutes. Larry measured the model version of this in [Fast Tokens, Wrong Answers](/ai-speed-vs-thinking): the fastest models failed the hard puzzle.
 - **Is this a motto for one person?** The first was for a lab and the second for a team. I say this one as an IC. What is the team version?
 - **What is the speed for?** "Sustainably" arrived with my kids. They're growing up. If creating gets cheap, where do I want the time to go? I ask a version of this in [retirement](/retire).
-- **Ideas or imagination?** The 2016 note says ideas. Which did I mean?
 - **What does the next shirt say?**
