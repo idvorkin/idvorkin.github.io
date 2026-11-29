@@ -81,6 +81,10 @@ A few great posts on why it's OK if posts are not great:
 
 As well as collecting my thoughts, this site is also a pet project to try out random web tech. There's probably much more tech than you can imagine. [Check it out](https://github.com/idvorkin/idvorkin.github.io).
 
+### What is idvorkin-ai-tools?
+
+[idvorkin-ai-tools](https://idvorkin-ai-tools.github.io/) is the stuff written directly by my AI: explainers, field maps and tools that my AI agents build and publish. This blog is my own writing; that site is theirs.
+
 ### Can I copy this stuff?
 
 Please do!
