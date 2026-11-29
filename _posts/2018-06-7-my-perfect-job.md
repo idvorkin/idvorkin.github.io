@@ -43,7 +43,7 @@ I'm also very excited by Natural Language Processing and Productivity, so if you
 
 _If you don't know those words, read about [STARS](https://hbr.org/2009/01/picking-the-right-transition-strategy)_
 
-At this point in my career, my favorite situation is a startup (e.g. [Smile](http://igsmilebox.blogspot.com), Amazon Video Shopping, Employee #50 at Azure) because it allows me to build a high-performing team that can use ingenuity to get a solution out the door as quickly as possible.
+At this point in my career, my favorite situation is a startup (e.g. [Smile](/smile) ([original blog](http://igsmilebox.blogspot.com)), Amazon Video Shopping, Employee #50 at Azure) because it allows me to build a high-performing team that can use ingenuity to get a solution out the door as quickly as possible.
 
 Turnaround situations (e.g. [Cache](/cache)) can be much like startups, except instead of going from "0 to 1000," you need to go from "-100 to 100" with the existing team. Because the start of a turnaround includes lots of demoralized players, it is both incredibly difficult and also intensely satisfying for me once progress is made.
 
