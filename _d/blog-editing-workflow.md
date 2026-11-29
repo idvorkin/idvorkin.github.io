@@ -32,21 +32,23 @@ A core part of creating at the speed of thought is giving as much context as pos
 ## Demo 3
 
 <figure style="margin:1.5em auto;max-width:560px;">
-<svg viewBox="0 0 420 150" role="img" aria-labelledby="bew-in-t bew-in-d" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" style="display:block;width:100%;height:auto;">
-<title id="bew-in-t">Input in four steps</title>
-<desc id="bew-in-d">Four steps in a row: select something, press a key, start talking, watch for the diff. Larry makes the edit between talking and the diff, and what I see in the diff becomes the next selection.</desc>
-<rect x="0" y="0" width="420" height="150" rx="12" fill="#fbfaf7" stroke="#d9d5ca"/>
-<defs><marker id="bew-in-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#6b6a65"/></marker></defs>
-<rect x="12" y="22" width="86" height="56" rx="8" fill="#e9f0f7" stroke="#2f5d8a" stroke-width="1.5"/><text x="22" y="45" font-size="13" fill="#1d1d1b" font-weight="650">1. Select</text><text x="22" y="63" font-size="10.5" fill="#6b6a65">something</text>
-<path d="M98 50 L114 50" fill="none" stroke="#6b6a65" stroke-width="1.5" marker-end="url(#bew-in-a)"/>
-<rect x="116" y="22" width="86" height="56" rx="8" fill="#e9f0f7" stroke="#2f5d8a" stroke-width="1.5"/><text x="126" y="45" font-size="13" fill="#1d1d1b" font-weight="650">2. Press</text><text x="126" y="63" font-size="10.5" fill="#6b6a65">a key</text>
-<path d="M202 50 L218 50" fill="none" stroke="#6b6a65" stroke-width="1.5" marker-end="url(#bew-in-a)"/>
-<rect x="220" y="22" width="86" height="56" rx="8" fill="#e9f0f7" stroke="#2f5d8a" stroke-width="1.5"/><text x="230" y="45" font-size="13" fill="#1d1d1b" font-weight="650">3. Talk</text><text x="230" y="63" font-size="10.5" fill="#6b6a65">out loud</text>
-<path d="M306 50 L322 50" fill="none" stroke="#6b6a65" stroke-width="1.5" marker-end="url(#bew-in-a)"/>
-<rect x="324" y="22" width="86" height="56" rx="8" fill="#eaf6f0" stroke="#1f7a55" stroke-width="1.5"/><text x="334" y="45" font-size="13" fill="#1d1d1b" font-weight="650">4. Watch</text><text x="334" y="63" font-size="10.5" fill="#6b6a65">for the diff</text>
-<text x="314" y="16" font-size="10" fill="#6b6a65" text-anchor="middle">Larry edits</text>
-<path d="M367 78 L367 112 L55 112 L55 81" fill="none" stroke="#6b6a65" stroke-width="1.5" marker-end="url(#bew-in-a)"/>
-<text x="211" y="132" font-size="11" fill="#6b6a65" text-anchor="middle">what I see in the diff is the next selection</text>
+<svg viewBox="0 0 420 220" role="img" aria-labelledby="bew-in-t bew-in-d" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" style="display:block;width:100%;height:auto;">
+<title id="bew-in-t">Select, press, talk, watch the diff, merge</title>
+<desc id="bew-in-d">Four steps in a row: select something, press a key, talk, and watch for the diff. Larry makes the edit and opens a pull request between talking and the diff. What I see in the diff becomes the next selection. When the diff reads right, I merge.</desc>
+<rect x="0" y="0" width="420" height="220" rx="12" fill="#fbfaf7" stroke="#d9d5ca"/>
+<defs><marker id="bew-in-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#6b6a65"/></marker><marker id="bew-in-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#1f7a55"/></marker></defs>
+<rect x="12" y="26" width="86" height="56" rx="8" fill="#e9f0f7" stroke="#2f5d8a" stroke-width="1.5"/><text x="22" y="49" font-size="13" fill="#1d1d1b" font-weight="650">1. Select</text><text x="22" y="67" font-size="10.5" fill="#6b6a65">something</text>
+<path d="M98 54 L114 54" fill="none" stroke="#6b6a65" stroke-width="1.5" marker-end="url(#bew-in-a)"/>
+<rect x="116" y="26" width="86" height="56" rx="8" fill="#e9f0f7" stroke="#2f5d8a" stroke-width="1.5"/><text x="126" y="49" font-size="13" fill="#1d1d1b" font-weight="650">2. Press</text><text x="126" y="67" font-size="10.5" fill="#6b6a65">a key</text>
+<path d="M202 54 L218 54" fill="none" stroke="#6b6a65" stroke-width="1.5" marker-end="url(#bew-in-a)"/>
+<rect x="220" y="26" width="86" height="56" rx="8" fill="#e9f0f7" stroke="#2f5d8a" stroke-width="1.5"/><text x="230" y="49" font-size="13" fill="#1d1d1b" font-weight="650">3. Talk</text><text x="230" y="67" font-size="10.5" fill="#6b6a65">out loud</text>
+<path d="M306 54 L322 54" fill="none" stroke="#6b6a65" stroke-width="1.5" marker-end="url(#bew-in-a)"/>
+<rect x="324" y="26" width="86" height="56" rx="8" fill="#fbf3dc" stroke="#9a6a00" stroke-width="1.5"/><text x="334" y="49" font-size="13" fill="#1d1d1b" font-weight="650">4. Watch</text><text x="334" y="67" font-size="10.5" fill="#6b6a65">for the diff</text>
+<text x="314" y="18" font-size="10" fill="#6b6a65" text-anchor="middle">Larry edits, opens a PR</text>
+<path d="M345 82 L345 116 L55 116 L55 85" fill="none" stroke="#6b6a65" stroke-width="1.5" marker-end="url(#bew-in-a)"/>
+<text x="190" y="134" font-size="11" fill="#6b6a65" text-anchor="middle">what I see in the diff is the next selection</text>
+<path d="M392 82 L392 151" fill="none" stroke="#1f7a55" stroke-width="1.5" marker-end="url(#bew-in-g)"/>
+<rect x="324" y="154" width="86" height="52" rx="8" fill="#eaf6f0" stroke="#1f7a55" stroke-width="1.5"/><text x="334" y="176" font-size="13" fill="#1d1d1b" font-weight="650">5. Merge</text><text x="334" y="193" font-size="10.5" fill="#6b6a65">it reads right</text>
 </svg>
 </figure>
 
@@ -55,24 +57,6 @@ Select content, press one button, and voice input pops up. Speak, press one more
 Voice comes first. It's Wispr Flow and a lapel mic, and both are written up in [Voice Input - The Primary Interface](/ai-cockpit#voice-input---the-primary-interface).
 
 The new part is an [Alfred](/ai-cockpit#alfred---the-session-switcher) hotkey. I demoed it this morning, and my dictated description was: "Starts up Wispr Flow and sends the active page that I'm on to my agent." The note lands in [my chat with Larry](/larry-cockpit) with the page I was on, and the text I had selected, attached.
-
-<figure style="margin:1.5em auto;max-width:520px;">
-<svg viewBox="0 0 380 216" role="img" aria-labelledby="bew-loop-t bew-loop-d" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" style="display:block;width:100%;height:auto;">
-<title id="bew-loop-t">Speak, edit, preview, merge</title>
-<desc id="bew-loop-d">A loop of three steps. I speak a note, which carries my voice, the page and the selection. Larry edits and opens a pull request. I read the live preview, and that reading becomes the next note. When the preview reads right, I merge.</desc>
-<rect x="0" y="0" width="380" height="216" rx="12" fill="#fbfaf7" stroke="#d9d5ca"/>
-<defs><marker id="bew-loop-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#6b6a65"/></marker><marker id="bew-loop-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#1f7a55"/></marker></defs>
-<rect x="14" y="20" width="104" height="52" rx="8" fill="#e9f0f7" stroke="#2f5d8a" stroke-width="1.5"/><text x="24" y="42" font-size="13" fill="#1d1d1b" font-weight="650">1. Speak</text><text x="24" y="59" font-size="10.5" fill="#6b6a65">voice + the page</text>
-<path d="M118 46 L136 46" fill="none" stroke="#6b6a65" stroke-width="1.5" marker-end="url(#bew-loop-a)"/>
-<rect x="138" y="20" width="104" height="52" rx="8" fill="#1d1d1b" stroke="#1d1d1b" stroke-width="1.5"/><text x="148" y="42" font-size="13" fill="#fbfaf7" font-weight="650">2. Edit</text><text x="148" y="59" font-size="10.5" fill="#d9d5ca">Larry opens a PR</text>
-<path d="M242 46 L260 46" fill="none" stroke="#6b6a65" stroke-width="1.5" marker-end="url(#bew-loop-a)"/>
-<rect x="262" y="20" width="104" height="52" rx="8" fill="#fbf3dc" stroke="#9a6a00" stroke-width="1.5"/><text x="272" y="42" font-size="13" fill="#1d1d1b" font-weight="650">3. Preview</text><text x="272" y="59" font-size="10.5" fill="#6b6a65">I read it, live</text>
-<path d="M290 72 L290 104 L66 104 L66 75" fill="none" stroke="#6b6a65" stroke-width="1.5" marker-end="url(#bew-loop-a)"/>
-<text x="178" y="121" font-size="11" fill="#6b6a65" text-anchor="middle">what I read is the next note</text>
-<path d="M340 72 L340 147" fill="none" stroke="#1f7a55" stroke-width="1.5" marker-end="url(#bew-loop-g)"/>
-<rect x="262" y="150" width="104" height="52" rx="8" fill="#eaf6f0" stroke="#1f7a55" stroke-width="1.5"/><text x="272" y="172" font-size="13" fill="#1d1d1b" font-weight="650">4. Merge</text><text x="272" y="189" font-size="10.5" fill="#6b6a65">it reads right</text>
-</svg>
-</figure>
 
 ### Examples of changes
 
