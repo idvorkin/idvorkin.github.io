@@ -7,6 +7,7 @@ tags:
   - ai
   - tools
   - how
+  - building at the speed of thought
 redirect_from:
   - /cockpit
   - /control-panel

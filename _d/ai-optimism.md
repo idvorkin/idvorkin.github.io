@@ -8,6 +8,7 @@ redirect_from:
   - /ai-optimisit
 tags:
   - ai
+  - building at the speed of thought
 imagefeature: https://github.com/idvorkin/blob/raw/master/blog/raccoon-accountant-count.webp
 ---
 
