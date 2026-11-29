@@ -32,10 +32,17 @@ import finish  # noqa: E402
 import stage_static  # noqa: E402
 
 
-def build(cache: convert.Cache, restage: bool = True) -> dict:
+def build(
+    cache: convert.Cache,
+    restage: bool = True,
+    changed_pages: list[str] = (),
+    pr_number: int | None = None,
+) -> dict:
     """One build into OUT. restage=False reuses WORK/static from the last
-    build (watch.py passes it when only existing pages changed). Returns
-    seconds per step and how many pages were converted."""
+    build (watch.py passes it when only existing pages changed). The dev
+    banner's changed_pages and PR come from watch.py (diff_base.py); a cold
+    build has none, so production pages list nothing. Returns seconds per
+    step and how many pages were converted."""
     t, times = time.monotonic(), {}
 
     def lap(name: str) -> None:
@@ -68,9 +75,12 @@ def build(cache: convert.Cache, restage: bool = True) -> dict:
         ).stdout.strip()
         or "unknown"
     )
+    pr = pr_number or os.environ.get("PR_NUMBER") or None
+    # Deterministic: git.json is in convert's global key, so a byte change
+    # reconverts every page.
     (data / "git.json").write_text(
-        '{"branch":"%s","pr_number":%s,"changed_pages":[]}\n'
-        % (branch, os.environ.get("PR_NUMBER") or "null")
+        '{"branch":"%s","pr_number":%s,"changed_pages":%s}\n'
+        % (branch, int(pr) if pr else "null", json.dumps(sorted(changed_pages)))
     )
     report = convert.convert(cache)
     (WORK / "convert-report.json").write_text(

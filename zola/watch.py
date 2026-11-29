@@ -26,6 +26,7 @@ import signal
 import struct
 import subprocess
 import sys
+import threading
 import time
 from pathlib import Path
 
@@ -33,6 +34,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import build  # noqa: E402  (reads SRC/WORK/OUT/BASE_URL at import)
 import convert  # noqa: E402
+import diff_base  # noqa: E402
 
 TREES = "_d _td _posts _ig66 _test _includes _layouts _data assets images".split()
 IN_MODIFY, IN_ATTRIB, IN_CLOSE_WRITE = 0x2, 0x4, 0x8
@@ -137,9 +139,50 @@ def search_index() -> None:
         print(f"pagefind failed (see {log}); serving without search", flush=True)
 
 
+class DevBanner:
+    """The banner's changed pages and PR, and main's copy for its diff
+    (diff_base.py). The changed pages are re-read before every build, so the
+    first save of a post shows its "Diff vs main"; the PR is looked up off
+    the rebuild path (a gh call costs about a rebuild), once a minute until
+    one turns up, and the next build shows it."""
+
+    def __init__(self, src: Path):
+        self.src = src
+        self.branch = (
+            os.environ.get("BRANCH")
+            or diff_base.git(src, "rev-parse", "--abbrev-ref", "HEAD").strip()
+            or "unknown"
+        )
+        self.pr = (
+            int(os.environ["PR_NUMBER"])
+            if os.environ.get("PR_NUMBER", "").isdigit()
+            else None
+        )
+        self.base = diff_base.BaseSite(build.WORK / "diff-base", HERE)
+        if self.pr is None and self.branch not in diff_base.NO_DIFF:
+            threading.Thread(target=self._find_pr, daemon=True).start()
+
+    def _find_pr(self) -> None:
+        # ponytail: polls until a PR appears, then stops; a PR closed or
+        # replaced mid-preview keeps the old number until a restart.
+        while self.pr is None:
+            self.pr = diff_base.pr_number(self.src, self.branch)
+            if self.pr is None:
+                time.sleep(60)
+
+    def build(self, cache: convert.Cache) -> dict:
+        sha, pages = diff_base.changed(self.src, self.branch)
+        times = build.build(
+            cache, changed_pages=[p for _, p in pages], pr_number=self.pr
+        )
+        self.base.build(sha)
+        return times
+
+
 def main() -> None:
     port = sys.argv[1]
     src = build.SRC
+    banner = DevBanner(src)
     notify = Inotify()
     notify.add(src, root=True)
     for t in TREES:
@@ -147,7 +190,7 @@ def main() -> None:
             notify.add_tree(src / t)
     cache = convert.Cache()
     t0 = time.monotonic()
-    build.build(cache)
+    banner.build(cache)
     if os.environ.get("PAGEFIND"):
         search_index()
     publish(0)
@@ -160,6 +203,8 @@ def main() -> None:
             port,
             "--reload",
             build.WORK / ".built",
+            "--diff-base",
+            banner.base.current,
         ],
         # The server dies with this process, however it dies.
         preexec_fn=lambda: ctypes.CDLL(None).prctl(PR_SET_PDEATHSIG, signal.SIGTERM),
@@ -182,7 +227,7 @@ def main() -> None:
             t0 = time.monotonic()
             n += 1
             try:
-                times = build.build(cache)
+                times = banner.build(cache)
                 publish(n)
             except (Exception, SystemExit) as e:  # noqa: BLE001 — keep serving the last good build
                 print(
