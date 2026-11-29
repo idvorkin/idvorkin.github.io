@@ -135,6 +135,7 @@ I use Alfred for:
 - **Screenshot capture and management** (`ss` keyword)
 - **Window navigation** - jump between terminal windows, browsers, dashboards
 - **Clipboard history** - copy from one agent's output, paste into another's context
+- **Sharing a page with Larry** - one hotkey starts Wispr Flow and sends the page I'm on, with my selection. It's the input side of [my blog editing workflow](/blog-editing-workflow#my-updated-workflow)
 
 I used to want an Alfred workflow that listed every agent session with its status and dropped me into the one I picked. [Herdr](#herdr---the-multiplexer) ships that.
 
