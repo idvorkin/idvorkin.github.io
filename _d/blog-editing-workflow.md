@@ -20,7 +20,7 @@ A core part of creating at the speed of thought is giving as much context as pos
 <!-- prettier-ignore-start -->
 <!-- vim-markdown-toc-start -->
 
-- [Demo](#demo)
+- [Demo 3](#demo-3)
   - [Examples of changes](#examples-of-changes)
 - [The previewer](#the-previewer)
 - [What one hour produced](#what-one-hour-produced)
@@ -29,7 +29,7 @@ A core part of creating at the speed of thought is giving as much context as pos
 <!-- vim-markdown-toc-end -->
 <!-- prettier-ignore-end -->
 
-## Demo
+## Demo 3
 
 <figure style="margin:1.5em auto;max-width:560px;">
 <svg viewBox="0 0 420 150" role="img" aria-labelledby="bew-in-t bew-in-d" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" style="display:block;width:100%;height:auto;">
