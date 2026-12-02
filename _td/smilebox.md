@@ -8,36 +8,148 @@ Way back in 2012 I had this idea to make a Smilebox. The tech wasn't good enough
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/0.100.2/css/materialize.css">
 
-<!--
-
-Trick to make children on top of each other
-
-https://stackoverflow.com/questions/50083512/placing-two-divs-on-top-of-each-other-without-using-positionabsolute
-
--->
-
 <style>
-.parent-for-overlay {
-  display: grid;
-  grid-template-columns: 1fr;
+#smilebox-app {
+  max-width: 640px;
+  margin: 0 auto;
 }
 
-.parent-for-overlay .overlay {
- grid-row-start: 1;
- grid-column-start: 1;
- max-width: 100%;
+/* The box: most of the screen, looping through the smiles inside it. */
+#smile-box {
+  position: relative;
+  height: 82vh;
+  height: 82svh;
+  background: #1b1b1f;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+#smile-box img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+#smile-box img.active {
+  opacity: 1;
+}
+
+#smile-empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+  color: #eee;
+  font-size: 1.5rem;
+}
+
+#smile-tag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 2px 10px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+#smile-count {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 2px 10px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  font-size: 0.85rem;
+}
+
+#smile-flash {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  opacity: 0;
+  pointer-events: none;
+}
+
+#smile-box.flash #smile-flash {
+  animation: smile-flash 0.6s ease-out;
+}
+
+@keyframes smile-flash {
+  from { opacity: 0.85; }
+  to { opacity: 0; }
+}
+
+#capture-btn {
+  position: absolute;
+  left: 12px;
+  bottom: 14px;
+  z-index: 2;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 999px;
+  background: #ffc83d;
+  color: #222;
+  font-size: 1.2rem;
+  font-weight: bold;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+#capture-btn:focus {
+  background: #ffc83d;
+}
+
+/* The camera: a small picture-in-picture in the box's bottom-right corner,
+   with its face box and badge on top. */
+#camera-wrap {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 2;
+  width: 30%;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+  line-height: 0;
+}
+
+#inputVideo {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+#overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 
 #smile-banner {
-  align-self: start;
-  justify-self: end;
-  z-index: 1;
-  margin: 8px;
-  padding: 2px 10px;
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  padding: 1px 6px;
   border-radius: 8px;
   background: rgba(0, 0, 0, 0.55);
   color: white;
-  font-size: 1.6rem;
+  font-size: 0.75rem;
+  line-height: 1.4;
   font-weight: bold;
   pointer-events: none;
 }
@@ -45,17 +157,98 @@ https://stackoverflow.com/questions/50083512/placing-two-divs-on-top-of-each-oth
 #smile-banner:empty {
   display: none;
 }
+
+#smile-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+#smile-controls label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: inherit;
+  font-size: 0.95rem;
+}
+
+#smile-controls input[type='range'] {
+  width: 140px;
+  margin: 0;
+  border: none;
+}
+
+#smile-controls button {
+  padding: 6px 14px;
+  border: 1px solid #999;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+#smile-note {
+  margin: 6px 0 0;
+  text-align: center;
+  font-size: 0.9rem;
+  opacity: 0.75;
+}
+/* iOS Safari hides the default marker, so draw a chevron that turns when open. */
+#smile-debug-panel summary {
+  display: list-item;
+  list-style: none;
+  cursor: pointer;
+}
+
+#smile-debug-panel summary::-webkit-details-marker {
+  display: none;
+}
+
+#smile-debug-panel summary::before {
+  content: '›';
+  display: inline-block;
+  width: 1em;
+  font-size: 1.4em;
+  line-height: 1;
+  text-align: center;
+  font-weight: bold;
+  transition: transform 0.2s ease;
+}
+
+#smile-debug-panel[open] summary::before {
+  transform: rotate(90deg);
+}
 </style>
 
-<div class="parent-for-overlay">
-  <video class="overlay" id="inputVideo" autoplay muted playsinline></video>
-  <canvas class="overlay" id="overlay"></canvas>
-  <div class="overlay" id="smile-banner"></div>
+<div id="smilebox-app">
+  <div id="smile-box" data-count="0">
+    <img id="smile-img-a" alt="A smile in the box">
+    <img id="smile-img-b" alt="A smile in the box">
+    <div id="smile-empty">No smiles yet. Smile at the box!</div>
+    <div id="smile-tag" hidden>sample</div>
+    <div id="smile-count" hidden></div>
+    <div id="smile-flash"></div>
+    <div id="camera-wrap">
+      <video id="inputVideo" autoplay muted playsinline></video>
+      <canvas id="overlay"></canvas>
+      <div id="smile-banner"></div>
+    </div>
+    <button id="capture-btn" type="button" hidden>📸 Capture smile</button>
+  </div>
+  <div id="smile-controls">
+    <label for="samples-range"><span id="samples-label">Sample smiles: 4</span> <input id="samples-range" type="range" min="0" max="12" step="1" value="4"></label>
+    <button id="clear-btn" type="button">Clear my smiles</button>
+  </div>
+  <p id="smile-note">Your smiles stay on this device. Nothing is uploaded.</p>
 </div>
 
 <label for="fps">Estimated Fps:</label> <input disabled value="-" id="fps" type="text" class="bold">
 
-<details>
+<details id="smile-debug-panel">
 <summary>Debug</summary>
 <pre id="smile-debug" style="font-size:13px;white-space:pre-wrap">starting…</pre>
 </details>
@@ -63,6 +256,12 @@ https://stackoverflow.com/questions/50083512/placing-two-divs-on-top-of-each-oth
 <script>
 const VISION_URL = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.2.3'
 const MODEL_URL = 'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task'
+
+// Generated faces (not real people) so a first visit sees a box with smiles in it.
+const SAMPLE_BASE = 'https://github.com/idvorkin/blob/raw/master/blog/smilebox'
+const SAMPLE_COUNT = 12
+const MAX_SMILES = 50
+const LOOP_MS = 2000
 
 // Hold a smile on screen for a second after it fades. This was 10 frames
 // under face-api (about a second at its frame rate); MediaPipe runs much
@@ -106,6 +305,7 @@ let faceLandmarker = null
 let delegate = null
 let lastHappy = 0
 let lastVideoTime = -1
+let faceBox = null // last face box, in video pixels
 const debug = { status: 'starting', camera: '-', model: '-', face: '-', smile: 0, frown: 0, happy: 0, shown: 0 }
 
 // Igor 2026-12-01: "All I see is FPS ... give me some more debug info."
@@ -114,8 +314,230 @@ function showDebug() {
   document.getElementById('smile-debug').textContent =
     `status: ${d.status}\ncamera: ${d.camera}\nmodel: ${d.model}\nface: ${d.face}\n` +
     `smile (raw 0-1): ${d.smile.toFixed(2)}   frown: ${d.frown.toFixed(2)}\n` +
-    `happy (mapped): ${d.happy.toFixed(2)}   shown (held): ${d.shown.toFixed(2)}   label appears above 0.40`
+    `happy (mapped): ${d.happy.toFixed(2)}   shown (held): ${d.shown.toFixed(2)}   label appears above 0.40\n` +
+    `smiles in the box: ${mine.length} yours, ${shownSamples().length} samples, storage: ${db ? 'IndexedDB' : 'memory only'}`
 }
+
+// ---- The box: captured smiles live in IndexedDB on this device only. ----
+
+let db = null
+let mine = [] // { id, url }, newest first
+const samples = Array.from({ length: SAMPLE_COUNT }, (_, i) => ({
+  key: `sample-${i + 1}`,
+  url: `${SAMPLE_BASE}/smile-${String(i + 1).padStart(2, '0')}.jpg`,
+  sample: true,
+  broken: false,
+}))
+const DEFAULT_SAMPLES = 4
+let sampleCount = DEFAULT_SAMPLES
+try {
+  const saved = localStorage.getItem('smilebox.sampleCount')
+  if (saved !== null) sampleCount = Math.min(SAMPLE_COUNT, Math.max(0, parseInt(saved, 10) || 0))
+} catch (e) {}
+
+function openDb() {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open('smilebox', 1)
+    req.onupgradeneeded = () => req.result.createObjectStore('smiles', { keyPath: 'id', autoIncrement: true })
+    req.onsuccess = () => resolve(req.result)
+    req.onerror = () => reject(req.error)
+  })
+}
+
+function dbRequest(mode, work) {
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction('smiles', mode)
+    let result
+    work(tx.objectStore('smiles'), r => (result = r))
+    tx.oncomplete = () => resolve(result)
+    tx.onerror = () => reject(tx.error)
+    tx.onabort = () => reject(tx.error)
+  })
+}
+
+// Rebuild the in-memory list from the rows, reusing object URLs we already made.
+function setMine(rows) {
+  const old = new Map(mine.map(m => [m.id, m.url]))
+  mine = rows
+    .sort((a, b) => b.id - a.id)
+    .map(r => {
+      const url = old.get(r.id) || URL.createObjectURL(r.blob)
+      old.delete(r.id)
+      return { key: `mine-${r.id}`, id: r.id, url, blob: r.blob, sample: false }
+    })
+  old.forEach(url => URL.revokeObjectURL(url))
+}
+
+async function loadMine() {
+  if (!db) return
+  const rows = await dbRequest('readonly', (store, done) => {
+    store.getAll().onsuccess = e => done(e.target.result)
+  })
+  setMine(rows || [])
+}
+
+async function addSmile(blob) {
+  if (!db) {
+    // ponytail: no IndexedDB (private window, blocked storage), so the box
+    // forgets on reload. Fine for a toy page.
+    const id = (mine[0]?.id || 0) + 1
+    setMine([{ id, blob }, ...mine.slice(0, MAX_SMILES - 1)])
+    return
+  }
+  await dbRequest('readwrite', store => {
+    store.add({ blob, t: Date.now() })
+    // Oldest out first: keys only grow, so the lowest keys are the oldest.
+    store.getAllKeys().onsuccess = e => {
+      const keys = e.target.result
+      keys.slice(0, Math.max(0, keys.length - MAX_SMILES)).forEach(k => store.delete(k))
+    }
+  })
+  await loadMine()
+}
+
+async function clearMine() {
+  if (db) await dbRequest('readwrite', store => store.clear())
+  setMine([])
+}
+
+function shownSamples() {
+  return samples.slice(0, sampleCount).filter(s => !s.broken)
+}
+
+function playlist() {
+  return [...mine, ...shownSamples()]
+}
+
+const imgs = [document.getElementById('smile-img-a'), document.getElementById('smile-img-b')]
+let activeImg = 0
+let shownKey = null
+let loopPos = 0
+let loopTimer = null
+
+function showItem(item) {
+  const box = document.getElementById('smile-box')
+  document.getElementById('smile-empty').hidden = !!item
+  if (!item) {
+    imgs.forEach(img => img.classList.remove('active'))
+    document.getElementById('smile-tag').hidden = true
+    shownKey = null
+    return
+  }
+  if (item.key === shownKey) return
+  const next = imgs[1 - activeImg]
+  next.onload = () => {
+    imgs[activeImg].classList.remove('active')
+    next.classList.add('active')
+    activeImg = 1 - activeImg
+    shownKey = item.key
+    box.dataset.shown = item.key
+    document.getElementById('smile-tag').hidden = !item.sample
+  }
+  next.onerror = () => {
+    // A sample that won't load drops out of the loop instead of showing a broken image.
+    if (item.sample) item.broken = true
+    renderBox()
+  }
+  next.src = item.url
+}
+
+function renderBox() {
+  const list = playlist()
+  const box = document.getElementById('smile-box')
+  box.dataset.count = list.length
+  box.dataset.mine = mine.length
+  const count = document.getElementById('smile-count')
+  count.hidden = list.length === 0
+  count.textContent = `${loopPos % Math.max(list.length, 1) + 1} / ${list.length}`
+  document.getElementById('samples-range').value = sampleCount
+  document.getElementById('samples-label').textContent = `Sample smiles: ${sampleCount}`
+  document.getElementById('clear-btn').disabled = mine.length === 0
+  showItem(list.length ? list[loopPos % list.length] : null)
+}
+
+function restartLoop() {
+  clearInterval(loopTimer)
+  loopTimer = setInterval(() => {
+    loopPos++
+    renderBox()
+  }, LOOP_MS)
+}
+
+function grabSmile() {
+  const video = document.getElementById('inputVideo')
+  const vw = video.videoWidth
+  const vh = video.videoHeight
+  // A square around the face with room for hair and chin, or the whole frame.
+  let sx = 0
+  let sy = 0
+  let sw = vw
+  let sh = vh
+  if (faceBox) {
+    const side = Math.min(vw, vh, Math.max(faceBox.right - faceBox.left, faceBox.bottom - faceBox.top) * 1.6)
+    const cx = (faceBox.left + faceBox.right) / 2
+    const cy = (faceBox.top + faceBox.bottom) / 2
+    sx = Math.min(Math.max(0, cx - side / 2), vw - side)
+    sy = Math.min(Math.max(0, cy - side / 2), vh - side)
+    sw = sh = side
+  }
+  const scale = Math.min(1, 480 / Math.max(sw, sh))
+  const canvas = document.createElement('canvas')
+  canvas.width = Math.round(sw * scale)
+  canvas.height = Math.round(sh * scale)
+  canvas.getContext('2d').drawImage(video, sx, sy, sw, sh, 0, 0, canvas.width, canvas.height)
+  return new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', 0.85))
+}
+
+async function captureSmile() {
+  const blob = await grabSmile()
+  if (!blob) return
+  await addSmile(blob)
+  loopPos = 0 // the newest smile is first in the loop
+  const box = document.getElementById('smile-box')
+  box.classList.remove('flash')
+  void box.offsetWidth // restart the flash animation
+  box.classList.add('flash')
+  renderBox()
+  restartLoop()
+}
+
+function setCaptureVisible(visible) {
+  const btn = document.getElementById('capture-btn')
+  if (btn.hidden === visible) btn.hidden = !visible
+}
+
+document.getElementById('capture-btn').addEventListener('click', () => {
+  captureSmile().catch(e => console.warn('Smilebox: capture failed', e))
+})
+
+document.getElementById('samples-range').addEventListener('input', e => {
+  sampleCount = parseInt(e.target.value, 10)
+  try {
+    localStorage.setItem('smilebox.sampleCount', String(sampleCount))
+  } catch (e) {}
+  renderBox()
+})
+
+document.getElementById('clear-btn').addEventListener('click', async () => {
+  if (!confirm(`Remove your ${mine.length} smile(s) from this device? The samples stay.`)) return
+  await clearMine()
+  loopPos = 0
+  renderBox()
+})
+
+async function startBox() {
+  try {
+    db = await openDb()
+    await loadMine()
+  } catch (e) {
+    console.warn('Smilebox: no IndexedDB, smiles will not survive a reload', e)
+    db = null
+  }
+  renderBox()
+  restartLoop()
+}
+
+// ---- The camera: find the face, measure the smile. ----
 
 async function useDelegate(d) {
   const { FaceLandmarker, FilesetResolver } = await import(`${VISION_URL}/vision_bundle.mjs`)
@@ -137,6 +559,7 @@ function drawResult(canvas, landmarks, happy) {
   const top = Math.min(...ys)
   const right = Math.max(...xs)
   const bottom = Math.max(...ys)
+  faceBox = { left, top, right, bottom }
 
   if (withBoxes) {
     ctx.strokeStyle = 'rgba(0, 0, 255, 1)'
@@ -149,6 +572,7 @@ function drawResult(canvas, landmarks, happy) {
   debug.shown = smoothedHappy
   const smiling = smoothedHappy > 0.4
   document.getElementById('smile-banner').textContent = smiling ? '😊 Smiling!' : ''
+  setCaptureVisible(smiling)
   if (smiling) {
     // The canvas is the camera's size (often 720+ px wide) shrunk to the
     // screen, so a fixed 14px label ended up ~7px on a phone. Scale it.
@@ -182,7 +606,9 @@ function onFrame() {
     } else {
       debug.face = 'none in view'
       debug.smile = debug.frown = debug.happy = debug.shown = 0
+      faceBox = null
       document.getElementById('smile-banner').textContent = ''
+      setCaptureVisible(false)
     }
     debug.status = 'running'
     showDebug()
@@ -221,6 +647,7 @@ async function run() {
   requestAnimationFrame(onFrame)
 }
 
+startBox()
 run().catch(e => {
   debug.status = `error: ${e && e.name ? e.name + ': ' : ''}${e && e.message ? e.message : e}`
   showDebug()
