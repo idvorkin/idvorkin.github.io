@@ -788,7 +788,7 @@ run().catch(e => {
 - **2013, then 2020:** I played with it on and off. The tech wasn't good enough yet.
 - **2023:** I [wired in a face model](https://github.com/idvorkin/idvorkin.github.io/blob/ab9e9781af21be41859adcbd6d5151ebb8a0aecf/_td/smilebox.md) that could tell when you smiled. It kind of worked.
 - **Mid-November 2026:** I saw [Joy Machines](https://joymachin.es/), wooden boxes in public spaces with arcade buttons and a receipt printer that hand out compliments and secret missions to anyone who presses. I reached out to its maker, and that got me going on the Smilebox again.
-- **December 2026:** With a few prompts I had the whole thing built. You can [build this at the speed of thought](/ai-optimism#ai-lets-you-create-at-the-speed-of-thought) now ([here is the transcript](https://github.com/idvorkin/idvorkin.github.io/pull/1179#issuecomment-7332404462)). That's the box above, and a couple more prompts built [the real Smilebox](https://idvorkin-ai-tools.github.io/smilebox-box/).
+- **December 2026:** With a few prompts I had the whole thing built. You can [build this at the speed of thought](/ai-optimism#ai-lets-you-create-at-the-speed-of-thought) now ([here is the transcript](https://github.com/idvorkin/idvorkin.github.io/pull/1179#issuecomment-7332404462)). That's the box above, and a couple more prompts built [the shared Smilebox, which anyone can open and add a smile to](https://idvorkin-ai-tools.github.io/smilebox-box/).
 - **What's left:** the physical installation.
 
 My original journal entry
