@@ -27,18 +27,38 @@ https://stackoverflow.com/questions/50083512/placing-two-divs-on-top-of-each-oth
  grid-column-start: 1;
  max-width: 100%;
 }
+
+#smile-banner {
+  align-self: start;
+  justify-self: end;
+  z-index: 1;
+  margin: 8px;
+  padding: 2px 10px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.55);
+  color: white;
+  font-size: 1.6rem;
+  font-weight: bold;
+  pointer-events: none;
+}
+
+#smile-banner:empty {
+  display: none;
+}
 </style>
 
 <div class="parent-for-overlay">
   <video class="overlay" id="inputVideo" autoplay muted playsinline></video>
   <canvas class="overlay" id="overlay"></canvas>
+  <div class="overlay" id="smile-banner"></div>
 </div>
 
 <label for="fps">Estimated Fps:</label> <input disabled value="-" id="fps" type="text" class="bold">
 
-<div id="smile-banner" style="font-size:2.5rem;font-weight:bold;min-height:3.5rem;text-align:center"></div>
-
+<details>
+<summary>Debug</summary>
 <pre id="smile-debug" style="font-size:13px;white-space:pre-wrap">starting…</pre>
+</details>
 
 <script>
 const VISION_URL = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.2.3'
