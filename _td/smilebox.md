@@ -4,7 +4,9 @@ permalink: /smilebox
 layout: post
 ---
 
-Way back in 2012 I had this idea to make a Smilebox. The tech wasn't good enough then. Hey, it's 2026 and now we can [build this at the speed of thought](/ai-optimism#ai-lets-you-create-at-the-speed-of-thought). In fact, [here is the transcript](https://github.com/idvorkin/idvorkin.github.io/pull/1179#issuecomment-7332404462). Here's the original blog post: Nothing makes me happier than seeing someone smile. In fact, seeing others smile makes me smile. As a result, I’m creating a box that captures smiles, which I'm calling a smile box. If you look at the smile box, you’ll see the smiles that are already captured. If you smile at the box, it’ll capture your smile and add it to the box.
+Way back in 2012 I had this idea to make a Smilebox. The tech wasn't good enough then. Hey, it's 2026 and now we can [build this at the speed of thought](/ai-optimism#ai-lets-you-create-at-the-speed-of-thought). In fact, [here is the transcript](https://github.com/idvorkin/idvorkin.github.io/pull/1179#issuecomment-7332404462).
+
+Here's the original blog post: Nothing makes me happier than seeing someone smile. In fact, seeing others smile makes me smile. As a result, I’m creating a box that captures smiles, which I'm calling a smile box. If you look at the smile box, you’ll see the smiles that are already captured. If you smile at the box, it’ll capture your smile and add it to the box.
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/0.100.2/css/materialize.css">
 
@@ -769,10 +771,8 @@ run().catch(e => {
 })
 </script>
 
-See the rest of the post (and what it turned into) here: <https://igsmilebox.blogspot.com/2012/12/what-is-smilebox.html>
+See the rest of the post (and what it turned into) in [The Story of Smile](/smile#2012-12-30--what-is-a-smilebox).
 
 My original journal entry
 
 {%include blob_image_float_right.html src="blog/firstsmilebox.jpg" %}
-
-Using this wonderful library: @ <https://ai.google.dev/edge/mediapipe/solutions/vision/face_landmarker> (it started on <https://github.com/justadudewhohacks/face-api.js/>)
