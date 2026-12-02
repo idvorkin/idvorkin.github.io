@@ -36,6 +36,8 @@ https://stackoverflow.com/questions/50083512/placing-two-divs-on-top-of-each-oth
 
 <label for="fps">Estimated Fps:</label> <input disabled value="-" id="fps" type="text" class="bold">
 
+<div id="smile-banner" style="font-size:2.5rem;font-weight:bold;min-height:3.5rem;text-align:center"></div>
+
 <pre id="smile-debug" style="font-size:13px;white-space:pre-wrap">starting…</pre>
 
 <script>
@@ -118,21 +120,26 @@ function drawResult(canvas, landmarks, happy) {
 
   if (withBoxes) {
     ctx.strokeStyle = 'rgba(0, 0, 255, 1)'
-    ctx.lineWidth = 2
+    ctx.lineWidth = Math.max(2, canvas.width / 200)
     ctx.strokeRect(left, top, right - left, bottom - top)
   }
 
   const smoothedHappy = happySmoother.smooth(happy, performance.now())
   debug.happy = happy
   debug.shown = smoothedHappy
-  if (smoothedHappy > 0.4) {
+  const smiling = smoothedHappy > 0.4
+  document.getElementById('smile-banner').textContent = smiling ? '😊 Smiling!' : ''
+  if (smiling) {
+    // The canvas is the camera's size (often 720+ px wide) shrunk to the
+    // screen, so a fixed 14px label ended up ~7px on a phone. Scale it.
+    const fontPx = Math.round(canvas.width / 20)
     const text = `happy:${smoothedHappy.toFixed(2)}`
-    ctx.font = '14px Georgia'
-    const padding = 4
+    ctx.font = `${fontPx}px Georgia`
+    const padding = fontPx / 4
     ctx.fillStyle = 'rgba(0, 0, 0, 0.5)'
-    ctx.fillRect(left, bottom, ctx.measureText(text).width + 2 * padding, 14 + 2 * padding)
+    ctx.fillRect(left, bottom, ctx.measureText(text).width + 2 * padding, fontPx + 2 * padding)
     ctx.fillStyle = 'white'
-    ctx.fillText(text, left + padding, bottom + padding + 12)
+    ctx.fillText(text, left + padding, bottom + padding + fontPx * 0.85)
   }
 }
 
@@ -155,6 +162,7 @@ function onFrame() {
     } else {
       debug.face = 'none in view'
       debug.smile = debug.frown = debug.happy = debug.shown = 0
+      document.getElementById('smile-banner').textContent = ''
     }
     debug.status = 'running'
     showDebug()
