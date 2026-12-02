@@ -6,15 +6,7 @@ layout: post
 
 Way back in 2012 I had this idea to make a Smilebox. The tech wasn't good enough then, but by 2023 it was ready. Here's the original blog post: Nothing makes me happier than seeing someone smile. In fact, seeing others smile makes me smile. As a result, I’m creating a box that captures smiles, which I'm calling a smile box. If you look at the smile box, you’ll see the smiles that are already captured. If you smile at the box, it’ll capture your smile and add it to the box.
 
-<script src="https://unpkg.com/@grammarly/editor-sdk?clientId=client_AMv8Ek2YNBrCaW2gfCXEa5"> </script>
-<script src="assets/js/face-api.js"></script>
-<script src="js/commons.js"></script>
-<script src="assets/js/faceDetectionControls.js"></script>
-<link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/0.100.2/css/materialize.css">
-<script type="text/javascript" src="https://code.jquery.com/jquery-2.1.1.min.js"></script>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/0.100.2/js/materialize.min.js"></script>
 
 <!--
 
@@ -33,196 +25,142 @@ https://stackoverflow.com/questions/50083512/placing-two-divs-on-top-of-each-oth
 .parent-for-overlay .overlay {
  grid-row-start: 1;
  grid-column-start: 1;
+ max-width: 100%;
 }
 </style>
 
 <div class="parent-for-overlay">
-  <video class="overlay" onloadedmetadata="onPlay(this)" id="inputVideo" autoplay muted playsinline ></video>
-  <canvas class="overlay" id="overlay" />
+  <video class="overlay" id="inputVideo" autoplay muted playsinline></video>
+  <canvas class="overlay" id="overlay"></canvas>
 </div>
 
 <label for="fps">Estimated Fps:</label> <input disabled value="-" id="fps" type="text" class="bold">
 
 <script>
+const VISION_URL = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.2.3'
+const MODEL_URL = 'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task'
 
-class Smoother
-{
-    constructor(){
-        this.values=[]
+// Hold a smile on screen for a second after it fades. This was 10 frames
+// under face-api (about a second at its frame rate); MediaPipe runs much
+// faster, so the hold is in milliseconds now.
+class HappySmoother {
+  constructor() {
+    this.holdMs = 1000
+    this.until = 0
+    this.lastValue = 0
+  }
+  smooth(value, now) {
+    if (value > 0.5) {
+      this.until = now + this.holdMs
+      this.lastValue = value
     }
-    smooth(value){
-      this.values = [value].concat(this.values).slice(0, 10)
-      const avg = this.values.reduce((total, a) => total + a) / this.values.length
-      return avg
-    }
+    return now < this.until ? this.lastValue : 0
+  }
 }
 
-// Happy smoother should be closer to exponential backoff
-class HappySmoother
-{
-    constructor(){
-        this.hold_frames=10
-        this.backoff=0
-        this.last_value
-    }
-    smooth(value){
-        if (value == NaN)
-            return 0
-        if (value > 0.5)
-        {
-            this.backoff = this.hold_frames
-            this.last_value = value
-        }
-        this.backoff = this.backoff - 1
-        if (this.backoff < 0)
-        {
-            return 0
-        }
-        return this.last_value
-    }
+// face-api's "happy" was a softmax probability: ~0 for a neutral face, ~1 for
+// a clear smile. The average mouthSmile blendshape measured ~0.01 on a neutral
+// face, ~0.54 on a closed-mouth smirk and ~0.86 on a grin, so stretch
+// SMILE_LO..SMILE_HI onto 0..1 and the old thresholds (hold above 0.5, show
+// above 0.4) keep their meaning.
+const SMILE_LO = 0.1
+const SMILE_HI = 0.6
+function happyFromBlendshapes(categories) {
+  const score = name => categories.find(c => c.categoryName === name)?.score ?? 0
+  const smile = (score('mouthSmileLeft') + score('mouthSmileRight')) / 2
+  const frown = (score('mouthFrownLeft') + score('mouthFrownRight')) / 2
+  const happy = (smile - frown / 2 - SMILE_LO) / (SMILE_HI - SMILE_LO)
+  return Math.min(1, Math.max(0, happy))
 }
 
-let forwardTimes = []
-const ageSmoother = new Smoother()
 const happySmoother = new HappySmoother()
+let forwardTimes = []
 let withBoxes = true
+let faceLandmarker = null
+let delegate = null
+let lastHappy = 0
+let lastVideoTime = -1
 
-function onChangeHideBoundingBoxes(e) {
-  withBoxes = !$(e.target).prop('checked')
+async function useDelegate(d) {
+  const { FaceLandmarker, FilesetResolver } = await import(`${VISION_URL}/vision_bundle.mjs`)
+  const vision = await FilesetResolver.forVisionTasks(`${VISION_URL}/wasm`)
+  faceLandmarker = await FaceLandmarker.createFromOptions(vision, {
+    baseOptions: { modelAssetPath: MODEL_URL, delegate: d },
+    runningMode: 'VIDEO',
+    numFaces: 1,
+    outputFaceBlendshapes: true,
+  })
+  delegate = d
 }
 
-function getCurrentFaceDetectionNet() {
-    //  hardcode to tiny face
-    return faceapi.nets.tinyFaceDetector
-}
+function drawResult(canvas, landmarks, happy) {
+  const ctx = canvas.getContext('2d')
+  const xs = landmarks.map(p => p.x * canvas.width)
+  const ys = landmarks.map(p => p.y * canvas.height)
+  const left = Math.min(...xs)
+  const top = Math.min(...ys)
+  const right = Math.max(...xs)
+  const bottom = Math.max(...ys)
 
-function interpolateHappy(happy) {
-}
-
-
-
-function getFaceDetectorOptions() {
-    new faceapi.TinyFaceDetectorOptions({ inputSize, scoreThreshold })
-}
-
-function isFaceDetectionModelLoaded() {
-  return !!getCurrentFaceDetectionNet().params
-}
-
-
-async function onPlay() {
-  const videoEl = $('#inputVideo').get(0)
-
-  if(videoEl.paused || videoEl.ended || !isFaceDetectionModelLoaded()) {
-    // Try again until loaded
-    return setTimeout(() => onPlay(),1000)
+  if (withBoxes) {
+    ctx.strokeStyle = 'rgba(0, 0, 255, 1)'
+    ctx.lineWidth = 2
+    ctx.strokeRect(left, top, right - left, bottom - top)
   }
 
-  const options = getFaceDetectorOptions()
-
-  const ts = Date.now()
-  let result = 0
-  let face = 0
-
-
-  face =  faceapi.detectSingleFace(videoEl, options)
-  if (!face)
-  {
-      return
+  const smoothedHappy = happySmoother.smooth(happy, performance.now())
+  if (smoothedHappy > 0.4) {
+    const text = `happy:${smoothedHappy.toFixed(2)}`
+    ctx.font = '14px Georgia'
+    const padding = 4
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.5)'
+    ctx.fillRect(left, bottom, ctx.measureText(text).width + 2 * padding, 14 + 2 * padding)
+    ctx.fillStyle = 'white'
+    ctx.fillText(text, left + padding, bottom + padding + 12)
   }
+}
 
-  result = await face.withFaceExpressions()
+function onFrame() {
+  const videoEl = document.getElementById('inputVideo')
+  if (videoEl.readyState >= 2 && videoEl.currentTime !== lastVideoTime) {
+    lastVideoTime = videoEl.currentTime
+    const ts = performance.now()
+    const result = faceLandmarker.detectForVideo(videoEl, ts)
+    updateTimeStats(performance.now() - ts)
 
-  updateTimeStats(Date.now() - ts)
-  expressions =  null
-
-  if (result) {
-      expressions = result.expressions
-      const canvas = $('#overlay').get(0)
-          const dims = faceapi.matchDimensions(canvas, videoEl, true)
-
-          const resizedResult = faceapi.resizeResults(result, dims)
-          const minConfidence = 0.05
-          if (withBoxes) {
-              faceapi.draw.drawDetections(canvas, resizedResult)
-          }
-      // faceapi.draw.drawFaceExpressions(canvas, resizedResult, minConfidence)
-      // console.log (result)
-  }
-
-  result = await face.withAgeAndGender()
-
-  if (result) {
-    const canvas = $('#overlay').get(0)
-    const dims = faceapi.matchDimensions(canvas, videoEl, true)
-
-    const resizedResult = faceapi.resizeResults(result, dims)
-    if (withBoxes) {
-      faceapi.draw.drawDetections(canvas, resizedResult)
+    const canvas = document.getElementById('overlay')
+    // Setting the size also clears last frame's drawing.
+    canvas.width = videoEl.videoWidth
+    canvas.height = videoEl.videoHeight
+    if (result.faceLandmarks.length > 0) {
+      lastHappy = happyFromBlendshapes(result.faceBlendshapes[0].categories)
+      drawResult(canvas, result.faceLandmarks[0], lastHappy)
     }
-    const { age, gender, genderProbability } = resizedResult
-    emotions = []
-    if (expressions)
-    {
-        // Consider doing this via destructirng
-        const {happy, sad, neutral, surprised}  = expressions
-        smoothedHappy = happySmoother.smooth(happy)
-        if (smoothedHappy > 0.4)
-        {
-            emotions.push(`happy:${smoothedHappy}`)
-        }
-    }
-
-    // interpolate gender predictions over last 30 frames
-    // to make the displayed age more stable
-    const interpolatedAge = ageSmoother.smooth(age)
-    let output =
-    [
-        `${faceapi.utils.round(interpolatedAge, 0)} years`,
-        `${gender} (${faceapi.utils.round(genderProbability)})`,
-    ]
-    if (emotions.length > 0 ){
-        output.push(...emotions)
-    }
-    new faceapi.draw.DrawTextField(
-      output,
-      result.detection.box.bottomLeft
-    ).draw(canvas)
   }
-
-  updateTimeStats(Date.now() - ts)
-  setTimeout(() => onPlay())
+  requestAnimationFrame(onFrame)
 }
-
-async function run() {
-  const stream = await navigator.mediaDevices.getUserMedia({ video: {} })
-  const videoEl = $('#inputVideo').get(0)
-  videoEl.srcObject = stream
-  model_path = '/assets/models'
-  // await changeFaceDetector(TINY_FACE_DETECTOR)
-  await faceapi.nets.ssdMobilenetv1.load(model_path)
-  await faceapi.nets.ageGenderNet.load(model_path)
-  await faceapi.nets.ageGenderNet.load(model_path)
-  await faceapi.nets.tinyFaceDetector.load(model_path)
-  await faceapi.loadFaceExpressionModel(model_path)
-
-  // try to access users webcam and stream the images
-  // to the video element
-}
-
-function updateResults() {}
 
 function updateTimeStats(timeInMs) {
   forwardTimes = [timeInMs].concat(forwardTimes).slice(0, 30)
   const avgTimeInMs = forwardTimes.reduce((total, t) => total + t) / forwardTimes.length
-  $('#time').val(`${Math.round(avgTimeInMs)} ms`)
-  $('#fps').val(`${faceapi.utils.round(1000 / avgTimeInMs)}`)
+  document.getElementById('fps').value = `${Math.round(1000 / Math.max(avgTimeInMs, 1))}`
 }
 
-$(document).ready(function() {
-    run()
-  // initFaceDetectionControls()
-})
+async function run() {
+  // try to access users webcam and stream the images to the video element
+  const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' } })
+  const videoEl = document.getElementById('inputVideo')
+  videoEl.srcObject = stream
+  try {
+    await useDelegate('GPU')
+  } catch (e) {
+    console.warn('Smilebox: GPU delegate failed, using CPU', e)
+    await useDelegate('CPU')
+  }
+  requestAnimationFrame(onFrame)
+}
+
+run()
 </script>
 
 See the rest of the post (and what it turned into) here: <https://igsmilebox.blogspot.com/2012/12/what-is-smilebox.html>
@@ -231,4 +169,4 @@ My original journal entry
 
 {%include blob_image_float_right.html src="blog/firstsmilebox.jpg" %}
 
-Using this wonderful library: @ <https://github.com/justadudewhohacks/face-api.js/>
+Using this wonderful library: @ <https://ai.google.dev/edge/mediapipe/solutions/vision/face_landmarker> (it started on <https://github.com/justadudewhohacks/face-api.js/>)
