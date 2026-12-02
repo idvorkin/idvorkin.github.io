@@ -4,9 +4,7 @@ permalink: /smilebox
 layout: post
 ---
 
-Way back in 2012 I had this idea to make a Smilebox. The tech wasn't good enough then. Hey, it's 2026 and now we can [build this at the speed of thought](/ai-optimism#ai-lets-you-create-at-the-speed-of-thought). In fact, [here is the transcript](https://github.com/idvorkin/idvorkin.github.io/pull/1179#issuecomment-7332404462).
-
-Here's the original blog post: Nothing makes me happier than seeing someone smile. In fact, seeing others smile makes me smile. As a result, I’m creating a box that captures smiles, which I'm calling a smile box. If you look at the smile box, you’ll see the smiles that are already captured. If you smile at the box, it’ll capture your smile and add it to the box.
+Way back in 2012 I had this idea to make a Smilebox. Here's the original blog post: Nothing makes me happier than seeing someone smile. In fact, seeing others smile makes me smile. As a result, I’m creating a box that captures smiles, which I'm calling a smile box. If you look at the smile box, you’ll see the smiles that are already captured. If you smile at the box, it’ll capture your smile and add it to the box.
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/0.100.2/css/materialize.css">
 
@@ -281,6 +279,19 @@ Here's the original blog post: Nothing makes me happier than seeing someone smil
 
 #smile-debug-panel[open] summary::before {
   transform: rotate(90deg);
+}
+
+/* Materialize strips list bullets; put them back for the History list. */
+#history + ul {
+  padding-left: 1.5em;
+}
+
+#history + ul li {
+  list-style-type: disc;
+}
+
+#history + ul strong {
+  font-weight: bold;
 }
 </style>
 
@@ -771,9 +782,14 @@ run().catch(e => {
 })
 </script>
 
-If you want to use [the real Smilebox](https://idvorkin-ai-tools.github.io/smilebox-box/), I built that too with a couple more prompts.
+## History
 
-See the rest of the post (and what it turned into) in [The Story of Smile](/smile#2012-12-30--what-is-a-smilebox).
+- **2012:** I drew the first sketch in my journal (below) and wrote [the original post](/smile#2012-12-30--what-is-a-smilebox). [The Story of Smile](/smile) has what it turned into.
+- **2013, then 2020:** I played with it on and off. The tech wasn't good enough yet.
+- **2023:** I [wired in a face model](https://github.com/idvorkin/idvorkin.github.io/blob/ab9e9781af21be41859adcbd6d5151ebb8a0aecf/_td/smilebox.md) that could tell when you smiled. It kind of worked.
+- **Mid-November 2026:** I saw [Joy Machines](https://joymachin.es/), wooden boxes in public spaces with arcade buttons and a receipt printer that hand out compliments and secret missions to anyone who presses. I reached out to its maker, and that got me going on the Smilebox again.
+- **December 2026:** With a few prompts I had the whole thing built. You can [build this at the speed of thought](/ai-optimism#ai-lets-you-create-at-the-speed-of-thought) now ([here is the transcript](https://github.com/idvorkin/idvorkin.github.io/pull/1179#issuecomment-7332404462)). That's the box above, and a couple more prompts built [the real Smilebox](https://idvorkin-ai-tools.github.io/smilebox-box/).
+- **What's left:** the physical installation.
 
 My original journal entry
 
