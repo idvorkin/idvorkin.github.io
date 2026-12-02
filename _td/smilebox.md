@@ -91,6 +91,64 @@ Way back in 2012 I had this idea to make a Smilebox. The tech wasn't good enough
   to { opacity: 0; }
 }
 
+#smile-countdown {
+  position: absolute;
+  top: 38%;
+  left: 50%;
+  z-index: 3;
+  transform: translate(-50%, -50%);
+  padding: 10px 24px;
+  border-radius: 16px;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  font-size: 2.4rem;
+  font-weight: bold;
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+#smile-countdown:empty {
+  display: none;
+}
+
+#auto-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: none !important;
+  padding: 6px 4px !important;
+}
+
+#auto-btn .switch-track {
+  position: relative;
+  width: 40px;
+  height: 22px;
+  border-radius: 11px;
+  background: #999;
+  transition: background 0.2s;
+}
+
+#auto-btn .switch-track::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  transition: left 0.2s;
+}
+
+#auto-btn[aria-checked='true'] .switch-track {
+  background: #26a69a;
+}
+
+#auto-btn[aria-checked='true'] .switch-track::after {
+  left: 21px;
+}
+
 #capture-btn {
   position: absolute;
   left: 12px;
@@ -232,6 +290,7 @@ Way back in 2012 I had this idea to make a Smilebox. The tech wasn't good enough
     <div id="smile-tag" hidden>sample</div>
     <div id="smile-count" hidden></div>
     <div id="smile-flash"></div>
+    <div id="smile-countdown" aria-live="polite"></div>
     <div id="camera-wrap">
       <video id="inputVideo" autoplay muted playsinline></video>
       <canvas id="overlay"></canvas>
@@ -241,6 +300,7 @@ Way back in 2012 I had this idea to make a Smilebox. The tech wasn't good enough
   </div>
   <div id="smile-controls">
     <label for="samples-range"><span id="samples-label">Sample smiles: 4</span> <input id="samples-range" type="range" min="0" max="12" step="1" value="4"></label>
+    <button id="auto-btn" type="button" role="switch" aria-checked="false"><span class="switch-track"></span> Auto capture</button>
     <button id="clear-btn" type="button">Clear my smiles</button>
   </div>
   <p id="smile-note">Your smiles stay on this device. Nothing is uploaded.</p>
@@ -258,7 +318,7 @@ const VISION_URL = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.2.3'
 const MODEL_URL = 'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task'
 
 // Generated faces (not real people) so a first visit sees a box with smiles in it.
-const SAMPLE_BASE = 'https://github.com/idvorkin/blob/raw/master/blog/smilebox'
+const SAMPLE_BASE = '/assets/smilebox'
 const SAMPLE_COUNT = 12
 const MAX_SMILES = 50
 const LOOP_MS = 2000
@@ -306,6 +366,10 @@ let delegate = null
 let lastHappy = 0
 let lastVideoTime = -1
 let faceBox = null // last face box, in video pixels
+let autoCapture = false
+try {
+  autoCapture = localStorage.getItem('smilebox.autoCapture') === 'on'
+} catch (e) {}
 const debug = { status: 'starting', camera: '-', model: '-', face: '-', smile: 0, frown: 0, happy: 0, shown: 0 }
 
 // Igor 2026-12-01: "All I see is FPS ... give me some more debug info."
@@ -418,7 +482,10 @@ function showItem(item) {
   const box = document.getElementById('smile-box')
   document.getElementById('smile-empty').hidden = !!item
   if (!item) {
-    imgs.forEach(img => img.classList.remove('active'))
+    imgs.forEach(img => {
+      img.onload = img.onerror = null
+      img.classList.remove('active')
+    })
     document.getElementById('smile-tag').hidden = true
     shownKey = null
     return
@@ -506,6 +573,52 @@ function setCaptureVisible(visible) {
   if (btn.hidden === visible) btn.hidden = !visible
 }
 
+// Auto capture: hold a smile through "3, 2, 1" and it goes in the box.
+const COUNTDOWN_MS = 3000
+const COOLDOWN_MS = 5000
+let countdownStart = null
+let cooldownUntil = 0
+let capturedUntil = 0
+
+function setCountdown(text) {
+  const el = document.getElementById('smile-countdown')
+  if (el.textContent !== text) el.textContent = text
+}
+
+function updateAutoCapture(smiling, now) {
+  if (now < capturedUntil) return // still showing "Captured!"
+  if (!autoCapture || !smiling || now < cooldownUntil) {
+    countdownStart = null // the smile dropped: reset quietly
+    setCountdown('')
+    return
+  }
+  if (countdownStart === null) countdownStart = now
+  const left = COUNTDOWN_MS - (now - countdownStart)
+  if (left > 0) {
+    const n = Math.ceil(left / 1000)
+    setCountdown(n === 3 ? 'Keep smiling… 3' : String(n))
+    return
+  }
+  countdownStart = null
+  cooldownUntil = now + COOLDOWN_MS
+  capturedUntil = now + 1200
+  setCountdown('Captured! 😊')
+  captureSmile().catch(e => console.warn('Smilebox: auto capture failed', e))
+}
+
+function renderAutoSwitch() {
+  document.getElementById('auto-btn').setAttribute('aria-checked', String(autoCapture))
+}
+
+document.getElementById('auto-btn').addEventListener('click', () => {
+  autoCapture = !autoCapture
+  try {
+    localStorage.setItem('smilebox.autoCapture', autoCapture ? 'on' : 'off')
+  } catch (e) {}
+  renderAutoSwitch()
+})
+renderAutoSwitch()
+
 document.getElementById('capture-btn').addEventListener('click', () => {
   captureSmile().catch(e => console.warn('Smilebox: capture failed', e))
 })
@@ -573,6 +686,7 @@ function drawResult(canvas, landmarks, happy) {
   const smiling = smoothedHappy > 0.4
   document.getElementById('smile-banner').textContent = smiling ? '😊 Smiling!' : ''
   setCaptureVisible(smiling)
+  updateAutoCapture(smiling, performance.now())
   if (smiling) {
     // The canvas is the camera's size (often 720+ px wide) shrunk to the
     // screen, so a fixed 14px label ended up ~7px on a phone. Scale it.
@@ -609,6 +723,7 @@ function onFrame() {
       faceBox = null
       document.getElementById('smile-banner').textContent = ''
       setCaptureVisible(false)
+      updateAutoCapture(false, performance.now())
     }
     debug.status = 'running'
     showDebug()
