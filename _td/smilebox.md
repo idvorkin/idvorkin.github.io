@@ -2,6 +2,8 @@
 title: Smilebox
 permalink: /smilebox
 layout: post
+# Other people's faces pass through this page: no Google Analytics here.
+analytics: false
 ---
 
 Way back in 2012 I had this idea to make a Smilebox. The tech wasn't good enough then. Hey, it's 2026 and now we can [build this at the speed of thought](/ai-optimism#ai-lets-you-create-at-the-speed-of-thought). In fact, [here is the transcript](https://github.com/idvorkin/idvorkin.github.io/pull/1179#issuecomment-7332404462).
@@ -10,10 +12,35 @@ Here's the original blog post: Nothing makes me happier than seeing someone smil
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/0.100.2/css/materialize.css">
 
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&display=swap">
+
 <style>
+/* Smilebox tokens: one ink for every Smilebox surface, one sun for actions. */
 #smilebox-app {
+  --sb-ink: #221d33;
+  --sb-ink-2: #2f2946;
+  --sb-line: rgba(246, 240, 228, 0.16);
+  --sb-sun: #ffc83d;
+  --sb-sun-deep: #e6a817;
+  --sb-paper: #f6f0e4;
+  --sb-mute: rgba(246, 240, 228, 0.68);
+  --sb-alarm: #ef6a5b;
+  --sb-round: 'Fredoka', ui-rounded, 'SF Pro Rounded', system-ui, sans-serif;
   max-width: 640px;
   margin: 0 auto;
+}
+
+#smilebox-app button {
+  font-family: var(--sb-round);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+#smilebox-app button:focus-visible,
+#smilebox-app input:focus-visible,
+#smilebox-app select:focus-visible {
+  outline: 3px solid var(--sb-sun);
+  outline-offset: 2px;
 }
 
 /* The box: most of the screen, looping through the smiles inside it. */
@@ -21,8 +48,8 @@ Here's the original blog post: Nothing makes me happier than seeing someone smil
   position: relative;
   height: 82vh;
   height: 82svh;
-  background: #1b1b1f;
-  border-radius: 14px;
+  background: var(--sb-ink);
+  border-radius: 22px;
   overflow: hidden;
 }
 
@@ -48,32 +75,34 @@ Here's the original blog post: Nothing makes me happier than seeing someone smil
   justify-content: center;
   padding: 24px;
   text-align: center;
-  color: #eee;
+  color: var(--sb-paper);
+  font-family: var(--sb-round);
   font-size: 1.5rem;
 }
 
-#smile-tag {
+.sb-pill {
   position: absolute;
-  top: 10px;
-  left: 10px;
-  padding: 2px 10px;
-  border-radius: 10px;
-  background: rgba(0, 0, 0, 0.6);
-  color: #fff;
-  font-size: 0.85rem;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  top: 12px;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: rgba(20, 16, 32, 0.66);
+  color: var(--sb-paper);
+  font-family: var(--sb-round);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+#smile-tag {
+  left: 12px;
+}
+
+#smilebox-app[data-mode='shared'] #smile-tag {
+  background: var(--sb-sun);
+  color: var(--sb-ink);
 }
 
 #smile-count {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  padding: 2px 10px;
-  border-radius: 10px;
-  background: rgba(0, 0, 0, 0.6);
-  color: #fff;
-  font-size: 0.85rem;
+  right: 12px;
 }
 
 #smile-flash {
@@ -93,25 +122,236 @@ Here's the original blog post: Nothing makes me happier than seeing someone smil
   to { opacity: 0; }
 }
 
-#smile-countdown {
+#smile-countdown,
+#smile-toast {
   position: absolute;
-  top: 38%;
   left: 50%;
   z-index: 3;
   transform: translate(-50%, -50%);
-  padding: 10px 24px;
-  border-radius: 16px;
-  background: rgba(0, 0, 0, 0.6);
-  color: #fff;
-  font-size: 2.4rem;
-  font-weight: bold;
+  border-radius: 18px;
+  background: rgba(20, 16, 32, 0.72);
+  color: var(--sb-paper);
+  font-family: var(--sb-round);
   text-align: center;
-  white-space: nowrap;
   pointer-events: none;
 }
 
-#smile-countdown:empty {
+#smile-countdown {
+  top: 38%;
+  padding: 10px 24px;
+  font-size: 2.4rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+#smile-toast {
+  top: 18%;
+  width: min(86%, 420px);
+  padding: 10px 16px;
+  font-size: 1.05rem;
+  line-height: 1.35;
+}
+
+#smile-countdown:empty,
+#smile-toast:empty {
   display: none;
+}
+
+#capture-btn {
+  position: absolute;
+  left: 12px;
+  bottom: 14px;
+  z-index: 2;
+  padding: 12px 22px;
+  border: none;
+  border-radius: 999px;
+  background: var(--sb-sun);
+  color: var(--sb-ink);
+  font-size: 1.2rem;
+  font-weight: 600 !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+#capture-btn:focus {
+  background: var(--sb-sun);
+}
+
+/* The camera: a small picture-in-picture in the box's bottom-right corner,
+   with its face box and badge on top. */
+#camera-wrap {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 2;
+  width: 30%;
+  border: 2px solid var(--sb-sun);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+  line-height: 0;
+  background: var(--sb-ink-2);
+}
+
+#inputVideo {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 60px;
+}
+
+#overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+#smile-banner {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  padding: 1px 6px;
+  border-radius: 8px;
+  background: rgba(20, 16, 32, 0.6);
+  color: white;
+  font-family: var(--sb-round);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  pointer-events: none;
+}
+
+#smile-banner:empty {
+  display: none;
+}
+
+/* The about card: what someone sees first when they open a box's link. */
+#smile-about {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  padding: 28px 26px;
+  background: var(--sb-ink);
+  color: var(--sb-paper);
+}
+
+#smile-about[hidden] {
+  display: none;
+}
+
+#smile-about .sb-arc {
+  width: 132px;
+  height: 66px;
+  margin-bottom: 6px;
+}
+
+#smile-about .sb-about-title {
+  margin: 0;
+  font-family: var(--sb-round);
+  font-size: 2.3rem;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--sb-paper);
+}
+
+#smile-about p {
+  margin: 0;
+  max-width: 32ch;
+  font-size: 1.1rem;
+  line-height: 1.5;
+  color: var(--sb-mute);
+}
+
+#smile-about .sb-consent {
+  padding-left: 12px;
+  border-left: 3px solid var(--sb-sun);
+  color: var(--sb-paper);
+}
+
+#join-btn {
+  align-self: stretch;
+  margin-top: 10px;
+  padding: 16px 20px;
+  border: none;
+  border-radius: 999px;
+  background: var(--sb-sun);
+  color: var(--sb-ink);
+  font-size: 1.4rem;
+  font-weight: 600 !important;
+  cursor: pointer;
+}
+
+#about-skip {
+  align-self: center;
+  padding: 6px 12px;
+  border: none;
+  background: transparent;
+  color: var(--sb-mute);
+  font-size: 1rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+#smilebox-app[data-mode='about'] #camera-wrap,
+#smilebox-app[data-mode='about'] #capture-btn,
+#smilebox-app[data-mode='about'] #smile-controls,
+#smilebox-app[data-mode='about'] #smile-note {
+  display: none;
+}
+
+#smilebox-app[data-mode='shared'] .sb-local-only {
+  display: none !important;
+}
+
+#smile-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 12px;
+}
+
+#smile-controls label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: inherit;
+  font-size: 0.95rem;
+}
+
+#smile-controls input[type='range'] {
+  width: 140px;
+  margin: 0;
+  border: none;
+  accent-color: var(--sb-sun-deep);
+}
+
+#smile-controls button {
+  padding: 7px 16px;
+  border: 1.5px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+#smile-controls button.sb-primary {
+  border-color: var(--sb-sun);
+  background: var(--sb-sun);
+  color: var(--sb-ink);
+  font-weight: 600 !important;
+}
+
+#smile-controls button:disabled {
+  opacity: 0.45;
+  cursor: default;
 }
 
 #auto-btn {
@@ -127,7 +367,7 @@ Here's the original blog post: Nothing makes me happier than seeing someone smil
   width: 40px;
   height: 22px;
   border-radius: 11px;
-  background: #999;
+  background: #9a96a6;
   transition: background 0.2s;
 }
 
@@ -144,119 +384,266 @@ Here's the original blog post: Nothing makes me happier than seeing someone smil
 }
 
 #auto-btn[aria-checked='true'] .switch-track {
-  background: #26a69a;
+  background: var(--sb-sun-deep);
 }
 
 #auto-btn[aria-checked='true'] .switch-track::after {
   left: 21px;
 }
 
-#capture-btn {
-  position: absolute;
-  left: 12px;
-  bottom: 14px;
-  z-index: 2;
-  padding: 12px 20px;
-  border: none;
+#smile-note {
+  margin: 8px auto 0;
+  max-width: 46ch;
+  text-align: center;
+  font-size: 0.92rem;
+  opacity: 0.78;
+}
+
+/* The share card and the owner's admin view sit on the same ink as the box. */
+.sb-panel {
+  margin-top: 14px;
+  padding: 18px;
+  border-radius: 22px;
+  background: var(--sb-ink);
+  color: var(--sb-paper);
+}
+
+#smilebox-app .sb-panel[hidden] {
+  display: none;
+}
+
+.sb-panel-title {
+  margin: 0;
+  font-family: var(--sb-round);
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--sb-paper);
+}
+
+.sb-panel p {
+  margin: 0;
+  color: var(--sb-mute);
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.sb-panel button {
+  padding: 8px 16px;
+  border: 1.5px solid var(--sb-line);
   border-radius: 999px;
-  background: #ffc83d;
-  color: #222;
-  font-size: 1.2rem;
-  font-weight: bold;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+  background: transparent;
+  color: var(--sb-paper);
+  font-size: 0.95rem;
   cursor: pointer;
-  white-space: nowrap;
 }
 
-#capture-btn:focus {
-  background: #ffc83d;
+.sb-panel button.sb-primary {
+  border-color: var(--sb-sun);
+  background: var(--sb-sun);
+  color: var(--sb-ink);
+  font-weight: 600 !important;
 }
 
-/* The camera: a small picture-in-picture in the box's bottom-right corner,
-   with its face box and badge on top. */
-#camera-wrap {
-  position: absolute;
-  right: 12px;
-  bottom: 12px;
-  z-index: 2;
-  width: 30%;
-  border: 2px solid rgba(255, 255, 255, 0.85);
-  border-radius: 10px;
-  overflow: hidden;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
-  line-height: 0;
+.sb-panel button.sb-danger {
+  border-color: var(--sb-alarm);
+  color: var(--sb-alarm);
 }
 
-#inputVideo {
+#smile-share {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+}
+
+#share-qr {
+  width: 132px;
+  height: 132px;
+  padding: 8px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 0 0 4px var(--sb-sun);
+}
+
+#share-qr svg {
   display: block;
-  width: 100%;
-  height: auto;
-}
-
-#overlay {
-  position: absolute;
-  inset: 0;
   width: 100%;
   height: 100%;
 }
 
-#smile-banner {
-  position: absolute;
-  top: 4px;
-  right: 4px;
-  padding: 1px 6px;
-  border-radius: 8px;
-  background: rgba(0, 0, 0, 0.55);
-  color: white;
-  font-size: 0.75rem;
-  line-height: 1.4;
-  font-weight: bold;
-  pointer-events: none;
+#share-qr:empty {
+  background: var(--sb-ink-2);
+  box-shadow: none;
 }
 
-#smile-banner:empty {
-  display: none;
+#share-text {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
 }
 
-#smile-controls {
+#share-link {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.85rem !important;
+  opacity: 0.8;
+}
+
+#share-text .sb-row {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  align-items: center;
-  justify-content: center;
-  margin-top: 10px;
 }
 
-#smile-controls label {
+.sb-admin-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+#admin-count {
+  font-family: var(--sb-round);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--sb-sun);
+  font-variant-numeric: tabular-nums;
+}
+
+.sb-admin-settings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  margin: 14px 0;
+}
+
+.sb-admin-settings label {
+  white-space: nowrap;
   display: flex;
   align-items: center;
   gap: 8px;
-  color: inherit;
+  color: var(--sb-paper);
   font-size: 0.95rem;
 }
 
-#smile-controls input[type='range'] {
-  width: 140px;
-  margin: 0;
-  border: none;
+.sb-admin-settings input,
+.sb-admin-settings select {
+  height: auto !important;
+  margin: 0 !important;
+  padding: 5px 8px !important;
+  border: 1.5px solid var(--sb-line) !important;
+  border-radius: 10px !important;
+  background: var(--sb-ink-2) !important;
+  color: var(--sb-paper) !important;
+  font-size: 0.95rem !important;
+  box-shadow: none !important;
 }
 
-#smile-controls button {
-  padding: 6px 14px;
-  border: 1px solid #999;
-  border-radius: 8px;
-  background: transparent;
-  color: inherit;
-  font-size: 0.95rem;
-  cursor: pointer;
-}
-
-#smile-note {
-  margin: 6px 0 0;
+.sb-admin-settings input {
+  width: 4.5em !important;
   text-align: center;
-  font-size: 0.9rem;
-  opacity: 0.75;
 }
+
+#admin-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 8px;
+}
+
+.sb-tile {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--sb-ink-2);
+}
+
+.sb-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sb-tile button.sb-x {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(20, 16, 32, 0.78);
+  color: #fff;
+  font-size: 1.15rem;
+  line-height: 30px;
+  text-align: center;
+}
+
+.sb-tile.sb-going {
+  opacity: 0.3;
+}
+
+#admin-empty {
+  padding: 18px 0;
+  text-align: center;
+}
+
+.sb-admin-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--sb-line);
+}
+
+.sb-admin-actions .sb-danger {
+  margin-left: auto;
+}
+
+#smile-admin .sb-hint {
+  margin-top: 10px;
+  font-size: 0.85rem;
+}
+
+@media (max-width: 420px) {
+  #smile-share {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    text-align: center;
+  }
+  #share-qr {
+    width: 180px;
+    height: 180px;
+  }
+  #share-text {
+    align-items: center;
+    width: 100%;
+  }
+  #share-text .sb-row {
+    justify-content: center;
+  }
+  #smile-about .sb-about-title {
+    font-size: 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #smile-box img,
+  #auto-btn .switch-track,
+  #auto-btn .switch-track::after {
+    transition: none;
+  }
+  #smile-box.flash #smile-flash {
+    animation: none;
+  }
+}
+
 /* iOS Safari hides the default marker, so draw a chevron that turns when open. */
 #smile-debug-panel summary {
   display: list-item;
@@ -284,28 +671,70 @@ Here's the original blog post: Nothing makes me happier than seeing someone smil
 }
 </style>
 
-<div id="smilebox-app">
+<div id="smilebox-app" data-mode="local">
   <div id="smile-box" data-count="0">
     <img id="smile-img-a" alt="A smile in the box">
     <img id="smile-img-b" alt="A smile in the box">
     <div id="smile-empty">No smiles yet. Smile at the box!</div>
-    <div id="smile-tag" hidden>sample</div>
-    <div id="smile-count" hidden></div>
+    <div id="smile-tag" class="sb-pill" hidden>Sample</div>
+    <div id="smile-count" class="sb-pill" hidden></div>
     <div id="smile-flash"></div>
     <div id="smile-countdown" aria-live="polite"></div>
+    <div id="smile-toast" role="status" aria-live="polite"></div>
     <div id="camera-wrap">
       <video id="inputVideo" autoplay muted playsinline></video>
       <canvas id="overlay"></canvas>
       <div id="smile-banner"></div>
     </div>
     <button id="capture-btn" type="button" hidden>📸 Capture smile</button>
+    <!-- ABOUT CARD: what people see when they scan a box's QR code. Edit the words freely. -->
+    <div id="smile-about" hidden>
+      <svg class="sb-arc" viewBox="0 0 132 66" aria-hidden="true"><path d="M8 8 Q66 92 124 8" fill="none" stroke="#ffc83d" stroke-width="12" stroke-linecap="round"/></svg>
+      <div class="sb-about-title" role="heading" aria-level="2">This is a smilebox.</div>
+      <p>Igor dreamed it up in 2012: look at the box to see the smiles inside, and smile at it to add yours.</p>
+      <p class="sb-consent">Your smile will be shared with everyone who has this box's link.</p>
+      <button id="join-btn" type="button">Join the box</button>
+      <button id="about-skip" type="button">Not now</button>
+    </div>
+    <!-- END ABOUT CARD -->
   </div>
   <div id="smile-controls">
-    <label for="samples-range"><span id="samples-label">Sample smiles: 4</span> <input id="samples-range" type="range" min="0" max="12" step="1" value="4"></label>
+    <label for="samples-range" class="sb-local-only"><span id="samples-label">Sample smiles: 4</span> <input id="samples-range" type="range" min="0" max="12" step="1" value="4"></label>
     <button id="auto-btn" type="button" role="switch" aria-checked="false"><span class="switch-track"></span> Auto capture</button>
-    <button id="clear-btn" type="button">Clear my smiles</button>
+    <button id="clear-btn" type="button" class="sb-local-only">Clear my smiles</button>
+    <button id="make-box-btn" type="button" class="sb-local-only sb-primary" hidden>Make a shared box</button>
+    <button id="my-box-btn" type="button" class="sb-local-only" hidden>Open my shared box</button>
+    <button id="leave-btn" type="button" hidden>Leave this box</button>
   </div>
   <p id="smile-note">Your smiles stay on this device. Nothing is uploaded.</p>
+  <section id="smile-share" class="sb-panel" hidden aria-label="Share this box">
+    <div id="share-qr"></div>
+    <div id="share-text">
+      <div class="sb-panel-title">Scan to join this box</div>
+      <p id="share-link"></p>
+      <div class="sb-row">
+        <button id="share-copy" type="button" class="sb-primary">Copy link</button>
+      </div>
+    </div>
+  </section>
+  <section id="smile-admin" class="sb-panel" hidden aria-label="Manage this box">
+    <div class="sb-admin-head">
+      <div class="sb-panel-title">Manage this box</div>
+      <span id="admin-count">0 / 100</span>
+    </div>
+    <div class="sb-admin-settings">
+      <label>Holds <input id="admin-max" class="browser-default" type="number" min="1" max="500" inputmode="numeric"> smiles</label>
+      <label>When full, <select id="admin-full" class="browser-default"><option value="reject">refuse new smiles</option><option value="drop_oldest">let the oldest go</option></select></label>
+    </div>
+    <div id="admin-grid"></div>
+    <p id="admin-empty">No smiles in this box yet.</p>
+    <div class="sb-admin-actions">
+      <button id="admin-rotate" type="button">New join link</button>
+      <button id="admin-owner-link" type="button">Copy owner link</button>
+      <button id="admin-delete-box" type="button" class="sb-danger">Delete this box</button>
+    </div>
+    <p class="sb-hint">The owner link opens this view on another device. Keep it to yourself. A new join link stops the old link and QR code from working, for everyone.</p>
+  </section>
 </div>
 
 <label for="fps">Estimated Fps:</label> <input disabled value="-" id="fps" type="text" class="bold">
@@ -324,6 +753,61 @@ const SAMPLE_BASE = 'https://github.com/idvorkin/blob/raw/master/blog/smilebox'
 const SAMPLE_COUNT = 12
 const MAX_SMILES = 50
 const LOOP_MS = 2000
+
+// ---- Shared boxes (server: github.com/idvorkin-ai-tools/smilebox-box) ----
+// A box link is /smilebox?box=<id>#k=<join key>; the owner link adds &owner=<owner key>;
+// #creator=<key> unlocks "Make a shared box" on this device. Keys ride in the fragment so
+// they never reach a server log or a referrer, and they move to localStorage right away.
+const SMILEBOX_API = 'https://idvorkin--smilebox.us-east.modal.run'
+const QR_LIB = 'https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js'
+const POLL_MS = 8000
+const BOX_ID_RE = /^[A-Za-z0-9_-]{16}$/
+
+function loadJson(key, fallback) {
+  try {
+    const v = localStorage.getItem(key)
+    return v === null ? fallback : JSON.parse(v)
+  } catch (e) {
+    return fallback
+  }
+}
+function saveJson(key, value) {
+  try {
+    if (value === undefined) localStorage.removeItem(key)
+    else localStorage.setItem(key, JSON.stringify(value))
+  } catch (e) {}
+}
+
+const boxKeys = loadJson('smilebox.boxes', {}) // { [boxId]: { join, owner, joined } }
+let creatorKey = loadJson('smilebox.creator', '')
+
+// Returns the box id this link opens, 'missing' for a box link without a usable key, or null.
+function readBoxLink() {
+  const params = new URLSearchParams(location.search)
+  const hash = new URLSearchParams(location.hash.slice(1))
+  if (hash.get('creator')) {
+    creatorKey = hash.get('creator')
+    saveJson('smilebox.creator', creatorKey)
+  }
+  const id = params.get('box')
+  if (id && BOX_ID_RE.test(id) && (hash.get('k') || hash.get('owner'))) {
+    const entry = boxKeys[id] || {}
+    if (hash.get('k')) entry.join = hash.get('k')
+    if (hash.get('owner')) entry.owner = hash.get('owner')
+    boxKeys[id] = entry
+    saveJson('smilebox.boxes', boxKeys)
+  }
+  if (location.hash) history.replaceState(null, '', location.pathname + location.search)
+  if (!id) return null
+  const entry = BOX_ID_RE.test(id) && boxKeys[id]
+  return entry && (entry.join || entry.owner) ? id : 'missing'
+}
+const linkedBox = readBoxLink()
+// Pasting a box or creator link into a tab already on this page changes only the fragment: start over.
+window.addEventListener('hashchange', () => {
+  if (/(^|[#&])(k|owner|creator)=/.test(location.hash)) location.reload()
+})
+let share = null // the open shared box: { id, key, owner, join, role, settings, smiles }
 
 // Hold a smile on screen for a second after it fades. This was 10 frames
 // under face-api (about a second at its frame rate); MediaPipe runs much
@@ -381,7 +865,9 @@ function showDebug() {
     `status: ${d.status}\ncamera: ${d.camera}\nmodel: ${d.model}\nface: ${d.face}\n` +
     `smile (raw 0-1): ${d.smile.toFixed(2)}   frown: ${d.frown.toFixed(2)}\n` +
     `happy (mapped): ${d.happy.toFixed(2)}   shown (held): ${d.shown.toFixed(2)}   label appears above 0.40\n` +
-    `smiles in the box: ${mine.length} yours, ${shownSamples().length} samples, storage: ${db ? 'IndexedDB' : 'memory only'}`
+    (share
+      ? `shared box ${share.id} as ${share.role || '…'}: ${share.smiles.length} smiles, cap ${share.settings ? share.settings.max : '?'}`
+      : `smiles in the box: ${mine.length} yours, ${shownSamples().length} samples, storage: ${db ? 'IndexedDB' : 'memory only'}`)
 }
 
 // ---- The box: captured smiles live in IndexedDB on this device only. ----
@@ -471,6 +957,7 @@ function shownSamples() {
 }
 
 function playlist() {
+  if (share) return share.smiles.filter(s => !s.broken)
   return [...mine, ...shownSamples()]
 }
 
@@ -493,6 +980,11 @@ function showItem(item) {
     return
   }
   if (item.key === shownKey) return
+  if (!item.url) {
+    // A shared smile: fetch it (with the box key) first, then come back.
+    smileUrl(item).then(renderBox, () => renderBox())
+    return
+  }
   const next = imgs[1 - activeImg]
   next.onload = () => {
     imgs[activeImg].classList.remove('active')
@@ -500,11 +992,11 @@ function showItem(item) {
     activeImg = 1 - activeImg
     shownKey = item.key
     box.dataset.shown = item.key
-    document.getElementById('smile-tag').hidden = !item.sample
+    document.getElementById('smile-tag').hidden = !(item.sample || share)
   }
   next.onerror = () => {
-    // A sample that won't load drops out of the loop instead of showing a broken image.
-    if (item.sample) item.broken = true
+    // A sample (or a shared smile) that won't load drops out of the loop instead of showing a broken image.
+    if (item.sample || share) item.broken = true
     renderBox()
   }
   next.src = item.url
@@ -521,7 +1013,14 @@ function renderBox() {
   document.getElementById('samples-range').value = sampleCount
   document.getElementById('samples-label').textContent = `Sample smiles: ${sampleCount}`
   document.getElementById('clear-btn').disabled = mine.length === 0
+  document.getElementById('smile-tag').textContent = share ? 'Shared box' : 'Sample'
+  document.getElementById('smile-empty').textContent = share
+    ? 'No smiles in this box yet. Smile to add the first one!'
+    : 'No smiles yet. Smile at the box!'
   showItem(list.length ? list[loopPos % list.length] : null)
+  // Fetch the next shared smile while this one shows, so the loop doesn't stall.
+  const upNext = list.length > 1 && list[(loopPos + 1) % list.length]
+  if (share && upNext && !upNext.url) smileUrl(upNext).catch(() => {})
 }
 
 function restartLoop() {
@@ -560,7 +1059,11 @@ function grabSmile() {
 async function captureSmile() {
   const blob = await grabSmile()
   if (!blob) return
-  await addSmile(blob)
+  if (share) {
+    if (!(await uploadSmile(blob))) return
+  } else {
+    await addSmile(blob)
+  }
   loopPos = 0 // the newest smile is first in the loop
   const box = document.getElementById('smile-box')
   box.classList.remove('flash')
@@ -650,6 +1153,404 @@ async function startBox() {
   }
   renderBox()
   restartLoop()
+}
+
+// ---- Shared mode: the loop, uploads and the owner's admin view talk to the box server. ----
+
+const app = document.getElementById('smilebox-app')
+let pollTimer = null
+let toastTimer = null
+
+function toast(text, ms = 4000) {
+  const el = document.getElementById('smile-toast')
+  el.textContent = text
+  clearTimeout(toastTimer)
+  toastTimer = setTimeout(() => (el.textContent = ''), ms)
+}
+
+function setNote(text) {
+  document.getElementById('smile-note').textContent = text
+}
+
+async function boxApi(path, { method = 'GET', body, headers = {}, key = share && share.key } = {}) {
+  const res = await fetch(SMILEBOX_API + path, {
+    method,
+    body,
+    headers: { ...(key ? { 'X-Box-Key': key } : {}), ...headers },
+  })
+  if (!res.ok) {
+    let message = res.statusText
+    try {
+      message = (await res.json()).error || message
+    } catch (e) {}
+    const err = new Error(message)
+    err.status = res.status
+    throw err
+  }
+  return res
+}
+
+// Shared smiles need the box key, which an <img src> can't send: fetch, then show a blob URL.
+function smileUrl(item) {
+  if (item.url) return Promise.resolve(item.url)
+  if (!item.loading) {
+    const boxId = share.id
+    item.loading = boxApi(`/boxes/${boxId}/smiles/${item.id}`)
+      .then(r => r.blob())
+      .then(blob => (item.url = URL.createObjectURL(blob)))
+      .catch(e => {
+        item.broken = true
+        throw e
+      })
+      .finally(() => (item.loading = null))
+  }
+  return item.loading
+}
+
+async function refreshShared() {
+  const current = share
+  const data = await (await boxApi(`/boxes/${current.id}/smiles`)).json()
+  if (share !== current) return // left or deleted the box while this was in flight
+  share.role = data.role
+  share.settings = { max: data.max_smiles, hardMax: data.hard_max_smiles, whenFull: data.when_full }
+  const old = new Map(share.smiles.map(s => [s.id, s]))
+  share.smiles = data.smiles.map(s => old.get(s.id) || { key: `box-${s.id}`, id: s.id, url: null, sample: false })
+  const kept = new Set(share.smiles.map(s => s.id))
+  old.forEach((s, id) => {
+    if (!kept.has(id) && s.url) URL.revokeObjectURL(s.url)
+  })
+  renderBox()
+  renderAdmin()
+  showDebug()
+}
+
+function onShareError(e) {
+  if (!share) return // an answer about a box we already left
+  if (e.status === 403) {
+    boxGone()
+  } else if (e.status !== 429) {
+    console.warn('Smilebox: box server', e)
+  }
+}
+
+// 403 on a box we held a key for: the owner deleted it, it expired, or the join link was replaced.
+function boxGone() {
+  const owner = !!share.owner
+  delete boxKeys[share.id]
+  saveJson('smilebox.boxes', boxKeys)
+  exitShared()
+  setNote(
+    owner
+      ? 'That shared box is gone. It was deleted, or it sat unused for 30 days.'
+      : "This box's link has changed, or the box is gone. Ask whoever shared it for a new link."
+  )
+}
+
+async function enterShared(id) {
+  const entry = boxKeys[id]
+  share = { id, key: entry.owner || entry.join, owner: entry.owner || '', join: entry.join || '', role: null, settings: null, smiles: [] }
+  app.dataset.mode = 'shared'
+  loopPos = 0
+  setNote("Smiles you capture go into this shared box. Everyone with the box's link can see them.")
+  renderControls()
+  await refreshShared()
+  renderShare()
+  restartLoop()
+  clearInterval(pollTimer)
+  pollTimer = setInterval(() => {
+    if (share && !document.hidden) refreshShared().catch(onShareError)
+  }, POLL_MS)
+}
+
+function exitShared() {
+  if (share) share.smiles.forEach(s => s.url && URL.revokeObjectURL(s.url))
+  share = null
+  clearInterval(pollTimer)
+  app.dataset.mode = 'local'
+  history.replaceState(null, '', location.pathname)
+  setNote('Your smiles stay on this device. Nothing is uploaded.')
+  document.getElementById('smile-share').hidden = true
+  document.getElementById('smile-admin').hidden = true
+  loopPos = 0
+  renderControls()
+  renderBox()
+}
+
+async function uploadSmile(blob) {
+  try {
+    await boxApi(`/boxes/${share.id}/smiles`, { method: 'POST', body: blob, headers: { 'Content-Type': 'image/jpeg' } })
+  } catch (e) {
+    if (e.status === 409) toast(`This box is full. It holds ${share.settings ? share.settings.max : 'its limit of'} smiles.`)
+    else if (e.status === 403) boxGone()
+    else if (e.status === 429) toast('Too many smiles at once. Wait a minute, then try again.')
+    else toast("Your smile didn't reach the box. Check your connection and try again.")
+    return false
+  }
+  await refreshShared().catch(onShareError)
+  return true
+}
+
+function ownedBoxIds() {
+  return Object.keys(boxKeys).filter(id => boxKeys[id].owner)
+}
+
+function renderControls() {
+  const owned = ownedBoxIds()
+  document.getElementById('make-box-btn').hidden = !creatorKey || !!share
+  document.getElementById('my-box-btn').hidden = !!share || owned.length === 0
+  const leave = document.getElementById('leave-btn')
+  leave.hidden = !share
+  leave.textContent = share && share.owner ? 'Back to my own smiles' : 'Leave this box'
+}
+
+// ---- Links and the QR code ----
+
+const pageUrl = () => location.origin + location.pathname
+const joinLink = () => `${pageUrl()}?box=${share.id}#k=${share.join}`
+const ownerLink = () => `${pageUrl()}?box=${share.id}#k=${share.join}&owner=${share.owner}`
+
+let qrLib = null
+function loadQr() {
+  if (!qrLib) {
+    qrLib = new Promise((resolve, reject) => {
+      const s = document.createElement('script')
+      s.src = QR_LIB
+      s.onload = () => resolve(window.qrcode)
+      s.onerror = reject
+      document.head.appendChild(s)
+    })
+  }
+  return qrLib
+}
+
+async function renderShare() {
+  const card = document.getElementById('smile-share')
+  if (!share || !share.join) {
+    // An owner who opened the owner link without a join key makes a new join link to share.
+    card.hidden = true
+    return
+  }
+  card.hidden = false
+  const link = joinLink()
+  document.getElementById('share-link').textContent = link.replace(/#.*/, '#…')
+  const qrBox = document.getElementById('share-qr')
+  qrBox.textContent = ''
+  try {
+    const qrcode = await loadQr()
+    const qr = qrcode(0, 'M')
+    qr.addData(link)
+    qr.make()
+    qrBox.innerHTML = qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true })
+    qrBox.setAttribute('role', 'img')
+    qrBox.setAttribute('aria-label', 'QR code that joins this box')
+  } catch (e) {
+    console.warn('Smilebox: QR library failed to load', e)
+  }
+}
+
+async function copyText(text, button) {
+  const label = button.textContent
+  try {
+    await navigator.clipboard.writeText(text)
+    button.textContent = 'Copied'
+    setTimeout(() => (button.textContent = label), 1500)
+  } catch (e) {
+    prompt('Copy this link:', text)
+  }
+}
+
+// ---- The owner's admin view ----
+
+const tiles = new Map() // smile id -> tile element
+
+function renderAdmin() {
+  const panel = document.getElementById('smile-admin')
+  if (!share || share.role !== 'owner') {
+    panel.hidden = true
+    return
+  }
+  panel.hidden = false
+  const { max, hardMax, whenFull } = share.settings
+  document.getElementById('admin-count').textContent = `${share.smiles.length} / ${max}`
+  const maxInput = document.getElementById('admin-max')
+  maxInput.max = hardMax
+  if (document.activeElement !== maxInput) maxInput.value = max
+  document.getElementById('admin-full').value = whenFull
+  document.getElementById('admin-empty').hidden = share.smiles.length > 0
+  document.getElementById('admin-rotate').textContent = share.join ? 'New join link' : 'Make a join link'
+
+  const grid = document.getElementById('admin-grid')
+  const ids = new Set(share.smiles.map(s => s.id))
+  tiles.forEach((tile, id) => {
+    if (!ids.has(id)) {
+      tile.remove()
+      tiles.delete(id)
+    }
+  })
+  share.smiles.forEach((item, i) => {
+    let tile = tiles.get(item.id)
+    if (!tile) {
+      tile = document.createElement('div')
+      tile.className = 'sb-tile'
+      tile.dataset.id = item.id
+      const img = document.createElement('img')
+      img.alt = 'A smile in this box'
+      const x = document.createElement('button')
+      x.type = 'button'
+      x.className = 'sb-x'
+      x.textContent = '×'
+      x.setAttribute('aria-label', 'Delete this smile')
+      x.addEventListener('click', () => deleteSmile(item.id, tile))
+      tile.append(img, x)
+      tiles.set(item.id, tile)
+      smileUrl(item).then(url => (img.src = url), () => {})
+    }
+    if (grid.children[i] !== tile) grid.insertBefore(tile, grid.children[i] || null)
+  })
+}
+
+async function deleteSmile(id, tile) {
+  tile.classList.add('sb-going')
+  try {
+    await boxApi(`/boxes/${share.id}/smiles/${id}`, { method: 'DELETE' })
+  } catch (e) {
+    tile.classList.remove('sb-going')
+    if (e.status !== 404) {
+      toast("That smile wasn't deleted. Try again.")
+      return
+    }
+  }
+  await refreshShared().catch(onShareError)
+}
+
+async function updateSettings(change) {
+  try {
+    const res = await boxApi(`/boxes/${share.id}`, {
+      method: 'PATCH',
+      body: JSON.stringify(change),
+      headers: { 'Content-Type': 'application/json' },
+    })
+    const s = await res.json()
+    share.settings = { max: s.max_smiles, hardMax: s.hard_max_smiles, whenFull: s.when_full }
+    toast('Box settings saved.', 2000)
+  } catch (e) {
+    toast(e.status === 400 ? `A box holds 1 to ${share.settings.hardMax} smiles.` : "Settings weren't saved. Try again.")
+  }
+  renderAdmin()
+}
+
+document.getElementById('admin-max').addEventListener('change', e => {
+  updateSettings({ max_smiles: parseInt(e.target.value, 10) })
+})
+
+document.getElementById('admin-full').addEventListener('change', e => {
+  updateSettings({ when_full: e.target.value })
+})
+
+document.getElementById('admin-rotate').addEventListener('click', async () => {
+  if (share.join && !confirm('Make a new join link? The old link and QR code stop working, for everyone who has them.')) return
+  try {
+    const { join_key } = await (await boxApi(`/boxes/${share.id}/join-key`, { method: 'POST' })).json()
+    share.join = join_key
+    boxKeys[share.id].join = join_key
+    saveJson('smilebox.boxes', boxKeys)
+    renderShare()
+    renderAdmin()
+    toast('New join link made. The old one no longer works.')
+  } catch (e) {
+    toast("The join link wasn't changed. Try again.")
+  }
+})
+
+document.getElementById('admin-owner-link').addEventListener('click', e => copyText(ownerLink(), e.currentTarget))
+
+document.getElementById('admin-delete-box').addEventListener('click', async () => {
+  if (!confirm(`Delete this box and all ${share.smiles.length} smiles in it? This can't be undone.`)) return
+  try {
+    await boxApi(`/boxes/${share.id}`, { method: 'DELETE' })
+  } catch (e) {
+    if (e.status !== 403) {
+      toast("The box wasn't deleted. Try again.")
+      return
+    }
+  }
+  delete boxKeys[share.id]
+  saveJson('smilebox.boxes', boxKeys)
+  exitShared()
+  setNote('Box deleted, with every smile in it.')
+})
+
+document.getElementById('share-copy').addEventListener('click', e => copyText(joinLink(), e.currentTarget))
+
+document.getElementById('leave-btn').addEventListener('click', () => {
+  // A member forgets the box; an owner keeps the keys so "Open my shared box" brings it back.
+  if (!share.owner) {
+    delete boxKeys[share.id]
+    saveJson('smilebox.boxes', boxKeys)
+  }
+  exitShared()
+})
+
+document.getElementById('my-box-btn').addEventListener('click', () => {
+  const id = ownedBoxIds().pop()
+  history.replaceState(null, '', `${location.pathname}?box=${id}`)
+  enterShared(id).catch(onShareError)
+})
+
+document.getElementById('make-box-btn').addEventListener('click', async e => {
+  const button = e.currentTarget
+  button.disabled = true
+  try {
+    const res = await boxApi('/boxes', { method: 'POST', key: '', headers: { 'X-Creator-Key': creatorKey } })
+    const box = await res.json()
+    boxKeys[box.box_id] = { join: box.join_key, owner: box.owner_key, joined: true }
+    saveJson('smilebox.boxes', boxKeys)
+    history.replaceState(null, '', `${location.pathname}?box=${box.box_id}`)
+    await enterShared(box.box_id)
+    document.getElementById('smile-share').scrollIntoView({ behavior: 'smooth', block: 'center' })
+  } catch (err) {
+    if (err.status === 403) {
+      creatorKey = ''
+      saveJson('smilebox.creator', undefined)
+      setNote("This device can't make boxes: its creator link is wrong or out of date.")
+    } else {
+      toast("The box wasn't made. Check your connection and try again.")
+    }
+  } finally {
+    button.disabled = false
+    renderControls()
+  }
+})
+
+// ---- The about card: a box link opens here, and the camera waits for "Join the box". ----
+
+function showAbout(id) {
+  app.dataset.mode = 'about'
+  document.getElementById('smile-about').hidden = false
+  // Someone who scanned the QR lands on a long post: bring the box to them.
+  document.getElementById('smile-box').scrollIntoView({ block: 'center' })
+  document.getElementById('join-btn').onclick = () => {
+    boxKeys[id].joined = true
+    saveJson('smilebox.boxes', boxKeys)
+    document.getElementById('smile-about').hidden = true
+    enterShared(id).catch(onShareError)
+    startCamera()
+  }
+  document.getElementById('about-skip').onclick = () => {
+    document.getElementById('smile-about').hidden = true
+    exitShared()
+    startCamera()
+  }
+}
+
+let cameraStarted = false
+function startCamera() {
+  if (cameraStarted) return
+  cameraStarted = true
+  run().catch(e => {
+    debug.status = `error: ${e && e.name ? e.name + ': ' : ''}${e && e.message ? e.message : e}`
+    showDebug()
+  })
 }
 
 // ---- The camera: find the face, measure the smile. ----
@@ -764,10 +1665,20 @@ async function run() {
   requestAnimationFrame(onFrame)
 }
 
-startBox()
-run().catch(e => {
-  debug.status = `error: ${e && e.name ? e.name + ': ' : ''}${e && e.message ? e.message : e}`
-  showDebug()
+// Start: a box link opens the about card (or goes straight in for an owner or a returning member);
+// anything else is the local box, exactly as before shared boxes existed.
+startBox().then(() => {
+  renderControls()
+  if (linkedBox === 'missing') {
+    history.replaceState(null, '', location.pathname)
+    setNote('This box link is missing its key. Ask whoever shared it for the whole link.')
+  } else if (linkedBox && !boxKeys[linkedBox].owner && !boxKeys[linkedBox].joined) {
+    showAbout(linkedBox)
+    return
+  } else if (linkedBox) {
+    enterShared(linkedBox).catch(onShareError)
+  }
+  startCamera()
 })
 </script>
 
