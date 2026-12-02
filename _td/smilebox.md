@@ -780,6 +780,9 @@ function saveJson(key, value) {
 
 const boxKeys = loadJson('smilebox.boxes', {}) // { [boxId]: { join, owner, joined } }
 let creatorKey = loadJson('smilebox.creator', '')
+// Keys a link brought for a box this device already holds keys for. Box ids aren't secret, so a
+// link must not overwrite a working key: these replace the stored ones only once the server takes them.
+let linkKeys = null
 
 // Returns the box id this link opens, 'missing' for a box link without a usable key, or null.
 function readBoxLink() {
@@ -790,12 +793,15 @@ function readBoxLink() {
     saveJson('smilebox.creator', creatorKey)
   }
   const id = params.get('box')
-  if (id && BOX_ID_RE.test(id) && (hash.get('k') || hash.get('owner'))) {
-    const entry = boxKeys[id] || {}
-    if (hash.get('k')) entry.join = hash.get('k')
-    if (hash.get('owner')) entry.owner = hash.get('owner')
-    boxKeys[id] = entry
-    saveJson('smilebox.boxes', boxKeys)
+  const offered = { join: hash.get('k') || '', owner: hash.get('owner') || '' }
+  if (id && BOX_ID_RE.test(id) && (offered.join || offered.owner)) {
+    const entry = boxKeys[id]
+    if (!entry) {
+      boxKeys[id] = offered
+      saveJson('smilebox.boxes', boxKeys)
+    } else if ((offered.join && offered.join !== entry.join) || (offered.owner && offered.owner !== entry.owner)) {
+      linkKeys = { id, ...offered }
+    }
   }
   if (location.hash) history.replaceState(null, '', location.pathname + location.search)
   if (!id) return null
@@ -1246,7 +1252,25 @@ function boxGone() {
   )
 }
 
+// Try a link's new keys; keep them if the server accepts them, else keep what this device had.
+async function adoptLinkKeys(id) {
+  const offered = linkKeys
+  linkKeys = null
+  try {
+    await boxApi(`/boxes/${id}/smiles`, { key: offered.owner || offered.join })
+  } catch (e) {
+    if (e.status !== 403) throw e
+    toast("That link's key didn't open this box, so this device kept the key it already had.")
+    return
+  }
+  const entry = boxKeys[id]
+  if (offered.join) entry.join = offered.join
+  if (offered.owner) entry.owner = offered.owner
+  saveJson('smilebox.boxes', boxKeys)
+}
+
 async function enterShared(id) {
+  if (linkKeys && linkKeys.id === id) await adoptLinkKeys(id)
   const entry = boxKeys[id]
   share = { id, key: entry.owner || entry.join, owner: entry.owner || '', join: entry.join || '', role: null, settings: null, smiles: [] }
   app.dataset.mode = 'shared'
