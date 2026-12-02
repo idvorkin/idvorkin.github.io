@@ -36,6 +36,8 @@ https://stackoverflow.com/questions/50083512/placing-two-divs-on-top-of-each-oth
 
 <label for="fps">Estimated Fps:</label> <input disabled value="-" id="fps" type="text" class="bold">
 
+<pre id="smile-debug" style="font-size:13px;white-space:pre-wrap">starting…</pre>
+
 <script>
 const VISION_URL = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.2.3'
 const MODEL_URL = 'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task'
@@ -70,6 +72,8 @@ function happyFromBlendshapes(categories) {
   const smile = (score('mouthSmileLeft') + score('mouthSmileRight')) / 2
   const frown = (score('mouthFrownLeft') + score('mouthFrownRight')) / 2
   const happy = (smile - frown / 2 - SMILE_LO) / (SMILE_HI - SMILE_LO)
+  debug.smile = smile
+  debug.frown = frown
   return Math.min(1, Math.max(0, happy))
 }
 
@@ -80,6 +84,16 @@ let faceLandmarker = null
 let delegate = null
 let lastHappy = 0
 let lastVideoTime = -1
+const debug = { status: 'starting', camera: '-', model: '-', face: '-', smile: 0, frown: 0, happy: 0, shown: 0 }
+
+// Igor 2026-12-01: "All I see is FPS ... give me some more debug info."
+function showDebug() {
+  const d = debug
+  document.getElementById('smile-debug').textContent =
+    `status: ${d.status}\ncamera: ${d.camera}\nmodel: ${d.model}\nface: ${d.face}\n` +
+    `smile (raw 0-1): ${d.smile.toFixed(2)}   frown: ${d.frown.toFixed(2)}\n` +
+    `happy (mapped): ${d.happy.toFixed(2)}   shown (held): ${d.shown.toFixed(2)}   label appears above 0.40`
+}
 
 async function useDelegate(d) {
   const { FaceLandmarker, FilesetResolver } = await import(`${VISION_URL}/vision_bundle.mjs`)
@@ -109,6 +123,8 @@ function drawResult(canvas, landmarks, happy) {
   }
 
   const smoothedHappy = happySmoother.smooth(happy, performance.now())
+  debug.happy = happy
+  debug.shown = smoothedHappy
   if (smoothedHappy > 0.4) {
     const text = `happy:${smoothedHappy.toFixed(2)}`
     ctx.font = '14px Georgia'
@@ -133,9 +149,15 @@ function onFrame() {
     canvas.width = videoEl.videoWidth
     canvas.height = videoEl.videoHeight
     if (result.faceLandmarks.length > 0) {
+      debug.face = 'yes'
       lastHappy = happyFromBlendshapes(result.faceBlendshapes[0].categories)
       drawResult(canvas, result.faceLandmarks[0], lastHappy)
+    } else {
+      debug.face = 'none in view'
+      debug.smile = debug.frown = debug.happy = debug.shown = 0
     }
+    debug.status = 'running'
+    showDebug()
   }
   requestAnimationFrame(onFrame)
 }
@@ -148,19 +170,33 @@ function updateTimeStats(timeInMs) {
 
 async function run() {
   // try to access users webcam and stream the images to the video element
+  debug.status = 'asking for the camera'
+  showDebug()
   const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' } })
   const videoEl = document.getElementById('inputVideo')
   videoEl.srcObject = stream
+  videoEl.onloadedmetadata = () => {
+    debug.camera = `${videoEl.videoWidth}x${videoEl.videoHeight}`
+    showDebug()
+  }
+  debug.camera = 'granted'
+  debug.status = 'loading model'
+  showDebug()
   try {
     await useDelegate('GPU')
   } catch (e) {
     console.warn('Smilebox: GPU delegate failed, using CPU', e)
     await useDelegate('CPU')
   }
+  debug.model = `face landmarker, ${delegate}`
+  showDebug()
   requestAnimationFrame(onFrame)
 }
 
-run()
+run().catch(e => {
+  debug.status = `error: ${e && e.name ? e.name + ': ' : ''}${e && e.message ? e.message : e}`
+  showDebug()
+})
 </script>
 
 See the rest of the post (and what it turned into) here: <https://igsmilebox.blogspot.com/2012/12/what-is-smilebox.html>
