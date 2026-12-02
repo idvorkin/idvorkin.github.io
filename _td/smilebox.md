@@ -769,10 +769,8 @@ run().catch(e => {
 })
 </script>
 
-See the rest of the post (and what it turned into) here: <https://igsmilebox.blogspot.com/2012/12/what-is-smilebox.html>
+See the rest of the post (and what it turned into) in [The Story of Smile](/smile#2012-12-30--what-is-a-smilebox).
 
 My original journal entry
 
 {%include blob_image_float_right.html src="blog/firstsmilebox.jpg" %}
-
-Using this wonderful library: @ <https://ai.google.dev/edge/mediapipe/solutions/vision/face_landmarker> (it started on <https://github.com/justadudewhohacks/face-api.js/>)
