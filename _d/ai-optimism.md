@@ -74,6 +74,8 @@ And it's not just images. The hyper-personal thread doesn't stop at words. Songs
 
 Writing works the same way. Here's what it's like to edit this blog now, in 70 seconds: select a line, say the change out loud, and watch the diff land. The [video and the whole workflow](/blog-editing-workflow) are in their own post.
 
+Software too. In 2012 I dreamed up a [Smilebox](/smilebox): look at it and you see the smiles it has captured, smile at it and yours joins them. On December 1, 2026 I opened my old, broken version on my phone and told the page's chat to "update the model running here." About twenty minutes of talking later it ran on a new face model, had a debug panel and a "Smiling!" badge, and finally did the 2012 thing: smile, tap, and your face joins the sample smiles looping in the box. [The whole conversation](https://github.com/idvorkin/idvorkin.github.io/pull/1179#issuecomment-7332404462) is on the PR.
+
 That's the second thing I love. The creative ceiling for one person with taste just lifted by an order of magnitude.
 
 ## Democratization of art
