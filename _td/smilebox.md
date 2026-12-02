@@ -318,7 +318,7 @@ const VISION_URL = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.2.3'
 const MODEL_URL = 'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task'
 
 // Generated faces (not real people) so a first visit sees a box with smiles in it.
-const SAMPLE_BASE = '/assets/smilebox'
+const SAMPLE_BASE = 'https://github.com/idvorkin/blob/raw/master/blog/smilebox'
 const SAMPLE_COUNT = 12
 const MAX_SMILES = 50
 const LOOP_MS = 2000

@@ -1,5 +1,0 @@
-# Smilebox sample smiles
-
-`smile-01.jpg` … `smile-12.jpg` are AI-generated portraits (Muse Image via
-OpenRouter, 2026-12-01). They are not photos of real people. Used as sample
-smiles on [/smilebox](/smilebox).
