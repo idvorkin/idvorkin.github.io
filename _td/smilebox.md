@@ -771,6 +771,8 @@ run().catch(e => {
 })
 </script>
 
+If you want to use [the real Smilebox](https://idvorkin-ai-tools.github.io/smilebox-box/), I built that too with a couple more prompts.
+
 See the rest of the post (and what it turned into) in [The Story of Smile](/smile#2012-12-30--what-is-a-smilebox).
 
 My original journal entry
