@@ -94,6 +94,24 @@ test.describe("Umami visitor id", () => {
     await context.close();
   });
 
+  test("storage blocked: pageviews still count, but carry no id", async ({ browser }) => {
+    const context = await browser.newContext();
+    await context.addInitScript(() => {
+      Object.defineProperty(Document.prototype, "cookie", { get: () => "", set: () => {} });
+      Storage.prototype.getItem = () => null;
+      Storage.prototype.setItem = () => {
+        throw new Error("blocked");
+      };
+    });
+    const sends = await wire(context, "https://idvork.in");
+    const page = await context.newPage();
+    await page.goto("https://idvork.in/");
+    await expect.poll(() => sends.filter((s) => s.type === "event").length).toBeGreaterThan(0);
+    expect(sends.every((s) => s.payload.id === undefined)).toBe(true);
+    expect(sends.map((s) => s.type)).not.toContain("identify");
+    await context.close();
+  });
+
   test("Do Not Track: no cookie, no stored id, nothing sent", async ({ browser }) => {
     const context = await browser.newContext();
     await context.addInitScript(() => {
