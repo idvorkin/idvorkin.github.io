@@ -64,10 +64,39 @@
 </script>
 
 <!--
-  Anonymous, cookieless page counts in Igor's self-hosted Umami (Modal + Neon),
-  website "idvork.in". The tracker is vendored (assets/js/vendor/umami.js, the
-  Umami tracker smilebox-box vendors); data-domains keeps previews and forks out.
+  Page counts in Igor's self-hosted Umami (Modal + Neon), website "idvork.in".
+  The tracker is vendored (assets/js/vendor/umami.js, the Umami tracker
+  smilebox-box vendors); data-domains keeps previews and forks out.
+
+  Umami has no cookie mode, so the snippet below gives each browser a random
+  visitor id in a first-party cookie (umami_vid, 1 year, localStorage as a
+  backup) and hands it to the tracker as its Distinct ID
+  (window.umamiConfig.distinctId, the JS form of data-distinct-id). Umami then
+  tags every pageview with it and links that browser's sessions. Like the
+  tracker it does nothing off idvork.in or with Do Not Track on: no cookie, no id.
 -->
+<script>
+  (function () {
+    var dnt =
+      window.doNotTrack || navigator.doNotTrack || navigator.msDoNotTrack;
+    if (location.hostname !== "idvork.in" || dnt == 1 || dnt === "yes") return;
+    var key = "umami_vid";
+    var vid;
+    try {
+      var m = document.cookie.match(/(?:^|; )umami_vid=([\w-]{1,50})/);
+      vid = (m && m[1]) || localStorage.getItem(key);
+    } catch (e) {}
+    if (!vid || !/^[\w-]{1,50}$/.test(vid)) vid = crypto.randomUUID();
+    try {
+      document.cookie =
+        key + "=" + vid + "; max-age=31536000; path=/; SameSite=Lax; Secure";
+      localStorage.setItem(key, vid);
+    } catch (e) {}
+    window.umamiConfig = Object.assign(window.umamiConfig || {}, {
+      distinctId: vid,
+    });
+  })();
+</script>
 <script
   defer
   src="/assets/js/vendor/umami.js"
