@@ -64,10 +64,63 @@
 </script>
 
 <!--
-  Anonymous, cookieless page counts in Igor's self-hosted Umami (Modal + Neon),
-  website "idvork.in". The tracker is vendored (assets/js/vendor/umami.js, the
-  Umami tracker smilebox-box vendors); data-domains keeps previews and forks out.
+  Page counts in Igor's self-hosted Umami (Modal + Neon), website "idvork.in".
+  The tracker is vendored (assets/js/vendor/umami.js, the Umami tracker
+  smilebox-box vendors); data-domains keeps previews and forks out.
+
+  Umami has no cookie mode, so the snippet below gives each browser a random
+  visitor id in a first-party cookie (umami_vid, 1 year, localStorage as a
+  backup) and hands it to the tracker as its Distinct ID
+  (window.umamiConfig.distinctId, the JS form of data-distinct-id). Umami then
+  tags every pageview with it and links that browser's sessions. Like the
+  tracker it does nothing off idvork.in or with Do Not Track on: no cookie, no id.
+  If the browser keeps neither cookie nor localStorage, it sends no id either.
 -->
+<script>
+  (function () {
+    var dnt =
+      window.doNotTrack || navigator.doNotTrack || navigator.msDoNotTrack;
+    if (location.hostname !== "idvork.in" || dnt == 1 || dnt === "yes") return;
+    var key = "umami_vid";
+    var ok = /^[\w-]{1,50}$/;
+    // Each storage gets its own try: one being blocked must not hide the other.
+    function cookieVid() {
+      try {
+        var m = document.cookie.match(/(?:^|; )umami_vid=([^;]*)/);
+        return m && ok.test(m[1]) ? m[1] : null;
+      } catch (e) {
+        return null;
+      }
+    }
+    function storedVid() {
+      try {
+        var v = localStorage.getItem(key);
+        return v && ok.test(v) ? v : null;
+      } catch (e) {
+        return null;
+      }
+    }
+    var vid = cookieVid() || storedVid();
+    try {
+      vid = vid || crypto.randomUUID();
+    } catch (e) {
+      return;
+    }
+    try {
+      document.cookie =
+        key + "=" + vid + "; max-age=31536000; path=/; SameSite=Lax; Secure";
+    } catch (e) {}
+    try {
+      localStorage.setItem(key, vid);
+    } catch (e) {}
+    // If neither store kept it, the next page would mint a new id and Umami
+    // would count every pageview as a new visitor: send no id instead.
+    if (cookieVid() !== vid && storedVid() !== vid) return;
+    window.umamiConfig = Object.assign(window.umamiConfig || {}, {
+      distinctId: vid,
+    });
+  })();
+</script>
 <script
   defer
   src="/assets/js/vendor/umami.js"
