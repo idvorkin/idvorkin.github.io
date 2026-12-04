@@ -11,12 +11,13 @@ I pretty much use mac exclusively. I have 3 at work, and a mac mini at home, and
 {% include alert.html style="info" content="Check out my [Mac install script](https://github.com/idvorkin/Settings/blob/master/mac/install.sh) for automated setup of my Mac environment." %}
 
 <!-- prettier-ignore-start -->
-<!-- vim-markdown-toc GFM -->
+<!-- vim-markdown-toc-start -->
 
 - [Apps](#apps)
-  - [Alfred - The everything launcher/doer!](#alfred-the-everything-launcher-doer)
+  - [Mac apps I built](#mac-apps-i-built)
+  - [Alfred - The everything launcher/doer!](#alfred---the-everything-launcherdoer)
     - [3rd Party Plugins:](#3rd-party-plugins)
-    - [2nd Party - E.g., Igor wrote it.](#2nd-party-e-g-igor-wrote-it)
+    - [2nd Party - E.g., Igor wrote it.](#2nd-party---eg-igor-wrote-it)
   - [Productivity](#productivity)
   - [Quality of life utility](#quality-of-life-utility)
   - [Yabai - Tiling, with sweaters](#yabai---tiling-with-sweaters)
@@ -24,12 +25,20 @@ I pretty much use mac exclusively. I have 3 at work, and a mac mini at home, and
   - [Screen Resolutions and Display Settings](#screen-resolutions-and-display-settings)
 - [Philosophy](#philosophy)
   - [Do not switch back and forth between windows and osx.](#do-not-switch-back-and-forth-between-windows-and-osx)
-  - [When you go all in on the appleverse, it's glorious](#when-you-go-all-in-on-the-appleverse-it-s-glorious)
+  - [When you go all in on the appleverse, it's glorious](#when-you-go-all-in-on-the-appleverse-its-glorious)
 
-<!-- vim-markdown-toc -->
+<!-- vim-markdown-toc-end -->
 <!-- prettier-ignore-end -->
 
 ## Apps
+
+### Mac apps I built
+
+- [IgSnap](https://github.com/idvorkin/igsnap) - Screenshots: click a window or drag a region, draw on it, copy. [Writing it beat installing one](/ai-journal#igsnap-writing-my-own-screenshot-app-was-faster-than-installing-one)
+- [Magic Monitor](https://github.com/idvorkin/magic-monitor-native) - A camera practice mirror for sleight of hand: instant replay, zoom that follows my hands, flash detection
+- [obs-cli](https://github.com/idvorkin/obs-cli) - Pan, tilt and zoom my OBSBOT camera from the terminal
+- [s70-cli](https://github.com/idvorkin/s70-cli) - Set my SmallRig S70 wireless mic's noise reduction, gain and EQ from the command line, no phone app
+- Hand control
 
 ### Alfred - The everything launcher/doer!
 
