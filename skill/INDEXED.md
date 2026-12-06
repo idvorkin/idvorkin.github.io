@@ -4,10 +4,10 @@ The refresh job reads this file, distills only what changed since these marks in
 
 | Source | Indexed through                                                                    |
 | ------ | ---------------------------------------------------------------------------------- |
-| Blog   | commit `fa32e40ad42c4be244009a8be7db9622f0bd4840`, 2026-11-27 11:20 -08:00         |
-| X      | posts up to 2026-11-29 08:57 -08:00 (account: [@idvorkin](https://x.com/idvorkin)) |
+| Blog   | commit `b61d42dbb73c451df84bd249ff94c43546d8089b`, 2026-12-04 06:05 -08:00         |
+| X      | posts up to 2026-12-06 08:57 -08:00 (account: [@idvorkin](https://x.com/idvorkin)) |
 
-Indexed at: 2026-11-29 08:57 -08:00
+Indexed at: 2026-12-06 08:57 -08:00
 
 Times are Pacific with their UTC offset. The refresh writes the new commit's own commit time for the blog, and its own start time for X and "Indexed at", so a post that lands mid-run is picked up next week.
 
