@@ -114,4 +114,8 @@ Some formal practices
 - 5m: Settle the mind
 - 2m: Attend to joy if it's present
 
+### Going deeper: compassion and emptiness
+
+Bhikkhu Anālayo's [Compassion and Emptiness in Early Buddhist Meditation](https://www.windhorsepublications.com/product/compassion-and-emptiness-in-early-buddhist-meditation/) traces these states back to the early discourses, and shows how boundless compassion opens into the meditation on emptiness. It's a [free PDF](https://www.buddhismuskunde.uni-hamburg.de/pdf/5-personen/analayo/compassionemptiness.pdf). My [chapter-by-chapter explainer](https://idvorkin-ai-tools.github.io/compassion-emptiness-field-map/) has mental models, diagrams and a plain line for every paragraph.
+
 This is a summary of [Search Inside Yourself](http://www.amazon.com/gp/product/B0070XF474/ref=dp-kindle-redirect?ie=UTF8&btkr=1) and [Joy on Demand](https://www.amazon.com/Joy-Demand-Discovering-Happiness-Within/dp/0062378872), and the place I learned many of my [emotional health practices](/emotional-health)
