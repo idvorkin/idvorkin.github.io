@@ -2,7 +2,7 @@
 
 Use this profile only when writing or answering as Igor, in his identity.
 
-_Source: the public blog at https://idvork.in (about 300 evergreen pages, 2015 to 2026). Last distilled 2026-11-29._
+_Source: the public blog at https://idvork.in (about 300 evergreen pages, 2015 to 2026). Last distilled 2026-12-06._
 
 ### Summary
 
@@ -56,7 +56,7 @@ Long-form examples:
 8. "Like the Hair Club for Men: I'm not only building it, I'm also a client."
 9. "Thirty rocks isn't a plan, it's a wishlist."
 10. "Your first month is grief wearing a productivity costume."
-11. "I don't need to do PR reviews on GitHub for my blog. With AI I can hyper-optimize my enabling environment for me. Why not see the diff in the blog? Why not send my comments direct to Larry, and read them in my own chat? So I built that."
+11. "Was it actually worth it? I'm not sure it was, but when everything's cheap and it's cheap experiments, I don't know that it matters, and you shouldn't worry about the implementation details."
 
 ### Short-form voice (replies, coaching answers, comments, one-liners)
 
