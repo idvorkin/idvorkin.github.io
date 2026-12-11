@@ -10,7 +10,9 @@ redirect_from:
 permalink: /sublime
 ---
 
-Emotional health is pretty important. Western folks don't have a lot of words to support this. Luckily, the Buddhists have the sublime states: Loving-kindness, Compassion, Altruistic Joy, and Equanimity. Give 'em a try. Most of this post is based on "Joy on Demand".
+Emotional health is pretty important. Western folks don't have a lot of words to support this. Luckily, the Buddhists have the sublime states: Loving-kindness, Compassion, Altruistic Joy, and Equanimity. Give 'em a try. Most of this post is based on [Joy on Demand](https://www.amazon.com/dp/0062378872), the follow-up to [Search Inside Yourself](https://www.amazon.com/dp/B0070XF474).
+
+{% include amazon.html asin="0062378872;B0070XF474" %}
 
 ### Uplift the mind in seconds
 
@@ -114,8 +116,12 @@ Some formal practices
 - 5m: Settle the mind
 - 2m: Attend to joy if it's present
 
-### Going deeper: compassion and emptiness
+### Going deeper
 
-Bhikkhu Anālayo's [Compassion and Emptiness in Early Buddhist Meditation](https://www.windhorsepublications.com/product/compassion-and-emptiness-in-early-buddhist-meditation/) traces these states back to the early discourses, and shows how boundless compassion opens into the meditation on emptiness. It's a [free PDF](https://www.buddhismuskunde.uni-hamburg.de/pdf/5-personen/analayo/compassionemptiness.pdf). My [chapter-by-chapter explainer](https://idvorkin-ai-tools.github.io/compassion-emptiness-field-map/) has mental models, diagrams and a plain line for every paragraph.
+Bhikkhu Anālayo's [Compassion and Emptiness in Early Buddhist Meditation](https://www.amazon.com/dp/1909314552) traces these states back to the early discourses, and shows how boundless compassion opens into the meditation on emptiness. It's also a [free PDF](https://www.buddhismuskunde.uni-hamburg.de/pdf/5-personen/analayo/compassionemptiness.pdf). My [chapter-by-chapter explainer](https://idvorkin-ai-tools.github.io/compassion-emptiness-field-map/) has mental models, diagrams and a plain line for every paragraph.
+
+{% include amazon.html asin="1909314552" %}
+
+For all four states, Leigh Brasington's [Love, Compassion, Joy, Equanimity](https://leighb.com/bv/Love%20Compassion%20Joy%20Equanimity%20-%208.5x11.pdf) collects the suttas, stories and practices for each, with the hidden gems he found along the way. It's a free PDF.
 
 This is a summary of [Search Inside Yourself](http://www.amazon.com/gp/product/B0070XF474/ref=dp-kindle-redirect?ie=UTF8&btkr=1) and [Joy on Demand](https://www.amazon.com/Joy-Demand-Discovering-Happiness-Within/dp/0062378872), and the place I learned many of my [emotional health practices](/emotional-health)
