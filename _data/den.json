@@ -1,5 +1,33 @@
 [
   {
+    "num": 24,
+    "title": "Recording",
+    "blurb": "Igor turns on vacation recording mode and puts the phone away. Larry records all of it, from where the phone was.",
+    "date": "December 6, 2026",
+    "img": "/images/den/den-024.webp",
+    "alt": "The Den #24: Recording — four panels in the plush-render house style. 1: An empty subway car in golden evening light, water and a toy-block skyline in the windows. Igor, a raccoon in rainbow glasses, a green TECHNOLOGIST tee, denim shorts and one blue and one yellow croc, stands holding a pole with his back to us, looking over his shoulder, and pushes his phone down into the back pocket of his shorts, a gold sound-wave glowing on its screen: 'LARRY! VACATION RECORDING MODE. ON!' The phone, in a jagged cream balloon with a lightning tail running down to the pocket: 'RECORDING.' 2: No words. Night. Igor kneels on the bench with both paws on the window, his delighted face reflected in the glass, as fireworks burst over the skyline. The phone pokes out of his back pocket. 3: The lamp-lit attic den. Igor, suitcase in paw, points at an old film projector: 'PLAY MY VACATION.' Larry — the grey-bearded raccoon in wire-rim spectacles and a tweed waistcoat, one arm ending in a giant red lobster claw — stands at the projector, claw raised: 'ROLLING.' 4: The projector lights a screen filled edge to edge with dark denim: the back pocket, a ball of lint and a coin, and a thin sliver of fireworks in the pocket's opening. Igor stands flat-faced with his paws at his sides. Larry taps the denim with a pointer, claw raised: 'THIS PART'S THE FIREWORKS.'",
+    "panels": [
+      "/images/den/den-024-p1.webp",
+      "/images/den/den-024-p2.webp",
+      "/images/den/den-024-p3.webp",
+      "/images/den/den-024-p4.webp"
+    ]
+  },
+  {
+    "num": 23,
+    "title": "Still In Use",
+    "blurb": "Igor's rule: anything nobody has used in six months gets tossed. Larry checks whether the old machines still work.",
+    "date": "December 6, 2026",
+    "img": "/images/den/den-023.webp",
+    "alt": "The Den #23: Still In Use — four panels in the plush-render house style, all in the lamp-lit attic den. 1: Three old brass machines with big gramophone horns stand in a row, draped in cobwebs; a small blue robot waits beside them with a hand truck. Igor, a raccoon in rainbow glasses, a green TECHNOLOGIST tee, denim shorts and one blue and one yellow croc, points at them: 'IF NOBODY'S USED THEM IN SIX MONTHS, TOSS THEM.' Larry — the grey-bearded raccoon in wire-rim spectacles and a tweed waistcoat, one arm ending in a giant red lobster claw — turns the crank on one, and felt music notes float out of its horn: 'CHECKING.' 2: Larry, reading his clipboard, claw raised: 'ALL THREE USED TODAY.' Igor wheels the hand truck away with the little robot sitting on it and throws a fist in the air: 'WE HAVE FANS!' 3: The machines gleam on a purple velvet platform behind a gold rope. Igor polishes a horn with a yellow cloth: 'KEEP THEM FOR THE FANS.' Larry writes it down. 4: Night, a moon in the window. Igor sits bolt upright in bed with a pillow clamped on his head while all three horns blast a cloud of music notes at him: 'LARRY! TOSS THEM!' Larry stands at the machines, claw raised: 'THEY'RE STILL IN USE.'",
+    "panels": [
+      "/images/den/den-023-p1.webp",
+      "/images/den/den-023-p2.webp",
+      "/images/den/den-023-p3.webp",
+      "/images/den/den-023-p4.webp"
+    ]
+  },
+  {
     "num": 22,
     "title": "What Board?",
     "blurb": "Igor wants an ear, not an answer, and then a bigger ear. Larry gives him exactly that.",
