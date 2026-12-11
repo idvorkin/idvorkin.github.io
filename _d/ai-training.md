@@ -141,6 +141,8 @@ For the mechanics, Brendan Bycroft's [LLM visualization](https://bbycroft.net/ll
 
 And for post-training specifically, [How to Train Your Goblin](https://goblins.mchen.workers.dev/) (mchen and Will Brown, on Prime Intellect) is a playful scroll-through of RL — it retraces how GPT picked up its accidental "goblin" tic by deliberately RL-training models to overuse the word, hidden trigger reward and all. A concrete look at reward hacking and how RL differs from SFT, with the code and training runs open.
 
+For RLVR in depth, Kian Kyars' book [Reinforcement Learning from Verifiable Rewards](https://rlvrbook.com/) is a reference on training with checkable rewards from math, code, proofs, tools and agent environments. Start with the chapter on [turning checks into training signal](https://rlvrbook.com/chapters/05-turning-checks-into-training-signal.html): how a pass/fail checker becomes the reward a model learns from.
+
 ## What this post is not about
 
 To keep the map focused, a few neighbors that live elsewhere:
