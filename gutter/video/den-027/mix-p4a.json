@@ -1,0 +1,7 @@
+{
+  "clip": "clips/p4a.mp4",
+  "out": "voiced/p4a.mp4",
+  "lead": 0.3,
+  "keep": [],
+  "lines": [{ "file": "lines/p4.wav", "at": 0.48 }]
+}
