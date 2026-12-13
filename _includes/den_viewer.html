@@ -330,8 +330,12 @@ assign _den_data_key = include.data | default: "den" -%}
     opacity: 1;
   }
 
+  /* The image on screen takes the pointer, so long-press (iOS) and right-click
+     offer Copy / Save image. Swipes and taps are read off the shell around it. */
   .den-lightbox__image.is-current {
     z-index: 1;
+    pointer-events: auto;
+    -webkit-touch-callout: default;
   }
 
   .den-lightbox__tap {
@@ -344,6 +348,7 @@ assign _den_data_key = include.data | default: "den" -%}
     border: 0;
     background: transparent;
     color: transparent;
+    pointer-events: none;
   }
 
   .den-lightbox__tap-previous {

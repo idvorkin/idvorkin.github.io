@@ -51,6 +51,8 @@ interface ShareImage {
 }
 
 const SWIPE_DISTANCE = 40;
+/** A press held this long is the browser's long-press (Copy / Save image), not a tap. */
+const LONG_PRESS_MS = 500;
 
 function hasFullStep(entry: DenStripEntry): boolean {
   return Boolean(entry.img);
@@ -258,12 +260,29 @@ export class DenViewerManager {
       if (Date.now() >= suppressTapUntil) this.step(1);
     });
 
+    // The image itself takes the pointer so long-press and right-click get the browser's image menu.
+    // A quick tap on its outer thirds steps, in place of the tap zones (kept for assistive tech).
+    let pressedAt = 0;
+    imageShell.addEventListener("click", (event) => {
+      if (event.target === tapPrevious || event.target === tapNext) return;
+      if (Date.now() < suppressTapUntil || Date.now() - pressedAt >= LONG_PRESS_MS) return;
+      if (this.browserWindow.getComputedStyle(tapNext).display === "none") return;
+      const box = imageShell.getBoundingClientRect();
+      const x = (event.clientX - box.left) / box.width;
+      if (x < 1 / 3) this.step(-1);
+      else if (x > 2 / 3) this.step(1);
+    });
+    imageShell.addEventListener("contextmenu", () => {
+      suppressTapUntil = Date.now() + 600;
+    });
+
     let startX = 0;
     let startY = 0;
     let tracking = false;
     imageShell.addEventListener("pointerdown", (event) => {
       startX = event.clientX;
       startY = event.clientY;
+      pressedAt = Date.now();
       tracking = true;
     });
     imageShell.addEventListener("pointercancel", () => {
@@ -413,6 +432,8 @@ export class DenViewerManager {
       const image = this.doc.createElement("img");
       image.className = "den-lightbox__image";
       image.decoding = "async";
+      // A mouse drag on the image swipes rather than dragging the file away.
+      image.draggable = false;
       this.elements.imageShell.insertBefore(image, this.elements.tapPrevious);
       this.imageLayers.push(image);
     }

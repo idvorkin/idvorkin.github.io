@@ -213,6 +213,63 @@ describe("DenViewerManager", () => {
   });
 });
 
+describe("DenViewerManager image gestures", () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+    installMarkup();
+  });
+
+  function openOnPanel(panel: number): { shell: HTMLElement; image: HTMLImageElement; lightbox: HTMLElement } {
+    new DenViewerManager(document, window).initialize();
+    element<HTMLButtonElement>(`[data-num="7"] [data-den-panel="${panel}"]`).click();
+    const shell = element<HTMLElement>(".den-lightbox__image-shell");
+    shell.getBoundingClientRect = () =>
+      ({ left: 0, top: 0, width: 300, height: 300, right: 300, bottom: 300 }) as DOMRect;
+    return {
+      shell,
+      image: element<HTMLImageElement>('.den-lightbox__image[data-den-current="true"]'),
+      lightbox: element("#den-lightbox"),
+    };
+  }
+
+  function press(target: Element, x: number, heldMs: number, endX = x): void {
+    target.dispatchEvent(new MouseEvent("pointerdown", { bubbles: true, clientX: x, clientY: 150 }));
+    vi.advanceTimersByTime(heldMs);
+    target.dispatchEvent(new MouseEvent("pointerup", { bubbles: true, clientX: endX, clientY: 150 }));
+    target.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, clientX: endX, clientY: 150 }));
+  }
+
+  it("leaves the image's long-press and right-click menu to the browser", () => {
+    const { image, lightbox } = openOnPanel(2);
+    const menu = new MouseEvent("contextmenu", { bubbles: true, cancelable: true });
+    image.dispatchEvent(menu);
+    expect(menu.defaultPrevented).toBe(false);
+    expect(image.draggable).toBe(false);
+
+    press(image, 280, 700);
+    expect(lightbox.dataset.denStep).toBe("2");
+    expect(lightbox.hidden).toBe(false);
+  });
+
+  it("steps on a quick tap on the image's outer thirds and not in the middle", () => {
+    const { image, lightbox } = openOnPanel(2);
+    press(image, 280, 80);
+    expect(lightbox.dataset.denStep).toBe("3");
+    press(image, 20, 80);
+    expect(lightbox.dataset.denStep).toBe("2");
+    press(image, 150, 80);
+    expect(lightbox.dataset.denStep).toBe("2");
+  });
+
+  it("still swipes between panels when the swipe starts on the image", () => {
+    const { image, lightbox } = openOnPanel(2);
+    press(image, 250, 120, 120);
+    expect(lightbox.dataset.denStep).toBe("3");
+    press(image, 120, 120, 250);
+    expect(lightbox.dataset.denStep).toBe("2");
+  });
+});
+
 const DESKTOP_UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/130 Safari/537.36";
 const IPHONE_UA = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148";
 
