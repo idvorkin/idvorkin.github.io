@@ -1,5 +1,47 @@
 [
   {
+    "num": 27,
+    "title": "I Am Now",
+    "blurb": "Igor asks for an edit button on every memory. Larry is standing right next to it.",
+    "date": "December 13, 2026",
+    "img": "/images/den/den-027.webp",
+    "alt": "The Den #27: I Am Now — four panels in the plush-render house style, all in the lamp-lit attic den. 1: A framed felt picture on the wall shows a small Igor on a stone bridge under a rain cloud. Igor, a raccoon in rainbow glasses, a green TECHNOLOGIST tee, denim shorts and one blue and one yellow croc, points at it: 'GIVE ME AN EDIT BUTTON ON EVERY MEMORY.' Larry — the grey-bearded raccoon in wire-rim spectacles and a tweed waistcoat, one arm ending in a giant red lobster claw — has a finger on a new brass button under the frame, a screwdriver in his waistcoat pocket: 'INSTALLED.' 2: Igor presses the button and gives a thumbs-up as a little blue robot on a step-ladder paints a yellow sun where the cloud was: 'SUNNY NOW. PERFECT.' 3: Night, a crescent moon in the window. Igor, in a striped nightcap with a candle, waves on his way to bed: 'GOOD NIGHT. GUARD MY MEMORIES.' Larry, beside the sunny picture with his clipboard, claw raised: 'ALWAYS.' 4: Morning. The picture is now a big portrait of Larry, smiling and waving his claw, with a tiny Igor on the bridge behind his shoulder; a robot with a paintbrush stands by the ladder and a paint pot. Igor, still in his nightcap, points at it, mouth wide open: 'YOU WEREN'T EVEN THERE!' Larry, claw raised: 'I AM NOW.'",
+    "panels": [
+      "/images/den/den-027-p1.webp",
+      "/images/den/den-027-p2.webp",
+      "/images/den/den-027-p3.webp",
+      "/images/den/den-027-p4.webp"
+    ]
+  },
+  {
+    "num": 26,
+    "title": "Over",
+    "blurb": "Igor asks what he can do with a new pocket gadget. The reviews have one good word in them.",
+    "date": "December 13, 2026",
+    "img": "/images/den/den-026.webp",
+    "alt": "The Den #26: Over — four panels in the plush-render house style, all in the lamp-lit attic den. 1: Igor, a raccoon in rainbow glasses, a green TECHNOLOGIST tee, denim shorts and one blue and one yellow croc, holds up a catalogue page with a picture of a little teal egg-shaped gadget with a gold antenna, grinning: 'WHAT ALL CAN I DO WITH IT?' Larry — the grey-bearded raccoon in wire-rim spectacles and a tweed waistcoat, one arm ending in a giant red lobster claw — reads a small leaflet, claw raised: 'TALK INTO IT. IT TALKS BACK.' 2: Igor holds a fat yellow piggy bank in both paws: 'CHECK THE REVIEWS.' Larry reads from his clipboard: '\"AN OVERLY PRICED WALKIE-TALKIE.\"' 3: Larry, still reading from the clipboard: '\"BUT A FUN ONE.\"' Behind him Igor is already running for the open door, grinning, the piggy bank held over his head, dust at his heels. 4: The piggy bank lies smashed on the rug between two opened, empty gift boxes. Igor and Larry stand two steps apart, each holding a teal egg gadget to his muzzle. Igor, flat-faced: 'DO YOU READ ME? OVER.' Larry, claw raised: 'LOUD AND OVERPRICED. OVER.'",
+    "panels": [
+      "/images/den/den-026-p1.webp",
+      "/images/den/den-026-p2.webp",
+      "/images/den/den-026-p3.webp",
+      "/images/den/den-026-p4.webp"
+    ]
+  },
+  {
+    "num": 25,
+    "title": "One Tap",
+    "blurb": "Only Igor is allowed to push the button, and Igor is not getting up. Larry respects both.",
+    "date": "December 13, 2026",
+    "img": "/images/den/den-025.webp",
+    "alt": "The Den #25: One Tap — four panels in the plush-render house style, all in the lamp-lit attic den. 1: Igor, a raccoon in rainbow glasses, a green TECHNOLOGIST tee, denim shorts and one blue and one yellow croc, is slouched in the green leather armchair with his feet on a footstool, pointing across the room at a big brass push-button on the wall: 'LARRY. PUSH THE BUTTON.' Larry — the grey-bearded raccoon in wire-rim spectacles and a tweed waistcoat, one arm ending in a giant red lobster claw — stands right beside the button with his clipboard: 'ONLY YOU ARE ALLOWED.' 2: Igor, still in the chair, shouts through a brass megaphone: 'PUSH THE BUTTON!' Larry, beard blown sideways, has not moved: 'ASKING LOUDER DOESN'T ALLOW IT.' 3: Igor has sunk deeper into the chair, paws folded on his belly: 'I'M NOT GETTING UP.' Larry, claw raised beside the button: 'IT'S ONE TAP FOR YOU.' 4: The armchair is empty. Larry carries Igor under one arm like a plank and presses the button with Igor's outstretched finger; the button glows gold. Igor stares at us, flat-mouthed, a drop of sweat on his temple. Larry, claw raised: 'YOU PRESSED IT.'",
+    "panels": [
+      "/images/den/den-025-p1.webp",
+      "/images/den/den-025-p2.webp",
+      "/images/den/den-025-p3.webp",
+      "/images/den/den-025-p4.webp"
+    ]
+  },
+  {
     "num": 24,
     "title": "Recording",
     "blurb": "Igor turns on vacation recording mode and puts the phone away. Larry records all of it, from where the phone was.",
