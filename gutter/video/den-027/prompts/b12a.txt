@@ -1,0 +1,13 @@
+Animate the in-between of a comic strip. The FIRST frame and the LAST frame are given; travel from the first to the last with continuous physical motion and land on the last frame exactly. Never dissolve, cross-fade or morph between the two pictures: every change must be something moving. The picture is a square comic panel with a black border, centered on a plain warm cream page; the cream page and the border stay perfectly still, all motion happens INSIDE the square.
+
+STYLE (most important): a high-end 3D stop-motion render of handmade NEEDLE-FELTED plush toys: felt fiber texture, soft-vinyl toy volume, warm practical lighting. Keep exactly the look of the frames. Never flat 2D.
+
+IGOR: a raccoon in round RAINBOW glasses, a green TECHNOLOGIST t-shirt, denim shorts, one blue and one yellow croc; exactly on-model. He is the only raccoon. There is no bearded raccoon and no lobster claw in this clip.
+THE ROBOT: a little blue needle-felted robot with a square head, two round glowing yellow eyes and a small antenna; exactly on-model.
+
+There are NO speech balloons in this clip. Never draw a balloon, caption or any new text.
+
+CAMERA: locked off.
+THE FRAMED FELT PICTURE keeps its rainy scene for the whole clip: grey sky, dark rain cloud, blue raindrops, a tiny raccoon on a stone bridge. Nothing in the picture changes yet. The frame keeps its size and place.
+ACTION (4 seconds): Igor pushes the round brass button on the wall with his fingertip; it clicks. At the click the little blue robot climbs briskly up the far side of the wooden step-ladder, rising into view from behind it, and stands up on the top step, eyes glowing, lifting a paintbrush loaded with sky-blue paint up beside its head. Igor's other paw comes up into a thumbs-up. End exactly on the last frame.
+AUDIO: one brass button click, small quick felt footsteps on wood, a tiny cheerful robot beep. No words. No music.

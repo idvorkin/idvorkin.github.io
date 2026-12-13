@@ -1,0 +1,15 @@
+{
+  "clip": "voiced/p2.mp4",
+  "panel": "src/p2.png",
+  "out": "reveal/p2.mp4",
+  "panel_box": [140, 0, 360],
+  "bubbles": [
+    {
+      "rect": [25, 15, 340, 240],
+      "text": "SUNNY NOW. PERFECT.",
+      "window": [0.3, 2.6],
+      "first": 0.33,
+      "pins": { "2": 1.83 }
+    }
+  ]
+}

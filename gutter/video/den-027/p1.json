@@ -1,0 +1,15 @@
+{
+  "clip": "voiced/p1.mp4",
+  "panel": "src/p1.png",
+  "out": "reveal/p1.mp4",
+  "panel_box": [140, 0, 360],
+  "bubbles": [
+    {
+      "rect": [30, 15, 318, 240],
+      "text": "GIVE ME AN EDIT BUTTON ON EVERY MEMORY.",
+      "window": [0.3, 2.85],
+      "first": 0.33
+    },
+    { "rect": [505, 45, 745, 225], "text": "INSTALLED.", "window": [3.35, 4.2], "first": 3.42 }
+  ]
+}

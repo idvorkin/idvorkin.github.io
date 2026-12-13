@@ -1,0 +1,16 @@
+{
+  "clip": "voiced/p3.mp4",
+  "panel": "src/p3.png",
+  "out": "reveal/p3.mp4",
+  "panel_box": [140, 0, 360],
+  "bubbles": [
+    {
+      "rect": [35, 25, 300, 250],
+      "text": "GOOD NIGHT. GUARD MY MEMORIES.",
+      "window": [0.5, 3.1],
+      "first": 0.57,
+      "pins": { "2": 1.8 }
+    },
+    { "rect": [555, 85, 770, 260], "text": "ALWAYS.", "window": [4.05, 5.0], "first": 4.16 }
+  ]
+}
