@@ -8,9 +8,9 @@ https://idvork.in (source: https://github.com/idvorkin/idvorkin.github.io)
 
 Igor's blog is a set of evergreen notes, not a chronological feed: ~300 pages that are revised for years, densely cross-linked, each with a short permalink (`/eulogy`, `/health`, `/chop`). It is the source of truth for everything in this skill. Good entry points: https://idvork.in/eulogy (who he wants to be), https://idvork.in/mortality-software (the system), https://idvork.in/health#the-four-dimensions (the four kinds of health), https://idvork.in/manager-book (engineering management), https://idvork.in/chop (working with AI coding agents), https://idvork.in/ai (all AI posts), https://idvork.in/ai-interests-map (a tappable map of how his AI topics fit together), https://idvork.in/changelog (what changed recently).
 
-Since November 2026 it builds with Zola over the unchanged Jekyll sources, ported by agents in one evening behind a gate that diffs every output file (https://idvork.in/ai-journal#jekyll-to-zola-in-one-evening-why-how-easy-and-what-i-got). To find a post, search the site or read https://idvork.in/all. Pages carry a table of contents, "Related" links, and often an "AI slop" percentage telling you how much of the page a model drafted.
+Since November 2026 it builds with Zola over the unchanged Jekyll sources, ported by agents in one evening behind a gate that diffs every output file (https://idvork.in/jekyll-to-zola#the-gate); the one real win was half the RAM per preview server (https://idvork.in/jekyll-to-zola#what-i-got-half-the-ram). To find a post, search the site or read https://idvork.in/all. Pages carry a table of contents, "Related" links, and often an "AI slop" percentage telling you how much of the page a model drafted.
 
-The blog is also his review surface (https://idvork.in/how-igor-chops#the-red-pen-send-to-larry): every edit is a PR with a preview whose dev banner can swap the post for a rendered diff against main; he selects a line, dictates a note tagged fix, cut, rewrite or question, and sends the batch to Larry, who revises the branch. Readers on idvork.in get none of it.
+The blog is also his editing surface (https://idvork.in/blog-editing-workflow#my-updated-workflow): he selects text on the page, one Alfred key sends the page and selection to Larry with voice input open, and he talks; Larry edits and opens a PR. Each PR's preview is the rendered post with the diff on it (https://idvork.in/blog-editing-workflow#the-previewer): new words green, cut words struck through, a Comment bubble for intent-tagged notes, and a chat with Larry about the page. He reads the new diff, talks again, and merges when it reads right. Readers on idvork.in get none of it.
 
 ## Blog MCP server
 
@@ -32,7 +32,7 @@ It solves the fragility of "AI infers intent from a one-line prompt": specificat
 
 https://idvork.in/larry, https://idvork.in/larry-cockpit, https://idvork.in/ai-cockpit
 
-Larry is Igor's AI life coach: a named, persistent agent (a "claw") that can read his journals, weekly reports, goals, todo list, and health data, drafts weekly reports with evidence, runs dragon checks, spots repeated commitments, and surfaces wins he would bury. The point of the name is accountability: it is harder to blow off Larry than to "review metrics". Two cockpit posts describe the supervision side. https://idvork.in/ai-cockpit#the-cockpit-today is the physical and software control surface for running several coding agents at once (voice input, a tmux multiplexer, Alfred as session switcher, an agent dashboard, GitHub views as triage queue, a Stream Deck, Tailscale). https://idvork.in/larry-cockpit is the one-page "what needs me" view Larry built: an Inbox of decisions waiting on Igor, each thread holding their chat about it, every gist, page or PR Larry hands over filed as a find next to the question that asked for it, plus open pull requests and running agents, and a rule that a failure is never shown as an empty list (https://idvork.in/hyper-personal#the-winchester-mystery-house-hyper-personalization-of-software-itself). The code is private; the posts describe the design so you can build your own.
+Larry is Igor's AI life coach: a named, persistent agent (a "claw") that can read his journals, weekly reports, goals, todo list, and health data, drafts weekly reports with evidence, runs dragon checks, spots repeated commitments, and surfaces wins he would bury. The point of the name is accountability: it is harder to blow off Larry than to "review metrics". Two cockpit posts describe the supervision side. https://idvork.in/ai-cockpit#the-cockpit-today is the physical and software control surface for running several coding agents at once (voice input with a lapel mic and a ring as the dictation button, Herdr as a multiplexer that knows which agent is blocked, working or done, Alfred for the rest of the Mac, an agent dashboard, GitHub views as triage queue, Tailscale; https://idvork.in/ai-cockpit#herdr---the-multiplexer). https://idvork.in/larry-cockpit is the one-page "what needs me" view Larry built: an Inbox of decisions waiting on Igor, each thread holding their chat about it, every gist, page or PR Larry hands over filed as a find next to the question that asked for it, plus open pull requests and running agents, and a rule that a failure is never shown as an empty list (https://idvork.in/hyper-personal#the-winchester-mystery-house-hyper-personalization-of-software-itself). The code is private; the posts describe the design so you can build your own.
 
 Use these pages when someone asks "how do I use AI as a life coach" or "how do you supervise several agents".
 
@@ -82,7 +82,7 @@ Smaller explorables from the same post, each a one-session build: https://github
 
 https://idvorkin-ai-tools.github.io (index), https://idvork.in/explainers
 
-Igor's "field maps": dark, static explainer sites built by a fan-out of agents from a course, a lecture series, a paper, or a body of writing, one page per unit, every claim linked back to the source with timestamps. The org index lists all of them (Karpathy's build-GPT and micrograd, Stanford CS336, BlueDot technical AI safety, Steve Yegge's essays, Arthur Brooks on happiness, HarmBench, the Pain Axis paper, the Claude constitution, and more).
+Igor's "field maps": dark, static explainer sites built by a fan-out of agents from a course, a lecture series, a paper, or a body of writing, one page per unit, every claim linked back to the source with timestamps. The org index lists all of them (Karpathy's build-GPT and micrograd, Stanford CS336, BlueDot technical AI safety, Steve Yegge's essays, Arthur Brooks on happiness, HarmBench, the Pain Axis paper, the Claude constitution, Anālayo's Compassion and Emptiness in Early Buddhist Meditation (https://idvork.in/sublime#going-deeper), and more).
 
 They solve "I want to actually understand this course/paper, not skim it". Read them, or read https://idvork.in/explainers#my-stack for how he builds one.
 
@@ -121,7 +121,7 @@ https://github.com/idvorkin/streamdeck-igor-vibe
 
 A Stream Deck plugin for vibe coding: big tactile buttons for the handful of keys you still need when you code by voice and AI (navigate tmux panes, trigger dictation, send Enter/Tab/Esc/Ctrl-C, switch terminal and browser). Works with the physical deck or the phone app.
 
-It solves "when the AI writes the code, I mostly press yes, no, and next". See https://idvork.in/how-igor-chops#the-control-panel---for-this-human for the setup it sits in.
+It solves "when the AI writes the code, I mostly press yes, no, and next". Retired: it was built for his tmux rig, and the voice ring took over the dictation toggle; the cockpit post now lists it under historical artifacts (https://idvork.in/ai-cockpit#stream-deck---the-physical-buttons).
 
 ## Settings (dotfiles)
 
@@ -154,7 +154,7 @@ All at https://github.com/idvorkin/<name>:
 - `kludge-cli` - remap Royal Kludge keyboard keys from the command line, no browser or Windows VM.
 - `lcd-timer` - a Mac countdown that looks like a gym's LED wall clock.
 - `magic-monitor` - a magic practice mirror (https://magic-monitor.surge.sh, also a native Mac app): the camera with instant replay.
-- `obs-cli` - a TUI controller for OBSBOT cameras over OSC.
+- `obs-cli` - a TUI controller for OBSBOT cameras over OSC, and `s70-cli`, which sets a SmallRig S70 wireless mic's noise reduction, gain and EQ from the command line instead of the phone app (both in https://idvork.in/osx#mac-apps-i-built).
 - `igor-breathe` - Breathing Shapes, a guided-breathing PWA (https://igor-breathe.surge.sh): ten visualizations, box and trapezoid patterns, haptics and voice prompts, works offline.
 - `igor-timer` - an interval-training timer PWA for the gym.
 - `swing-analyzer` - the browser-based kettlebell swing analyzer that preceded Exercise Analyzer; also the case study in https://idvork.in/dark-factory#complexity-collapse for what happens when agents grow two parallel UIs.
