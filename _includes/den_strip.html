@@ -20,7 +20,8 @@
   When num exists in _data/den.json, that manifest supplies the title, blurb,
   date, image, alt text, receipts URL, and panel files, plus an optional
   animated version: "video" (an mp4 URL) and "video_poster" (its poster image;
-  defaults to the strip image). The video gets id "play-N" and a share icon
+  defaults to the strip image). The figure gets id "strip-N", the link the
+  viewer's Share button sends. The video gets id "play-N" and a share icon
   overlaid in its corner; a link
   ending #play-N scrolls to it and plays it (see src/den-video.ts). The
   include arguments remain fallbacks so standalone uses keep working.
@@ -60,7 +61,7 @@
 {% if _blurb %}
 <p class="den-strip__blurb">{{ _blurb | escape }}</p>
 {% endif %}
-<figure class="den-strip" data-num="{{ include.num }}"{% if _entry and _entry.panels %} data-den-strip{% endif %}>
+<figure class="den-strip" id="strip-{{ include.num }}" data-num="{{ include.num }}"{% if _entry and _entry.panels %} data-den-strip{% endif %}>
 <div class="den-frame">
 <img src="{{ _img }}" alt="{{ _alt | escape }}" width="1600" height="1600" loading="lazy" decoding="async" />
 {%- if _entry and _entry.panels -%}

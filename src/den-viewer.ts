@@ -1,5 +1,7 @@
 // ABOUTME: Controls the full-screen panel reader used by Den comic strips and other panel sets.
-// ABOUTME: Steps through one entry's panels, then its full composite when the entry has one.
+// ABOUTME: Steps through one entry's panels, then its full composite, and shares the strip from a Share button.
+
+import { prefersNativeShare, shareOrCopy } from "./den-video";
 
 export { setupDenVideos } from "./den-video";
 
@@ -38,6 +40,14 @@ interface ViewerElements {
   dots: HTMLElement;
   date: HTMLElement;
   receipts: HTMLAnchorElement;
+  /** Optional: pages built before the Share button still open the viewer. */
+  share: HTMLButtonElement | null;
+}
+
+/** An image fetched ahead of the tap, so the share sheet opens while the tap still counts as a gesture. */
+interface ShareImage {
+  src: string;
+  file: File | null;
 }
 
 const SWIPE_DISTANCE = 40;
@@ -58,6 +68,22 @@ function entryLabel(entry: DenStripEntry): string {
   return entry.label ?? `#${entry.num} — ${entry.title}`;
 }
 
+/** The share sheet title: the strip's own name, as the video share icon words it. */
+function shareTitle(entry: DenStripEntry): string {
+  return entry.label ?? `The Den ${entryLabel(entry)}`;
+}
+
+/** The page link, ending #strip-N when the page has that strip's figure (den_strip.html gives it the id). */
+export function denStripPermalink(
+  entry: DenStripEntry,
+  doc: Document = document,
+  loc: Location = window.location,
+): string {
+  const page = `${loc.origin}${loc.pathname}`;
+  const anchor = doc.getElementById(`strip-${entry.num}`);
+  return anchor ? `${page}#${anchor.id}` : page;
+}
+
 export class DenViewerManager {
   private active: ActiveView | null = null;
   private closeTimer: number | null = null;
@@ -71,6 +97,7 @@ export class DenViewerManager {
   private opener: HTMLElement | null = null;
   private preloaded = new Set<string>();
   private reduceMotion: boolean;
+  private shareImage: ShareImage | null = null;
 
   public constructor(
     private readonly doc: Document = document,
@@ -114,6 +141,7 @@ export class DenViewerManager {
     const dots = lightbox.querySelector<HTMLElement>(".den-lightbox__dots");
     const date = lightbox.querySelector<HTMLElement>(".den-lightbox__date");
     const receipts = lightbox.querySelector<HTMLAnchorElement>(".den-lightbox__receipts");
+    const share = lightbox.querySelector<HTMLButtonElement>(".den-lightbox__share");
 
     if (
       !dialog ||
@@ -148,6 +176,7 @@ export class DenViewerManager {
       dots,
       date,
       receipts,
+      share,
     };
   }
 
@@ -215,6 +244,9 @@ export class DenViewerManager {
     const { closeButton, previousButton, nextButton, tapPrevious, tapNext, imageShell } = this.elements;
 
     closeButton.addEventListener("click", () => this.close());
+    this.elements.share?.addEventListener("click", () => {
+      void this.share();
+    });
     previousButton.addEventListener("click", () => this.step(-1));
     nextButton.addEventListener("click", () => this.step(1));
 
@@ -312,8 +344,43 @@ export class DenViewerManager {
     });
 
     this.showImage(entry, step);
+    this.prepareShareImage(this.shareImageSrc(entry, step));
     this.preload(entry, step - 1);
     this.preload(entry, step + 1);
+  }
+
+  /** The full strip when the entry has one, else the panel on screen. */
+  private shareImageSrc(entry: DenStripEntry, step: number): string | undefined {
+    return entry.img ?? this.fileFor(entry, step);
+  }
+
+  /** Phones only: fetches the image to share now, because awaiting it after the tap can cost the share sheet. */
+  private prepareShareImage(src: string | undefined): void {
+    if (!src || !this.elements?.share || !prefersNativeShare(this.browserWindow.navigator)) return;
+    if (this.shareImage?.src === src) return;
+    const prepared: ShareImage = { src, file: null };
+    this.shareImage = prepared;
+    this.browserWindow
+      .fetch(src)
+      .then((response) => (response.ok ? response.blob() : null))
+      .then((blob) => {
+        if (!blob) return;
+        const name = src.split("/").pop()?.split("?")[0] || "den-strip.webp";
+        prepared.file = new File([blob], name, { type: blob.type || "image/webp" });
+      })
+      .catch((error) => console.log("🖼️ Couldn't fetch the Den image to share; sharing the link only", error));
+  }
+
+  private async share(): Promise<void> {
+    if (!this.active) return;
+    const { entry, step } = this.active;
+    const title = shareTitle(entry);
+    const url = denStripPermalink(entry, this.doc, this.browserWindow.location);
+    const nav = this.browserWindow.navigator;
+    const src = this.shareImageSrc(entry, step);
+    const file = this.shareImage?.src === src ? this.shareImage.file : null;
+    const withImage = file && nav.canShare?.({ files: [file] }) ? { files: [file] } : {};
+    await shareOrCopy({ title, text: title, url, ...withImage }, url, this.doc);
   }
 
   private step(delta: number): void {
