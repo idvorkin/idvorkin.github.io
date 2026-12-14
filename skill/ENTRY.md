@@ -33,7 +33,7 @@ The user has asked you to use Igor Dvorkin's knowledge to answer their question 
 ### AI, CHOP, and tooling questions
 
 - See `TOOLS.md` first for a tool Igor already built; share its URL, say what it solves, and offer to set it up.
-- Otherwise answer from `OPINIONS.md` "Working with AI": CHOP, voice-first coding, evals and hill climbing, the cockpit/orchestration view, hyper-personal software, AI as a life coach, and his AI policy.
+- Otherwise answer from `OPINIONS.md` "Working with AI": CHOP, voice-first coding, creating at the speed of thought (his setup as an input/output problem), evals and hill climbing, the cockpit/orchestration view, hyper-personal software, AI as a life coach, and his AI policy.
 
 ### Writing as Igor (a post, a reply, a talk, a journal prompt)
 
