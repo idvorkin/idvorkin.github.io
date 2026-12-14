@@ -2,14 +2,16 @@
 openers. Entries come from _data/den.json by default; pass data="NAME" to read
 _data/NAME.json instead (same shape: num, title, panels, and optional img, date,
 receipts_url, label, captions). Openers are den_strip.html hit zones, or any
-element with data-den-open="NUM" data-den-panel="N". Also wires the video share
-icons and #play-N links (src/den-video.ts). {%- endcomment -%} {%- assign
-_den_data_key = include.data | default: "den" -%}
+element with data-den-open="NUM" data-den-panel="N". The viewer's Share button
+sends the strip image and its #strip-N link (src/den-viewer.ts). Also wires the
+video share icons and #play-N links (src/den-video.ts). {%- endcomment -%} {%-
+assign _den_data_key = include.data | default: "den" -%}
 <style>
   .den-strip {
     --den-bg: rgba(255, 255, 255, 0.92);
     --den-ring: #0b5ed7;
     margin: 2em 0;
+    scroll-margin-top: 1em;
   }
 
   @media (prefers-color-scheme: dark) {
@@ -253,7 +255,8 @@ _den_data_key = include.data | default: "den" -%}
 
   .den-lightbox__close,
   .den-lightbox__side,
-  .den-lightbox__dot {
+  .den-lightbox__dot,
+  .den-lightbox__share {
     border: 0;
     color: inherit;
     cursor: pointer;
@@ -284,6 +287,7 @@ _den_data_key = include.data | default: "den" -%}
 
   .den-lightbox__close:focus-visible,
   .den-lightbox__side:focus-visible,
+  .den-lightbox__share:focus-visible,
   .den-lightbox__dot:focus-visible,
   .den-lightbox__receipts:focus-visible {
     outline: 3px solid #8ab4ff;
@@ -326,8 +330,12 @@ _den_data_key = include.data | default: "den" -%}
     opacity: 1;
   }
 
+  /* The image on screen takes the pointer, so long-press (iOS) and right-click
+     offer Copy / Save image. Swipes and taps are read off the shell around it. */
   .den-lightbox__image.is-current {
     z-index: 1;
+    pointer-events: auto;
+    -webkit-touch-callout: default;
   }
 
   .den-lightbox__tap {
@@ -340,6 +348,7 @@ _den_data_key = include.data | default: "den" -%}
     border: 0;
     background: transparent;
     color: transparent;
+    pointer-events: none;
   }
 
   .den-lightbox__tap-previous {
@@ -380,12 +389,13 @@ _den_data_key = include.data | default: "den" -%}
 
   .den-lightbox__position {
     display: flex;
-    grid-column: 1 / -1;
+    grid-column: 1;
     align-items: center;
     gap: 12px;
   }
 
   .den-lightbox__counter {
+    flex: none;
     min-width: 72px;
     font-weight: 600;
     white-space: nowrap;
@@ -445,6 +455,31 @@ _den_data_key = include.data | default: "den" -%}
     background:
       linear-gradient(90deg, #fff 42%, #202020 43% 57%, #fff 58%),
       linear-gradient(#fff 42%, #202020 43% 57%, #fff 58%);
+  }
+
+  /* The lightbox backdrop is near-black in both themes, so one light-on-dark style reads everywhere. */
+  .den-lightbox__share {
+    display: inline-flex;
+    grid-column: 2;
+    align-items: center;
+    align-self: center;
+    justify-self: end;
+    gap: 6px;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 14px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .den-lightbox__share:hover,
+  .den-lightbox__share:active {
+    background: rgba(255, 255, 255, 0.26);
   }
 
   .den-lightbox__date {
@@ -567,6 +602,29 @@ _den_data_key = include.data | default: "den" -%}
           aria-label="Choose a comic view"
         ></div>
       </div>
+      <button
+        type="button"
+        class="den-lightbox__share"
+        aria-label="Share this strip"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          width="18"
+          height="18"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path
+            d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        Share
+      </button>
       <span class="den-lightbox__date"></span>
       <a class="den-lightbox__receipts" href="#">the receipts ↗</a>
     </div>

@@ -1,120 +1,132 @@
-function x(s, e = window.location) {
-  return `${e.origin}${e.pathname}#${s.id}`;
+function E(n, e = window.location) {
+  return `${e.origin}${e.pathname}#${n.id}`;
 }
-function v(s, e = document) {
-  const t = s.startsWith("#") ? s.slice(1) : s;
+function L(n, e = document) {
+  const t = n.startsWith("#") ? n.slice(1) : n;
   if (!t) return null;
   const i = e.getElementById(t);
   return i instanceof HTMLVideoElement && i.hasAttribute("data-den-video") ? i : null;
 }
-async function S(s) {
+async function _(n) {
   try {
-    await s.play();
+    await n.play();
   } catch (e) {
     if (e?.name !== "NotAllowedError") throw e;
-    s.muted = !0, await s.play();
+    n.muted = !0, await n.play();
   }
 }
-function E(s = navigator) {
-  if (typeof s.share != "function") return !1;
-  const e = s.userAgent;
-  return /Mobi|Android|iPhone|iPad|iPod/i.test(e) || /Macintosh/.test(e) && s.maxTouchPoints > 1;
+function y(n = navigator) {
+  if (typeof n.share != "function") return !1;
+  const e = n.userAgent;
+  return /Mobi|Android|iPhone|iPad|iPod/i.test(e) || /Macintosh/.test(e) && n.maxTouchPoints > 1;
 }
-async function L(s, e) {
+async function A(n, e) {
   const t = e.defaultView?.navigator;
   if (t?.clipboard?.writeText)
     try {
-      await t.clipboard.writeText(s);
+      await t.clipboard.writeText(n);
       return;
     } catch {
     }
   const i = e.createElement("textarea");
-  i.value = s, i.setAttribute("readonly", ""), i.style.position = "fixed", i.style.opacity = "0", e.body.appendChild(i), i.select();
-  const n = e.execCommand("copy");
-  if (i.remove(), !n) throw new Error("copy failed");
+  i.value = n, i.setAttribute("readonly", ""), i.style.position = "fixed", i.style.opacity = "0", e.body.appendChild(i), i.select();
+  const s = e.execCommand("copy");
+  if (i.remove(), !s) throw new Error("copy failed");
 }
-function b(s, e) {
-  let t = s.querySelector(".den-video-toast");
-  t || (t = s.createElement("div"), t.className = "den-video-toast", t.setAttribute("role", "status"), t.setAttribute("aria-live", "polite"), s.body.appendChild(t)), t.textContent = e, t.classList.add("is-visible");
-  const i = s.defaultView ?? window;
+function w(n, e) {
+  let t = n.querySelector(".den-video-toast");
+  t || (t = n.createElement("div"), t.className = "den-video-toast", t.setAttribute("role", "status"), t.setAttribute("aria-live", "polite"), n.body.appendChild(t)), t.textContent = e, t.classList.add("is-visible");
+  const i = n.defaultView ?? window;
   i.clearTimeout(Number(t.dataset.timer)), t.dataset.timer = String(i.setTimeout(() => t?.classList.remove("is-visible"), 1800));
 }
-function _(s, e, t = document) {
-  const i = s.dataset.denBlurb?.trim();
-  return { title: s.dataset.denTitle || t.title, ...i ? { text: i } : {}, url: e };
+function k(n, e, t = document) {
+  const i = n.dataset.denBlurb?.trim();
+  return { title: n.dataset.denTitle || t.title, ...i ? { text: i } : {}, url: e };
 }
-async function A(s, e = document) {
-  const t = e.defaultView ?? window, i = x(s, t.location);
-  if (E(t.navigator))
+async function x(n, e, t = document) {
+  const i = t.defaultView ?? window;
+  if (y(i.navigator))
     try {
-      return await t.navigator.share(_(s, i, e)), "shared";
-    } catch (n) {
-      if (n?.name === "AbortError") return "shared";
-      console.log("📱 Share sheet failed, copying the link instead", n);
+      return await i.navigator.share(n), "shared";
+    } catch (s) {
+      if (s?.name === "AbortError") return "shared";
+      console.log("📱 Share sheet failed, copying the link instead", s);
     }
   try {
-    await L(i, e), b(e, "Link copied");
-  } catch (n) {
-    console.error("📋 Couldn't copy the Den video link", n), b(e, "Couldn't copy the link");
+    await A(e, t), w(t, "Link copied");
+  } catch (s) {
+    console.error("📋 Couldn't copy the Den link", s), w(t, "Couldn't copy the link");
   }
   return "copied";
 }
-function D(s = document, e = window) {
-  s.querySelectorAll("[data-den-video-share]").forEach((i) => {
-    const n = s.getElementById(i.dataset.denVideoShare ?? "");
-    n instanceof HTMLVideoElement && i.addEventListener("click", () => {
-      A(n, s);
+async function T(n, e = document) {
+  const t = E(n, (e.defaultView ?? window).location);
+  return x(k(n, t, e), t, e);
+}
+function F(n = document, e = window) {
+  n.querySelectorAll("[data-den-video-share]").forEach((i) => {
+    const s = n.getElementById(i.dataset.denVideoShare ?? "");
+    s instanceof HTMLVideoElement && i.addEventListener("click", () => {
+      T(s, n);
     });
   });
   const t = () => {
-    const i = v(e.location.hash, s);
-    i && S(i).catch((n) => console.warn("🎬 Couldn't start the linked Den video", n));
+    const i = L(e.location.hash, n);
+    i && _(i).catch((s) => console.warn("🎬 Couldn't start the linked Den video", s));
   };
   e.addEventListener("hashchange", t), t();
 }
-const k = 40;
-function w(s) {
-  return !!s.img;
+const D = 40, I = 500;
+function v(n) {
+  return !!n.img;
 }
-function m(s) {
-  return w(s) ? s.panels.length : s.panels.length - 1;
+function g(n) {
+  return v(n) ? n.panels.length : n.panels.length - 1;
 }
-function p(s, e) {
-  return w(s) && e === s.panels.length;
+function p(n, e) {
+  return v(n) && e === n.panels.length;
 }
-function y(s) {
-  return s.label ?? `#${s.num} — ${s.title}`;
+function b(n) {
+  return n.label ?? `#${n.num} — ${n.title}`;
 }
-class T {
+function q(n) {
+  return n.label ?? `The Den ${b(n)}`;
+}
+function $(n, e = document, t = window.location) {
+  const i = `${t.origin}${t.pathname}`, s = e.getElementById(`strip-${n.num}`);
+  return s ? `${i}#${s.id}` : i;
+}
+class C {
   constructor(e = document, t = window) {
-    this.doc = e, this.browserWindow = t, this.active = null, this.closeTimer = null, this.currentLayer = 0, this.dotsFor = null, this.elements = null, this.imageLayers = [], this.imageToken = 0, this.initialized = !1, this.manifest = /* @__PURE__ */ new Map(), this.opener = null, this.preloaded = /* @__PURE__ */ new Set(), this.reduceMotion = this.browserWindow.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? !1;
+    this.doc = e, this.browserWindow = t, this.active = null, this.closeTimer = null, this.currentLayer = 0, this.dotsFor = null, this.elements = null, this.imageLayers = [], this.imageToken = 0, this.initialized = !1, this.manifest = /* @__PURE__ */ new Map(), this.opener = null, this.preloaded = /* @__PURE__ */ new Set(), this.shareImage = null, this.reduceMotion = this.browserWindow.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? !1;
   }
   initialize() {
     if (this.initialized) return !0;
     const e = this.doc.getElementById("den-manifest"), t = this.findElements();
     if (!e || !t) return !1;
     const i = this.readManifest(e.textContent ?? "");
-    return i ? (this.elements = t, i.forEach((n) => this.manifest.set(String(n.num), n)), this.bindStripOpeners(), this.bindControls(), this.initialized = !0, !0) : !1;
+    return i ? (this.elements = t, i.forEach((s) => this.manifest.set(String(s.num), s)), this.bindStripOpeners(), this.bindControls(), this.initialized = !0, !0) : !1;
   }
   findElements() {
     const e = this.doc.getElementById("den-lightbox");
     if (!e) return null;
-    const t = e.querySelector(".den-lightbox__dialog"), i = e.querySelector(".den-lightbox__stage"), n = e.querySelector(".den-lightbox__title"), l = e.querySelector(".den-lightbox__close"), r = e.querySelector(".den-lightbox__previous"), a = e.querySelector(".den-lightbox__next"), h = e.querySelector(".den-lightbox__image-shell"), u = e.querySelector(".den-lightbox__tap-previous"), c = e.querySelector(".den-lightbox__tap-next"), o = e.querySelector(".den-lightbox__counter"), d = e.querySelector(".den-lightbox__dots"), f = e.querySelector(".den-lightbox__date"), g = e.querySelector(".den-lightbox__receipts");
-    return !t || !i || !n || !l || !r || !a || !h || !u || !c || !o || !d || !f || !g ? null : {
+    const t = e.querySelector(".den-lightbox__dialog"), i = e.querySelector(".den-lightbox__stage"), s = e.querySelector(".den-lightbox__title"), a = e.querySelector(".den-lightbox__close"), r = e.querySelector(".den-lightbox__previous"), l = e.querySelector(".den-lightbox__next"), c = e.querySelector(".den-lightbox__image-shell"), d = e.querySelector(".den-lightbox__tap-previous"), m = e.querySelector(".den-lightbox__tap-next"), h = e.querySelector(".den-lightbox__counter"), o = e.querySelector(".den-lightbox__dots"), u = e.querySelector(".den-lightbox__date"), f = e.querySelector(".den-lightbox__receipts"), S = e.querySelector(".den-lightbox__share");
+    return !t || !i || !s || !a || !r || !l || !c || !d || !m || !h || !o || !u || !f ? null : {
       lightbox: e,
       dialog: t,
       stage: i,
-      title: n,
-      closeButton: l,
+      title: s,
+      closeButton: a,
       previousButton: r,
-      nextButton: a,
-      imageShell: h,
-      tapPrevious: u,
-      tapNext: c,
-      counter: o,
-      dots: d,
-      date: f,
-      receipts: g
+      nextButton: l,
+      imageShell: c,
+      tapPrevious: d,
+      tapNext: m,
+      counter: h,
+      dots: o,
+      date: u,
+      receipts: f,
+      share: S
     };
   }
   readManifest(e) {
@@ -136,39 +148,49 @@ class T {
   }
   bindOpener(e, t) {
     const i = Number(t.dataset.denPanel) - 1;
-    !Number.isInteger(i) || i < 0 || i >= e.panels.length || (t instanceof HTMLButtonElement || (t.setAttribute("role", "button"), t.setAttribute("tabindex", "0"), t.setAttribute("aria-haspopup", "dialog"), t.style.cursor = "pointer", t.addEventListener("keydown", (n) => {
-      n.key !== "Enter" && n.key !== " " || (n.preventDefault(), this.open(e, i, t));
+    !Number.isInteger(i) || i < 0 || i >= e.panels.length || (t instanceof HTMLButtonElement || (t.setAttribute("role", "button"), t.setAttribute("tabindex", "0"), t.setAttribute("aria-haspopup", "dialog"), t.style.cursor = "pointer", t.addEventListener("keydown", (s) => {
+      s.key !== "Enter" && s.key !== " " || (s.preventDefault(), this.open(e, i, t));
     })), t.addEventListener("click", () => this.open(e, i, t)));
   }
   buildDots(e) {
     if (!(!this.elements || this.dotsFor === e)) {
       this.dotsFor = e, this.elements.dots.replaceChildren();
-      for (let t = 0; t <= m(e); t++) {
-        const i = this.doc.createElement("button"), n = p(e, t), l = n ? "Full strip" : e.captions?.[t] ?? `Panel ${t + 1}`;
-        i.type = "button", i.className = `den-lightbox__dot${n ? " den-lightbox__dot--all" : ""}`, i.setAttribute("aria-label", l), i.title = l, i.addEventListener("click", () => this.render(t)), this.elements.dots.appendChild(i);
+      for (let t = 0; t <= g(e); t++) {
+        const i = this.doc.createElement("button"), s = p(e, t), a = s ? "Full strip" : e.captions?.[t] ?? `Panel ${t + 1}`;
+        i.type = "button", i.className = `den-lightbox__dot${s ? " den-lightbox__dot--all" : ""}`, i.setAttribute("aria-label", a), i.title = a, i.addEventListener("click", () => this.render(t)), this.elements.dots.appendChild(i);
       }
     }
   }
   bindControls() {
     if (!this.elements) return;
-    const { closeButton: e, previousButton: t, nextButton: i, tapPrevious: n, tapNext: l, imageShell: r } = this.elements;
-    e.addEventListener("click", () => this.close()), t.addEventListener("click", () => this.step(-1)), i.addEventListener("click", () => this.step(1));
-    let a = 0;
-    n.addEventListener("click", () => {
-      Date.now() >= a && this.step(-1);
-    }), l.addEventListener("click", () => {
-      Date.now() >= a && this.step(1);
+    const { closeButton: e, previousButton: t, nextButton: i, tapPrevious: s, tapNext: a, imageShell: r } = this.elements;
+    e.addEventListener("click", () => this.close()), this.elements.share?.addEventListener("click", () => {
+      this.share();
+    }), t.addEventListener("click", () => this.step(-1)), i.addEventListener("click", () => this.step(1));
+    let l = 0;
+    s.addEventListener("click", () => {
+      Date.now() >= l && this.step(-1);
+    }), a.addEventListener("click", () => {
+      Date.now() >= l && this.step(1);
     });
-    let h = 0, u = 0, c = !1;
+    let c = 0;
+    r.addEventListener("click", (o) => {
+      if (o.target === s || o.target === a || Date.now() < l || Date.now() - c >= I || this.browserWindow.getComputedStyle(a).display === "none") return;
+      const u = r.getBoundingClientRect(), f = (o.clientX - u.left) / u.width;
+      f < 1 / 3 ? this.step(-1) : f > 2 / 3 && this.step(1);
+    }), r.addEventListener("contextmenu", () => {
+      l = Date.now() + 600;
+    });
+    let d = 0, m = 0, h = !1;
     r.addEventListener("pointerdown", (o) => {
-      h = o.clientX, u = o.clientY, c = !0;
+      d = o.clientX, m = o.clientY, c = Date.now(), h = !0;
     }), r.addEventListener("pointercancel", () => {
-      c = !1;
+      h = !1;
     }), r.addEventListener("pointerup", (o) => {
-      if (!c) return;
-      c = !1;
-      const d = o.clientX - h, f = o.clientY - u;
-      Math.abs(d) <= k || Math.abs(d) <= Math.abs(f) || (a = Date.now() + 400, this.step(d < 0 ? 1 : -1));
+      if (!h) return;
+      h = !1;
+      const u = o.clientX - d, f = o.clientY - m;
+      Math.abs(u) <= D || Math.abs(u) <= Math.abs(f) || (l = Date.now() + 400, this.step(u < 0 ? 1 : -1));
     }), this.elements.lightbox.addEventListener("click", (o) => {
       (o.target === this.elements?.lightbox || o.target === this.elements?.dialog || o.target === this.elements?.stage) && this.close();
     }), this.doc.addEventListener("keydown", (o) => this.handleKeydown(o));
@@ -179,17 +201,36 @@ class T {
     }));
   }
   render(e) {
-    if (!this.active || !this.elements || e < 0 || e > m(this.active.entry)) return;
+    if (!this.active || !this.elements || e < 0 || e > g(this.active.entry)) return;
     this.active.step = e;
-    const { entry: t } = this.active, i = p(t, e), n = i ? y(t) : t.captions?.[e] ?? y(t), l = e === 0, r = e === m(t);
-    this.elements.title.textContent = n, this.elements.lightbox.setAttribute("aria-label", `Comic viewer: ${n}`), this.elements.lightbox.dataset.denStrip = String(t.num), this.elements.lightbox.dataset.denStep = i ? "all" : String(e + 1), this.elements.counter.textContent = i ? "full strip" : `panel ${e + 1} of ${t.panels.length}`, this.elements.date.textContent = t.date ?? "", this.elements.previousButton.disabled = l, this.elements.tapPrevious.disabled = l, this.elements.nextButton.disabled = r, this.elements.tapNext.disabled = r, t.receipts_url ? (this.elements.receipts.href = t.receipts_url, this.elements.receipts.hidden = !1) : (this.elements.receipts.removeAttribute("href"), this.elements.receipts.hidden = !0), this.elements.dots.querySelectorAll(".den-lightbox__dot").forEach((a, h) => {
-      h === e ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current");
-    }), this.showImage(t, e), this.preload(t, e - 1), this.preload(t, e + 1);
+    const { entry: t } = this.active, i = p(t, e), s = i ? b(t) : t.captions?.[e] ?? b(t), a = e === 0, r = e === g(t);
+    this.elements.title.textContent = s, this.elements.lightbox.setAttribute("aria-label", `Comic viewer: ${s}`), this.elements.lightbox.dataset.denStrip = String(t.num), this.elements.lightbox.dataset.denStep = i ? "all" : String(e + 1), this.elements.counter.textContent = i ? "full strip" : `panel ${e + 1} of ${t.panels.length}`, this.elements.date.textContent = t.date ?? "", this.elements.previousButton.disabled = a, this.elements.tapPrevious.disabled = a, this.elements.nextButton.disabled = r, this.elements.tapNext.disabled = r, t.receipts_url ? (this.elements.receipts.href = t.receipts_url, this.elements.receipts.hidden = !1) : (this.elements.receipts.removeAttribute("href"), this.elements.receipts.hidden = !0), this.elements.dots.querySelectorAll(".den-lightbox__dot").forEach((l, c) => {
+      c === e ? l.setAttribute("aria-current", "true") : l.removeAttribute("aria-current");
+    }), this.showImage(t, e), this.prepareShareImage(this.shareImageSrc(t, e)), this.preload(t, e - 1), this.preload(t, e + 1);
+  }
+  /** The full strip when the entry has one, else the panel on screen. */
+  shareImageSrc(e, t) {
+    return e.img ?? this.fileFor(e, t);
+  }
+  /** Phones only: fetches the image to share now, because awaiting it after the tap can cost the share sheet. */
+  prepareShareImage(e) {
+    if (!e || !this.elements?.share || !y(this.browserWindow.navigator) || this.shareImage?.src === e) return;
+    const t = { src: e, file: null };
+    this.shareImage = t, this.browserWindow.fetch(e).then((i) => i.ok ? i.blob() : null).then((i) => {
+      if (!i) return;
+      const s = e.split("/").pop()?.split("?")[0] || "den-strip.webp";
+      t.file = new File([i], s, { type: i.type || "image/webp" });
+    }).catch((i) => console.log("🖼️ Couldn't fetch the Den image to share; sharing the link only", i));
+  }
+  async share() {
+    if (!this.active) return;
+    const { entry: e, step: t } = this.active, i = q(e), s = $(e, this.doc, this.browserWindow.location), a = this.browserWindow.navigator, r = this.shareImageSrc(e, t), l = this.shareImage?.src === r ? this.shareImage.file : null, c = l && a.canShare?.({ files: [l] }) ? { files: [l] } : {};
+    await x({ title: i, text: i, url: s, ...c }, s, this.doc);
   }
   step(e) {
     if (!this.active) return;
     const t = this.active.step + e;
-    t < 0 || t > m(this.active.entry) || this.render(t);
+    t < 0 || t > g(this.active.entry) || this.render(t);
   }
   close() {
     !this.active || !this.elements || (this.active = null, this.imageToken += 1, this.elements.lightbox.classList.remove("is-open"), this.doc.documentElement.classList.remove("den-lightbox-open"), this.doc.body.classList.remove("den-lightbox-open"), this.closeTimer = this.browserWindow.setTimeout(
@@ -203,34 +244,34 @@ class T {
     if (!(!this.elements || this.imageLayers.length))
       for (let e = 0; e < 2; e++) {
         const t = this.doc.createElement("img");
-        t.className = "den-lightbox__image", t.decoding = "async", this.elements.imageShell.insertBefore(t, this.elements.tapPrevious), this.imageLayers.push(t);
+        t.className = "den-lightbox__image", t.decoding = "async", t.draggable = !1, this.elements.imageShell.insertBefore(t, this.elements.tapPrevious), this.imageLayers.push(t);
       }
   }
   showImage(e, t) {
     this.ensureImageLayers();
     const i = this.fileFor(e, t);
     if (!i) return;
-    const n = this.imageLayers[this.currentLayer], l = n.getAttribute("src") ? 1 - this.currentLayer : this.currentLayer, r = this.imageLayers[l], a = p(e, t), h = ++this.imageToken;
-    this.imageLayers.forEach((d) => {
-      d.classList.remove("is-current", "is-outgoing"), d.removeAttribute("data-den-current"), d.alt = "";
-    }), n.getAttribute("src") && n !== r && n.classList.add("is-outgoing");
-    const u = e.label ?? `The Den #${e.num}`, c = e.captions?.[t];
-    r.alt = a ? `${u}, full strip` : c ? `${u}: ${c}` : `${u}, panel ${t + 1} of ${e.panels.length}`, r.width = a ? 1600 : 800, r.height = a ? 1600 : 800, r.dataset.denCurrent = "true";
-    const o = () => {
-      h === this.imageToken && (r.classList.add("is-current"), n.classList.remove("is-outgoing"), this.currentLayer = l);
+    const s = this.imageLayers[this.currentLayer], a = s.getAttribute("src") ? 1 - this.currentLayer : this.currentLayer, r = this.imageLayers[a], l = p(e, t), c = ++this.imageToken;
+    this.imageLayers.forEach((o) => {
+      o.classList.remove("is-current", "is-outgoing"), o.removeAttribute("data-den-current"), o.alt = "";
+    }), s.getAttribute("src") && s !== r && s.classList.add("is-outgoing");
+    const d = e.label ?? `The Den #${e.num}`, m = e.captions?.[t];
+    r.alt = l ? `${d}, full strip` : m ? `${d}: ${m}` : `${d}, panel ${t + 1} of ${e.panels.length}`, r.width = l ? 1600 : 800, r.height = l ? 1600 : 800, r.dataset.denCurrent = "true";
+    const h = () => {
+      c === this.imageToken && (r.classList.add("is-current"), s.classList.remove("is-outgoing"), this.currentLayer = a);
     };
-    r.onload = o, r.setAttribute("src", i), r.complete && r.naturalWidth && o();
+    r.onload = h, r.setAttribute("src", i), r.complete && r.naturalWidth && h();
   }
   fileFor(e, t) {
     return p(e, t) ? e.img : e.panels[t];
   }
   preload(e, t) {
-    if (t < 0 || t > m(e)) return;
+    if (t < 0 || t > g(e)) return;
     const i = this.fileFor(e, t);
     if (!i || this.preloaded.has(i)) return;
     this.preloaded.add(i);
-    const n = this.doc.createElement("img");
-    n.src = i;
+    const s = this.doc.createElement("img");
+    s.src = i;
   }
   handleKeydown(e) {
     if (this.active) {
@@ -250,22 +291,23 @@ class T {
       this.elements.lightbox.querySelectorAll(
         'button:not([disabled]):not([tabindex="-1"]), a[href]:not([hidden])'
       )
-    ).filter((l) => l.offsetParent !== null);
+    ).filter((a) => a.offsetParent !== null);
     if (!t.length) return;
-    const i = t[0], n = t[t.length - 1];
-    e.shiftKey && this.doc.activeElement === i ? (n.focus(), e.preventDefault()) : !e.shiftKey && this.doc.activeElement === n && (i.focus(), e.preventDefault());
+    const i = t[0], s = t[t.length - 1];
+    e.shiftKey && this.doc.activeElement === i ? (s.focus(), e.preventDefault()) : !e.shiftKey && this.doc.activeElement === s && (i.focus(), e.preventDefault());
   }
   nextFrame(e) {
     this.browserWindow.requestAnimationFrame ? this.browserWindow.requestAnimationFrame(e) : e();
   }
 }
-function q(s = document, e = window) {
-  const t = new T(s, e);
+function B(n = document, e = window) {
+  const t = new C(n, e);
   return t.initialize() ? t : null;
 }
 export {
-  T as DenViewerManager,
-  D as setupDenVideos,
-  q as setupDenViewer
+  C as DenViewerManager,
+  $ as denStripPermalink,
+  F as setupDenVideos,
+  B as setupDenViewer
 };
 //# sourceMappingURL=den-viewer.js.map

@@ -1,7 +1,7 @@
 // ABOUTME: Verifies the Den lightbox stays within one strip and ends on its full-strip view.
-// ABOUTME: Exercises panel opening, navigation boundaries, metadata, and close restoration.
+// ABOUTME: Exercises panel opening, navigation boundaries, metadata, close restoration, and sharing.
 
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { type DenStripEntry, DenViewerManager } from "../den-viewer";
 
 const manifest: DenStripEntry[] = [
@@ -44,7 +44,7 @@ const manifest: DenStripEntry[] = [
 
 function stripMarkup(num: number): string {
   return `
-    <figure class="den-strip" data-den-strip data-num="${num}">
+    <figure class="den-strip" id="strip-${num}" data-den-strip data-num="${num}">
       <div class="den-frame">
         ${[1, 2, 3, 4]
           .map((panel) => `<button class="den-hit" type="button" data-den-panel="${panel}">Panel ${panel}</button>`)
@@ -72,6 +72,7 @@ function installMarkup(): void {
         </div>
         <div class="den-lightbox__counter"></div>
         <div class="den-lightbox__dots"></div>
+        <button class="den-lightbox__share" type="button">Share</button>
         <span class="den-lightbox__date"></span>
         <a class="den-lightbox__receipts" href="#">Receipts</a>
       </div>
@@ -209,5 +210,162 @@ describe("DenViewerManager", () => {
     element<HTMLImageElement>("#section-kaizen").dispatchEvent(new KeyboardEvent("keydown", { key: "Enter" }));
     expect(document.getElementById("den-lightbox")?.hidden).toBe(false);
     expect(document.querySelector(".den-lightbox__counter")?.textContent).toBe("panel 2 of 3");
+  });
+});
+
+describe("DenViewerManager image gestures", () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+    installMarkup();
+  });
+
+  function openOnPanel(panel: number): { shell: HTMLElement; image: HTMLImageElement; lightbox: HTMLElement } {
+    new DenViewerManager(document, window).initialize();
+    element<HTMLButtonElement>(`[data-num="7"] [data-den-panel="${panel}"]`).click();
+    const shell = element<HTMLElement>(".den-lightbox__image-shell");
+    shell.getBoundingClientRect = () =>
+      ({ left: 0, top: 0, width: 300, height: 300, right: 300, bottom: 300 }) as DOMRect;
+    return {
+      shell,
+      image: element<HTMLImageElement>('.den-lightbox__image[data-den-current="true"]'),
+      lightbox: element("#den-lightbox"),
+    };
+  }
+
+  function press(target: Element, x: number, heldMs: number, endX = x): void {
+    target.dispatchEvent(new MouseEvent("pointerdown", { bubbles: true, clientX: x, clientY: 150 }));
+    vi.advanceTimersByTime(heldMs);
+    target.dispatchEvent(new MouseEvent("pointerup", { bubbles: true, clientX: endX, clientY: 150 }));
+    target.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, clientX: endX, clientY: 150 }));
+  }
+
+  it("leaves the image's long-press and right-click menu to the browser", () => {
+    const { image, lightbox } = openOnPanel(2);
+    const menu = new MouseEvent("contextmenu", { bubbles: true, cancelable: true });
+    image.dispatchEvent(menu);
+    expect(menu.defaultPrevented).toBe(false);
+    expect(image.draggable).toBe(false);
+
+    press(image, 280, 700);
+    expect(lightbox.dataset.denStep).toBe("2");
+    expect(lightbox.hidden).toBe(false);
+  });
+
+  it("steps on a quick tap on the image's outer thirds and not in the middle", () => {
+    const { image, lightbox } = openOnPanel(2);
+    press(image, 280, 80);
+    expect(lightbox.dataset.denStep).toBe("3");
+    press(image, 20, 80);
+    expect(lightbox.dataset.denStep).toBe("2");
+    press(image, 150, 80);
+    expect(lightbox.dataset.denStep).toBe("2");
+  });
+
+  it("still swipes between panels when the swipe starts on the image", () => {
+    const { image, lightbox } = openOnPanel(2);
+    press(image, 250, 120, 120);
+    expect(lightbox.dataset.denStep).toBe("3");
+    press(image, 120, 120, 250);
+    expect(lightbox.dataset.denStep).toBe("2");
+  });
+});
+
+const DESKTOP_UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/130 Safari/537.36";
+const IPHONE_UA = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148";
+
+function stubNavigator(props: Record<string, unknown>): void {
+  for (const [key, value] of Object.entries(props)) {
+    Object.defineProperty(window.navigator, key, { value, configurable: true, writable: true });
+  }
+}
+
+async function settle(): Promise<void> {
+  for (let i = 0; i < 10; i++) await Promise.resolve();
+}
+
+describe("DenViewerManager share button", () => {
+  let fetchImage: ReturnType<typeof vi.fn>;
+
+  beforeEach(() => {
+    vi.useFakeTimers();
+    installMarkup();
+    Object.assign(window.location, { pathname: "/the-den", hash: "" });
+    fetchImage = vi.fn(async () => ({ ok: true, blob: async () => new Blob(["webp"], { type: "image/webp" }) }));
+    vi.stubGlobal("fetch", fetchImage);
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    stubNavigator({ userAgent: DESKTOP_UA, share: undefined, canShare: undefined, clipboard: undefined });
+    Object.assign(window.location, { pathname: "/", hash: "" });
+  });
+
+  function openPanel(selector: string): void {
+    new DenViewerManager(document, window).initialize();
+    element<HTMLElement>(selector).click();
+  }
+
+  it("hands a phone's share sheet the full strip image, its title and its permalink", async () => {
+    const share = vi.fn().mockResolvedValue(undefined);
+    stubNavigator({ userAgent: IPHONE_UA, share, canShare: vi.fn().mockReturnValue(true) });
+    openPanel('[data-num="7"] [data-den-panel="2"]');
+    await settle();
+
+    element<HTMLButtonElement>(".den-lightbox__share").click();
+    await settle();
+
+    expect(fetchImage).toHaveBeenCalledWith("/images/den/den-007.webp");
+    expect(share).toHaveBeenCalledTimes(1);
+    const data = share.mock.calls[0][0] as ShareData;
+    expect(data.title).toBe("The Den #7 — Before AI / After AI");
+    expect(data.text).toBe("The Den #7 — Before AI / After AI");
+    expect(data.url).toBe(`${window.location.origin}/the-den#strip-7`);
+    expect(data.files).toHaveLength(1);
+    expect(data.files?.[0].name).toBe("den-007.webp");
+    expect(data.files?.[0].type).toBe("image/webp");
+  });
+
+  it("shares just the link when the phone can't take the image", async () => {
+    const share = vi.fn().mockResolvedValue(undefined);
+    stubNavigator({ userAgent: IPHONE_UA, share, canShare: vi.fn().mockReturnValue(false) });
+    openPanel('[data-num="6"] [data-den-panel="1"]');
+    await settle();
+
+    element<HTMLButtonElement>(".den-lightbox__share").click();
+    await settle();
+
+    expect(share).toHaveBeenCalledWith({
+      title: "The Den #6 — Do a Russian Accent",
+      text: "The Den #6 — Do a Russian Accent",
+      url: `${window.location.origin}/the-den#strip-6`,
+    });
+  });
+
+  it("shares the panel on screen and the bare page link for a panel set with no strip", async () => {
+    const share = vi.fn().mockResolvedValue(undefined);
+    stubNavigator({ userAgent: IPHONE_UA, share, canShare: vi.fn().mockReturnValue(true) });
+    openPanel("#section-kaizen");
+    await settle();
+
+    element<HTMLButtonElement>(".den-lightbox__share").click();
+    await settle();
+
+    const data = share.mock.calls[0][0] as ShareData;
+    expect(data.title).toBe("12 Japanese Wisdoms");
+    expect(data.url).toBe(`${window.location.origin}/the-den`);
+    expect(data.files?.[0].name).toBe("kaizen.webp");
+  });
+
+  it("copies the permalink on a desktop and says Link copied", async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    stubNavigator({ userAgent: DESKTOP_UA, share: undefined, clipboard: { writeText } });
+    openPanel('[data-num="7"] [data-den-panel="4"]');
+
+    element<HTMLButtonElement>(".den-lightbox__share").click();
+    await settle();
+
+    expect(writeText).toHaveBeenCalledWith(`${window.location.origin}/the-den#strip-7`);
+    expect(document.querySelector(".den-video-toast")?.textContent).toBe("Link copied");
+    expect(fetchImage).not.toHaveBeenCalled();
   });
 });

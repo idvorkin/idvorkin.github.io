@@ -1,4 +1,4 @@
-// ABOUTME: Share icon and deep links for the animated Den strips' videos.
+// ABOUTME: Share icon and deep links for the animated Den strips' videos, and the share-or-copy step the viewer reuses.
 // ABOUTME: A link whose #fragment names a strip video scrolls to it and starts it playing.
 
 const TOAST_MS = 1800;
@@ -38,7 +38,7 @@ export function prefersNativeShare(nav: Navigator = navigator): boolean {
   return /Mobi|Android|iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && nav.maxTouchPoints > 1);
 }
 
-async function copyText(text: string, doc: Document): Promise<void> {
+export async function copyText(text: string, doc: Document): Promise<void> {
   const nav = doc.defaultView?.navigator;
   if (nav?.clipboard?.writeText) {
     try {
@@ -60,7 +60,7 @@ async function copyText(text: string, doc: Document): Promise<void> {
   if (!copied) throw new Error("copy failed");
 }
 
-function showToast(doc: Document, message: string): void {
+export function showToast(doc: Document, message: string): void {
   let toast = doc.querySelector<HTMLElement>(".den-video-toast");
   if (!toast) {
     toast = doc.createElement("div");
@@ -82,13 +82,19 @@ export function denVideoShareData(video: HTMLVideoElement, url: string, doc: Doc
   return { title: video.dataset.denTitle || doc.title, ...(blurb ? { text: blurb } : {}), url };
 }
 
-/** Shares the video's link: the share sheet on mobile, else copy and say "Link copied". */
-export async function shareDenVideo(video: HTMLVideoElement, doc: Document = document): Promise<"shared" | "copied"> {
+/**
+ * Opens the share sheet with `data` on phones and tablets; on desktops, or when
+ * the sheet fails, copies `url` and says "Link copied".
+ */
+export async function shareOrCopy(
+  data: ShareData,
+  url: string,
+  doc: Document = document,
+): Promise<"shared" | "copied"> {
   const win = doc.defaultView ?? window;
-  const url = denVideoShareUrl(video, win.location);
   if (prefersNativeShare(win.navigator)) {
     try {
-      await win.navigator.share(denVideoShareData(video, url, doc));
+      await win.navigator.share(data);
       return "shared";
     } catch (error) {
       // The reader closed the sheet: that's an answer, not a failure.
@@ -100,10 +106,16 @@ export async function shareDenVideo(video: HTMLVideoElement, doc: Document = doc
     await copyText(url, doc);
     showToast(doc, "Link copied");
   } catch (error) {
-    console.error("📋 Couldn't copy the Den video link", error);
+    console.error("📋 Couldn't copy the Den link", error);
     showToast(doc, "Couldn't copy the link");
   }
   return "copied";
+}
+
+/** Shares the video's link: the share sheet on mobile, else copy and say "Link copied". */
+export async function shareDenVideo(video: HTMLVideoElement, doc: Document = document): Promise<"shared" | "copied"> {
+  const url = denVideoShareUrl(video, (doc.defaultView ?? window).location);
+  return shareOrCopy(denVideoShareData(video, url, doc), url, doc);
 }
 
 /** Wires every strip video's share icon and plays the video the URL links to. */
