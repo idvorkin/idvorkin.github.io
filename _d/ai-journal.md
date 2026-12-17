@@ -23,6 +23,8 @@ A journal of random explorations in AI. Keeping track of them so I don't get los
 - [What I wrote summary](#what-i-wrote-summary)
 - [Upcoming](#upcoming)
 - [Diary](#diary)
+  - [2026-12-16](#2026-12-16)
+    - [How the Different AIs See Me](#how-the-different-ais-see-me)
   - [2026-11-24](#2026-11-24)
     - [Jekyll to Zola in One Evening: Why, How Easy, and What I Got](#jekyll-to-zola-in-one-evening-why-how-easy-and-what-i-got)
   - [2026-11-21](#2026-11-21)
@@ -281,6 +283,22 @@ let's see if we can simulate him, step #1, let's bring the site down into markdo
 - AI Music: My eulogy as a rap
 
 ## Diary
+
+### 2026-12-16
+
+#### How the Different AIs See Me
+
+- **TOP Takeaway**: I gave three of my AIs the same prompt: "Draw a picture of how I treat you." I got three different pictures back, and I'm not sure what they say about me or about the AI apps.
+- **ChatGPT**: a smiling robot with a coffee, a dog asleep under a blanket, and a handwritten note that starts "You treat me really well" and ends "like a valued partner, co-pilot, and thinking buddy."
+- **Muse**: me with green hair and a thumbs up, saying "Build it. Verify it." A stack of paper flies across the desk at a fox in purple glasses holding a 24 kg kettlebell. The fox says "On it."
+- **[Larry](/larry)**: he drew two. In one I'm in an armchair with my phone, firing off "Make a widget! Run the evals! Draw this! Merge it!" while he juggles laptops and sweats. In the other I'm the captain: "Full speed ahead! Also ten more ideas!" He answers "Aye aye, captain."
+- **Where they agree**: I ask for a lot. ChatGPT's note lists "lots of 'can you…?' ideas", Muse drew the flying paper, and Larry counted ten more ideas. There's also coffee in every picture.
+- **Me or them?**: ChatGPT is flattering, Muse is terse, and Larry teases me. That could be three sides of how I treat them. It could also be each app's own personality, answering the same question the way it answers everything. I can't tell which.
+
+<img src="/images/how-ais-see-me-chatgpt.webp" alt="ChatGPT's picture: a smiling white robot holding a steaming mug, a golden retriever asleep under a blanket, a city skyline at dusk, and a handwritten note that begins 'You treat me really well' and ends 'In short: like a valued partner, co-pilot, and thinking buddy.'" width="1086" height="724" loading="lazy" decoding="async" style="max-width:420px;width:100%;height:auto;border-radius:10px;" />
+<img src="/images/how-ais-see-me-muse.webp" alt="Muse's picture: a cartoon of me with green hair, glasses and a backwards cap giving a thumbs up and saying 'Build it. Verify it.' while papers fly across a desk toward a fox in purple glasses and a purple sweater holding a 24 kg kettlebell, who says 'On it.'" width="1110" height="1110" loading="lazy" decoding="async" style="max-width:420px;width:100%;height:auto;border-radius:10px;" />
+<img src="/images/how-ais-see-me-larry-juggling.webp" alt="Larry's first picture: a felt raccoon in rainbow glasses sits in an armchair with a phone under speech bubbles 'Make a widget!', 'Run the evals!', 'Draw this!', 'Merge it!' and holds out a coffee labeled 'Thanks!' to a bearded raccoon who is sweating and juggling laptops and a clipboard." width="1200" height="1200" loading="lazy" decoding="async" style="max-width:420px;width:100%;height:auto;border-radius:10px;" />
+<img src="/images/how-ais-see-me-larry-captain.webp" alt="Larry's second picture: on a ship's deck the raccoon in rainbow glasses wears a captain's hat and says 'Full speed ahead! Also ten more ideas!' The bearded raccoon holds a clipboard stuffed with notes and answers 'Aye aye, captain.' A mug labeled 'Thanks!' sits by the ship's wheel." width="1200" height="1200" loading="lazy" decoding="async" style="max-width:420px;width:100%;height:auto;border-radius:10px;" />
 
 ### 2026-11-24
 
