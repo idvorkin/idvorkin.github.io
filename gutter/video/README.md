@@ -2,9 +2,9 @@
 
 The commands, in order, that turn a shipped Den strip into its voiced 360p
 video. Why each step is the way it is lives in `../recipe.md` (section
-"Video"); this page is only the sequence. `den-021/` holds every
-prompt and spec of a real run (Den #21 "Thinner", about \$0.43): copy it, then
-edit the lines, rects and times.
+"Video"); this page is only the sequence. `den-021/` holds every prompt and spec
+of a real run: copy it, then edit the lines, rects and times. A strip without
+in-betweens costs about \$0.45.
 
 Keys come from `SECRET_BOX` (`OPEN_ROUTER_KEY`, `ELEVEN_API_KEY`). Work in a
 scratch run dir; `G` is this repo's `gutter/`.
@@ -40,7 +40,7 @@ scratch run dir; `G` is this repo's `gutter/`.
    constraints `torch==2.5.1`, `torchaudio==2.5.1`, `transformers<4.50`.
    Check every `reveal/pK-words.png`.
 9. **Loudness**: `ffmpeg -i reveal/pK.mp4 -af volumedetect -vn -f null -`. Omni's
-   Larry ran 7 dB under the ElevenLabs lines on Den #21; lift it with
+   Larry usually comes out quieter than the ElevenLabs lines; lift it with, say,
    `-c:v copy -af "volume=6dB,alimiter=limit=0.95"`.
 10. **In-betweens** (recipe.md, "In-betweens"). Write
     `shot-list.md` first (template: `den-021/shot-list.md`). For each transition
@@ -58,10 +58,10 @@ scratch run dir; `G` is this repo's `gutter/`.
 11. **Stitch**, trimming each clip to its line:
     `$G/video/stitch.sh final/den-0NN-<slug>-voiced-360p.mp4 reveal/p1.mp4@1.4:3.6 …`.
     With in-betweens, `+0.25` crossfades a panel clip into its in-between and
-    fades its balloon away. Den #21:
+    fades its balloon away. For example:
     `stitch.sh final/den-021-thinner-inbetweens-360p.mp4 reveal/p1.mp4@1.417:3.625 +0.25 bridges/b12a.mp4@0.3:4.04 bridges/b12b.mp4@0:3.0 +0.15 reveal/p2.mp4@0.125:3.042 +0.25 bridges/b23a.mp4 bridges/b23b.mp4@0:2.2 +0.15 reveal/p3.mp4@0.625:3.458 +0.25 bridges/b34a.mp4 bridges/b34b.mp4@0:3.4 +0.15 reveal/p4.mp4@0.5:3.917`
-    Omni pads every clip with silence; untrimmed, Den #21 opened on 1.8 s of
-    nothing and had 3 s gaps between panels (18 s cut to 11 s).
+    Omni pads every clip with silence, so an untrimmed cut opens on dead air and
+    has gaps of a few seconds between panels.
 12. **Watch it** before shipping: `$G/video/watch.sh final/….mp4 watch/`, then
     Read `watch/sheet-*.png` (a time-stamped frame every 0.5 s) and
     `watch/timeline.txt` (loudness, words and cuts per 0.5 s). Look for dead air,
