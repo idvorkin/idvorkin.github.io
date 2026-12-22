@@ -18,68 +18,29 @@ Generate weekly changelog entries for the blog and other GitHub repos with deep 
 
 ## Workflow
 
-### 0. Merge Partial Weeks (MANDATORY pre-execution step for mid-week runs)
+### 0. Clear a partial week (always, before Step 1)
 
-> **⚠️ Do not skip, do not improvise.** If this step says `should_merge: true`, you MUST run `partial_week.py delete` before proceeding to Step 1 — no "I'll just add to the existing entry" shortcuts. Patch-and-add leaves the changelog lopsided (detail mismatch between old and new themes, double-mentions across sections, split-brain structure). Regenerate fresh. The skill author learned this the hard way on 2026-04-16; if you are tempted to patch instead, re-read this paragraph.
-
-**Purpose:** keep the changelog at one entry per ISO week. Multiple mid-week runs would otherwise fragment the same week into several partial entries. Before generating new content, detect and **delete** any partial-week entry for the _current_ ISO week so Steps 1-4 regenerate it from scratch.
-
-#### Step 0.1 — Check
-
-Run the check subcommand. Parse the JSON.
+The changelog has one entry per ISO week. If an earlier mid-week run left an entry for the current week, delete it and regenerate the whole week from git. Never add to it: a patched entry comes out lopsided, with changes mentioned twice.
 
 ```bash
 .claude/skills/changelog/partial_week.py check
 ```
 
-| JSON field value        | Action                                                                                                        |
-| ----------------------- | ------------------------------------------------------------------------------------------------------------- |
-| `"is_monday": true`     | Skip Step 0 entirely — today is the canonical weekly-rollup day. Proceed to Step 1 with default 7-day window. |
-| `"should_merge": false` | No partial entry for this week (or no entries at all). Proceed to Step 1 with default 7-day window.           |
-| `"should_merge": true`  | Partial entry detected. **You are required to run Step 0.2 before touching Step 1.** No exceptions.           |
-
-The `check` output shape when `should_merge: true`:
-
-```json
-{
-  "today": "2026-04-16",
-  "weekday": 4,
-  "is_monday": false,
-  "this_monday": "2026-04-13",
-  "this_sunday": "2026-04-19",
-  "most_recent_entry": "2026-04-13",
-  "should_merge": true,
-  "start_date": "2026-04-13",
-  "reason": "Entry 2026-04-13 falls within this ISO week"
-}
-```
-
-Detection catches both shapes:
-
-- **Mon-anchored partial** — entry dated 2026-04-13 (Mon), today is 2026-04-16 (Thu). Entry covers Mon–Tue only.
-- **Trailing-date partial** — entry dated 2026-04-15 (Wed, from a Wed run), today is 2026-04-17 (Fri). Entry covers Mon–Wed.
-
-#### Step 0.2 — Delete (required when Step 0.1 returns `should_merge: true`)
+| JSON field              | Action                                                                                |
+| ----------------------- | ------------------------------------------------------------------------------------- |
+| `"is_monday": true`     | Weekly-rollup day. Go to Step 1.                                                      |
+| `"should_merge": false` | No entry for this week. Go to Step 1.                                                 |
+| `"should_merge": true`  | **You must run the delete below before Step 1.** Take `START_DATE` from `start_date`. |
 
 ```bash
-.claude/skills/changelog/partial_week.py delete
+.claude/skills/changelog/partial_week.py delete    # --dry-run to preview
 ```
 
-This removes both the `## Week of YYYY-MM-DD` section body _and_ its indented TOC entries in one shot. Verify the returned JSON shows `"section_removed": 1, "toc_entries_removed": 1` before continuing. Use `--dry-run` first if paranoid about the specific entry.
-
-Set `START_DATE` to the `start_date` field from the Step 0.1 JSON (this week's Monday). That is the date Step 1 must use.
-
-#### Step 0.3 — Commit-floor assertion for Step 2
-
-Before running Step 2 below, if Step 0.2 ran, you must be able to answer "yes" to both: (a) does `grep -c "^## Week of $START_DATE" _d/changelog.md` return `0`? (b) is `START_DATE` set to `this_monday` from Step 0.1? If either is "no," stop and fix it — you're about to patch instead of regenerate.
-
-**Why delete instead of merge-in-place?** Step 2 (Identify Changed Content Files) and Step 3 (Read Actual Content Diffs) regenerate everything from git history. Anything in the old partial entry will be rediscovered. Regenerating fresh is simpler and produces a coherent entry; patch-and-add produces a lopsided one (observed 2026-04-16, rebuilt same day).
-
-Tests: `cd .claude/skills/changelog && python3 -m unittest test_partial_week` (16 cases including Mon-anchored, trailing-date, year-boundary, TOC+section deletion, dry-run).
+This removes the `## Week of …` section and its TOC entries. Before going on, check that the JSON shows `"section_removed": 1, "toc_entries_removed": 1` and that `grep -c "^## Week of $START_DATE" _d/changelog.md` prints `0`.
 
 ### 1. Determine Time Range
 
-If Step 0 set `START_DATE` from a merged partial week, use that. Otherwise, if the `check` JSON has `checked_through` (read from the newest entry's `_Checked through YYYY-MM-DD HH:MM PT_` line), resume from it: pass its date as `--since` to the helper scripts and drop anything committed or merged at or before that timestamp, since the previous entry already covers it. Otherwise default to the last 7 days, or use user-specified range.
+If Step 0 set `START_DATE`, use that. Otherwise, if the `check` JSON has `checked_through` (read from the newest entry's `_Checked through YYYY-MM-DD HH:MM PT_` line), resume from it: pass its date as `--since` to the helper scripts and drop anything committed or merged at or before that timestamp, since the previous entry already covers it. Otherwise default to the last 7 days, or use user-specified range.
 
 **End every entry with a resume point.** Under the commit-count line, add `_Checked through YYYY-MM-DD HH:MM PT; next entry starts from here._`, taking HH:MM from `TZ=America/Los_Angeles date +%H:%M` in the same command as the final scan — never estimated. Without it, merges that land after the run but before the week boundary fall between two entries.
 
@@ -90,23 +51,19 @@ git log --since="$(date -d '7 days ago' +%Y-%m-%d)" --oneline upstream/main | wc
 # Or specific date range
 git log --since="2026-01-25" --until="2026-02-01" --oneline upstream/main
 
-# Or from Step 0's merged-partial week start through today
+# Or from Step 0's START_DATE through today
 git log --since="$START_DATE" --oneline upstream/main
 ```
 
 ### 2. Identify Changed Content Files
 
-**Pre-flight check:** if Step 0 returned `should_merge: true`, confirm you ran Step 0.2 (`partial_week.py delete`) before running this step. `grep -c "^## Week of $START_DATE" _d/changelog.md` should return `0`. If it returns `1`, you skipped the delete — go back and do it.
-
-Use the `changed_files.py` helper that ships alongside this skill — emits JSON, keeps the count-and-rank logic in pure-function Python (unit-tested, deterministic tie-breaking):
+`changed_files.py` ranks the files by how often they changed:
 
 ```bash
 .claude/skills/changelog/changed_files.py --since "$START_DATE" --limit 20
 ```
 
 Output shape: `[{"path": "_d/ai-journal.md", "change_count": 8}, ...]`, sorted by count descending with alphabetical tie-break. Defaults to `_d/` and `_posts/` prefixes; pass `--prefixes _d/,_posts/,_includes/` to widen. Pass `--branch main` for a local-only repo.
-
-Tests: `cd .claude/skills/changelog && python3 -m unittest test_changed_files`.
 
 ### 3. Read Actual Content Diffs (NOT commit messages!)
 
@@ -148,7 +105,7 @@ gh api "repos/idvorkin/REPO/commits/HASH" \
 
 ### 4. Generate Changelog Entry
 
-**A changelog is a list of what changed. It is not an essay, a summary of the posts, or the story of how the work happened.** Igor, 2026-09-22, rejecting a 70-line entry: "This is a change log. Come on, do a better job."
+**A changelog is a list of what changed. It is not an essay, a summary of the posts, or the story of how the work happened.**
 
 Create the entry in `_d/changelog.md` with this shape:
 
@@ -190,7 +147,7 @@ _N commits this week_
 
 ### Deep Link Format
 
-Make everything clickable, inline (Igor, 2026-10-13: "When possible inline the github links don't put them on the end"). Put each link on the words it backs, so a bullet with three commits has three linked phrases:
+Make everything clickable, inline. Put each link on the words it backs, so a bullet with three commits has three linked phrases:
 
 ```markdown
 - **[iCloud sync](https://github.com/idvorkin/exercise-analyzer/commit/eb307c575)** - Sets and workouts [reach every device](https://github.com/idvorkin/exercise-analyzer/commit/eb307c575), [edits included](https://github.com/idvorkin/exercise-analyzer/commit/dae2c085e); recordings save to [their own Photos album](https://github.com/idvorkin/exercise-analyzer/commit/d93a1ef6f).
@@ -224,7 +181,7 @@ Section anchors are slugified headers:
 - **Software Survival 3.0** - Added Steve Yegge's framework
 ```
 
-**BAD — the essay (rejected 2026-09-22; one of nine such paragraphs in a 70-line entry):**
+**BAD — the essay:**
 
 > **[/token-management](/token-management)** — "I rent the most expensive brain I can get" stopped being the whole answer: Igor can burn through a \$200/month plan, and the model he actually wants runs out before the plan around it does. The post opens with OpenRouter's price list as of September 18… _(eleven more sentences, three quotes, five numbers, a file-rename anecdote)_
 
@@ -281,7 +238,7 @@ The tool uses the same kramdown algorithm as `idvorkin/markdown-toc.nvim`'s `:Mt
 
 ### Scan Active Repos + Their Commits (one call)
 
-Use the `scan_repos.py` helper that ships alongside this skill — one command replaces the nested bash loop, with parallel `gh api` fetches and unit-tested active-repo classification:
+`scan_repos.py` lists every active repo and its commits, fetching in parallel:
 
 ```bash
 # Default: both orgs (idvorkin + idvorkin-ai-tools), parallel fetches
@@ -313,32 +270,28 @@ Output shape (JSON, sorted by `(org, name)` for deterministic diffing):
 ]
 ```
 
-**Why parallel matters:** the previous bash loop issued ~30-50 serial `gh api commits` calls, each round-tripping to GitHub. `scan_repos.py` fans these out across a thread pool (default 8 workers), so a typical scan drops from tens of seconds to a few.
-
-**Safety:** a failed fetch for one repo returns `"commits": []` rather than aborting the full scan — one broken/private/archived repo can't poison a cross-repo sweep.
-
-Tests: `cd .claude/skills/changelog && python3 -m unittest test_scan_repos`.
+A repo whose fetch fails comes back with `"commits": []` and doesn't stop the scan, so check any repo you expected to see commits from.
 
 Don't be lazy — use GitHub deep links whenever possible: commit links, file links, section anchors.
 
 ### Scope: all public repos under both orgs
 
-**Include every public repo under `idvorkin` and `idvorkin-ai-tools`** — do not filter to a curated list. `scan_repos.py` already enumerates everything via `gh repo list --visibility public`; the active-repo filter then drops repos with no commits in the window. The only other automatic filter is per-repo fetch failure, which skips archived/moved/rate-limited repos silently.
+**Include every public repo under `idvorkin` and `idvorkin-ai-tools`** — do not filter to a curated list. `scan_repos.py` lists everything via `gh repo list --visibility public` and drops repos with no commits in the window.
 
 Common categories encountered in practice (for shape, not a whitelist):
 
-| Example repos                         | Typical surface area                                                                   |
-| ------------------------------------- | -------------------------------------------------------------------------------------- |
-| `idvorkin.github.io`                  | Blog content, new posts                                                                |
-| `chop-conventions`                    | CHOP skills, shared CLAUDE.md, conventions **— promoted to its own top-level section** |
-| `Settings`                            | Dotfiles, Rust tools, tmux/shell                                                       |
-| `nlp`, `tony_tesla`, `tony_assistant` | AI/NLP/voice experiments                                                               |
-| `*-explainer`                         | Visualization apps with deployments                                                    |
-| `idvorkin-ai-tools/*`                 | AI-written tools, forks, PR bots                                                       |
+| Example repos                         | Typical surface area                                                |
+| ------------------------------------- | ------------------------------------------------------------------- |
+| `idvorkin.github.io`                  | Blog content, new posts                                             |
+| `chop-conventions`                    | CHOP skills, shared CLAUDE.md, conventions (its own section, below) |
+| `Settings`                            | Dotfiles, Rust tools, tmux/shell                                    |
+| `nlp`, `tony_tesla`, `tony_assistant` | AI/NLP/voice experiments                                            |
+| `*-explainer`                         | Visualization apps with deployments                                 |
+| `idvorkin-ai-tools/*`                 | AI-written tools, forks, PR bots                                    |
 
 ### chop-conventions is its own section, not an "Other Project"
 
-**When `chop-conventions` has activity in the window, it gets its own `### chop-conventions (YYYY-MM-DD)` theme section at the same level as "Infrastructure & CI" — not a bullet-block under "Other Projects."** Rationale: chop-conventions is the living source of Igor's CHOP workflow — skills, shared CLAUDE.md fragments, cross-machine conventions — and its weekly activity is usually the single most important cross-repo story. Burying it under "Other Projects" next to small one-off repos systematically under-represents it. Every major section-restructure decision (2026-04-16) has landed on "chop-conventions gets its own section"; codify that here so it isn't re-argued every week.
+**When `chop-conventions` has activity in the window, it gets its own `### chop-conventions (YYYY-MM-DD)` section at the same level as "Infrastructure & CI"**, not a block under "Other Projects". It holds Igor's CHOP workflow and is usually the most important cross-repo story of the week.
 
 Section layout precedence, when all are present:
 
@@ -387,4 +340,10 @@ Summarizes N commits across themes:
 - Theme 1: brief description
 - Theme 2: brief description
 - Other projects: brief description
+```
+
+## Tests for the helper scripts
+
+```bash
+cd .claude/skills/changelog && uv run --with typer --with rich python -m unittest
 ```
