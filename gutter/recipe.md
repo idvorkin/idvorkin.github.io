@@ -8,15 +8,17 @@ Four-panel, 2x2, plush-3D house style, to `contract.md`.
 
 ### Invocation
 
-**Muse Image is the house model** (Igor, 2026-09-26: "Given how cheap it is and
-how well it does, let's get rid of Gemini."). One Muse call per panel, then
+**Muse Image 2 (`meta/muse-image-2`) draws the next strips; Muse Image 1 is the
+fallback.** Den #28 was the trial: against the same strip on Muse 1 it held
+props properly and matched the four panels better, at the same \$0.01 a call.
+See **Muse Image 2** below for how to ask it. One Muse call per panel, then
 composite the page with `magick` (see **Per-panel generation**). The full
 recipe, with the measured reasons for every line, is the gen-image skill's
 `comic-panels.md` in chop-conventions; this file applies it to our contract.
 
 ```bash
 GEN=~/gits/chop-conventions/skills/gen-image/openrouter-image.py
-# A panel with Larry in it. Drop his two refs when he is not in the panel.
+# `--model muse` is Muse 1. A panel with Larry in it. Drop his two refs when he is not in the panel.
 $GEN @panel-3.txt panel-3.png --model muse --aspect 1:1 \
   --ref images/raccoon-nerd.webp \
   --ref images/raccoon-larry.webp \
@@ -33,6 +35,33 @@ JSON file named by `$SECRET_BOX`. No `--transparent`: comics are opaque pages.
 set** and reused in every strip on it; first designs and anchor sheets for a
 new character; and a one-shot whole page when the job wants one. **Gemini is
 retired**: not a fallback.
+
+### Muse Image 2
+
+What Den #28 taught, in about 85 calls:
+
+- **Brainstorm what to draw first.** Before the first call, list about eight ways
+  to show the beat and score each: is it funny, does it read at 190 px with no
+  words, can the model draw it (one rigid object, one hand)? If a prop keeps
+  coming out badly, swap it for one that is easier to draw and says it better: a
+  tape measure that never looked held became calipers. Check thumbnails for contrast too: brass
+  calipers vanished at 190 px and silver ones read.
+- **Draw a new prop alone first**, on a plain backdrop, and attach that.
+- **Match to a finished panel.** Get one panel right, then attach it last to
+  every other panel as "a FINISHED PANEL of this same strip. Match it exactly for
+  color, light, fur, faces, the room and the lettering", naming what not to copy.
+  It is also the likeliest reason Larry's beard came out long and silver; without
+  it Muse 2 tends to draw it short and brown.
+- **One change per edit.** Send the nearly-right panel back, name the one change,
+  then list what stays, balloon words included. Each edit pushes the colors a
+  little more orange, so ease the saturation back before compositing.
+- **Say "Reference 1", not `@Image1`, on OpenRouter.** With two character sheets
+  attached and only the number to go on, the tag drew the right one alone in 1 of
+  8 takes and "Reference 1 is the character" in 4 of 4.
+- **Send `size: "1600x1600"`.** It ignores `resolution`, and the shared script
+  can't send a size yet.
+- **Measure the lettering.** It letters small; ask for a bigger balloon, or check
+  against the 28 px floor in `contract.md`.
 
 ### The references, and what each one is for
 
@@ -183,7 +212,7 @@ Before drawing any panel, generate the **anchors**: one character sheet per
 character in the strip, and one character-free background plate per recurring
 set. One figure, plain warm-grey backdrop, described precisely, house style
 words repeated, nothing else in frame. They are Muse renders, run in parallel
-and cost $0.01 each; five of them came back clean on the first try. Then every
+and cost \$0.01 each; five of them came back clean on the first try. Then every
 panel attaches the anchors that beat needs, and the panel prompt stops
 describing canon and starts pointing at it.
 
@@ -327,7 +356,7 @@ The step-by-step commands, plus every prompt and spec of a real run, are in
 
 A new medium, not a new house image model: stills stay on Muse. Video animates
 **a finished, shipped panel**; it never designs one. First job: Den #15 "Direct
-Line" (2026-11-08), four clips, 20 s, $0.46.
+Line" (2026-11-08), four clips, 20 s, \$0.46.
 
 ### Invocation
 
@@ -433,8 +462,7 @@ they start talking and stay up".
   bubbles otherwise. So:
   1. Make a clean plate per panel: one Muse call with the panel as reference
      ("Reproduce reference 1 EXACTLY… remove every speech balloon… keep the
-     caption lettering"), $0.01. Then run `lettering_reveal.py --plate SPEC
-edit.png plate.png`, which keeps the source pixels everywhere except
+     caption lettering"), \$0.01. Then run `lettering_reveal.py --plate SPEC edit.png plate.png`, which keeps the source pixels everywhere except
      inside the bubble masks (grown 10 px, feathered). The characters stay
      pixel-identical. `"plate_extra"` rects catch thought circles that the
      paper test misses.
@@ -583,7 +611,7 @@ NO-BRIDGE CASE       no physical action (a reaction, a beat)? hard cut. Don't pa
   outgoing panel clip; END is the same from `voiced/pK+1.mp4` at its trim
   start. Grab them with `ffmpeg -ss T -i voiced/pK.mp4 -frames:v 1 -vf scale=1280:720`.
 - **A Muse midpoint keyframe when START and END differ a lot**, i.e. a new
-  framing or a big change on the board. Make one Muse edit ($0.01) of the END
+  framing or a big change on the board. Make one Muse edit (\$0.01) of the END
   panel's clean plate: "Reproduce reference 1 EXACTLY… change ONLY this, it is
   the moment halfway through an action:" plus the half-done state. Pillarbox it
   onto 1280x720 cream and make two chained clips, START→MID and MID→END. It
@@ -604,19 +632,19 @@ with `google/gemini-omni-1.2-flash` and `frame_images` [`first_frame`,
 `last_frame`] failed every time with two _different_ frames: status
 `failed`, error `"Video generation failed"`, after about 25 s, not billed
 (3 of 3 on 2026-11-22, at 360p, from 1280x720 and 640x360 frames). The same
-call with `google/gemini-omni-1.1-flash` worked ($0.135 for 4 s at 360p) but
+call with `google/gemini-omni-1.1-flash` worked (\$0.135 for 4 s at 360p) but
 dissolved. Single-frame Omni on OpenRouter works as before, and so does
 `--last` set to the same panel. Google's own API takes 1.2 with both images
 in `input` and returns in about 35 s; that's `omni_direct.py`.
 
 **Models measured on Den #21 and #18, 2026-11-22:**
 
-| Model                          | How                           | Price per 4 s                                              | Verdict                                                                                                                             |
-| ------------------------------ | ----------------------------- | ---------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| Gemini Omni 1.2 Flash          | Gemini API, `omni_direct.py`  | not returned (tokens only); OpenRouter lists $0.09 at 360p | **Default.** Same look as the panel clips. 8 of 12 takes kept: dissolves on 2 framing changes, one cut-on-action.                   |
-| `kwaivgi/kling-v3.0-std`       | OpenRouter, `omni.py --model` | $0.63 billed                                               | **Fallback** for a take Omni dissolves. Real camera moves. Watch for dark spectacles, a morph mid-move, and a lobster claw on Igor. |
-| `google/veo-3.1-lite`          | OpenRouter, `omni.py --model` | $0.20 at 720p                                              | Fine inside one framing; dissolves across one and once drew two claws. Not used.                                                    |
-| `google/gemini-omni-1.2-flash` | OpenRouter, first+last        | —                                                          | Fails, see above.                                                                                                                   |
+| Model                          | How                           | Price per 4 s                                               | Verdict                                                                                                                             |
+| ------------------------------ | ----------------------------- | ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| Gemini Omni 1.2 Flash          | Gemini API, `omni_direct.py`  | not returned (tokens only); OpenRouter lists \$0.09 at 360p | **Default.** Same look as the panel clips. 8 of 12 takes kept: dissolves on 2 framing changes, one cut-on-action.                   |
+| `kwaivgi/kling-v3.0-std`       | OpenRouter, `omni.py --model` | \$0.63 billed                                               | **Fallback** for a take Omni dissolves. Real camera moves. Watch for dark spectacles, a morph mid-move, and a lobster claw on Igor. |
+| `google/veo-3.1-lite`          | OpenRouter, `omni.py --model` | \$0.20 at 720p                                              | Fine inside one framing; dissolves across one and once drew two claws. Not used.                                                    |
+| `google/gemini-omni-1.2-flash` | OpenRouter, first+last        | —                                                           | Fails, see above.                                                                                                                   |
 
 Check each in-between for cheats with `video/watch.sh` before stitching, and
 pull the suspect half-second at 12 fps full size: a contact sheet at 6 fps
@@ -675,7 +703,7 @@ the manifest has no panel files to open.
 - **Wrong model, silently.** In the Gemini days a strip shipped on the wrong
   model because the script never logged which one it used (2026-08-31). The
   Muse renderer logs `model=…` and the billed cost on every call: a run log
-  without `model=meta/muse-image` for every strip panel is a failed run,
+  without a `meta/muse-image` model (1 or 2) for every strip panel is a failed run,
   regenerate it. Only the set reference panel may log the GPT model id.
 
 - **Two lobster claws.** Every first-pass candidate gave Larry a red claw on
@@ -703,7 +731,7 @@ the manifest has no panel files to open.
   whichever panel Igor is foregrounded — so don't stage him small in every
   panel. It _is_ fixed in isolation: on a one-figure anchor sheet the word
   comes out spelled and legible, which is why `igor-anchor-sheet.webp` exists
-  and why the anchor pass is worth its $0.01.
+  and why the anchor pass is worth its \$0.01.
 - **Cinematic framing amputates the character.** Asking for an
   over-the-shoulder shot in panel 1 cropped Larry's head — and his head is where
   the beard is, i.e. the whole point of the redo. Fix: any "cinematic angle"
