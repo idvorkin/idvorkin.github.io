@@ -40,10 +40,6 @@ const WARNING_PATTERNS = [
   /ResizeObserver loop limit exceeded/,
   /ResizeObserver loop completed with undelivered notifications/,
   /Script error/,
-  /Cannot read properties of null \(reading 'classList'\)/,
-  // Bootstrap ScrollSpy race: /tags has whitespace-id debug headings whose TOC links
-  // reduce to href="#", and ScrollSpy then calls querySelector('#'). Rare, also on prod.
-  /'#' is not a valid selector/,
   /Plotly is not defined/,
 ];
 
