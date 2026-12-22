@@ -1,5 +1,19 @@
 [
   {
+    "num": 28,
+    "title": "One Moment",
+    "blurb": "Igor is happy. Larry would like to see the numbers.",
+    "date": "December 20, 2026",
+    "img": "/images/den/den-028.webp",
+    "alt": "The Den #28: One Moment — four panels in the plush-render house style, all in the lamp-lit attic den. 1: Igor, a raccoon in rainbow glasses, a green TECHNOLOGIST tee, denim shorts and one blue and one yellow croc, throws both paws in the air, grinning: 'I'M SO HAPPY.' Larry — the grey-bearded raccoon in wire-rim spectacles and a tweed waistcoat, one arm ending in a giant red lobster claw — leans in and holds a big pair of silver calipers to the two corners of the grin: 'ONE MOMENT. LET ME MEASURE IT.' Behind them stands a brass machine with a plate reading HAPPINESS and a dial that runs from a grey sad face to a yellow smiling one, its needle straight up. 2: Igor stands stiff, wired to the machine by a brass headband, his smile gone. Larry studies the dial, one paw held up flat: 'HOLD STILL.' The needle is sinking toward the sad face. 3: Igor strides for the open door with a yellow kite under his arm: 'FORGET IT. I'M GOING OUT TO PLAY.' The headband lies on the rug. Larry taps the dial, its needle on the sad face: 'IT READS NOTHING.' 4: Through the open window, a tiny Igor runs along a green hill, flying the kite. The machine's bell is ringing and its needle is on the smiling face. Larry, paw cupped to his mouth, claw raised, shouts out of the window: 'COME BACK, IT'S WORKING!'",
+    "panels": [
+      "/images/den/den-028-p1.webp",
+      "/images/den/den-028-p2.webp",
+      "/images/den/den-028-p3.webp",
+      "/images/den/den-028-p4.webp"
+    ]
+  },
+  {
     "num": 27,
     "title": "I Am Now",
     "blurb": "Igor asks for an edit button on every memory. Larry is standing right next to it.",
