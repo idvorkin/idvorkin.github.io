@@ -1,5 +1,19 @@
 [
   {
+    "num": 29,
+    "title": "Results",
+    "blurb": "Igor gets his happiness scored out of ten. Larry double-checks the machine.",
+    "date": "December 21, 2026",
+    "img": "/images/den/den-029.webp",
+    "alt": "The Den #29: Results — four panels in the plush-render house style, all in the lamp-lit attic den. 1: Igor, a raccoon in rainbow glasses, a green TECHNOLOGIST tee, denim shorts and one blue and one yellow croc, jumps for joy: 'I'M SO HAPPY!' Larry — the grey-bearded raccoon in wire-rim spectacles and a tweed waistcoat, one arm ending in a giant red lobster claw — holds up a brass headband wired to a brass machine with a plate reading HAPPINESS, a bell on top and a dial that runs from a sad face to a smiling one: 'HOW HAPPY, OUT OF TEN?' 2: Igor, wearing the headband and still beaming, paws in the air: 'TEN!' Larry holds up a white judge's paddle with a big 2 on it, the machine's needle on the sad face: 'IT SAYS TWO.' 3: Igor sits slumped on the rug, holding the 2 paddle, his mouth turned down: 'I'M A TWO.' Larry, trying the headband on his own head and peering at the dial: 'MAYBE IT'S BROKEN.' 4: The bell rings and the needle swings to the smiling face. Larry, headband on, claw raised, laughing, holds up a paddle with a big 10: 'NOPE. I'M A TEN!' Igor, still on the rug with his 2, stares at us, flat-mouthed.",
+    "panels": [
+      "/images/den/den-029-p1.webp",
+      "/images/den/den-029-p2.webp",
+      "/images/den/den-029-p3.webp",
+      "/images/den/den-029-p4.webp"
+    ]
+  },
+  {
     "num": 28,
     "title": "One Moment",
     "blurb": "Igor is happy. Larry would like to see the numbers.",
