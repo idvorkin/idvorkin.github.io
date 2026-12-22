@@ -140,6 +140,7 @@ describe("Main module functions", () => {
         <div id="ui-toc-affix"></div>
         <div id="links-to-page"></div>
         <div id="last-modified-posts"></div>
+        <div id="recent-posts"></div>
         <div id="content-holder"></div>
       `;
 
@@ -160,9 +161,15 @@ describe("Main module functions", () => {
       document.body.innerHTML = "";
     });
 
-    it("should initialize recent posts module", async () => {
+    it("should initialize recent posts if container exists", async () => {
       await load_globals();
       expect(recentPosts.initRecentPosts).toHaveBeenCalled();
+    });
+
+    it("should not initialize recent posts if container doesn't exist", async () => {
+      document.getElementById("recent-posts")?.remove();
+      await load_globals();
+      expect(recentPosts.initRecentPosts).not.toHaveBeenCalled();
     });
 
     it("should initialize recent all posts if container exists", async () => {

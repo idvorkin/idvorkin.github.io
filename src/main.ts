@@ -18,6 +18,7 @@ import { enableHeaderCopyLinks } from "./header-copy-link";
 import { enableImageZoom } from "./image-zoom";
 import { initRandomDice } from "./random-dice";
 import { rememberTestOrigin, swapProdAndTest } from "./swap-prod-test";
+import { installTocHighlight } from "./toc-highlight";
 
 // Type declarations for external libraries
 declare global {
@@ -474,9 +475,10 @@ function load_globals() {
     }
   }
 
-  initRecentPosts();
-
   // Initialize recent posts if the container exists
+  if (document.getElementById("recent-posts")) {
+    initRecentPosts();
+  }
   if (document.getElementById("last-modified-posts")) {
     initRecentAllPosts();
   }
@@ -484,6 +486,7 @@ function load_globals() {
   $(() => {
     generateToc("ui-toc", true);
     generateToc("ui-toc-affix", false);
+    installTocHighlight();
   });
 
   // Initialize header copy links

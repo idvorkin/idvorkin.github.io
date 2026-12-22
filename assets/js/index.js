@@ -8,13 +8,13 @@ function v(e) {
   if (e.length !== 0)
     return e[Math.floor(Math.random() * e.length)];
 }
-function De(e) {
+function Be(e) {
   let t = e.length, n;
   for (; t !== 0; )
     n = Math.floor(Math.random() * t), t--, [e[t], e[n]] = [e[n], e[t]];
   return e;
 }
-function Ve(e, t) {
+function Qe(e, t) {
   const n = t || e.name || "anonymous function";
   document.readyState === "loading" ? (console.log(`🕐 Deferring ${n} until DOM is ready`), document.addEventListener("DOMContentLoaded", () => {
     console.log(`🚀 Executing deferred ${n}`), e();
@@ -45,7 +45,7 @@ async function x(e) {
     return console.error("Error fetching link info", n), {};
   }
 }
-async function Be(e) {
+async function De(e) {
   try {
     const t = await x(), n = Object.keys(t).filter((i) => {
       const a = ["/404", "/404.html", "/search", "/recent", "/index.html", "/graph", "/about", "/random"].some((d) => i === d || i.endsWith(d)), c = [
@@ -64,7 +64,7 @@ async function Be(e) {
     return console.error("🚨 Error getting random page URL:", t), "/";
   }
 }
-async function Ze(e = "/back-links.json") {
+async function et(e = "/back-links.json") {
   if (e === "/test-missing-url-info")
     throw new Error("Missing url_info in data structure");
   try {
@@ -73,7 +73,7 @@ async function Ze(e = "/back-links.json") {
     throw new Error("Missing url_info in data structure");
   }
 }
-function Qe(e) {
+function tt(e) {
   return Object.entries(e).map(([t, n]) => ({
     url: t,
     title: n.title || t,
@@ -82,17 +82,17 @@ function Qe(e) {
     last_modified: n.last_modified || ""
   }));
 }
-function et(e) {
+function nt(e) {
   return e.filter(
     (t) => t.description && t.description.trim() !== "" && t.title && t.title.trim() !== ""
   );
 }
-function tt(e) {
+function ot(e) {
   return [...e].sort((t, n) => t.last_modified && n.last_modified ? new Date(n.last_modified).getTime() - new Date(t.last_modified).getTime() : n.doc_size - t.doc_size);
 }
 async function Oe() {
-  const e = await Ze(), t = Qe(e), n = et(t);
-  return tt(n);
+  const e = await et(), t = tt(e), n = nt(t);
+  return ot(n);
 }
 function be(e) {
   const t = {};
@@ -126,7 +126,7 @@ function ye(e) {
     `;
   return t;
 }
-function nt(e, t) {
+function rt(e, t) {
   return `
     <div class="remaining-posts-section">
       <h2 id="remaining-posts-toggle" class="remaining-toggle">
@@ -138,7 +138,7 @@ function nt(e, t) {
     </div>
   `;
 }
-function ot() {
+function it() {
   return `
     <style>
       .last-modified-list {
@@ -184,7 +184,7 @@ function ot() {
     </style>
   `;
 }
-function rt(e = "remaining-posts-toggle", t = "remaining-posts-content", n = document) {
+function st(e = "remaining-posts-toggle", t = "remaining-posts-content", n = document) {
   const o = n.getElementById(e);
   if (!o) {
     console.log(`Toggle element with ID ${e} not found`);
@@ -200,16 +200,16 @@ function rt(e = "remaining-posts-toggle", t = "remaining-posts-content", n = doc
     r.style.display === "none" ? (r.style.display = "block", i?.classList.add("open")) : (r.style.display = "none", i?.classList.remove("open"));
   });
 }
-function it(e, t = 15) {
+function at(e, t = 15) {
   if (e.length === 0)
     return "<p>No modified posts found.</p>";
   const n = e.slice(0, t), o = e.slice(t), r = be(n);
   let i = ye(r);
   if (o.length > 0) {
     const s = be(o), a = ye(s);
-    i += nt(a, o.length);
+    i += rt(a, o.length);
   }
-  return ot() + i;
+  return it() + i;
 }
 async function _e(e = "last-modified-posts", t = 15, n = document) {
   const o = n.getElementById(e);
@@ -218,21 +218,21 @@ async function _e(e = "last-modified-posts", t = 15, n = document) {
     return;
   }
   try {
-    const r = await Oe(), i = it(r, t);
-    o.innerHTML = i, rt("remaining-posts-toggle", "remaining-posts-content", n);
+    const r = await Oe(), i = at(r, t);
+    o.innerHTML = i, st("remaining-posts-toggle", "remaining-posts-content", n);
   } catch (r) {
     console.error("❌ Error loading recent posts:", r), o.innerHTML = "<p>Error loading modified posts. Please try again later.</p>";
   }
 }
-function st(e = "last-modified-posts", t = document) {
+function lt(e = "last-modified-posts", t = document) {
   t.readyState === "loading" ? t.addEventListener("DOMContentLoaded", () => {
     _e(e, 15, t);
   }) : _e(e, 15, t);
 }
-function at(e, t = 5) {
+function ct(e, t = 5) {
   return e.slice(0, t);
 }
-function lt(e) {
+function dt(e) {
   return e.length === 0 ? "<p>No recent posts found.</p>" : `
     <ul>
       ${e.map(
@@ -254,13 +254,13 @@ async function we(e = "recent-posts") {
     return;
   }
   try {
-    const n = await Oe(), o = at(n), r = lt(o);
+    const n = await Oe(), o = ct(n), r = dt(o);
     t.innerHTML = r;
   } catch (n) {
     console.error("❌ Error loading recent posts:", n), t.innerHTML = "<p>Error loading recent posts. Please try again later.</p>";
   }
 }
-function ct(e = "recent-posts", t = document) {
+function ut(e = "recent-posts", t = document) {
   t.readyState === "loading" ? t.addEventListener("DOMContentLoaded", () => {
     we(e);
   }) : we(e);
@@ -273,7 +273,7 @@ function G(e, t) {
   const o = t.replace(/^\//, "").replace(/\/$/, "");
   return e.filter((i) => i.url.replace(/^\//, "").replace(/\/$/, "") === o)[0];
 }
-function dt(e) {
+function pt(e) {
   const t = [];
   for (const n of e) {
     const o = n.outgoing_links || [], r = n.incoming_links || [], i = [...o, ...r];
@@ -286,19 +286,19 @@ function dt(e) {
 function te(e) {
   const t = e.filter((s) => s.expanded);
   e.find((s) => s.url === "/eulogy") || console.log("Eulogy node not found in pages");
-  const o = dt(t), r = o.map((s) => G(e, s.target)).filter((s) => s);
+  const o = pt(t), r = o.map((s) => G(e, s.target)).filter((s) => s);
   return {
     nodes: t.concat(r),
     links: o
   };
 }
-function ut(e, t, n) {
+function mt(e, t, n) {
   const o = e.outgoing_links.length, r = e.expanded ? "-" : `+${o}`, i = `${e.id} [${r}]`, s = 12 / n;
   t.font = `${s}px Sans-Serif`;
   const l = [t.measureText(i).width, s].map((c) => c + s * 0.2);
   t.fillStyle = "rgba(255, 255, 255, 0.8)", t.fillRect(e.x - l[0] / 2, e.y - l[1] / 2, ...l), t.textAlign = "center", t.textBaseline = "middle", t.fillStyle = e.color, t.fillText(i, e.x, e.y), e.__bckgDimensions = l;
 }
-function pt(e, t, n) {
+function ft(e, t, n) {
   n.fillStyle = t;
   const o = e.__bckgDimensions;
   o && n.fillRect(e.x - o[0] / 2, e.y - o[1] / 2, ...o);
@@ -322,17 +322,17 @@ function ze(e) {
   const t = ee(e), n = document.getElementById("detail");
   n && (n.innerHTML = t);
 }
-function mt() {
+function gt() {
   y ? y.url ? window.open(y.url, "_blank") : console.log("Active node has no URL") : console.log("No active node to go to");
 }
-function ft() {
+function ht() {
   for (const e of w)
     e.expanded = !1;
   y && (y.expanded = !0), T && (T.graphData(te(w)), y && setTimeout(() => {
     z(y);
   }, 300));
 }
-async function gt() {
+async function bt() {
   if (!document.getElementById("graph")) {
     console.log("Graph element not found, exiting initialization");
     return;
@@ -363,7 +363,7 @@ async function gt() {
     });
     return;
   }
-  T = ForceGraph()(document.getElementById("graph")).graphData(te(w)).nodeLabel("id").nodeAutoColorBy("group").nodeCanvasObject(ut).nodePointerAreaPaint(pt).onNodeRightClick((a) => {
+  T = ForceGraph()(document.getElementById("graph")).graphData(te(w)).nodeLabel("id").nodeAutoColorBy("group").nodeCanvasObject(mt).nodePointerAreaPaint(ft).onNodeRightClick((a) => {
     window.open(a.url, "_blank");
   }).onNodeClick((a) => {
     a.expanded = !a.expanded, w.filter((c) => c.expanded).length === 0 && (a.expanded = !0), T.graphData(te(w)), setTimeout(() => {
@@ -377,29 +377,29 @@ async function gt() {
     y ? z(y) : console.log("No last detail node to center on");
   }) : console.log("Center control element not found");
   const i = document.getElementById("goto_control");
-  i && i.addEventListener("click", mt);
+  i && i.addEventListener("click", gt);
   const s = document.getElementById("collapse_control");
-  s && s.addEventListener("click", ft);
+  s && s.addEventListener("click", ht);
 }
-typeof window < "u" && (window.initializeGraph = gt);
-function ht() {
+typeof window < "u" && (window.initializeGraph = bt);
+function yt() {
   const e = window.__GIT_BRANCH__;
   return e ? (console.log("Branch from global variable:", e), e) : (console.log("Branch info not found"), null);
 }
-function bt() {
+function _t() {
   const e = window.__GIT_PR__;
   return e && typeof e == "number" ? (console.log("PR from global variable:", e), e) : (console.log("PR info not found"), null);
 }
-function yt() {
+function wt() {
   const e = window.__GIT_CHANGED__;
   return Array.isArray(e) ? e.filter((t) => typeof t == "string" && t.startsWith("/")) : [];
 }
 const xe = (e) => e.replace(/\/+$/, "") || "/";
-function _t(e, t) {
+function xt(e, t) {
   return t.some((n) => xe(n) === xe(e));
 }
 const j = (e) => `<i class="fas ${e}"></i>`;
-function wt(e) {
+function vt(e) {
   const t = document.createElement("button");
   t.id = "dev-diff-toggle", t.type = "button";
   const n = (o) => {
@@ -411,8 +411,8 @@ function wt(e) {
     n(await o(e)), t.disabled = !1;
   }, n(!1), t;
 }
-const xt = () => window.blogAnnotate;
-function vt(e) {
+const kt = () => window.blogAnnotate;
+function $t(e) {
   const t = document.createElement("button");
   t.id = "dev-comments-toggle", t.type = "button";
   const n = () => {
@@ -423,15 +423,15 @@ function vt(e) {
     e.set(!e.enabled()), n();
   }, n(), t;
 }
-function kt(e) {
+function Et(e) {
   return new URLSearchParams(e.search || "").get("diff") === "1" || e.hash === "#diff";
 }
-function $t() {
+function Ct() {
   return window.location.port || "80";
 }
-function Et() {
+function Tt() {
   console.log("Initializing dev info...");
-  const e = ht(), t = bt(), n = $t();
+  const e = yt(), t = _t(), n = Ct();
   if (console.log("Dev info - Branch:", e, "PR:", t, "Port:", n), (e || t) && n !== "80" && n !== "443") {
     const o = document.createElement("div");
     o.id = "dev-info-banner", o.style.cssText = `
@@ -454,7 +454,7 @@ function Et() {
       const c = `https://github.com/idvorkin/idvorkin.github.io/pull/${t}`;
       r += `<a href="${c}" title="Pull request" target="_blank" style="color: #58a6ff; text-decoration: none;"><i class="fab fa-github"></i></a> <a href="${c}" target="_blank" style="color: #58a6ff; text-decoration: none;"><code style="background: black; color: #58a6ff; padding: 2px 6px; border-radius: 3px;">#${t}</code></a>`;
     }
-    const i = yt();
+    const i = wt();
     if (i.length) {
       const c = i.map(
         (d) => `<a href="${encodeURI(d)}" style="color: #58a6ff; text-decoration: none;">${d.replace(/[<>&"]/g, "")}</a>`
@@ -463,9 +463,9 @@ function Et() {
     }
     o.innerHTML = r;
     let s;
-    _t(window.location.pathname, i) && (s = wt(t ? `https://github.com/idvorkin/idvorkin.github.io/pull/${t}` : void 0), o.appendChild(document.createTextNode(" | ")), o.appendChild(s));
-    const a = xt();
-    a && (o.appendChild(document.createTextNode(" | ")), o.appendChild(vt(a))), document.body.appendChild(o), s && kt(window.location) && s.click();
+    xt(window.location.pathname, i) && (s = vt(t ? `https://github.com/idvorkin/idvorkin.github.io/pull/${t}` : void 0), o.appendChild(document.createTextNode(" | ")), o.appendChild(s));
+    const a = kt();
+    a && (o.appendChild(document.createTextNode(" | ")), o.appendChild($t(a))), document.body.appendChild(o), s && Et(window.location) && s.click();
     const l = Number.parseInt(window.getComputedStyle(document.body).paddingTop) || 0;
     document.body.style.paddingTop = `${l + 40}px`;
   }
@@ -478,7 +478,7 @@ const de = {
     to: "idvorkin.azurewebsites.net/"
   }
 };
-function Ct(e) {
+function St(e) {
   const t = document.createElement("span");
   return t.className = e.iconClass || de.iconClass, t.title = "Share this section", t.style.cursor = "pointer", t.style.marginLeft = "0.5rem", t.style.opacity = "0", t.style.transition = "opacity 0.2s ease", t.style.fontSize = "0.8em", t.style.userSelect = "none", t.setAttribute("role", "button"), t.setAttribute("tabindex", "0"), t.setAttribute("aria-label", "Share this section"), t.innerHTML = `<svg width="16" height="20" viewBox="0 0 16 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle;">
     <!-- Upward arrow -->
@@ -488,7 +488,7 @@ function Ct(e) {
     <path d="M3 8 L3 17 Q3 18 4 18 L12 18 Q13 18 13 17 L13 8"/>
   </svg>`, t;
 }
-function Tt() {
+function Lt() {
   const e = document.createElement("span");
   if (e.className = "header-github-issue", e.title = "Create GitHub issue for this section", e.style.cursor = "pointer", e.style.marginLeft = "0.5rem", e.style.opacity = "0", e.style.transition = "opacity 0.2s ease", e.style.fontSize = "0.8em", e.style.userSelect = "none", e.setAttribute("role", "button"), e.setAttribute("tabindex", "0"), e.setAttribute("aria-label", "Create GitHub issue for this section"), !!(document.querySelector('link[href*="font-awesome"]') || document.querySelector('script[src*="font-awesome"]') || document.querySelector(".fa, .fab, .fas, .far") || // Check for inline styles that might include Font Awesome
   Array.from(document.styleSheets).some((n) => {
@@ -504,7 +504,7 @@ function Tt() {
     e.textContent = "⚠️";
   return e;
 }
-function St(e, t) {
+function It(e, t) {
   const n = document.createElement("div");
   n.className = "github-issue-popup", n.style.display = "none", n.id = `github-issue-popup-${e}`;
   const o = document.createElement("div");
@@ -536,7 +536,7 @@ function St(e, t) {
   const b = document.createElement("small");
   return b.textContent = "Tip: Press Ctrl+Enter (Cmd+Enter on Mac) to submit", h.appendChild(b), a.appendChild(l), a.appendChild(c), a.appendChild(d), a.appendChild(u), a.appendChild(p), a.appendChild(h), o.appendChild(r), o.appendChild(a), n.appendChild(o), n;
 }
-function Lt(e, t) {
+function Pt(e, t) {
   document.querySelectorAll(".github-issue-popup").forEach((s) => {
     s.style.display = "none";
   }), e.style.display = "block", e.style.position = "absolute", e.style.zIndex = "1000";
@@ -550,7 +550,7 @@ function U(e) {
   const t = e.querySelector(".github-issue-comment");
   t && (t.value = "");
 }
-function It(e, t = 2e3) {
+function Mt(e, t = 2e3) {
   if (typeof document < "u" && document.querySelector) {
     const o = document.querySelector(".copy-link-tooltip");
     o && o.remove();
@@ -593,7 +593,7 @@ function ke(e, t) {
   const o = new URL(n), r = o.pathname.replace(/^\//, "").replace(/\.html$/, "") || "index", i = o.hash.replace("#", "");
   return i ? `${r}#${i}` : r;
 }
-async function Pt(e, t) {
+async function Nt(e, t) {
   try {
     const n = window.location.href, o = n.includes("#") ? n.replace(/#.*/, `#${e}`) : `${n}#${e}`, r = ke(o, t), i = `https://tinyurl.com/igor-blog/?path=${encodeURIComponent(r)}`, s = document.getElementById(e), l = `${s ? Array.from(s.childNodes).filter((m) => m.nodeType === Node.TEXT_NODE).map((m) => m.textContent?.trim()).join(" ").trim() : ""} - Igor's Blog`, c = Ee(e), d = ve(s);
     let u = `From: ${d} ...`;
@@ -635,7 +635,7 @@ ${s}`);
     }
   }
 }
-function Mt(e) {
+function At(e) {
   if (e.id)
     return e.id;
   const n = (e.textContent || "").toLowerCase().replace(/[^\w\s-]/g, "").replace(/\s+/g, "-").replace(/-+/g, "-").replace(/^-|-$/g, "");
@@ -772,7 +772,7 @@ function Ee(e) {
   }
   return "";
 }
-function Nt(e, t, n, o, r) {
+function Rt(e, t, n, o, r) {
   const s = window.location.pathname.replace(/^\//, "").replace(/\.html$/, ""), a = document.querySelector('meta[property="markdown-path"]'), l = a ? a.getAttribute("content") : `${s || "index"}.md`, c = "https://github.com/idvorkin/idvorkin.github.io", d = n ? `${s || "index"}/${e}: ${n}` : `${s || "index"}/${e}: Issue with ${t}`, u = encodeURIComponent(d), p = o || n || `Issue with section: ${t}`, g = r ? Fe(r) : "";
   let h = `${`📍 [${s || "index"}](https://idvorkin.azurewebsites.net/${s})/[${e}](https://idvorkin.azurewebsites.net/${s}/${e}) - [[GitHub]](${c}/blob/main/${l}#${e})`}
 
@@ -791,12 +791,12 @@ ${p}
   const b = encodeURIComponent(h);
   return `${c}/issues/new?title=${u}&body=${b}`;
 }
-const ne = /* @__PURE__ */ new WeakMap(), oe = /* @__PURE__ */ new WeakMap(), At = /* @__PURE__ */ new Set();
-function Rt(e, t) {
+const ne = /* @__PURE__ */ new WeakMap(), oe = /* @__PURE__ */ new WeakMap(), Ht = /* @__PURE__ */ new Set();
+function Bt(e, t) {
   let n = oe.get(e);
-  return n || (n = St(t, e.textContent || ""), document.body.appendChild(n), oe.set(e, n), Ht(n, e, t)), n;
+  return n || (n = It(t, e.textContent || ""), document.body.appendChild(n), oe.set(e, n), Dt(n, e, t)), n;
 }
-function Ht(e, t, n) {
+function Dt(e, t, n) {
   const o = [], r = e.querySelector(".github-issue-popup-close");
   if (r) {
     const p = () => U(e);
@@ -808,7 +808,7 @@ function Ht(e, t, n) {
     i.addEventListener("click", p), o.push(() => i.removeEventListener("click", p));
   }
   const s = () => {
-    const p = e.querySelector(".github-issue-title"), g = e.querySelector(".github-issue-comment"), m = p?.value || "", h = g?.value || "", b = Nt(n, t.textContent || "", m, h, t);
+    const p = e.querySelector(".github-issue-title"), g = e.querySelector(".github-issue-comment"), m = p?.value || "", h = g?.value || "", b = Rt(n, t.textContent || "", m, h, t);
     window.open(b, "_blank"), U(e);
   }, a = e.querySelector(".github-issue-submit");
   a && (a.addEventListener("click", s), o.push(() => a.removeEventListener("click", s)));
@@ -819,11 +819,11 @@ function Ht(e, t, n) {
   const u = ne.get(t) || [];
   ne.set(t, [...u, ...o]);
 }
-function Dt(e, t) {
+function Ot(e, t) {
   if (e.querySelector(`.${t.iconClass || de.iconClass}`))
     return;
-  const o = Mt(e), r = Ct(t), i = Tt(), s = [], a = async (m) => {
-    m.preventDefault(), m.stopPropagation(), await Pt(o, t) || It(r, t.tooltipDuration);
+  const o = At(e), r = St(t), i = Lt(), s = [], a = async (m) => {
+    m.preventDefault(), m.stopPropagation(), await Nt(o, t) || Mt(r, t.tooltipDuration);
   };
   r.addEventListener("click", a), s.push(() => r.removeEventListener("click", a));
   const l = (m) => {
@@ -832,8 +832,8 @@ function Dt(e, t) {
   r.addEventListener("keydown", l), s.push(() => r.removeEventListener("keydown", l));
   const c = (m) => {
     m.preventDefault(), m.stopPropagation();
-    const h = Rt(e, o);
-    Lt(h, e);
+    const h = Bt(e, o);
+    Pt(h, e);
   };
   i.addEventListener("click", c), s.push(() => i.removeEventListener("click", c));
   const d = (m) => {
@@ -850,14 +850,14 @@ function Dt(e, t) {
   };
   e.addEventListener("mouseenter", p), e.addEventListener("mouseleave", g), s.push(() => {
     e.removeEventListener("mouseenter", p), e.removeEventListener("mouseleave", g);
-  }), ne.set(e, s), At.add(e);
+  }), ne.set(e, s), Ht.add(e);
 }
 function Ce(e = {}) {
   const t = { ...de, ...e }, n = document.querySelectorAll("h1, h2, h3, h4, h5, h6");
   for (const o of Array.from(n))
-    Dt(o, t);
+    Ot(o, t);
 }
-function Bt() {
+function zt() {
   const e = "header-copy-link-styles";
   if (document.getElementById(e))
     return;
@@ -1041,12 +1041,12 @@ function Bt() {
   `, document.head.appendChild(t);
 }
 let Te = !1;
-function Ot(e = {}) {
-  Te || (Te = !0, Bt(), document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", () => {
+function Ut(e = {}) {
+  Te || (Te = !0, zt(), document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", () => {
     Ce(e);
   }) : Ce(e));
 }
-const re = 50, ie = 100, zt = re * ie;
+const re = 50, ie = 100, Ft = re * ie;
 function W(e = 0) {
   if (typeof document > "u")
     return;
@@ -1058,7 +1058,7 @@ function W(e = 0) {
       return;
     }
     console.error(
-      `❌ GLightbox failed to load after ${zt / 1e3} seconds, aborting image zoom initialization`
+      `❌ GLightbox failed to load after ${Ft / 1e3} seconds, aborting image zoom initialization`
     );
     return;
   }
@@ -1105,7 +1105,7 @@ function W(e = 0) {
   }
 }
 typeof document < "u" && (document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", () => W()) : setTimeout(() => W(), 500));
-const ue = "random-arrival-path", q = "random-arrival-topic", E = "random-reroll-dice", se = "random-reroll", ae = "random-reroll-close", Se = "random-reroll-style", Ge = 550, Ut = `
+const ue = "random-arrival-path", q = "random-arrival-topic", E = "random-reroll-dice", se = "random-reroll", ae = "random-reroll-close", Se = "random-reroll-style", Ge = 550, Gt = `
 #${se}{position:fixed;right:max(4px, env(safe-area-inset-right));
   bottom:calc(80px + env(safe-area-inset-bottom));z-index:9990;width:48px;height:48px}
 body:has(#rd-nav) #${se}{bottom:calc(120px + env(safe-area-inset-bottom))}
@@ -1148,26 +1148,26 @@ function N() {
     return null;
   }
 }
-function Ft(e = N()) {
+function jt(e = N()) {
   try {
     e?.removeItem(ue), e?.removeItem(q);
   } catch {
   }
 }
-function Gt() {
+function Wt() {
   try {
     return window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? !1;
   } catch {
     return !1;
   }
 }
-function jt(e, t = N()) {
+function qt(e, t = N()) {
   try {
     t?.setItem(ue, Y(new URL(e, window.location.origin).pathname));
   } catch {
   }
 }
-function Wt(e, t = N()) {
+function Yt(e, t = N()) {
   try {
     const n = t?.getItem(ue);
     return n != null && n === Y(e);
@@ -1175,51 +1175,51 @@ function Wt(e, t = N()) {
     return !1;
   }
 }
-function po(e) {
+function _o(e) {
   return new URLSearchParams(e).get("topic")?.trim().toLowerCase() || null;
 }
-function qt(e, t = N()) {
+function Jt(e, t = N()) {
   try {
     e ? t?.setItem(q, e) : t?.removeItem(q);
   } catch {
   }
 }
-function Yt(e = N()) {
+function Kt(e = N()) {
   try {
     return e?.getItem(q) ?? null;
   } catch {
     return null;
   }
 }
-async function Jt(e, t = Be) {
+async function Xt(e, t = De) {
   const n = Y(e);
   let o = await t();
   for (let r = 0; r < 4 && Y(o) === n; r++)
     o = await t();
   return o;
 }
-async function Kt(e = (o) => window.location.assign(o), t = Be, n = null) {
-  const o = await Jt(window.location.pathname, () => t(n));
-  return jt(o), qt(n), e(o), o;
+async function Vt(e = (o) => window.location.assign(o), t = De, n = null) {
+  const o = await Xt(window.location.pathname, () => t(n));
+  return qt(o), Jt(n), e(o), o;
 }
-const Xt = "#id-ui-toc-dropdown", Vt = 12;
+const Zt = "#id-ui-toc-dropdown", Qt = 12;
 function V(e, t = document) {
-  const n = t.querySelector(Xt);
+  const n = t.querySelector(Zt);
   if (e.style.removeProperty("bottom"), !n) return;
   const o = n.getBoundingClientRect();
   if (o.height === 0) return;
-  const r = e.getBoundingClientRect(), i = r.bottom + Vt - o.top;
+  const r = e.getBoundingClientRect(), i = r.bottom + Qt - o.top;
   if (i > 0) {
     const s = window.innerHeight - r.bottom;
     e.style.bottom = `${Math.ceil(s + i)}px`;
   }
 }
-function Zt(e = document) {
-  if (!Wt(window.location.pathname) || e.getElementById(E))
+function en(e = document) {
+  if (!Yt(window.location.pathname) || e.getElementById(E))
     return null;
   if (!e.getElementById(Se)) {
     const r = e.createElement("style");
-    r.id = Se, r.textContent = Ut, e.head.appendChild(r);
+    r.id = Se, r.textContent = Gt, e.head.appendChild(r);
   }
   const t = e.createElement("div");
   t.id = se;
@@ -1229,21 +1229,21 @@ function Zt(e = document) {
   return o.id = ae, o.type = "button", o.title = "Hide the dice", o.setAttribute("aria-label", "Hide the random dice"), o.innerHTML = '<span aria-hidden="true">×</span>', n.addEventListener("click", () => {
     if (n.disabled) return;
     n.disabled = !0;
-    const r = Date.now(), i = Gt() ? 0 : Ge;
-    n.classList.add("rrd-rolling"), Kt(
+    const r = Date.now(), i = Wt() ? 0 : Ge;
+    n.classList.add("rrd-rolling"), Vt(
       (s) => {
         window.setTimeout(() => window.location.assign(s), Math.max(0, i - (Date.now() - r)));
       },
       void 0,
-      Yt()
+      Kt()
     );
   }), o.addEventListener("click", (r) => {
-    r.stopPropagation(), Ft(), t.remove();
+    r.stopPropagation(), jt(), t.remove();
   }), t.append(n, o), e.body.appendChild(t), V(t, e), window.addEventListener("resize", () => V(t, e)), window.setTimeout(() => V(t, e), 1e3), n;
 }
-const Qt = "https://idvork.in", en = "idvork.in", tn = "http://localhost:4000", P = "from_test", J = "idvorkin_test_origin", Le = "swap-toast", nn = /* @__PURE__ */ new Set(["localhost", "127.0.0.1", "0.0.0.0", "[::1]"]);
+const tn = "https://idvork.in", nn = "idvork.in", on = "http://localhost:4000", P = "from_test", J = "idvorkin_test_origin", Le = "swap-toast", rn = /* @__PURE__ */ new Set(["localhost", "127.0.0.1", "0.0.0.0", "[::1]"]);
 function pe(e) {
-  return e === en;
+  return e === nn;
 }
 function le(e) {
   let t;
@@ -1254,17 +1254,17 @@ function le(e) {
   }
   if (t.origin !== e || t.protocol !== "http:" && t.protocol !== "https:") return !1;
   const n = t.hostname;
-  return pe(n) ? !1 : nn.has(n) || n.endsWith(".ts.net");
+  return pe(n) ? !1 : rn.has(n) || n.endsWith(".ts.net");
 }
-function on(e, t) {
+function sn(e, t) {
   const n = new URLSearchParams(e.search);
-  return n.delete(P), pe(e.hostname) ? !t || !le(t) ? { error: "no-test-origin" } : { url: `${t}${e.pathname}${Ie(n)}${e.hash}` } : (n.append(P, e.origin), { url: `${Qt}${e.pathname}${Ie(n)}${e.hash}` });
+  return n.delete(P), pe(e.hostname) ? !t || !le(t) ? { error: "no-test-origin" } : { url: `${t}${e.pathname}${Ie(n)}${e.hash}` } : (n.append(P, e.origin), { url: `${tn}${e.pathname}${Ie(n)}${e.hash}` });
 }
 function Ie(e) {
   const t = e.toString();
   return t ? `?${t}` : "";
 }
-function rn(e, t) {
+function an(e, t) {
   const n = e.searchParams.get(P);
   if (n && le(n)) return n;
   try {
@@ -1274,9 +1274,9 @@ function rn(e, t) {
   }
   return null;
 }
-function sn() {
+function ln() {
   if (!pe(window.location.hostname)) return;
-  const e = new URL(window.location.href), t = rn(e, document.referrer);
+  const e = new URL(window.location.href), t = an(e, document.referrer);
   if (t) {
     try {
       sessionStorage.setItem(J, t), localStorage.setItem(J, t);
@@ -1285,32 +1285,162 @@ function sn() {
     e.searchParams.has(P) && (e.searchParams.delete(P), history.replaceState(history.state, "", e.href));
   }
 }
-function an() {
+function cn() {
   try {
     return sessionStorage.getItem(J) || localStorage.getItem(J);
   } catch {
     return null;
   }
 }
-function ln() {
-  const e = new URL(window.location.href), t = on(e, an());
+function dn() {
+  const e = new URL(window.location.href), t = sn(e, cn());
   if ("url" in t) {
     window.location.assign(t.url);
     return;
   }
   const n = `${e.pathname}${e.search}${e.hash}`;
-  cn(
+  un(
     "No test server remembered. Press P on a test server first, or try ",
-    `${tn}${n}`,
+    `${on}${n}`,
     "localhost:4000"
   );
 }
-function cn(e, t, n) {
+function un(e, t, n) {
   document.getElementById(Le)?.remove();
   const o = document.createElement("div");
   o.id = Le, o.setAttribute("role", "status"), o.style.cssText = "position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:10000;background:#333;color:#fff;padding:10px 16px;border-radius:6px;font:14px/1.4 system-ui,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.4);max-width:90vw;", o.append(e);
   const r = document.createElement("a");
   r.href = t, r.textContent = n, r.style.cssText = "color:#9cf;text-decoration:underline;", o.append(r), document.body.append(o), setTimeout(() => o.remove(), 5e3);
+}
+const k = 150, pn = 2500, mn = 12e3, fn = 2, gn = /* @__PURE__ */ new Set([
+  "ArrowUp",
+  "ArrowDown",
+  "ArrowLeft",
+  "ArrowRight",
+  "PageUp",
+  "PageDown",
+  "Home",
+  "End",
+  " ",
+  "Spacebar"
+]);
+function je(e, t = document) {
+  const n = e.startsWith("#") ? e.slice(1) : e;
+  if (!n) return null;
+  let o = n;
+  try {
+    o = decodeURIComponent(n);
+  } catch {
+  }
+  for (const r of o === n ? [n] : [o, n]) {
+    const i = t.getElementById(r);
+    if (i) return i;
+    const s = t.getElementsByName(r)[0];
+    if (s) return s;
+  }
+  return null;
+}
+function We(e, t = window) {
+  const n = e.ownerDocument, o = n.scrollingElement || n.documentElement, r = (a) => {
+    const l = Number.parseFloat(a);
+    return Number.isFinite(l) ? l : 0;
+  }, i = r(t.getComputedStyle(o).scrollPaddingTop), s = r(t.getComputedStyle(e).scrollMarginTop);
+  return e.getBoundingClientRect().top - i - s;
+}
+function hn(e = window) {
+  const t = () => {
+  }, n = e.document;
+  if (!e.location.hash || e.__readerScrolled || e.performance?.getEntriesByType?.("navigation")?.[0]?.type === "back_forward") return t;
+  let r = !1, i = 0, s = 0, l = (e.performance?.now?.() ?? Date.now()) + mn;
+  const c = () => e.performance?.now?.() ?? Date.now(), d = () => {
+    if (!r) {
+      r = !0, e.clearTimeout(s), e.removeEventListener("scroll", g);
+      for (const _ of ["wheel", "touchstart", "mousedown", "keydown"])
+        e.removeEventListener(_, m, !0);
+      b?.disconnect();
+    }
+  }, u = () => {
+    if (r) return;
+    if (c() > l) {
+      d();
+      return;
+    }
+    if (c() - i < k) {
+      p(k);
+      return;
+    }
+    const _ = je(e.location.hash, n);
+    if (!_) {
+      p(k);
+      return;
+    }
+    Math.abs(We(_, e)) > fn && _.scrollIntoView({ block: "start", behavior: "auto" }), p(k);
+  };
+  function p(_) {
+    r || (e.clearTimeout(s), s = e.setTimeout(u, _));
+  }
+  function g() {
+    i = c();
+  }
+  function m(_) {
+    _.type === "keydown" && !gn.has(_.key) || d();
+  }
+  e.addEventListener("scroll", g, { passive: !0 });
+  for (const _ of ["wheel", "touchstart", "mousedown", "keydown"])
+    e.addEventListener(_, m, { passive: !0, capture: !0 });
+  const h = e.ResizeObserver, b = typeof h == "function" ? new h(() => p(k)) : void 0;
+  b && n.body && b.observe(n.body), b && n.documentElement && b.observe(n.documentElement);
+  const X = () => {
+    l = Math.min(l, c() + pn), p(k);
+  };
+  return n.readyState === "complete" ? X() : e.addEventListener("load", X, { once: !0 }), p(k), d;
+}
+const bn = 10;
+function yn(e) {
+  const t = /* @__PURE__ */ new Map(), n = e.querySelectorAll('.nav-scroll-spy a.nav-link[href^="#"]');
+  for (const o of Array.from(n)) {
+    const r = je(o.getAttribute("href") ?? "", e);
+    if (!r) continue;
+    const i = t.get(r) ?? { heading: r, links: [] };
+    i.links.push(o), t.set(r, i);
+  }
+  return [...t.values()];
+}
+function _n(e) {
+  const { width: t, height: n } = e.getBoundingClientRect();
+  return t > 0 || n > 0;
+}
+function wn(e, t) {
+  for (let n = e.length - 1; n >= 0; n--) {
+    const { heading: o } = e[n];
+    if (_n(o) && (t || We(o) <= bn))
+      return n;
+  }
+  return -1;
+}
+function xn(e) {
+  const t = e.closest(".toc");
+  if (!t) return;
+  const n = e.getBoundingClientRect(), o = t.getBoundingClientRect();
+  (n.top < o.top || n.bottom > o.bottom) && (t.scrollTop += n.top - o.top - o.height / 2);
+}
+function vn(e, t) {
+  e.forEach(({ links: n }, o) => {
+    for (const r of n) r.classList.toggle("active", o === t);
+  }), e[t]?.links.forEach(xn);
+}
+function kn(e = window) {
+  const t = e.document, n = yn(t);
+  if (n.length === 0) return;
+  let o = -1, r = 0;
+  const i = () => {
+    r = 0;
+    const a = e.scrollY > 0 && e.scrollY + e.innerHeight >= t.documentElement.scrollHeight - 1, l = wn(n, a);
+    l !== o && (o = l, vn(n, l));
+  }, s = () => {
+    r || (r = e.requestAnimationFrame(i));
+  };
+  e.addEventListener("scroll", s, { passive: !0 }), e.addEventListener("resize", s, { passive: !0 }), s();
 }
 let ce = !0;
 function Pe() {
@@ -1321,7 +1451,7 @@ function Pe() {
   }
   ce ? (e.addClass("expand"), t.text("Collapse all")) : (e.removeClass("expand"), t.text("Expand all"));
 }
-function je() {
+function qe() {
   const e = $("#right-sidebar"), t = $("#main-content");
   e.length > 0 && (e.removeClass(), e.addClass("col-4 pl-0")), t.length > 0 && (t.removeClass(), t.addClass("col-8 pr-0"));
   const n = $("#id-ui-toc-dropdown");
@@ -1351,9 +1481,9 @@ function Me(e, t) {
     l.preventDefault(), l.stopPropagation(), window.scrollTo(0, 0);
   }), s.click((l) => {
     l.preventDefault(), l.stopPropagation(), window.scrollTo(0, document.body.scrollHeight);
-  }), a.click((l) => je()), o.append(r).append(i).append(s), t && o.append(a), n.append(o);
+  }), a.click((l) => qe()), o.append(r).append(i).append(s), t && o.append(a), n.append(o);
 }
-async function dn(e) {
+async function $n(e) {
   let t, n, o;
   try {
     if (!e) {
@@ -1417,7 +1547,7 @@ async function dn(e) {
   const c = r.find("#graph"), d = t.replace(/\//g, "");
   c.append(`<a href='/graph#${d}'>${t} (${d}) </a>`);
 }
-function un(e, t) {
+function En(e, t) {
   if (!t)
     return I(e, "URL info is undefined");
   const n = t.url || "#", o = t.title || "Untitled", r = t.description || "No description available", i = `(From:<a href='${n}'> ${o}</a>)`;
@@ -1428,7 +1558,7 @@ function un(e, t) {
 function I(e, t) {
   return `<span class='text-danger'>Error: Invalid link for ${e?.attr ? e.attr("href") : "unknown"} ${t} </span>`;
 }
-function pn(e) {
+function Cn(e) {
   if (!e) {
     console.log("No backlinks data available");
     return;
@@ -1459,7 +1589,7 @@ function pn(e) {
           o.html(I(o, "not found in url info"));
           return;
         }
-        o.html(un(o, e.url_info[r]));
+        o.html(En(o, e.url_info[r]));
       } catch (r) {
         o?.html ? o.html(I(o, r)) : console.error("Error processing link and unable to display error:", r);
       }
@@ -1468,12 +1598,12 @@ function pn(e) {
     console.error("Error processing summary links:", t);
   }
 }
-async function mn() {
+async function Tn() {
   const e = "__idvorkin_add_link_loader_initialized__";
-  window[e] || (window[e] = !0, dn(await x()), pn(await fn()));
+  window[e] || (window[e] = !0, $n(await x()), Cn(await Sn()));
 }
 let H = null;
-async function fn() {
+async function Sn() {
   try {
     if (H != null)
       return H;
@@ -1488,12 +1618,12 @@ async function fn() {
     return console.error("Error in get_back_links:", e), { redirects: {}, url_info: {} };
   }
 }
-function gn() {
+function Ln() {
   window.location.href = "/";
 }
-function hn() {
+function In() {
   const e = window.Mousetrap();
-  e.bind("s", (n) => gn()), e.bind("t", (n) => je()), e.bind("p", () => ln()), e.bind("a", (n) => {
+  e.bind("s", (n) => Ln()), e.bind("t", (n) => qe()), e.bind("p", () => dn()), e.bind("a", (n) => {
     location.href = "/all";
   }), e.bind("m", (n) => {
     location.href = "/toc";
@@ -1514,7 +1644,7 @@ Try these shortcuts:
   `;
   e.bind("?", (n) => alert(t)), document.body.dataset.shortcuts = "ready";
 }
-function bn(e) {
+function Pn(e) {
   for (const [t, n] of Object.entries(e)) {
     const o = typeof $ < "u" && $.fn ? $(`a[href=${t}]`).first()[0] : document.querySelector(`a[href="${t}"]`);
     if (!o) return;
@@ -1522,7 +1652,7 @@ function bn(e) {
     r.children.length > 0 && r.children[0].remove(), o.replaceWith(r), n.remove();
   }
 }
-function yn() {
+function Mn() {
   const e = {}, t = typeof $ < "u" && $.fn ? $("ul").toArray() : Array.from(document.querySelectorAll("ul"));
   for (const n of t) {
     const o = n.firstElementChild;
@@ -1535,14 +1665,14 @@ function yn() {
   return e;
 }
 function Z() {
-  const e = yn();
-  bn(e);
+  const e = Mn();
+  Pn(e);
 }
 function F() {
   const e = "__idvorkin_load_globals_initialized__";
-  window[e] || (window[e] = !0, sn(), $(mn), $(hn), typeof $ < "u" && $.fn && $.fn.ready ? $(document).ready(Z) : typeof document < "u" && (document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", Z) : Z()), ct(), document.getElementById("last-modified-posts") && st(), $(() => {
-    Me("ui-toc", !0), Me("ui-toc-affix", !1);
-  }), Ot(), W(), Et(), Zt());
+  window[e] || (window[e] = !0, ln(), $(Tn), $(In), typeof $ < "u" && $.fn && $.fn.ready ? $(document).ready(Z) : typeof document < "u" && (document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", Z) : Z()), document.getElementById("recent-posts") && ut(), document.getElementById("last-modified-posts") && lt(), $(() => {
+    Me("ui-toc", !0), Me("ui-toc-affix", !1), kn();
+  }), Ut(), W(), Tt(), en());
 }
 typeof $ < "u" && $.fn && $.fn.ready ? $(document).ready(F) : typeof document < "u" && (document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", F) : F());
 function Q(e) {
@@ -1575,24 +1705,24 @@ function Q(e) {
       </div>`
   )) : t.append(s), t.html();
 }
-function _n(e) {
+function Nn(e) {
   return e.filter((t) => t.title.toLowerCase().includes("achievement"));
 }
-function wn(e) {
+function An(e) {
   return e.filter((t) => t.tags.includes("family-journal"));
 }
-function xn(e) {
+function Rn(e) {
   if (console.log("Processing", e.length, "posts"), !e) {
     console.log("No posts being imported");
     return;
   }
   const t = "#random-post", n = "#achievment", o = "#random-recent";
-  C(t, () => Q(v(e))), C(n, () => Q(v(_n(e)))), C(o, () => Q(v(wn(e))));
+  C(t, () => Q(v(e))), C(n, () => Q(v(Nn(e)))), C(o, () => Q(v(An(e))));
 }
 function me() {
-  $.getJSON("/ig66/ig66-export.json", xn);
+  $.getJSON("/ig66/ig66-export.json", Rn);
 }
-function vn(e) {
+function Hn(e) {
   const t = e.title.replace(/ /g, "%20"), n = ["igor", "ammon"];
   return `
   <div>
@@ -1603,15 +1733,15 @@ function vn(e) {
   </div>
   `;
 }
-function kn(e, t) {
+function Bn(e, t) {
   if (!t) {
     console.log("No roles being imported");
     return;
   }
-  console.log("Processing", t.roles.length, "roles"), C(e, () => vn(v(t.roles)));
+  console.log("Processing", t.roles.length, "roles"), C(e, () => Hn(v(t.roles)));
 }
 function fe(e) {
-  $.getJSON("/eulogy.json", (n) => kn(e, n));
+  $.getJSON("/eulogy.json", (n) => Bn(e, n));
 }
 class f {
   constructor({
@@ -1619,21 +1749,21 @@ class f {
     value: n = 25,
     children: o = []
   }) {
-    this.name = t, this.children = De(o), this.value = n;
+    this.name = t, this.children = Be(o), this.value = n;
   }
 }
-function ge(e = We, t = $n) {
+function ge(e = Ye, t = Dn) {
   const n = e();
   for (const o of n.keys())
     t(o, n.get(o));
 }
-function $n(e, t, n = $, o = C) {
+function Dn(e, t, n = $, o = C) {
   const r = () => `<span>${v(
     t
   )}</span><span style="float: right; cursor: pointer;" title="Click for another prompt">🔄</span>`, i = n('<div class="alert alert-primary" role="alert"/>');
   n(e).after(i), o(i, r);
 }
-function We(e = $) {
+function Ye(e = $) {
   const t = e("h3").first();
   let n = t, o = [];
   const r = /* @__PURE__ */ new Map();
@@ -1657,7 +1787,7 @@ function* K(e) {
     yield [n, o];
   }
 }
-function En(e) {
+function On(e) {
   const t = Array.from(K(e)).map(([n, o]) => [n.name, o?.name]);
   return {
     ids: t.map(([n, o]) => n),
@@ -1665,7 +1795,7 @@ function En(e) {
     parents: t.map(([n, o]) => o)
   };
 }
-function Ne(e = We) {
+function Ne(e = Ye) {
   const t = e(), n = Array.from(t.entries()).map(([o, r], i) => [o.text(), r]);
   return new Map(n);
 }
@@ -1679,15 +1809,15 @@ function Ae(e, t, n) {
   }).flatMap((a) => (n.get(a.name) || n.get(`${a.name}🔗`) || []).map((c) => `${a.name}: ${c}`));
   return s.length === 0 ? "Click in any box or circle" : v(s);
 }
-function Cn(e, t = document) {
+function zn(e, t = document) {
   const n = (r) => r.replace(/🔗/g, "").trim(), o = n(e ?? "");
   if (!o) return null;
   for (const r of Array.from(t.querySelectorAll("h2, h3")))
     if (n(r.textContent ?? "") === o) return r;
   return null;
 }
-function Tn(e, t = window) {
-  const n = Cn(e, t.document);
+function Un(e, t = window) {
+  const n = zn(e, t.document);
   return n ? (n.scrollIntoView({ behavior: "smooth", block: "start" }), n.id && t.history?.replaceState && t.history.replaceState(null, "", `#${n.id}`), !0) : !1;
 }
 async function he(e, t, n, o = $, r = Plotly) {
@@ -1695,7 +1825,7 @@ async function he(e, t, n, o = $, r = Plotly) {
     console.error("Plotly is not available");
     return;
   }
-  const i = En(n), s = {
+  const i = On(n), s = {
     type: "sunburst",
     outsidetextfont: { size: 20, color: "#377eb8" },
     // leaf: {opacity: 0.4},
@@ -1728,14 +1858,14 @@ async function he(e, t, n, o = $, r = Plotly) {
         const m = Array.from(K(n)).find(
           ([b, X]) => b.name === p
         ), h = m ? m[0] : void 0;
-        h && !h.children?.length && Tn(p);
+        h && !h.children?.length && Un(p);
       }
     }), d;
   } catch (c) {
     return console.error("Failed to create sunburst plot:", c), null;
   }
 }
-function Sn(e = "Root", t = null, n = $) {
+function Fn(e = "Root", t = null, n = $) {
   const o = t ? n(t).find("h2") : n("h2"), r = [];
   return o.each((i, s) => {
     const a = n(s), l = a.text().trim();
@@ -1752,11 +1882,11 @@ function Sn(e = "Root", t = null, n = $) {
     c.length > 0 && r.push(new f({ name: l, children: c }));
   }), new f({ name: e, children: r });
 }
-async function Ln(e, t, n = "Root", o = null, r = $, i = Plotly) {
-  const s = Sn(n, o, r);
+async function Gn(e, t, n = "Root", o = null, r = $, i = Plotly) {
+  const s = Fn(n, o, r);
   return he(e, t, s, r, i);
 }
-class In {
+class jn {
   /**
    * Gets the tree structure for Seven Habits visualization
    * @returns {TreeNode} The root node of the Seven Habits tree
@@ -1777,7 +1907,7 @@ class In {
     });
   }
 }
-class Pn {
+class Wn {
   /**
    * Gets the tree structure for Things I Enjoy visualization
    * @returns {TreeNode} The root node of the Things I Enjoy tree
@@ -1815,7 +1945,7 @@ class Pn {
     });
   }
 }
-function Mn({ url: e, title: t, description: n }) {
+function qn({ url: e, title: t, description: n }) {
   const o = `<a href='${e}'}>${t}</a>`, r = `audio_player_${Math.floor(Math.random() * 1e10)}`, i = e.replace(/\//g, "_");
   return `
     <div>
@@ -1826,10 +1956,10 @@ function Mn({ url: e, title: t, description: n }) {
     </div>
   `;
 }
-async function qe(e = x, t = v) {
+async function Je(e = x, t = v) {
   try {
     const n = await e(), o = Object.entries(n).map((i) => i[1]), r = t(o);
-    return Mn({
+    return qn({
       url: r.url,
       title: r.title,
       description: r.description
@@ -1838,43 +1968,43 @@ async function qe(e = x, t = v) {
     return console.error("Error generating random post HTML:", n), "<div>Could not load random post</div>";
   }
 }
-function mo(e = "#e1", t = "#e2", n = "#e3", o = fe) {
+function wo(e = "#e1", t = "#e2", n = "#e3", o = fe) {
   try {
     o(e), o(t), o(n);
   } catch (r) {
     console.error("Error loading random eulogy:", r);
   }
 }
-function fo(e = he, t = ge, n = me, o = fe, r = C) {
+function xo(e = he, t = ge, n = me, o = fe, r = C) {
   try {
-    e("sunburst", "sunburst_text", new Pn().get_tree()), t(), n(), o("#random-eulogy-role"), r("#random-blog-posts", async () => await qe());
+    e("sunburst", "sunburst_text", new Wn().get_tree()), t(), n(), o("#random-eulogy-role"), r("#random-blog-posts", async () => await Je());
   } catch (i) {
     console.error("❌ Error loading enjoy page:", i);
   }
 }
-function go(e = he, t = ge) {
+function vo(e = he, t = ge) {
   try {
-    e("sunburst", "sunburst_text", new In().get_tree()), t();
+    e("sunburst", "sunburst_text", new jn().get_tree()), t();
   } catch (n) {
     console.error("Error loading 7 habits page:", n);
   }
 }
-function ho(e = me) {
+function ko(e = me) {
   try {
     e();
   } catch (t) {
     console.error("Error loading IG66 page:", t);
   }
 }
-function bo(e = Rn, t = An, n = Nn) {
+function $o(e = Kn, t = Jn, n = Yn) {
   try {
     e("balance-heatmap-rest"), t("balance-heatmap-work"), n("balance-radar-map-ideal");
   } catch (o) {
     console.error("Error loading balance page:", o);
   }
 }
-const Ye = ["Jan", "Feb", "Mar", "Apr", "May", "June", "July", "Aug", "Sep", "Oct", "Nov", "Dec"], Je = 20, Ke = 100, Xe = "#00BF00";
-async function Nn(e, t) {
+const Ke = ["Jan", "Feb", "Mar", "Apr", "May", "June", "July", "Aug", "Sep", "Oct", "Nov", "Dec"], Xe = 20, Ve = 100, Ze = "#00BF00";
+async function Yn(e, t) {
   const n = [
     {
       type: "scatterpolar",
@@ -1910,9 +2040,9 @@ async function Nn(e, t) {
   else
     console.warn("Plotly is not defined, skipping chart rendering");
 }
-async function An(e, t) {
+async function Jn(e, t) {
   const n = ["Tech", "Work"], o = {
-    height: Je * n.length + Ke,
+    height: Xe * n.length + Ve,
     margin: {
       t: 5
     },
@@ -1920,7 +2050,7 @@ async function An(e, t) {
   }, r = [
     [0, "darkblue"],
     [0.4, "blue"],
-    [0.5, Xe],
+    [0.5, Ze],
     [0.6, "darkred"],
     [1, "red"]
   ], i = [
@@ -1933,7 +2063,7 @@ async function An(e, t) {
       colorscale: r,
       zmin: 0,
       zmax: 10,
-      x: Ye.slice(2, 13),
+      x: Ke.slice(2, 13),
       y: n,
       z: i,
       type: "heatmap"
@@ -1950,7 +2080,7 @@ async function An(e, t) {
   else
     console.warn("Plotly is not defined, skipping chart rendering");
 }
-async function Rn(e, t) {
+async function Kn(e, t) {
   const n = ["Health", "Hobbies", "Family", "Magic"], o = [
     // J, F, M, A, M, J, J, A, S, O, N, D
     [4, 4, 3, 4, 5, 3, 2, 2, 3, 2],
@@ -1966,13 +2096,13 @@ async function Rn(e, t) {
       colorscale: [
         [0, "red"],
         [0.4, "darkred"],
-        [0.5, Xe],
+        [0.5, Ze],
         [0.6, "blue"],
         [1, "darkblue"]
       ],
       zmin: 0,
       zmax: 10,
-      x: Ye.slice(2, 13),
+      x: Ke.slice(2, 13),
       y: n.reverse(),
       z: o.reverse(),
       type: "heatmap"
@@ -1980,7 +2110,7 @@ async function Rn(e, t) {
   ], s = {
     displayModeBar: !1
   }, a = {
-    height: Je * n.length + Ke,
+    height: Xe * n.length + Ve,
     margin: {
       t: 5
     },
@@ -1995,14 +2125,14 @@ async function Rn(e, t) {
   else
     console.warn("Plotly is not defined, skipping chart rendering");
 }
-function yo(e = "Topics", t = Ln, n = ge, o = me, r = fe, i = C) {
+function Eo(e = "Topics", t = Gn, n = ge, o = me, r = fe, i = C) {
   try {
-    t("sunburst", "sunburst_text", e), n(), o(), r("#random-eulogy-role"), i("#random-blog-posts", async () => await qe());
+    t("sunburst", "sunburst_text", e), n(), o(), r("#random-eulogy-role"), i("#random-blog-posts", async () => await Je());
   } catch (s) {
     console.error("Error loading auto-generated sunburst:", s);
   }
 }
-class Hn {
+class Xn {
   constructor(t = "featured-collapse-btn", n = "featured-results", o = "featured-section-collapsed") {
     this.storageKey = o, this.state = { isCollapsed: this.loadState() }, this.elements = {
       button: document.getElementById(t),
@@ -2059,98 +2189,15 @@ class Hn {
     }
   }
 }
-function _o() {
-  const e = new Hn();
+function Co() {
+  const e = new Xn();
   return e.initialize() ? e : null;
 }
-const k = 150, Dn = 2500, Bn = 12e3, On = 2, zn = /* @__PURE__ */ new Set([
-  "ArrowUp",
-  "ArrowDown",
-  "ArrowLeft",
-  "ArrowRight",
-  "PageUp",
-  "PageDown",
-  "Home",
-  "End",
-  " ",
-  "Spacebar"
-]);
-function Un(e, t = document) {
-  const n = e.startsWith("#") ? e.slice(1) : e;
-  if (!n) return null;
-  let o = n;
-  try {
-    o = decodeURIComponent(n);
-  } catch {
-  }
-  for (const r of o === n ? [n] : [o, n]) {
-    const i = t.getElementById(r);
-    if (i) return i;
-    const s = t.getElementsByName(r)[0];
-    if (s) return s;
-  }
-  return null;
-}
-function Fn(e, t = window) {
-  const n = e.ownerDocument, o = n.scrollingElement || n.documentElement, r = (a) => {
-    const l = Number.parseFloat(a);
-    return Number.isFinite(l) ? l : 0;
-  }, i = r(t.getComputedStyle(o).scrollPaddingTop), s = r(t.getComputedStyle(e).scrollMarginTop);
-  return e.getBoundingClientRect().top - i - s;
-}
-function Gn(e = window) {
-  const t = () => {
-  }, n = e.document;
-  if (!e.location.hash || e.__readerScrolled || e.performance?.getEntriesByType?.("navigation")?.[0]?.type === "back_forward") return t;
-  let r = !1, i = 0, s = 0, l = (e.performance?.now?.() ?? Date.now()) + Bn;
-  const c = () => e.performance?.now?.() ?? Date.now(), d = () => {
-    if (!r) {
-      r = !0, e.clearTimeout(s), e.removeEventListener("scroll", g);
-      for (const _ of ["wheel", "touchstart", "mousedown", "keydown"])
-        e.removeEventListener(_, m, !0);
-      b?.disconnect();
-    }
-  }, u = () => {
-    if (r) return;
-    if (c() > l) {
-      d();
-      return;
-    }
-    if (c() - i < k) {
-      p(k);
-      return;
-    }
-    const _ = Un(e.location.hash, n);
-    if (!_) {
-      p(k);
-      return;
-    }
-    Math.abs(Fn(_, e)) > On && _.scrollIntoView({ block: "start", behavior: "auto" }), p(k);
-  };
-  function p(_) {
-    r || (e.clearTimeout(s), s = e.setTimeout(u, _));
-  }
-  function g() {
-    i = c();
-  }
-  function m(_) {
-    _.type === "keydown" && !zn.has(_.key) || d();
-  }
-  e.addEventListener("scroll", g, { passive: !0 });
-  for (const _ of ["wheel", "touchstart", "mousedown", "keydown"])
-    e.addEventListener(_, m, { passive: !0, capture: !0 });
-  const h = e.ResizeObserver, b = typeof h == "function" ? new h(() => p(k)) : void 0;
-  b && n.body && b.observe(n.body), b && n.documentElement && b.observe(n.documentElement);
-  const X = () => {
-    l = Math.min(l, c() + Dn), p(k);
-  };
-  return n.readyState === "complete" ? X() : e.addEventListener("load", X, { once: !0 }), p(k), d;
-}
-function jn() {
+function Vn() {
   if (!(typeof window > "u"))
     return window["@algolia/autocomplete-js"]?.autocomplete;
 }
-const Wn = "Search Igor's Musings ...", Re = "/pagefind/", qn = "/search-titles.json";
+const Zn = "Search Igor's Musings ...", Re = "/pagefind/", Qn = "/search-titles.json";
 function S(e) {
   const t = document.createElement("div");
   return t.textContent = e || "", t.innerHTML;
@@ -2169,25 +2216,25 @@ function L(e) {
     return !1;
   }
 }
-function Yn(e) {
+function eo(e) {
   return e && e.replace(/\/index\.html$/, "/").replace(/\.html$/, "");
 }
-const Jn = "/search-pins.json";
-let D = null;
-async function Kn() {
-  return D || (D = (async () => {
-    const e = await fetch(Jn);
+const to = "/search-pins.json";
+let B = null;
+async function no() {
+  return B || (B = (async () => {
+    const e = await fetch(to);
     if (!e.ok) throw new Error(`pins config HTTP ${e.status}`);
     const t = await e.json();
     if (!Array.isArray(t)) throw new Error("pins config is not an array");
     return t;
-  })().catch((e) => (console.warn("Search pins unavailable:", e), D = null, null))), D;
+  })().catch((e) => (console.warn("Search pins unavailable:", e), B = null, null))), B;
 }
 function He(e) {
   return e.toLowerCase().replace(/[\s-]+/g, "");
 }
-async function Xn(e) {
-  const t = await Kn();
+async function oo(e) {
+  const t = await no();
   if (!t || t.length === 0) return [];
   const n = He(e), o = t.filter((i) => i.match?.some((s) => s && n.includes(He(s))));
   if (o.length === 0) return [];
@@ -2199,24 +2246,24 @@ async function Xn(e) {
     source: "pinned"
   })).filter((i) => L(i.url));
 }
-let B = null;
-async function Vn() {
-  return B || (B = (async () => {
+let D = null;
+async function ro() {
+  return D || (D = (async () => {
     const e = await import(
       /* @vite-ignore */
       `${Re}pagefind.js`
     );
     return await e.options({ basePath: Re }), e;
   })().catch((e) => {
-    throw B = null, e;
-  })), B;
+    throw D = null, e;
+  })), D;
 }
-async function Zn(e, t = 10) {
+async function io(e, t = 10) {
   if (!e || !e.trim()) return [];
   try {
-    const r = (await (await Vn()).search(e)).results.slice(0, t);
+    const r = (await (await ro()).search(e)).results.slice(0, t);
     return (await Promise.all(r.map((s) => s.data()))).map((s) => ({
-      url: Yn(s.url),
+      url: eo(s.url),
       title: s.meta?.title || s.url,
       excerpt: s.excerpt || "",
       source: "pagefind"
@@ -2226,9 +2273,9 @@ async function Zn(e, t = 10) {
   }
 }
 let O = null;
-async function Qn() {
+async function so() {
   return O || (O = (async () => {
-    const [{ default: e }, t] = await Promise.all([import("./minisearch.js"), fetch(qn)]);
+    const [{ default: e }, t] = await Promise.all([import("./minisearch.js"), fetch(Qn)]);
     if (!t.ok) throw new Error(`title index HTTP ${t.status}`);
     const o = (await t.json()).map((i, s) => ({ id: s, title: i.t, url: i.u })), r = new e({
       fields: ["title"],
@@ -2237,9 +2284,9 @@ async function Qn() {
     return r.addAll(o), r;
   })().catch((e) => (console.warn("Title index unavailable:", e), O = null, null))), O;
 }
-async function eo(e, t = 5) {
+async function ao(e, t = 5) {
   if (!e || !e.trim()) return [];
-  const n = await Qn();
+  const n = await so();
   if (!n) return [];
   const o = await x().catch(() => ({}));
   return n.search(e, { fuzzy: 0.3, prefix: !0 }).slice(0, t).map((r) => ({
@@ -2249,31 +2296,31 @@ async function eo(e, t = 5) {
     source: "title"
   })).filter((r) => L(r.url));
 }
-async function to(e, t = 10) {
+async function lo(e, t = 10) {
   if (!e || !e.trim()) return [];
   const [n, o, r] = await Promise.all([
-    Xn(e),
-    Zn(e, t),
-    eo(e, 5)
+    oo(e),
+    io(e, t),
+    ao(e, 5)
   ]), i = /* @__PURE__ */ new Set(), s = [];
   for (const a of [...n, ...o, ...r])
     i.has(a.url) || (i.add(a.url), s.push(a));
   return s.slice(0, t);
 }
-function no(e) {
+function co(e) {
   return e.source === "pagefind" ? e.excerpt || "" : S(e.excerpt || "");
 }
-function oo(e) {
+function uo(e) {
   if (!L(e.url))
     return console.warn("Invalid URL skipped in renderSearchHit:", e.url), "<div>Invalid result</div>";
   const t = M(e.url);
   return `
            <span data-url="${t}" style="cursor: pointer;">
-              <b> <a href="${t}">${S(e.title)}</a></b> <span>${no(e)}</span>
+              <b> <a href="${t}">${S(e.title)}</a></b> <span>${co(e)}</span>
            </span>
         `;
 }
-async function ro() {
+async function po() {
   const e = performance.now(), t = await x(), n = performance.now() - e;
   console.log(`  📊 [get_random_post] Loaded links in ${n.toFixed(0)}ms`);
   const o = Object.entries(t).map((s) => s[1]), r = v(o);
@@ -2283,7 +2330,7 @@ async function ro() {
     description: r.description
   };
 }
-async function wo(e = 4) {
+async function To(e = 4) {
   const t = performance.now(), n = await x(), o = performance.now() - t;
   console.log(`  📊 [get_random_posts_batch] Loaded links once in ${o.toFixed(0)}ms`);
   const r = Object.entries(n).map((a) => a[1]), i = [], s = /* @__PURE__ */ new Set();
@@ -2301,7 +2348,7 @@ async function wo(e = 4) {
   }
   return i;
 }
-async function io(e = 4) {
+async function mo(e = 4) {
   try {
     const t = performance.now(), n = await x(), o = performance.now() - t;
     return console.log(`  📊 [get_recent_posts] Loaded links in ${o.toFixed(0)}ms`), Object.entries(n).map(([a, l]) => ({
@@ -2317,7 +2364,7 @@ async function io(e = 4) {
     return console.error("❌ Error loading recent posts:", t), [];
   }
 }
-async function so(e = 3) {
+async function fo(e = 3) {
   return {
     sourceId: "random_posts",
     async getItems() {
@@ -2325,7 +2372,7 @@ async function so(e = 3) {
       return await Promise.all(
         t.map(async (o) => {
           try {
-            return await ro();
+            return await po();
           } catch (r) {
             return console.error("Error getting random post:", r), { url: "", title: "Error", description: "Failed to load post" };
           }
@@ -2362,11 +2409,11 @@ async function so(e = 3) {
     }
   };
 }
-async function ao(e = 4) {
+async function go(e = 4) {
   return {
     sourceId: "recent_posts",
     async getItems() {
-      return await io(e);
+      return await mo(e);
     },
     getItemUrl({ item: t }) {
       return t.url;
@@ -2398,17 +2445,17 @@ async function ao(e = 4) {
     }
   };
 }
-function lo(e, t = 10) {
+function ho(e, t = 10) {
   return {
     sourceId: "featured_posts",
     async getItems() {
-      return await to(e, t);
+      return await lo(e, t);
     },
     templates: {
       item({ item: n, createElement: o }) {
         return o("div", {
           dangerouslySetInnerHTML: {
-            __html: oo(n)
+            __html: uo(n)
           }
         });
       },
@@ -2432,15 +2479,15 @@ function lo(e, t = 10) {
     }
   };
 }
-async function xo(e, t = {}) {
-  const { featuredCount: n = 10, recentCount: o = 4, randomCount: r = 3 } = t, i = jn();
+async function So(e, t = {}) {
+  const { featuredCount: n = 10, recentCount: o = 4, randomCount: r = 3 } = t, i = Vn();
   if (!i) {
     console.error("Autocomplete is not defined");
     return;
   }
-  const s = await so(r), a = await ao(o);
+  const s = await fo(r), a = await go(o);
   function l({ query: d }) {
-    return !d || d.length === 0 ? [a, s] : [lo(d, n)];
+    return !d || d.length === 0 ? [a, s] : [ho(d, n)];
   }
   const c = e.startsWith("#") ? e : `#${e}`;
   if ($(c).length === 0) {
@@ -2449,64 +2496,64 @@ async function xo(e, t = {}) {
   }
   return i({
     container: c,
-    placeholder: Wn,
+    placeholder: Zn,
     getSources: l,
     debug: !1,
     openOnFocus: !0,
     detachedMediaQuery: ""
   });
 }
-Gn();
+hn();
 $(document).ready(() => {
-  Ve(F);
+  Qe(F);
   const e = () => {
     typeof Mousetrap < "u" && Mousetrap.bind("s", () => t());
   }, t = () => {
     const o = $("#search-box");
     o.length > 0 && o.focus();
   };
-  e(), co(), uo();
+  e(), bo(), yo();
   const n = ["item1", "item2", "item3"];
-  console.log("Random item:", v(n)), console.log("Shuffled items:", De([...n])), x().then((o) => {
+  console.log("Random item:", v(n)), console.log("Shuffled items:", Be([...n])), x().then((o) => {
     console.log("Links loaded, count:", Object.keys(o).length);
   }), console.log("Blog JavaScript initialized");
 });
-function co() {
+function bo() {
   $("#toc-content").length > 0 && console.log("TOC initialized");
 }
-function uo() {
+function yo() {
   $("#search-box").length > 0 && console.log("Search initialized");
 }
 export {
-  xo as CreateAutoComplete,
+  So as CreateAutoComplete,
   ee as MakeBackLinkHTML,
   f as TreeNode,
   ge as add_random_prompts,
   he as add_sunburst,
-  Ln as add_sunburst_from_dom,
+  Gn as add_sunburst_from_dom,
   C as append_randomizer_div,
-  Ve as defer,
+  Qe as defer,
   x as get_link_info,
-  Be as get_random_page_url,
-  ro as get_random_post,
-  wo as get_random_posts_batch,
-  io as get_recent_posts,
-  Kt as goToRandomPage,
-  st as initRecentAllPosts,
-  go as load_7_habits,
-  yo as load_auto_sunburst,
-  bo as load_balance,
-  fo as load_enjoy2,
+  De as get_random_page_url,
+  po as get_random_post,
+  To as get_random_posts_batch,
+  mo as get_recent_posts,
+  Vt as goToRandomPage,
+  lt as initRecentAllPosts,
+  vo as load_7_habits,
+  Eo as load_auto_sunburst,
+  $o as load_balance,
+  xo as load_enjoy2,
   F as load_globals,
-  ho as load_ig66,
-  mo as load_random_eulogy,
-  Mn as makePostPreviewHTML,
-  qe as make_random_post_html,
+  ko as load_ig66,
+  wo as load_random_eulogy,
+  qn as makePostPreviewHTML,
+  Je as make_random_post_html,
   v as random_from_list,
-  oo as renderSearchHit,
-  to as searchBlog,
-  _o as setupFeaturedCollapse,
-  De as shuffle,
-  po as topicFromSearch
+  uo as renderSearchHit,
+  lo as searchBlog,
+  Co as setupFeaturedCollapse,
+  Be as shuffle,
+  _o as topicFromSearch
 };
 //# sourceMappingURL=index.js.map
