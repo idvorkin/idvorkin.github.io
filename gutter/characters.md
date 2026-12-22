@@ -2,8 +2,8 @@
 
 The canon. Prose does not lock a character; references do — every
 generation attaches the refs listed here for whoever is in the picture.
-For Muse strip panels, the reference stack in `recipe.md` wins where it differs:
-it drops the armchair shot and the old Den strips.
+For strip panels, the list in `recipe.md` → References wins where it differs: it
+drops the armchair shot and the old Den strips.
 
 ## Igor
 
@@ -111,7 +111,7 @@ is decided; if a strip needs him, he is a voice from a phone.
 
 ## The Den itself
 
-The attic: warm lamp, dark wood beams, blue-grey walls, green leather
+The attic: warm lamp, dark wood beams, honey-brown wood-paneled walls, green leather
 armchair, a rug, bookshelves, shallow depth of field, film grain. Ref:
 `images/den/den-003.webp`, `images/den/den-001-plush.webp`.
 

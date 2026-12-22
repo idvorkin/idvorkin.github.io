@@ -2,7 +2,7 @@
 
 The commands, in order, that turn a shipped Den strip into its voiced 360p
 video. Why each step is the way it is lives in `../recipe.md` (section
-"Video: Gemini Omni"); this page is only the sequence. `den-021/` holds every
+"Video"); this page is only the sequence. `den-021/` holds every
 prompt and spec of a real run (Den #21 "Thinner", about \$0.43): copy it, then
 edit the lines, rects and times.
 
@@ -28,7 +28,7 @@ scratch run dir; `G` is this repo's `gutter/`.
    well before the model's speech does, re-make it with `--speed=0.75`–`0.8`.
 5. **Omni**, one clip per panel, in parallel:
    `$G/omni.py plate/pK.png prompts/pK.txt --duration 4 --seed NN --out-dir clips --name pK`.
-   Prompts follow the skeleton in `recipe.md`; pin the gag's props and say who
+   Prompts follow the order in `recipe.md`, "Panel clips"; pin the gag's props and say who
    is NOT in the panel. About \$0.023 per second. A dead poll: `--resume <id>`.
 6. **Where the model speaks**: `$G/video/onsets.sh p1 p2 p3 p4`.
 7. **Mix** (`mix-pK.json`): each ElevenLabs line goes `"at"` the model's vocal
@@ -42,7 +42,7 @@ scratch run dir; `G` is this repo's `gutter/`.
 9. **Loudness**: `ffmpeg -i reveal/pK.mp4 -af volumedetect -vn -f null -`. Omni's
    Larry ran 7 dB under the ElevenLabs lines on Den #21; lift it with
    `-c:v copy -af "volume=6dB,alimiter=limit=0.95"`.
-10. **In-betweens** (recipe.md, "In-betweens: the shot list"). Write
+10. **In-betweens** (recipe.md, "In-betweens"). Write
     `shot-list.md` first (template: `den-021/shot-list.md`). For each transition
     with a physical action:
     `ffmpeg -ss T -i voiced/pK.mp4 -frames:v 1 -vf scale=1280:720 ends/bKKs.png` at

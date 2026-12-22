@@ -31,9 +31,9 @@ den-005 and den-006 are the first strips drawn against the contract rather than
 measured into it; both pass check-geometry.py first go. den-007 is the
 exception, and the row above is the strip as shipped: it clones a supplied
 source image, and attaching that source pushed every candidate's margins out to
-46 px. It fails check-geometry and passes check-panels — see "A supplied source
-image drags the panel grid off contract" in `recipe.md`. Since the viewer reads
-the pre-cut panel files, check-panels is the gate that matters at publish.
+46 px. It fails check-geometry and passes check-panels — see Failure modes in
+`recipe.md`. Since the viewer reads the pre-cut panel files, check-panels is the
+gate that matters at publish.
 
 The contract is den-003 rounded to arithmetic that closes exactly:
 32 + 752 + 32 + 752 + 32 = 1600. Every value is a multiple of 8, so the 800 px
@@ -143,7 +143,7 @@ Strips #1-#4 predate the contract; crop them at their own measured rects
 ## Paste into the generation prompt
 
 For a whole-page GPT one-shot only. A per-panel Muse call asks for one square
-panel instead (the Layout block in `recipe.md`), and the `magick` composite
+panel instead (the Layout block under Prompt in `recipe.md`), and the `magick` composite
 applies this geometry.
 
 > LAYOUT: a four-panel comic strip, square 1600x1600, a strict 2x2 grid on a

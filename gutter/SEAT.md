@@ -28,7 +28,7 @@ all the questions at once.
    the refs from `characters.md` attached. Vary staging and camera only —
    characters, lettering and style byte-identical across variants.
 3. Check every variant myself before it goes anywhere: the reject bar is in
-   `recipe.md` → Failure modes (beard, one claw, rainbow glasses, green tee,
+   `recipe.md` → Check (beard, one claw, rainbow glasses, green tee,
    legible lettering) plus `./gutter/check-geometry.py` on each strip.
 4. Write my job entry FIRST (template below) and send it to Larry in the
    same message as "Sheet ready" with the paths. Larry files the Cockpit ask
