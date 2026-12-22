@@ -3,11 +3,6 @@
 Search runs entirely in the reader's browser against static files. There is no
 search service, no API key, and no quota.
 
-This replaced Algolia in August 2026. The Algolia app had been **blocked** —
-every query returned `403 "the application is blocked"` — so site search was
-broken in production, and the index was rebuilt manually (`just update-search`)
-so it drifted from published content regardless.
-
 ## The two engines
 
 | Engine                                              | Job                  | Size on the wire                                  |
@@ -30,19 +25,16 @@ Results merge in `searchBlog()`, Pagefind first, deduped by URL.
 **A single nonsense word still returns results.** Pagefind progressively
 shortens the _last_ query word until something matches (search-as-you-type), so
 `"xyzabc123nonsense"` degrades to `"xyz"` and matches pages containing "XYZ".
-There is no supported off switch, and score thresholds don't separate these from
-real matches (measured: nonsense can outscore legitimate prefix queries).
+There is no supported off switch, and score thresholds can't tell these from real
+matches. Don't add filtering for it: that would drop legitimate stemmed matches.
 Non-final words are never shortened, so multi-word nonsense returns nothing.
-Accepted as inherent to Pagefind rather than fought with fragile filtering that
-could drop legitimate stemmed matches.
 
 ## Exclusions — read this before changing them
 
 **Excluded content is excluded at INDEX time, not query time.**
 
-Under Algolia the family journal was hidden with a query-time filter
-(`NOT tags:family-journal`), so a client-side bug could leak it. Now the content
-never enters the index at all. Pagefind only indexes pages carrying
+The family journal must never enter the index at all, because a client-side bug
+could leak anything hidden by a query-time filter. Pagefind only indexes pages carrying
 `data-pagefind-body`, and [`_includes/pagefind-attrs.html`](../_includes/pagefind-attrs.html)
 decides which pages get it.
 
@@ -72,22 +64,18 @@ Both write the index to `_site/pagefind/`, as CI does. The live preview
 every rebuild, so search works in the preview without a separate step.
 
 The preview's index goes stale as you edit content — restart `just serve` to
-refresh it; for `_site/`, re-run `just build-search-only`. If it is missing entirely, search degrades gracefully to title-only
-rather than erroring.
+refresh it; for `_site/`, re-run `just build-search-only`. If the index is
+missing, search falls back to titles only rather than erroring.
 
 ## Deploy
 
-`.github/workflows/pages.yml` builds the JS bundle, builds the site with Zola (`zola/build.sh`), runs Pagefind
-against `_site/`, verifies the exclusions, and deploys via GitHub Actions
-(Settings → Pages → Source is **"GitHub Actions"**, flipped 2026-08-12). The
-index is produced fresh on every deploy and ships only in the Pages artifact —
-it is never committed, so it cannot drift and does not bloat git history.
+`.github/workflows/pages.yml` builds the JS bundle, builds the site with Zola
+(`zola/build.sh`), runs Pagefind against `_site/`, verifies the exclusions, and
+deploys via GitHub Actions (Settings → Pages → Source is **"GitHub Actions"**).
 
-History note: between 2026-08-04 and 2026-08-12 the index WAS committed
-(`pagefind/` in the repo) as a bridge while production still used the native
-Pages build, which has no post-build hook to run Pagefind in. If a `pagefind/`
-directory shows up in `git status`, it is local build output — gitignored,
-never to be committed again.
+The index is built fresh on every deploy and ships only in the Pages artifact.
+Never commit it: a `pagefind/` directory in the checkout is local build output,
+and gitignored.
 
 ## Code
 
@@ -98,9 +86,8 @@ never to be committed again.
 - `index.md` — homepage search UI
 - `_includes/site-menu.html` — nav autocomplete
 
-The autocomplete UI is still `@algolia/autocomplete-js`. That is only the widget
-shell — it is source-agnostic and does not talk to Algolia's service. Keeping it
-avoided rewriting the search UX wholesale.
+The autocomplete UI is `@algolia/autocomplete-js`. That is only the widget; it does
+not talk to Algolia's service.
 
 ## Escape hatches
 
