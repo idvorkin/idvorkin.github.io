@@ -2,7 +2,7 @@
 layout: post
 title: "My Mac Enabling Environment"
 permalink: /mac-enabling-environment
-imagefeaturelocal: larry-binoculars-mac.webp
+imagefeatureblob: blog/larry-binoculars-mac.webp
 tags:
   - ai
   - tools
@@ -14,9 +14,9 @@ redirect_from:
   - /mac-enable
 ---
 
-{% include repo_image_float_right.html src="larry-binoculars-mac.webp" alt="Larry, a felt raccoon with a gray beard and a red lobster claw, leaning out of a laptop screen and watching you through big binoculars" %}
-
 [Building at the speed of thought](/building-at-the-speed-of-thought) makes us rethink everything. I say something, the AI does it, I look, and I say the next thing. Every bit of friction in that loop slows me down, so how do I minimize my input friction?
+
+{% include blob_image_float_right.html src="blog/larry-binoculars-mac.webp" alt="Larry, a felt raccoon with a gray beard and a red lobster claw, leaning out of a laptop screen and watching you through big binoculars" %}
 
 Start with the word _this_. When I tell a friend "this looks wrong", they look where I'm looking, so they know what I mean. _This_ is a pointing word: it only works if you can see what I'm pointing at. My AI can't, so I end up explaining which page, which line and which window. So I set up my Mac to see what I see. Now I say "this", and I just talk.
 
