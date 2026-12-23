@@ -22,6 +22,8 @@ If the agent writes the code, reviews the code, and merges the code, what's left
 
 - [Job 1: Articulate what should be built, then iterate](#job-1-articulate-what-should-be-built-then-iterate)
   - [Simplify what the AI hands you](#simplify-what-the-ai-hands-you)
+  - [Iterate at the speed of thought](#iterate-at-the-speed-of-thought)
+  - [Old-school understanding requirements](#old-school-understanding-requirements)
 - [Job 2: Make sure it's right](#job-2-make-sure-its-right)
   - [Old-school software verification](#old-school-software-verification)
   - [It changes over time](#it-changes-over-time)
@@ -44,17 +46,25 @@ If the agent writes the code, reviews the code, and merges the code, what's left
 
 The code was never the point. Somebody hires the app to do a job - that's the jobs-to-be-done framing - and the only question that matters is whether the app does the job. When building was expensive, we spent most of our time on the building and called the job "requirements." Now building is close to free, and the loop that's left is: guess the job, ship, watch what people actually do, adjust. Boris Cherny, who started the Claude Code team, [sees the same shift](#boris-cherny-december-21-2026). His version of this job includes "the process for verifying assumptions", so checking them is part of it, not something that comes after.
 
-Watch what people do, not what they say. [Desire paths](/product#desire-paths-a-methodology-for-discovering-revealed-preferences) - the worn trails that show up where people walk instead of where the planner drew the sidewalk - are the whole method. The app's feedback is the worn grass: the logs, the feature nobody touches, the workaround everyone uses. The speed of that loop is the thing to optimize now, and the loop is mostly not code.
-
-The uncomfortable corollary is that assessment becomes the bottleneck. If one person can run [200 times the projects](/how-igor-chops#what-happens-when-execution-is-no-longer-the-bottleneck), nobody has 200 times the attention to judge them. Think of a multimeter: it costs 100 times as much to build as the resistor it checks. So let's not get confused: code is the resistor now, checking it will cost more than building it, and we'll need to find new ways to do verification. Which is why evals ([part of job 2](#when-agents-are-part-of-the-software)) matter so much: once the job is written down as a scoring function, the agent can [hill-climb](/hill-climbing) toward it while I look at the result, not the diff.
-
-<!-- TODO(igor): your story. One app where the JTBD/feedback loop was fast, or one where it wasn't and you shipped the wrong job for a month. Swing analyzer? Stack picker? -->
-
 ### Simplify what the AI hands you
+
+<img src="/images/waterfall-agile-ai.webp" alt="Three rows of cartoon vehicles that all end in the same plain pink sedan. Waterfall: a wheel, two wheels on an axle, a chassis, the sedan. Agile: a skateboard, a scooter, a bicycle, a motorbike, the sedan. AI: Homer Simpson in The Homer, a huge green car with fins, bubble domes and horns, then a pink version of it, then a sedan with only fins and an antenna, then the sedan." width="1320" height="771" loading="lazy" decoding="async" style="float:right;width:min(100%,max(52%,370px));height:auto;margin:0 0 1em 1em;" />
 
 We used to have to build from smallest to biggest. Now we get the opposite problem: AI makes it far too complicated, and we have to simplify it. You start with [The Homer](/ai-journal#waterfall-agile-ai-start-with-the-homer-then-take-things-off), the car with every feature, and take things off until it's the car you wanted. I don't know who drew this; it came to me through [Simon Willison](https://simonwillison.net/2026/Dec/18/hang-xu/).
 
-<img src="/images/waterfall-agile-ai.webp" alt="Three rows of cartoon vehicles that all end in the same plain pink sedan. Waterfall: a wheel, two wheels on an axle, a chassis, the sedan. Agile: a skateboard, a scooter, a bicycle, a motorbike, the sedan. AI: Homer Simpson in The Homer, a huge green car with fins, bubble domes and horns, then a pink version of it, then a sedan with only fins and an antenna, then the sedan." width="1320" height="771" loading="lazy" decoding="async" style="max-width:720px;width:100%;height:auto;" />
+### Iterate at the speed of thought
+
+With AI, I find out what I want by saying something, looking at it, and saying the next thing. That's [building at the speed of thought](/building-at-the-speed-of-thought).
+
+The uncomfortable corollary is that assessment becomes the bottleneck. If one person can run [200 times the projects](/how-igor-chops#what-happens-when-execution-is-no-longer-the-bottleneck), nobody has 200 times the attention to judge them. Think of a multimeter: it costs 100 times as much to build as the resistor it checks. So let's not get confused: code is the resistor now, checking it will cost more than building it, and we'll need to find new ways to do verification. Which is why evals ([part of job 2](#when-agents-are-part-of-the-software)) matter so much: once the job is written down as a scoring function, the agent can [hill-climb](/hill-climbing) toward it while I look at the result, not the diff.
+
+### Old-school understanding requirements
+
+This part is still here. I have to understand what people need, and what they'd use.
+
+Watch what people do, not what they say. [Desire paths](/product#desire-paths-a-methodology-for-discovering-revealed-preferences) - the worn trails that show up where people walk instead of where the planner drew the sidewalk - are the whole method. The app's feedback is the worn grass: the logs, the feature nobody touches, the workaround everyone uses. The speed of that loop is the thing to optimize now, and the loop is mostly not code.
+
+<!-- TODO(igor): your story. One app where the JTBD/feedback loop was fast, or one where it wasn't and you shipped the wrong job for a month. Swing analyzer? Stack picker? -->
 
 <a id="job-2-keep-the-code-changeable-by-agents"></a>
 
