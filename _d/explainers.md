@@ -88,27 +88,19 @@ In [CHOW](/chow) (Chat-Oriented Writing), the written artifact is a side effect 
 
 ## Explainers I've Built
 
-| Explainer                                                                    | What It Does                                                                                                                                | Instead Of                        |                                                                                                           |
-| ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| [Monitor Explainer](https://monitor-explorer.surge.sh/)                      | Explains monitor dimensions, aspect ratios, and the "p" vs "K" confusion                                                                    | Reading spec sheets               | [<i class="fa fa-github"></i>](https://github.com/idvorkin/monitor-explainer)                             |
-| [How Long Since AI](https://idvorkin-how-long-since-ai.surge.sh/)            | Track time since AI milestones — ChatGPT, GPT-4, Claude, Gemini                                                                             | Searching for release dates       | [<i class="fa fa-github"></i>](https://github.com/idvorkin/how-long-since-ai)                             |
-| [Religion Evolution Explorer](https://religion-evolution-explorer.surge.sh/) | Interactive timeline of how religions evolved and influenced each other                                                                     | Reading history books             | [<i class="fa fa-github"></i>](https://github.com/idvorkin/religion-evolution-explorer)                   |
-| [Dolt Explainer](https://idvorkin-ai-tools.github.io/dolt-explainer/)        | How beads task state and git code share one GitHub repo via `refs/dolt/data`                                                                | Staring at `git ls-remote` output | [<i class="fa fa-github"></i>](https://github.com/idvorkin-ai-tools/dolt-explainer)                       |
-| [Staying Afloat](/staying-afloat)                                            | A felt raccoon floats on balloons (sleep, friends) and sinks on weights (pain, debt); hold, drag and snip to see how much you can cope with | Reading about coping and ACT      | [<i class="fa fa-github"></i>](https://github.com/idvorkin/idvorkin.github.io/tree/main/floating-zooming) |
+[All my explainers, sorted by question](https://idvorkin-ai-tools.github.io/). Three favorites to start with:
+
+- **[Robert Moses Atlas](https://idvorkin-ai-tools.github.io/robert-moses-atlas/)**: drag through 44 years and watch one man's roads and bridges change New York.
+- **[Activation-Energy Games](https://activation-energy-game.surge.sh/)**: short games about willpower, and why [starting is the hard part](/activation).
+- **[Staying Afloat](/staying-afloat)**: a felt raccoon floats on balloons (sleep, friends) and sinks on weights (pain, debt).
+
+Not on that list yet: [Monitor Explainer](https://monitor-explorer.surge.sh/), [How Long Since AI](https://idvorkin-how-long-since-ai.surge.sh/) and [Religion Evolution Explorer](https://religion-evolution-explorer.surge.sh/).
 
 The pattern is the same every time: take something that's hard to grasp as text, ask AI to build an interactive version, and suddenly it makes sense. These aren't prettier presentations — they're fundamentally different experiences. You explore at your own pace, discover things the author didn't explicitly write, and actually retain what you learned.
 
 ### My Stack
 
-Every explainer follows the same recipe:
-
-- **Vite + React + TypeScript** — fast dev loop, type safety, modern tooling
-- **justfile** — standard commands: `dev`, `build`, `deploy-stage`, `deploy-prod`
-- **GitHub Actions** — CI on every push, PR previews via surge
-- **Surge.sh** — deployment in seconds: `{name}.surge.sh`
-- **No framework beyond React** — keep it simple, keep it fast
-
-The workflow: describe the concept to Claude, iterate on the visualization in dev mode, deploy to surge when it works. Most of my explainers went from idea to live URL in a single session.
+Most are plain HTML pages, one GitHub repo each, served by GitHub Pages. The games and a few older ones are Vite and TypeScript apps on Surge. Either way I describe the concept to Claude, try the page, and iterate until it works. How they're made: [the kinds of explainer](https://idvorkin-ai-tools.github.io/kinds.html) and [the production strategies](https://idvorkin-ai-tools.github.io/strategies.html).
 
 See also: [my pet projects](/pet-projects) for the full list of things I build.
 
