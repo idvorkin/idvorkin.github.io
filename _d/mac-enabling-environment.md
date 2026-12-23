@@ -1,13 +1,14 @@
 ---
 layout: post
-title: "The Mac That Lets Me Just Talk"
-permalink: /mac-just-talk
+title: "My Mac Enabling Environment"
+permalink: /mac-enabling-environment
 tags:
   - ai
   - tools
   - how
   - building at the speed of thought
 redirect_from:
+  - /mac-just-talk
   - /osx-enable
   - /mac-enable
 ---
@@ -31,7 +32,7 @@ Three groups of tools do it. Some see what I'm looking at, some act for me, and 
 
 <figure style="margin:1.5em auto;max-width:560px;">
 <svg viewBox="-10 -10 380 398" role="img" aria-labelledby="mjt-t mjt-d" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" style="display:block;width:100%;height:auto;">
-<title id="mjt-t">What sees, what acts and what talks, around me</title>
+<title id="mjt-t">My Mac enabling environment: what sees, what acts and what talks</title>
 <desc id="mjt-d">I sit in the middle of three groups of Mac tools. What sees: usage analytics, the front window (being built), the tab helper and IgSnap. What acts: Alfred, yabai, hand gestures and the browser bridge. What talks: the talk button, the larry command, calls and Context Grabber. What sees sends Larry and the coding agents the page, my selection and screenshots. What talks sends them my words and my day. Larry hands work to the coding agents, and they reach back through the browser bridge to read and click pages.</desc>
 <rect x="-10" y="-10" width="380" height="398" rx="12" fill="#fbfaf7" stroke="#d9d5ca"/>
 <defs><marker id="mjt-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#6b6a65"/></marker><marker id="mjt-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#7a4fa8"/></marker><marker id="mjt-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#9a6a00"/></marker><marker id="mjt-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1f7a55"/></marker></defs>
