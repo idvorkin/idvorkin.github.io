@@ -28,7 +28,7 @@ If the agent writes the code, reviews the code, and merges the code, what's left
     - [What the bar actually demands](#what-the-bar-actually-demands)
   - [When agents are part of the software](#when-agents-are-part-of-the-software)
 - [This is what architecture was always for](#this-is-what-architecture-was-always-for)
-- [What's Left in Engineering, as of 2027](#whats-left-in-engineering-as-of-2027)
+- [What's Left in Engineering, as of December 2026](#whats-left-in-engineering-as-of-december-2026)
 
 <!-- vim-markdown-toc-end -->
 <!-- prettier-ignore-end -->
@@ -107,10 +107,10 @@ So the honest answer to "what's left?" starts with the two things that were alwa
 
 <a id="whats-left-in-engineering-the-early-read"></a>
 
-## What's Left in Engineering, as of 2027
+## What's Left in Engineering, as of December 2026
 
 {% include alert.html content="There's some probability that there will be no jobs left. Until that point, so long as there are jobs, I'm pretty sure I'll have one." style="info" %}
 
-I will say everybody I know in software engineering is a hell of a lot busier than they were at work, and now has infinite stuff they can do at home. That's my early read on whether there will be jobs left.
+On one hand, it seems like everything we used to do is now done by agents. On the other hand, we all seem to be busier than ever. Everybody I know in software engineering is a hell of a lot busier at work, and now has infinite stuff they can do at home. That's my early read on whether there will be jobs left.
 
 <!-- TODO(igor): your own example. What are you busier with now, at work and at home, that you couldn't have taken on before agents? -->
