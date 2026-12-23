@@ -1,17 +1,10 @@
-// ABOUTME: The annotate tool's "Send to Larry" (_includes/annotate.html) on a tailnet or localhost host:
+// ABOUTME: The annotate tool's "Send to Larry" (assets/js/annotate.js) on a tailnet or localhost host:
 // ABOUTME: a status dot from the Cockpit on the same hostname, one POST per page, buffer cleared only on 2xx.
 
-import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { loadAnnotate } from "./load-annotate";
 
 const TAILNET = "box.example-tail.ts.net";
-
-const loadAnnotate = () => {
-  const include = readFileSync(resolve(__dirname, "../../_includes/annotate.html"), "utf8");
-  const start = include.lastIndexOf("<script>");
-  new Function(include.slice(start + "<script>".length, include.lastIndexOf("</script>")))();
-};
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });
@@ -176,6 +169,24 @@ describe("Send to Larry", () => {
     expect(buffer()).toEqual([]);
     expect(document.getElementById("blog-annot-count")?.textContent).toBe("Review (0)");
     expect(document.getElementById("blog-annot-send")?.textContent).toBe("Sent ✓");
+  });
+
+  it("sends the page's earlier addresses with its own notes, never with another page's", async () => {
+    const origin = `http://${TAILNET}:8445`;
+    const posts: any[] = [];
+    stubFetch((url, init) => {
+      if (url.endsWith("/blog-review")) posts.push(JSON.parse(String(init?.body)));
+      return json({ ok: true, state: "idle" });
+    });
+    boot(TAILNET);
+    (document.getElementById("blog-annot-meta") as HTMLElement).dataset.aliases = '["/old"]';
+    loadAnnotate();
+    localStorage.setItem(
+      "blogAnnotateBuffer",
+      JSON.stringify([note("/foo", "brown fox", "a", origin), note("/bar", "other page", "b", origin)]),
+    );
+    await api().sendToLarry();
+    expect(posts.map((p) => p.aliases)).toEqual([["/old"], undefined]);
   });
 
   it("keeps what failed and opens the gist/clipboard fallback", async () => {

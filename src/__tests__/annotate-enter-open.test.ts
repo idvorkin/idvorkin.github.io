@@ -1,9 +1,8 @@
 // ABOUTME: Enter with the selection's Comment bubble up opens the annotate composer, exactly as a tap would.
-// ABOUTME: Tests the pure rule exposed by the real _includes/annotate.html, then the keydown wiring end to end.
+// ABOUTME: Tests the pure rule exposed by the real assets/js/annotate.js, then the keydown wiring end to end.
 
-import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import { loadAnnotate } from "./load-annotate";
 
 type Api = {
   enterOpensComposer: (
@@ -30,9 +29,7 @@ beforeAll(() => {
     vi.fn(async () => new Response("", { status: 503 })),
   );
   document.body.innerHTML = `<div id="blog-annot-meta" data-permalink="/foo/" hidden></div><div id="content-holder"><p>The quick brown fox jumps over the lazy dog.</p><input id="other-field" /></div>`;
-  const include = readFileSync(resolve(__dirname, "../../_includes/annotate.html"), "utf8");
-  const start = include.lastIndexOf("<script>");
-  new Function(include.slice(start + "<script>".length, include.lastIndexOf("</script>")))();
+  loadAnnotate();
 });
 
 afterAll(() => {

@@ -1,17 +1,11 @@
-// ABOUTME: Notes straight to chat (_includes/annotate.html): with a Cockpit, a note saved with "Send straight to chat"
+// ABOUTME: Notes straight to chat (assets/js/annotate.js): with a Cockpit, a note saved with "Send straight to chat"
 // ABOUTME: ticked (the default) posts at once to the page's thread; unticked or unreachable, it waits on the Review list.
 
-import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { loadAnnotate } from "./load-annotate";
 
 const COCKPIT = "https://box.example-tail.ts.net";
-
-const loadAnnotate = () => {
-  const include = readFileSync(resolve(__dirname, "../../_includes/annotate.html"), "utf8");
-  const start = include.lastIndexOf("<script>");
-  new Function(include.slice(start + "<script>".length, include.lastIndexOf("</script>")))();
-};
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });

@@ -66,7 +66,7 @@ export function diffButton(prUrl?: string): HTMLButtonElement {
 
 type AnnotateApi = { enabled: () => boolean; set: (on: boolean) => void };
 
-/** Live on/off switch the private annotate tool (_includes/annotate.html) exposes on post pages. */
+/** Live on/off switch the private annotate tool (assets/js/annotate.js) exposes on post pages. */
 const annotateApi = (): AnnotateApi | undefined => (window as any).blogAnnotate;
 
 /** Banner button that turns annotate (comment) mode on and off live, same flag as ?annotate=1. */

@@ -1,18 +1,12 @@
-// ABOUTME: Connection check (_includes/annotate.html, blog-qxt7): the pill's Check runs address, status,
+// ABOUTME: Connection check (assets/js/annotate.js, blog-qxt7): the pill's Check runs address, status,
 // ABOUTME: page-chat and browser steps and reports each as pass/fail/info with the error text.
 
-import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { loadAnnotate } from "./load-annotate";
 
 const COCKPIT = "https://c-5004.squeaker-teeth.ts.net"; // DEFAULT_COCKPIT, published
 const SAVED = "https://box.example-tail.ts.net";
-
-const loadAnnotate = () => {
-  const include = readFileSync(resolve(__dirname, "../../_includes/annotate.html"), "utf8");
-  const start = include.lastIndexOf("<script>");
-  new Function(include.slice(start + "<script>".length, include.lastIndexOf("</script>")))();
-};
 
 type Step = { name: string; status: "pass" | "fail" | "info"; detail: string };
 type Result = { steps: Step[]; cockpit: string; answered: boolean; statusOk: boolean };
@@ -93,6 +87,23 @@ describe("connectionCheck (the step logic)", () => {
     expect(step(r, "Cockpit status").detail).toBe("HTTP 200 in 25 ms, Larry busy");
     expect(step(r, "Page chat").detail).toBe("HTTP 200 in 25 ms, 2 messages on this page's thread");
     expect(r).toMatchObject({ cockpit: SAVED, answered: true, statusOk: true });
+  });
+
+  it("reads page chat with the page's earlier addresses, as the panel does", async () => {
+    const urls: string[] = [];
+    await api().connectionCheck(
+      env({
+        stored: SAVED,
+        aliases: ["/old", "/older name"],
+        fetch: async (url: string) => {
+          urls.push(url);
+          return json({ thread: "t1", messages: [] });
+        },
+      }),
+    );
+    expect(urls[1]).toBe(
+      `${SAVED}/page-chat?page=${encodeURIComponent("https://idvork.in/foo")}&alias=%2Fold&alias=%2Folder%20name`,
+    );
   });
 
   it("not paired: says so and tests the published address", async () => {
@@ -186,8 +197,26 @@ describe("connectionCheck (the step logic)", () => {
       detail: "granted",
     });
     const denied = await api().connectionCheck(env({ stored: SAVED, permissions: perm("denied") }));
-    expect(step(denied, "Local network access").status).toBe("fail");
-    expect(step(denied, "Local network access").detail).toMatch(/^denied, so this page cannot reach a tailnet address/);
+    // the Cockpit answered: a note, not a failure that contradicts it
+    expect(step(denied, "Cockpit status").status).toBe("pass");
+    expect(step(denied, "Local network access")).toEqual({
+      name: "Local network access",
+      status: "info",
+      detail: "denied, but the Cockpit answered, so it is not in the way here",
+    });
+    const blocked = await api().connectionCheck(
+      env({
+        stored: SAVED,
+        permissions: perm("denied"),
+        fetch: async () => {
+          throw new TypeError("Failed to fetch");
+        },
+      }),
+    );
+    expect(step(blocked, "Local network access").status).toBe("fail");
+    expect(step(blocked, "Local network access").detail).toMatch(
+      /^denied, so this page cannot reach a tailnet address/,
+    );
     const prompt = await api().connectionCheck(env({ stored: SAVED, permissions: perm("prompt") }));
     expect(step(prompt, "Local network access").detail).toMatch(/^not decided yet/);
     const queried: string[] = [];
