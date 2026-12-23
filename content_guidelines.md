@@ -874,9 +874,8 @@ Issues:
 | --------- | --------------------------------- |
 | `rebased` | Branch rebased onto upstream main |
 
-Note: `back-links.json` is no longer part of this checklist — it's built fresh
-in CI (`.github/workflows/pages.yml`) on every deploy and is not tracked in
-git, so there's nothing to regenerate or verify per PR.
+`back-links.json` isn't on this checklist: CI builds it on every deploy and it
+isn't tracked in git, so there's nothing to regenerate or verify per PR.
 
 **Example with issues:**
 

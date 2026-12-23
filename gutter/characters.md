@@ -32,7 +32,8 @@ claw being on the "wrong" arm.
 
 - Refs: `images/raccoon-larry.webp` (character canon, transparent) AND
   `images/larry-armchair-session.webp` (Larry already rendered in the house
-  style, in a panel, with a bubble — the single most useful ref).
+  style, in a panel, with a bubble); for cutouts and illustrations, not strip
+  panels.
 - Anti-canon to spell out in the prompt: no baseball cap, no red cap, no
   hoodie, no whistle, no "coach" costume.
 - Failure modes: two claws (the model reads the claw as a species trait);
@@ -51,8 +52,7 @@ trainers. Coaching props: a **towel over one shoulder**, a **foam roller**
 and a **resistance band**; often a kettlebell in paw. Behind him, an
 upward-trending **bar graph** on the wall.
 
-- Ref: `images/raccoon-rex.webp` (character canon — Igor's pick, 2026-09-09,
-  concept-A look + mobility props + bar-graph backdrop).
+- Ref: `images/raccoon-rex.webp` (character canon).
 - Anti-canon: **no beard** (that's Larry), **no lobster claw** (Larry's
   alone — Rex has plain furry paws), **no rainbow glasses and no Crocs**
   (Igor's alone). Clean-shaven, ordinary paws.

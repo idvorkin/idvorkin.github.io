@@ -1,48 +1,15 @@
-# The Den — panel geometry contract
+# The Den: panel geometry contract
 
-_Version 1 · 2026-08-29 · bead igor2-88g.271 · measured from den-001…den-004_
+What a strip has to hit and what the viewer may assume. Nothing here is about
+style.
 
-What a generation prompt has to hit and a viewer is allowed to assume. One
-number per thing; nothing here is stylistic.
+## Canvas and grid
 
-## Canvas
-
-- **1600 x 1600 px**, square, opaque. Ship as webp, quality 90.
-- Page ground behind and between the panels: warm cream **#F7F0D4** (sampled
-  from den-004). A viewer that letterboxes should letterbox in this color.
-
-## Grid
-
-2 x 2, reading order p1 top-left, p2 top-right, p3 bottom-left, p4 bottom-right.
-
-|               | outer margin | gutter  | panel   | border stroke |
-| ------------- | ------------ | ------- | ------- | ------------- |
-| **CONTRACT**  | **32**       | **32**  | **752** | **8**         |
-| den-001       | 50/51/52/51  | 24 / 23 | 736-738 | 4             |
-| den-001-plush | 34           | 30      | 751     | 6             |
-| den-002       | 15/17/15/15  | 14      | 776-778 | 9-10          |
-| den-003       | 34           | 30      | 751     | 6             |
-| den-004       | 46           | 36      | 736     | 9             |
-| den-005       | 33/34        | 30      | 751-752 | 8             |
-| den-006       | 33/34        | 30      | 751-752 | 8             |
-| den-007       | 46           | 30      | 739     | 5-6           |
-
-den-005 and den-006 are the first strips drawn against the contract rather than
-measured into it; both pass check-geometry.py first go. den-007 is the
-exception, and the row above is the strip as shipped: it clones a supplied
-source image, and attaching that source pushed every candidate's margins out to
-46 px. It fails check-geometry and passes check-panels — see Failure modes in
-`recipe.md`. Since the viewer reads the pre-cut panel files, check-panels is the
-gate that matters at publish.
-
-The contract is den-003 rounded to arithmetic that closes exactly:
-32 + 752 + 32 + 752 + 32 = 1600. Every value is a multiple of 8, so the 800 px
-panel export and any 2x display land on whole pixels.
-
-## Panel rects
-
-Rect = the **outer edge of the black border stroke**. The stroke is drawn
-inside the rect, so cropping the rect keeps the frame line.
+- **1600 x 1600 px**, square, opaque, webp quality 90.
+- Cream **#F7F0D4** behind and between the panels, and in any letterbox bars.
+- Four panels, 2 x 2: p1 top-left, p2 top-right, p3 bottom-left, p4 bottom-right.
+- Outer margin **32**, gutter **32**, panel **752**, border stroke **8**:
+  32 + 752 + 32 + 752 + 32 = 1600.
 
 | panel | x   | y   | w   | h   |
 | ----- | --- | --- | --- | --- |
@@ -51,100 +18,57 @@ inside the rect, so cropping the rect keeps the frame line.
 | p3    | 32  | 816 | 752 | 752 |
 | p4    | 816 | 816 | 752 | 752 |
 
-Strip #1's panels are not on a single grid (p1/p3 at x 52, p2/p4 at x 812,
-tops at y 51 / 812, sizes differ by a few px); its rect row above is
-approximate — `cut-panels.py` finds the real stroke. Every strip from #5 on
-hits the contract.
+A panel's rect is the **outer edge of its black border**. The stroke is drawn
+inside the rect, so cropping the rect keeps the frame line.
 
-As fractions of the canvas: x and y are **0.02** or **0.51**; w and h are
-both **0.47**. A viewer that scales the whole strip so one panel fills a square
-window uses **scale = 1 / 0.47 = 2.1277**. (The viewer on `/the-den` does not
-compute rects at all: it shows the pre-cut panel files listed in
-`_data/den.json`. The scale matters only for the composite-to-panel zoom
-animation.)
+**Tolerance: 8 px per edge.** `gutter/check-geometry.py <strip>` measures margins,
+gutters and panels, and exits 0 within tolerance. Outside it, regenerate or
+hard-crop to the contract before publishing.
 
-**Tolerance: +/- 8 px per edge.** A generated strip passes if every measured
-panel edge is within 8 px of the contract. The viewer shows the pre-cut panel
-exports. Outside 8 px, regenerate or hard-crop to the contract before
-publishing.
-
-**Measuring method** (how the table above was produced, and how to verify a new
-strip): a row is a page row if every pixel in it has min(R,G,B) > 195. The runs
-of page rows are top margin, gutter, bottom margin; same by column. Everything
-else follows. Checker: gutter/check-geometry.py (run it with the strip path; exit 0 = within
-tolerance).
+Some strips up to #8 are off the contract, so measure one of those before
+assuming its grid. They still work in the viewer, which shows the pre-cut panel
+files.
 
 ## Border
 
-- **8 px** black, uniform on all four sides of every panel. Accepted 6-10.
-- Drawn inside the rect. Corners square, not rounded.
+**8 px** black, the same on all four sides of every panel, 6-10 accepted. Square
+corners.
 
 ## Bubble safe area
 
-Every speech balloon — outline stroke and tail included — must sit **fully
-inside the panel rect inset by 24 px on all sides**, i.e. a 704 x 704 live area
-(p1: x 56..759, y 56..759; add 784 to x and/or y for the other panels).
-
-No balloon may touch, overlap or cross a panel border. No balloon may be
-clipped by the canvas edge. Tails point inward.
-
-Today's tightest case is den-004 p1 ("LATER."), which clears its right border by
-roughly 15 px — inside the panel but under this inset. The rule tightens it.
+Every speech balloon, outline and tail included, sits **fully inside the panel
+rect inset by 24 px on all sides**: a 704 x 704 live area (p1: x 56..759,
+y 56..759; add 784 to x or y for the other panels). No balloon touches or crosses
+a panel border or the canvas edge. Tails point inward.
 
 ## Lettering
 
-Comic lettering is all-caps, so the operative metric is **cap-height**.
-
-- **Minimum cap-height 28 px at 1600 canvas.** Measured today: den-003 26,
-  den-004 30. So this is a small nudge up, not a redesign.
-- Mixed-case lettering (den-003 p3/p4 uses it): **x-height at least 20 px**,
-  cap-height still at least 28.
-- Why 28: a panel shown at phone width (~380 px) renders the panel at
-  380/752 = 0.505 of canvas scale, so a 28 px cap-height reads at ~14 px. That
-  is the floor for legibility. The same lettering in an unzoomed 380 px strip is
-  6.6 px — which is the whole reason the viewer exists.
-- Budget at the floor: about **28 characters per line, at most 3 lines** per
-  balloon fits the safe area with balloon padding.
-- The floor applies to story-critical lettering on props too — clipboards,
-  monitors, book pages. Decorative background text is exempt but must not read
-  as a caption.
+- All-caps **cap-height at least 28 px** on the 1600 canvas. A panel on a phone is
+  shown at about half that scale, so 28 px reads as 14 px, the floor for
+  legibility.
+- Mixed-case lettering: **x-height at least 20 px**, cap-height still at least 28.
+- At the floor, about **28 characters per line and at most 3 lines** fit a
+  balloon.
+- The floor also covers lettering on props that the story needs: clipboards,
+  monitors, book pages. Decorative background text is exempt but must not read as
+  a caption.
 
 ## Per-panel exports
 
-Every strip also ships its four panels as separate files:
+Every strip also ships `images/den/den-0NN-p1.webp` to `-p4.webp`, **800 x 800
+px** each, webp quality 90, cropped at the panel's border.
+`gutter/cut-panels.py <strip>` makes them and `gutter/check-panels.py <strip>`
+checks them; the commands are in `recipe.md` → Export and register.
+`check-panels` is the gate that matters at publish.
 
-    images/den/den-00N-p1.webp  ..  den-00N-p4.webp
-
-- **800 x 800 px** each, webp quality 90.
-- Cropped at the panel rect (752 x 752, border included) and resized to 800.
-- The viewer uses these panel files for steps 1–4, then uses the 1600 x 1600
-  composite for the final full-strip step.
-
-Contract strips — in practice run `gutter/cut-panels.py <strip>`, which finds
-each panel's own border and pulls the crop in by the stroke's antialiased outer
-pixel; the ideal-geometry equivalent is:
-
-    magick den-00N.webp -crop 752x752+32+32   +repage -resize 800x800 -quality 90 den-00N-p1.webp
-    magick den-00N.webp -crop 752x752+816+32  +repage -resize 800x800 -quality 90 den-00N-p2.webp
-    magick den-00N.webp -crop 752x752+32+816  +repage -resize 800x800 -quality 90 den-00N-p3.webp
-    magick den-00N.webp -crop 752x752+816+816 +repage -resize 800x800 -quality 90 den-00N-p4.webp
-
-Strips #1-#4 predate the contract; crop them at their own measured rects
-(origin pairs, square size):
-
-| strip         | x origins | y origins | size |
-| ------------- | --------- | --------- | ---- |
-| den-001       | 52, 811   | 50, 812   | 737  |
-| den-001-plush | 34, 815   | 34, 815   | 751  |
-| den-002       | 15, 807   | 15, 807   | 778  |
-| den-003       | 34, 815   | 34, 815   | 751  |
-| den-004       | 46, 818   | 46, 818   | 736  |
+The viewer on `/the-den` shows the panel files for steps 1-4 and the full strip
+last.
 
 ## Paste into the generation prompt
 
-For a whole-page GPT one-shot only. A per-panel Muse call asks for one square
-panel instead (the Layout block under Prompt in `recipe.md`), and the `magick` composite
-applies this geometry.
+Only for a whole page drawn in one GPT call. A per-panel call asks for one square
+panel instead (the Layout block under Prompt in `recipe.md`), and the `magick`
+composite applies this geometry.
 
 > LAYOUT: a four-panel comic strip, square 1600x1600, a strict 2x2 grid on a
 > warm cream page. A 32 px cream margin runs around the whole page and a 32 px
