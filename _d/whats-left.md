@@ -56,14 +56,17 @@ Watch what people do, not what they say. [Desire paths](/product#desire-paths-a-
 
 ### Simplify what the AI hands you
 
-<div style="float:right;width:min(100%,max(52%,370px));margin:0 0 1em 1em;">
-<div style="font-weight:bold;line-height:1.4;">Waterfall</div>
-<img src="/images/car-strip-waterfall.webp" alt="Felt toys in a row: one wheel, two wheels on an axle, a bare chassis on four wheels, then a plain blue car." width="1200" height="300" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border-radius:8px;margin:0 0 0.6em;" />
-<div style="font-weight:bold;line-height:1.4;">Agile</div>
-<img src="/images/car-strip-agile.webp" alt="Felt toys in a row: a skateboard, a scooter, a bicycle, a motorbike, then the same plain blue car." width="1200" height="300" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border-radius:8px;margin:0 0 0.6em;" />
-<div style="font-weight:bold;line-height:1.4;">AI</div>
-<img src="/images/car-strip-ai.webp" alt="Felt cars in a row: an orange car with purple wings, rockets, a water slide, a disco ball, horns, a satellite dish and a garden on its roof; a blue car with wings, a rocket and a dish; a blue car with a fin and an antenna; then the same plain blue car." width="1200" height="300" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border-radius:8px;margin:0 0 0.6em;" />
-</div>
+{% include blob_image_stack_float_right.html
+    label1="Waterfall"
+    src1="blog/car-strip-waterfall.webp"
+    alt1="Felt toys in a row: one wheel, two wheels on an axle, a bare chassis on four wheels, then a plain blue car."
+    label2="Agile"
+    src2="blog/car-strip-agile.webp"
+    alt2="Felt toys in a row: a skateboard, a scooter, a bicycle, a motorbike, then the same plain blue car."
+    label3="AI"
+    src3="blog/car-strip-ai.webp"
+    alt3="Felt cars in a row: an orange car with purple wings, rockets, a water slide, a disco ball, horns, a satellite dish and a garden on its roof; a blue car with wings, a rocket and a dish; a blue car with a fin and an antenna; then the same plain blue car."
+%}
 
 We used to have to build from smallest to biggest. Now we get the opposite problem: AI makes it far too complicated, and we have to simplify it. You start with [The Homer](/ai-journal#waterfall-agile-ai-start-with-the-homer-then-take-things-off), the car with every feature, and take things off until it's the car you wanted. The idea is from a drawing that came to me through [Simon Willison](https://simonwillison.net/2026/Dec/18/hang-xu/); I don't know who drew it.
 
