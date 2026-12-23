@@ -1,20 +1,26 @@
 ---
 ---
+{%- comment -%}
+Every page a reader can open, for search engines: root pages, then _posts, _d
+and _td. Left out: redirects, non-HTML files (feed.xml, search.json, ...), pages
+with `sitemap: false` or `search_exclude: true`, and the family journal (_ig66),
+which is kept out of the site's own search too (_includes/pagefind-attrs.html).
+{%- endcomment -%}
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- for page in site.pages -%}
+  {%- assign ext = page.url | split: "." | last -%}
+  {%- if page.url contains "." and ext != "html" -%}{%- continue -%}{%- endif -%}
+  {%- if page.redirect or page.redirect_to or page.sitemap == false -%}{%- continue -%}{%- endif %}
     <url>
-        <loc>{{ site.url }}</loc>
+        <loc>{{ site.url }}{{ page.url | remove: "index.html" }}</loc>
     </url>
-    
-    {% for page in site.pages %}
-    <url>
-        <loc>{{ site.url }}{{ page.url }}</loc>
-    </url>
-    {% endfor %}
-
-    {% for post in site.posts %}
+{%- endfor -%}
+{%- assign docs = site.posts | concat: site.d | concat: site.td -%}
+{%- for post in docs -%}
+  {%- if post.redirect_to or post.search_exclude or post.sitemap == false -%}{%- continue -%}{%- endif %}
     <url>
         <loc>{{ site.url }}{{ post.url }}</loc>
     </url>
-    {% endfor %}
+{%- endfor %}
 </urlset>

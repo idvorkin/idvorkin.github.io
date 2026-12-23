@@ -10,15 +10,18 @@
 """
 Check internal links across the blog site using BeautifulSoup.
 Usage: uv run check_internal_links.py [--server localhost:4000]
+
+Exit code: 0 every link works, 1 broken links, 2 nothing could be checked (the
+server is down, or lychee is missing or failed).
 """
 
 import requests
 from bs4 import BeautifulSoup
 import subprocess
 import tempfile
-import os
 import json
 import re
+import sys
 import cyclopts
 from rich.console import Console
 from rich.progress import (
@@ -38,7 +41,7 @@ def get_all_blog_pages(server_url):
         response = requests.get(f"{server_url}/all/")
         response.raise_for_status()
     except requests.RequestException as e:
-        print(f"Error fetching /all/ page: {e}")
+        print(f"Error fetching /all/ page: {e}", file=sys.stderr)
         return []
 
     soup = BeautifulSoup(response.content, "html.parser")
@@ -55,14 +58,14 @@ def get_all_blog_pages(server_url):
     return sorted(blog_pages)
 
 
-def extract_internal_links(server_url, page_path):
-    """Extract all internal links from a given page."""
+def extract_internal_links(server_url: str, page_path: str) -> set[str] | None:
+    """Extract all internal links from a given page; None when it won't load."""
     try:
         response = requests.get(f"{server_url}{page_path}")
         response.raise_for_status()
     except requests.RequestException as e:
-        print(f"Error fetching {page_path}: {e}")
-        return []
+        print(f"Error fetching {page_path}: {e}", file=sys.stderr)
+        return None
 
     soup = BeautifulSoup(response.content, "html.parser")
     internal_links = set()
@@ -132,9 +135,10 @@ def parse_lychee_errors(lychee_output):
     """Parse lychee output to extract broken URLs and their error types."""
     broken_links = []
 
-    # Look for error lines in the format: * [ERROR_TYPE] <URL> (at L:C) | Description
+    # Look for error lines in the format: * [ERROR_TYPE] <URL> (at L:C) | Description,
+    # where the type is a status code, ERROR, TIMEOUT, ...
     # (lychee 0.24 added the "(at L:C)" position; without it every error was missed)
-    error_pattern = r"\* \[(404|ERROR)\] <([^>]+)>(?: \(at [^)]*\))? \| (.+)"
+    error_pattern = r"\* \[([^\]]+)\] <([^>]+)>(?: \(at [^)]*\))? \| (.+)"
 
     for line in lychee_output.split("\n"):
         match = re.match(error_pattern, line)
@@ -153,8 +157,31 @@ app = cyclopts.App()
 console = Console()
 
 
+def run_lychee(urls: list[str]) -> subprocess.CompletedProcess[str]:
+    """Check the URLs, anchors included. lychee exits 0 when all work and 2
+    when some do not; anything else means it did not check."""
+    with tempfile.NamedTemporaryFile(mode="w", suffix=".txt") as f:
+        f.write("".join(f"{url}\n" for url in urls))
+        f.flush()
+        return subprocess.run(
+            [
+                "lychee",
+                "--include-fragments",  # Check anchor fragments
+                "--format",
+                "markdown",
+                "--quiet",
+                "--quiet",  # Much less verbose output
+                "--no-progress",  # No progress bar
+                f.name,
+            ],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+
+
 @app.default
-def main(server: str = "localhost:4000", json_output: bool = False) -> None:
+def main(server: str = "localhost:4000", json_output: bool = False) -> int:
     """Check internal links across the blog site using BeautifulSoup.
 
     Args:
@@ -162,188 +189,112 @@ def main(server: str = "localhost:4000", json_output: bool = False) -> None:
         json_output: Output results in JSON format instead of rich console output
     """
     server_url = f"http://{server}"
+    console.quiet = json_output
 
-    if not json_output:
-        console.print(
-            Panel(
-                f"🔍 Checking internal links on [bold blue]{server_url}[/bold blue]",
-                title="Blog Link Checker",
-                style="cyan",
-            )
+    def not_checked(why: str) -> int:
+        if json_output:
+            print(json.dumps({"error": why}))
+        console.print(f"[red]Error, nothing was checked: {why}[/red]")
+        return 2
+
+    console.print(
+        Panel(
+            f"🔍 Checking internal links on [bold blue]{server_url}[/bold blue]",
+            title="Blog Link Checker",
+            style="cyan",
         )
+    )
 
     # Step 1: Get all blog pages
-    if not json_output:
-        with console.status("[bold green]Getting all blog pages...", spinner="dots"):
-            blog_pages = get_all_blog_pages(server_url)
-        console.print(f"📄 Found [bold green]{len(blog_pages)}[/bold green] blog pages")
-    else:
+    with console.status("[bold green]Getting all blog pages...", spinner="dots"):
         blog_pages = get_all_blog_pages(server_url)
+    if not blog_pages:
+        return not_checked(f"no pages found at {server_url}/all/. Is the server up?")
+    console.print(f"📄 Found [bold green]{len(blog_pages)}[/bold green] blog pages")
 
     # Step 2: Extract all internal links from all pages
-    all_internal_links = set()
-
-    if not json_output:
-        with Progress(
-            SpinnerColumn(),
-            TextColumn("[progress.description]{task.description}"),
-            BarColumn(),
-            TextColumn("[progress.percentage]{task.percentage:>3.0f}%"),
-            TimeRemainingColumn(),
-            console=console,
-        ) as progress:
-            task = progress.add_task(
-                "🔗 Extracting internal links...", total=len(blog_pages)
-            )
-
-            for page in blog_pages:
-                page_links = extract_internal_links(server_url, page)
-                all_internal_links.update(page_links)
-                progress.advance(task)
-    else:
+    all_internal_links: set[str] = set()
+    broken_links = []  # {"type", "url", "description"}
+    with Progress(
+        SpinnerColumn(),
+        TextColumn("[progress.description]{task.description}"),
+        BarColumn(),
+        TextColumn("[progress.percentage]{task.percentage:>3.0f}%"),
+        TimeRemainingColumn(),
+        console=console,
+    ) as progress:
+        task = progress.add_task(
+            "🔗 Extracting internal links...", total=len(blog_pages)
+        )
         for page in blog_pages:
             page_links = extract_internal_links(server_url, page)
-            all_internal_links.update(page_links)
+            if page_links is None:
+                broken_links.append(
+                    {
+                        "type": "PAGE",
+                        "url": f"{server_url}{page}",
+                        "description": "listed on /all/ but did not load",
+                    }
+                )
+            all_internal_links.update(page_links or ())
+            progress.advance(task)
+    console.print(
+        f"📊 Found [bold yellow]{len(all_internal_links)}[/bold yellow] unique internal links"
+    )
 
-    if not json_output:
-        console.print(
-            f"📊 Found [bold yellow]{len(all_internal_links)}[/bold yellow] unique internal links"
-        )
-
-    # Step 3: Write URLs to temporary file
-    with tempfile.NamedTemporaryFile(mode="w", suffix=".txt", delete=False) as f:
-        urls_file = f.name
-        for link in sorted(all_internal_links):
-            f.write(f"{server_url}{link}\n")
-
-    if not json_output:
-        console.print(f"📝 Written URLs to temporary file: {urls_file}")
-
-    # Step 4: Use lychee to check all links with fragment support
-    if not json_output:
+    # Step 3: Use lychee to check all links with fragment support
+    try:
         with console.status(
             "[bold green]Running lychee to check all links (with anchor fragments)...",
             spinner="dots",
         ):
-            try:
-                result = subprocess.run(
-                    [
-                        "lychee",
-                        "--include-fragments",  # Check anchor fragments
-                        "--format",
-                        "markdown",
-                        "--quiet",
-                        "--quiet",  # Much less verbose output
-                        "--no-progress",  # No progress bar
-                        urls_file,
-                    ],
-                    capture_output=True,
-                    text=True,
-                    check=False,
-                )
-
-                # Clean up temp file
-                os.unlink(urls_file)
-
-                # Parse lychee output
-                stdout = result.stdout
-                stderr = result.stderr
-
-            except FileNotFoundError:
-                console.print(
-                    "[red]Error: lychee not found. Please install lychee first.[/red]"
-                )
-                os.unlink(urls_file)
-                return
-            except Exception as e:
-                console.print(f"[red]Error running lychee: {e}[/red]")
-                os.unlink(urls_file)
-                return
-    else:
-        try:
-            result = subprocess.run(
-                [
-                    "lychee",
-                    "--include-fragments",  # Check anchor fragments
-                    "--format",
-                    "markdown",
-                    "--quiet",
-                    "--quiet",  # Much less verbose output
-                    "--no-progress",  # No progress bar
-                    urls_file,
-                ],
-                capture_output=True,
-                text=True,
-                check=False,
+            result = run_lychee(
+                [f"{server_url}{x}" for x in sorted(all_internal_links)]
             )
+    except OSError as e:
+        return not_checked(f"could not run lychee ({e}). Is it installed?")
+    stdout, stderr = result.stdout, result.stderr
+    if result.returncode not in (0, 2):
+        return not_checked(f"lychee exited {result.returncode}: {stderr.strip()}")
 
-            # Clean up temp file
-            os.unlink(urls_file)
-
-            # Parse lychee output
-            stdout = result.stdout
-            stderr = result.stderr
-
-        except FileNotFoundError:
-            if not json_output:
-                console.print(
-                    "[red]Error: lychee not found. Please install lychee first.[/red]"
-                )
-            else:
-                print(
-                    json.dumps(
-                        {"error": "lychee not found. Please install lychee first."}
-                    )
-                )
-            os.unlink(urls_file)
-            return
-        except Exception as e:
-            if not json_output:
-                console.print(f"[red]Error running lychee: {e}[/red]")
-            else:
-                print(json.dumps({"error": f"Error running lychee: {e}"}))
-            os.unlink(urls_file)
-            return
-
-    # Step 5: Load backlinks data for source file mapping
-    if not json_output:
-        console.print("📚 Loading backlinks data for source file mapping...")
+    # Step 4: Load backlinks data for source file mapping
+    console.print("📚 Loading backlinks data for source file mapping...")
     backlinks_data = load_backlinks()
 
-    # Step 6: Parse lychee output for broken links
-    broken_links = parse_lychee_errors(stdout)
+    # Step 5: Parse lychee output for broken links
+    lychee_broken = parse_lychee_errors(stdout)
+    if result.returncode == 2 and not lychee_broken:
+        lychee_broken = [
+            {
+                "type": "LYCHEE",
+                "url": server_url,
+                "description": f"reported broken links in a format this script does not know:\n{stdout}",
+            }
+        ]
+    broken_links += lychee_broken
+    exit_code = 1 if broken_links else 0
 
     if json_output:
-        # Prepare JSON output
+        # Step 6: Prepare JSON output
         result_data = {
             "server_url": server_url,
             "total_pages": len(blog_pages),
             "total_links": len(all_internal_links),
             "broken_links_count": len(broken_links),
-            "broken_links": [],
-        }
-
-        for broken_link in broken_links:
-            broken_url = broken_link["url"]
-            error_type = broken_link["type"]
-            description = broken_link["description"]
-
-            # Find source files for this broken link
-            source_files = find_source_files_for_broken_link(
-                broken_url, server_url, backlinks_data
-            )
-
-            result_data["broken_links"].append(
+            "broken_links": [
                 {
-                    "url": broken_url,
-                    "error_type": error_type,
-                    "description": description,
-                    "source_files": source_files,
+                    "url": link["url"],
+                    "error_type": link["type"],
+                    "description": link["description"],
+                    "source_files": find_source_files_for_broken_link(
+                        link["url"], server_url, backlinks_data
+                    ),
                 }
-            )
-
+                for link in broken_links
+            ],
+        }
         print(json.dumps(result_data, indent=2))
-        return
+        return exit_code
 
     # Step 7: Display summary results only (without verbose successful links)
     console.print("\n" + "=" * 80)
@@ -436,6 +387,8 @@ def main(server: str = "localhost:4000", json_output: bool = False) -> None:
             console.print("\n[bold red]Critical Errors:[/bold red]")
             console.print("\n".join(error_lines))
 
+    return exit_code
+
 
 if __name__ == "__main__":
-    app()
+    sys.exit(app())

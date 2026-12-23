@@ -190,7 +190,7 @@ Run pre-commit to check: `prek run --files <your-files>`
 
 ## Working Notes for Blog Posts
 
-Drop scratch files (planning docs, content backups) in **`<repo-root>/tmp/`** — gitignored (`tmp/` rule in `.gitignore`) and `prek` honors gitignore, so the anchor-checker skips them. Avoid putting scratch files in `_d/`: a backup with a matching `permalink:` silently collides in the site build, and untracked markdown with broken anchors blocks commits.
+Drop scratch files (planning docs, content backups) in **`<repo-root>/tmp/`** — gitignored (`tmp/` rule in `.gitignore`) and `prek` honors gitignore, so the anchor-checker skips them. Avoid putting scratch files in `_d/`: a backup with a matching `permalink:` fails the build (one address, two pages), and untracked markdown with broken anchors blocks commits.
 
 ## Finding Related Blog Content
 
