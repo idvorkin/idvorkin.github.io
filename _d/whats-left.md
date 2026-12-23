@@ -56,9 +56,16 @@ Watch what people do, not what they say. [Desire paths](/product#desire-paths-a-
 
 ### Simplify what the AI hands you
 
-<img src="/images/waterfall-agile-ai.webp" alt="Three rows of cartoon vehicles that all end in the same plain pink sedan. Waterfall: a wheel, two wheels on an axle, a chassis, the sedan. Agile: a skateboard, a scooter, a bicycle, a motorbike, the sedan. AI: Homer Simpson in The Homer, a huge green car with fins, bubble domes and horns, then a pink version of it, then a sedan with only fins and an antenna, then the sedan." width="1320" height="771" loading="lazy" decoding="async" style="float:right;width:min(100%,max(52%,370px));height:auto;margin:0 0 1em 1em;" />
+<div style="float:right;width:min(100%,max(52%,370px));margin:0 0 1em 1em;">
+<div style="font-weight:bold;line-height:1.4;">Waterfall</div>
+<img src="/images/car-strip-waterfall.webp" alt="Felt toys in a row: one wheel, two wheels on an axle, a bare chassis on four wheels, then a plain blue car." width="1200" height="300" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border-radius:8px;margin:0 0 0.6em;" />
+<div style="font-weight:bold;line-height:1.4;">Agile</div>
+<img src="/images/car-strip-agile.webp" alt="Felt toys in a row: a skateboard, a scooter, a bicycle, a motorbike, then the same plain blue car." width="1200" height="300" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border-radius:8px;margin:0 0 0.6em;" />
+<div style="font-weight:bold;line-height:1.4;">AI</div>
+<img src="/images/car-strip-ai.webp" alt="Felt cars in a row: an orange car with purple wings, rockets, a water slide, a disco ball, horns, a satellite dish and a garden on its roof; a blue car with wings, a rocket and a dish; a blue car with a fin and an antenna; then the same plain blue car." width="1200" height="300" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border-radius:8px;margin:0 0 0.6em;" />
+</div>
 
-We used to have to build from smallest to biggest. Now we get the opposite problem: AI makes it far too complicated, and we have to simplify it. You start with [The Homer](/ai-journal#waterfall-agile-ai-start-with-the-homer-then-take-things-off), the car with every feature, and take things off until it's the car you wanted. I don't know who drew this; it came to me through [Simon Willison](https://simonwillison.net/2026/Dec/18/hang-xu/).
+We used to have to build from smallest to biggest. Now we get the opposite problem: AI makes it far too complicated, and we have to simplify it. You start with [The Homer](/ai-journal#waterfall-agile-ai-start-with-the-homer-then-take-things-off), the car with every feature, and take things off until it's the car you wanted. The idea is from a drawing that came to me through [Simon Willison](https://simonwillison.net/2026/Dec/18/hang-xu/); I don't know who drew it.
 
 ### Iterate at the speed of thought
 
