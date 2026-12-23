@@ -178,6 +178,24 @@ describe("Send to Larry", () => {
     expect(document.getElementById("blog-annot-send")?.textContent).toBe("Sent ✓");
   });
 
+  it("sends the page's earlier addresses with its own notes, never with another page's", async () => {
+    const origin = `http://${TAILNET}:8445`;
+    const posts: any[] = [];
+    stubFetch((url, init) => {
+      if (url.endsWith("/blog-review")) posts.push(JSON.parse(String(init?.body)));
+      return json({ ok: true, state: "idle" });
+    });
+    boot(TAILNET);
+    (document.getElementById("blog-annot-meta") as HTMLElement).dataset.aliases = '["/old"]';
+    loadAnnotate();
+    localStorage.setItem(
+      "blogAnnotateBuffer",
+      JSON.stringify([note("/foo", "brown fox", "a", origin), note("/bar", "other page", "b", origin)]),
+    );
+    await api().sendToLarry();
+    expect(posts.map((p) => p.aliases)).toEqual([["/old"], undefined]);
+  });
+
   it("keeps what failed and opens the gist/clipboard fallback", async () => {
     const origin = `http://${TAILNET}:8445`;
     stubFetch((url, init) => {
