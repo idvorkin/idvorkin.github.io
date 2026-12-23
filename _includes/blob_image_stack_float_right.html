@@ -1,0 +1,46 @@
+{%- comment -%} Three labeled blob images, stacked: beside the text on a wide
+screen, full width on a phone. Params: label1/src1/alt1, label2/src2/alt2,
+label3/src3/alt3. src is a path in idvorkin/blob. {%- endcomment -%}
+<div
+  style="float: right; width: min(100%, max(52%, 370px)); margin: 0 0 1em 1em"
+>
+  <div style="font-weight: bold; line-height: 1.4">{{ include.label1 }}</div>
+  <img
+    src="https://github.com/idvorkin/blob/raw/master/{{ include.src1 }}"
+    alt="{{ include.alt1 }}"
+    loading="lazy"
+    style="
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      margin: 0 0 0.6em;
+    "
+  />
+  <div style="font-weight: bold; line-height: 1.4">{{ include.label2 }}</div>
+  <img
+    src="https://github.com/idvorkin/blob/raw/master/{{ include.src2 }}"
+    alt="{{ include.alt2 }}"
+    loading="lazy"
+    style="
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      margin: 0 0 0.6em;
+    "
+  />
+  <div style="font-weight: bold; line-height: 1.4">{{ include.label3 }}</div>
+  <img
+    src="https://github.com/idvorkin/blob/raw/master/{{ include.src3 }}"
+    alt="{{ include.alt3 }}"
+    loading="lazy"
+    style="
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      margin: 0 0 0.6em;
+    "
+  />
+</div>
