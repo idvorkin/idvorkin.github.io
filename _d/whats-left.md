@@ -33,7 +33,7 @@ If the agent writes the code, reviews the code, and merges the code, what's left
 
 ## Job 1: Iterate on the job to be done
 
-The code was never the point. Somebody hires the app to do a job - that's the jobs-to-be-done framing - and the only question that matters is whether the app does the job. When building was expensive, we spent most of our time on the building and called the job "requirements." Now building is close to free, and the loop that's left is: guess the job, ship, watch what people actually do, adjust.
+The code was never the point. Somebody hires the app to do a job - that's the jobs-to-be-done framing - and the only question that matters is whether the app does the job. When building was expensive, we spent most of our time on the building and called the job "requirements." Now building is close to free, and the loop that's left is: guess the job, ship, watch what people actually do, adjust. Boris Cherny, who started the Claude Code team, [sees the same shift](https://borischerny.com/ai/2026/12/21/software-singularity.html): most of the work "is no longer the coding; rather, it is articulating what should be built," along with how you check that it's right.
 
 Watch what people do, not what they say. [Desire paths](/product#desire-paths-a-methodology-for-discovering-revealed-preferences) - the worn trails that show up where people walk instead of where the planner drew the sidewalk - are the whole method. The app's feedback is the worn grass: the logs, the feature nobody touches, the workaround everyone uses. The speed of that loop is the thing to optimize now, and the loop is mostly not code.
 
