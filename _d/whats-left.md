@@ -28,7 +28,7 @@ If the agent writes the code, reviews the code, and merges the code, what's left
     - [What the bar actually demands](#what-the-bar-actually-demands)
   - [When agents are part of the software](#when-agents-are-part-of-the-software)
 - [This is what architecture was always for](#this-is-what-architecture-was-always-for)
-- [What's Left in Engineering: The Early Read](#whats-left-in-engineering-the-early-read)
+- [What's Left in Engineering, as of 2027](#whats-left-in-engineering-as-of-2027)
 
 <!-- vim-markdown-toc-end -->
 <!-- prettier-ignore-end -->
@@ -105,7 +105,9 @@ So the honest answer to "what's left?" starts with the two things that were alwa
 {% include summarize-page.html src="/design" %}
 {% include summarize-page.html src="/dark-factory" %}
 
-## What's Left in Engineering: The Early Read
+<a id="whats-left-in-engineering-the-early-read"></a>
+
+## What's Left in Engineering, as of 2027
 
 {% include alert.html content="There's some probability that there will be no jobs left. Until that point, so long as there are jobs, I'm pretty sure I'll have one." style="info" %}
 
