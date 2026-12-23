@@ -3,9 +3,16 @@
 
 const TOAST_MS = 1800;
 
+/** This page's TinyURL link. Chat apps drop a #fragment, so only the redirect can show the strip's own preview card. */
+export function denShareUrl(loc: Location, anchor?: string): string {
+  const path = loc.pathname.replace(/^\//, "").replace(/\.html$/, "") || "index";
+  // Not imported from shared.ts: that splits both bundles into a third file. A test keeps this equal to makeRedirectUrl.
+  return `https://tinyurl.com/igor-blog/?path=${encodeURIComponent(anchor ? `${path}#${anchor}` : path)}`;
+}
+
 /** The Den link that opens this page scrolled to the video, playing it. */
 export function denVideoShareUrl(video: HTMLVideoElement, loc: Location = window.location): string {
-  return `${loc.origin}${loc.pathname}#${video.id}`;
+  return denShareUrl(loc, video.id);
 }
 
 /** The strip video a #fragment points at, if it points at one. */
@@ -92,6 +99,8 @@ export async function shareOrCopy(
   doc: Document = document,
 ): Promise<"shared" | "copied"> {
   const win = doc.defaultView ?? window;
+  // Wakes the redirect server, so the preview card is ready when a chat app asks for it.
+  win.fetch?.(url)?.catch(() => {});
   if (prefersNativeShare(win.navigator)) {
     try {
       await win.navigator.share(data);
