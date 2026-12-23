@@ -257,7 +257,11 @@
       "/images/den/den-014-p2.webp",
       "/images/den/den-014-p3.webp",
       "/images/den/den-014-p4.webp"
-    ]
+    ],
+    "video": "https://github.com/idvorkin/blob/raw/master/blog/den/den-014-quick-question-720p.mp4",
+    "video_poster": "/images/den/den-014-video-poster.webp",
+    "video_width": 720,
+    "video_height": 720
   },
   {
     "num": 13,
