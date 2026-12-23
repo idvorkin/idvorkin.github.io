@@ -35,7 +35,7 @@ I think TikTok is so effective because it puts us in flow. Flow is one of the st
 
 ## Vibing got there by accident
 
-You can get the same thing from [vibing](/vibing). With a bunch of terminals, when one agent stalls, another one needs you, so [you never drop out of flow](/vibing#why-multi-agent-covering-for-stalls). Nobody I know set out to build that. It happened almost accidentally, and I wonder if TikTok was an accident as well.
+You can get the same thing from [vibing](/vibing). With a bunch of terminals, when one agent stalls, another one needs you, so [you never drop out of flow](/vibing#why-multi-agent-covering-for-stalls). It happened almost accidentally, and I wonder if TikTok was an accident as well.
 
 ## Can we do it on purpose?
 
@@ -45,7 +45,7 @@ I want to cross two things: being in flow, and getting a really good ROI on that
     title="Flow and what you get for it"
     subtitle="TikTok has the flow. I want the top right."
     x_label="In flow →"
-    y_label="Return on the time →"
+    y_label="ROI →"
     q1_name="THE TARGET"
     q1_subtitle="Flow + good return"
     q1_traits="Learning you can't put down"
