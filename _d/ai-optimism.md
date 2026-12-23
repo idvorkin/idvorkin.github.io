@@ -80,8 +80,6 @@ That's the second thing I love. The creative ceiling for one person with taste j
 
 ## Democratization of art
 
-_TODO: Alex — your take here on what AI is doing to the creator-class, the floor-vs-ceiling argument, and the gallery-system implications. Drop in 200-400 words._
-
 _Open questions for Alex:_
 
 - _Should this be your own guest post (full sub-post) rather than just a section embedded here?_

@@ -57,7 +57,7 @@ This isn't fringe behavior. It's the logical endpoint of a technology that's alw
 
 There's a deeper risk than retreating from human interaction: if we stop practicing it, we lose the ability to do it at all.
 
-Human relationships are hard because they require [vulnerability](/rapport) — the willingness to be seen, to risk rejection, to sit with someone else's pain without knowing the right thing to say. A chatbot never judges you, never misunderstands you, never needs anything from you. That sounds like a feature. It's actually a trap.
+Human relationships are hard because they require vulnerability — the willingness to be seen, to risk rejection, to sit with someone else's pain without knowing the right thing to say. A chatbot never judges you, never misunderstands you, never needs anything from you. That sounds like a feature. It's actually a trap.
 
 Vulnerability is a muscle. Every time you share something difficult with a friend, fumble through a hard conversation with your partner, or show up for someone when you'd rather not — you're building your capacity for real connection. Choose the chatbot instead, and that muscle atrophies.
 

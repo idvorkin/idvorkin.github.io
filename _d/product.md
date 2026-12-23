@@ -32,9 +32,6 @@ My notes on product work: the vision (the future you want to create), the strate
 - [Business and Funding Models and their impacts](#business-and-funding-models-and-their-impacts)
   - [Venture Capital = Growth Models](#venture-capital--growth-models)
   - [Lifestyle Business](#lifestyle-business)
-- [Business and Funding Models and their impacts](#business-and-funding-models-and-their-impacts-1)
-  - [Venture Capital = Growth Models](#venture-capital--growth-models-1)
-  - [Lifestyle Business](#lifestyle-business-1)
 - [Revenue Models](#revenue-models)
   - [Advertising Model](#advertising-model)
   - [Merch](#merch)
@@ -292,19 +289,6 @@ _From Duolingo: $12B gamification design playbook_
 10. A/B Testing for Continuous Improvement: Duolingo employs extensive A/B testing to refine its gamification strategies, ensuring that features effectively enhance user engagement and retention.
 
 11. Scarcity and Exclusivity: Features like exclusive clubs create a sense of scarcity, making users feel special when they unlock certain achievements or levels.
-
-## Business and Funding Models and their impacts
-
-### Venture Capital = Growth Models
-
-- Only suitable when you are in a winner take all market like social networking
-- Growth above all else
-
-### Lifestyle Business
-
-Primary Objective: To create a sustainable income that supports the owner’s desired lifestyle rather than pursuing aggressive growth or scaling.
-
-A lifestyle business is an ideal choice for entrepreneurs who prioritize autonomy, sustainability, and alignment with personal passions, rather than maximizing growth or preparing for an exit.
 
 ## Business and Funding Models and their impacts
 

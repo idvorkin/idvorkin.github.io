@@ -426,8 +426,6 @@ Don't lecture this. Ask. "What do you actually like about being with him?" If th
 
 The conversation you want to have about sex, consent, and pressure happens _only_ if she still thinks you'll handle the answer well. One judgmental reaction closes the door for years. Be the safe ask.
 
-{% include summarize-page.html src="/just-listen" %}
-
 Practical rules: when she brings up a topic, follow her lead. Don't pivot from her question into your prepared lecture. Answer the question she asked, then stop. If she wants more, she'll ask more. The first time you turn a casual question into a sex-education seminar, she's filed you as "person who turns casual questions into seminars" and you won't get another one for months.
 
 ### Being gay — the slur and the reality

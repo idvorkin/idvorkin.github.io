@@ -2,7 +2,7 @@
 layout: post
 title: "GPT3 and language models"
 permalink: /gpt
-redirect-from:
+redirect_from:
   - /language-model
   - /gpt3
 ai_default_image: true
