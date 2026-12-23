@@ -29,6 +29,8 @@ If the agent writes the code, reviews the code, and merges the code, what's left
   - [When agents are part of the software](#when-agents-are-part-of-the-software)
 - [This is what architecture was always for](#this-is-what-architecture-was-always-for)
 - [What's Left in Engineering, as of December 2026](#whats-left-in-engineering-as-of-december-2026)
+- [Appendix: Other people's articulations](#appendix-other-peoples-articulations)
+  - [Boris Cherny, December 21, 2026](#boris-cherny-december-21-2026)
 
 <!-- vim-markdown-toc-end -->
 <!-- prettier-ignore-end -->
@@ -37,7 +39,7 @@ If the agent writes the code, reviews the code, and merges the code, what's left
 
 ## Job 1: Articulate what should be built, then iterate
 
-The code was never the point. Somebody hires the app to do a job - that's the jobs-to-be-done framing - and the only question that matters is whether the app does the job. When building was expensive, we spent most of our time on the building and called the job "requirements." Now building is close to free, and the loop that's left is: guess the job, ship, watch what people actually do, adjust. Boris Cherny, who started the Claude Code team, [sees the same shift](https://borischerny.com/ai/2026/12/21/software-singularity.html): "most of the work it takes to build software is no longer the coding; rather, it is articulating what should be built: the product problem, the high level system design, the process for verifying assumptions." So checking your assumptions is part of this job, not something that comes after it.
+The code was never the point. Somebody hires the app to do a job - that's the jobs-to-be-done framing - and the only question that matters is whether the app does the job. When building was expensive, we spent most of our time on the building and called the job "requirements." Now building is close to free, and the loop that's left is: guess the job, ship, watch what people actually do, adjust. Boris Cherny, who started the Claude Code team, [sees the same shift](#boris-cherny-december-21-2026). His version of this job includes "the process for verifying assumptions", so checking them is part of it, not something that comes after.
 
 Watch what people do, not what they say. [Desire paths](/product#desire-paths-a-methodology-for-discovering-revealed-preferences) - the worn trails that show up where people walk instead of where the planner drew the sidewalk - are the whole method. The app's feedback is the worn grass: the logs, the feature nobody touches, the workaround everyone uses. The speed of that loop is the thing to optimize now, and the loop is mostly not code.
 
@@ -114,3 +116,15 @@ So the honest answer to "what's left?" starts with the two things that were alwa
 On one hand, it seems like everything we used to do is now done by agents. On the other hand, we all seem to be busier than ever. Everybody I know in software engineering is a hell of a lot busier at work, and now has infinite stuff they can do at home. That's my early read on whether there will be jobs left.
 
 <!-- TODO(igor): your own example. What are you busier with now, at work and at home, that you couldn't have taken on before agents? -->
+
+## Appendix: Other people's articulations
+
+### Boris Cherny, December 21, 2026
+
+Boris started the Claude Code team. From [his post on the software singularity](https://borischerny.com/ai/2026/12/21/software-singularity.html):
+
+> I am increasingly finding that most of the work it takes to build software is no longer the coding; rather, it is articulating what should be built: the product problem, the high level system design, the process for verifying assumptions.
+
+> Every day, it feels like the limit is no longer the code – it is my own ability to imagine what's next.
+
+That's my job 1. He doesn't get into checking agents that are part of the product.
