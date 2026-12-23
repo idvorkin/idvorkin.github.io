@@ -11,7 +11,11 @@
       "/images/den/den-029-p2.webp",
       "/images/den/den-029-p3.webp",
       "/images/den/den-029-p4.webp"
-    ]
+    ],
+    "video": "https://github.com/idvorkin/blob/raw/master/blog/den/den-029-results-720p.mp4",
+    "video_poster": "/images/den/den-029-video-poster.webp",
+    "video_width": 720,
+    "video_height": 720
   },
   {
     "num": 28,
