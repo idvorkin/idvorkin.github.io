@@ -57,13 +57,13 @@ Watch what people do, not what they say. [Desire paths](/product#desire-paths-a-
 ### Simplify what the AI hands you
 
 {% include blob_image_stack_float_right.html
-    label1="Waterfall"
+    label1="Software in 1998: the waterfall model"
     src1="blog/car-strip-waterfall.webp"
     alt1="Felt toys in a row: one wheel, two wheels on an axle, a bare chassis on four wheels, then a plain blue car."
-    label2="Agile"
+    label2="Software in 2024: the agile model"
     src2="blog/car-strip-agile.webp"
     alt2="Felt toys in a row: a skateboard, a scooter, a bicycle, a motorbike, then the same plain blue car."
-    label3="AI"
+    label3="Software in 2027: the AI model"
     src3="blog/car-strip-ai.webp"
     alt3="Felt cars in a row: an orange car with purple wings, rockets, a water slide, a disco ball, horns, a satellite dish and a garden on its roof; a blue car with wings, a rocket and a dish; a blue car with a fin and an antenna; then the same plain blue car."
 %}
