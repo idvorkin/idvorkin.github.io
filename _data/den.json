@@ -190,8 +190,10 @@
       "/images/den/den-018-p3.webp",
       "/images/den/den-018-p4.webp"
     ],
-    "video": "https://github.com/idvorkin/blob/raw/master/blog/den/den-018-marco-inbetweens-360p.mp4",
-    "video_poster": "/images/den/den-018-video-poster.webp"
+    "video": "https://github.com/idvorkin/blob/raw/master/blog/den/den-018-marco-720p.mp4",
+    "video_poster": "/images/den/den-018-video-poster.webp",
+    "video_width": 720,
+    "video_height": 720
   },
   {
     "num": 17,
