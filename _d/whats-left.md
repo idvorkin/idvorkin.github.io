@@ -31,6 +31,8 @@ If the agent writes the code, reviews the code, and merges the code, what's left
 - [What's Left in Engineering, as of December 2026](#whats-left-in-engineering-as-of-december-2026)
 - [Appendix: Other people's articulations](#appendix-other-peoples-articulations)
   - [Boris Cherny, December 21, 2026](#boris-cherny-december-21-2026)
+  - [Kun Chen, June and September 2026](#kun-chen-june-and-september-2026)
+  - [Steve Yegge, June and August 2026](#steve-yegge-june-and-august-2026)
 
 <!-- vim-markdown-toc-end -->
 <!-- prettier-ignore-end -->
@@ -128,3 +130,23 @@ Boris started the Claude Code team. From [his post on the software singularity](
 > Every day, it feels like the limit is no longer the code – it is my own ability to imagine what's next.
 
 That's my job 1. He doesn't get into checking agents that are part of the product.
+
+### Kun Chen, June and September 2026
+
+Kun makes no-mistakes, and used to be an L8 engineer at Meta. From [his post on agentic engineering](https://blog.bytebytego.com/p/an-ex-meta-l8s-agentic-engineering) (June 23):
+
+> I stay at the level of deciding what to build and whether it's good, and I've built tooling to handle almost everything in between.
+
+That's nearly my two jobs. In [I distilled myself](https://blog.kunchenguid.com/p/i-distilled-myself-and-you-should) (September 9) he goes further, and hands over part of the judgment too:
+
+> I want my agents to have my judgment, so they can keep going without constantly asking me what I think.
+
+### Steve Yegge, June and August 2026
+
+From [The Flat Curve Society](https://steve-yegge.medium.com/the-flat-curve-society-36c8b01eb33b) (June 19):
+
+> We all need to learn the art of task decomposition and breaking up software monoliths, to keep them within those limits. We will still need engineers, and engineering.
+
+That adds something I don't have: shaping the work so agents can do it. In [The Shape of Things to Come](https://yegge.ai/essays/the-shape-of-things-to-come/) (August) he says to keep reviewing agent code for now, but not for long:
+
+> Plan now for that day to arrive, and get ready to replace your human code review with many, many rounds of agentic code review.
