@@ -20,7 +20,11 @@
     buttons        more buttons for the floating bar: [{id, label, title,
                    text, run}]
     page()         {permalink, title} for a page that changes in place;
-                   asked each time, and the marks follow
+                   asked each time, and the marks, the chat and Talk follow
+    keepSent       true: a sent note's grey mark outlives a reload (see ON THE
+                   PAGE)
+    gist           false: no note ever goes to a gist, by button or fallback,
+                   for a site whose text must reach the Cockpit only
     targets        a selector for elements commented on whole, by a tap:
                    data-comment is the kind, data-quote the quote (else its
                    text). A quote that is no element's (a point on a map, given
@@ -75,7 +79,9 @@
   ON THE PAGE: while Comments are on, each waiting note's quote is highlighted
   with a 💬 after it; click it (or Tab to it and press Enter) for the note,
   Edit and Delete. A sent note stays, greyed, until the page is reloaded: the
-  buffer drops it, and nothing else is stored. The highlight is the CSS Custom
+  buffer drops it, and nothing else is stored. With `keepSent` the last
+  SENT_MAX are kept in this browser (SENT_KEY) instead, and the note's popup
+  has "Remove mark". The highlight is the CSS Custom
   Highlight API, so the article's DOM is never touched; a browser without it
   gets the 💬 alone. A quote no longer on the page is marked in the Review list.
   FOR TOOLS: `blogAnnotate.comments` is how a browser extension reads and
@@ -272,6 +278,8 @@
   var FLAG_KEY = "blogAnnotate";
   var TOKEN_KEY = "blogAnnotateToken";
   var BUF_KEY = "blogAnnotateBuffer";
+  var SENT_KEY = "blogAnnotateSent"; // sent notes, with the `keepSent` setting
+  var SENT_MAX = 200;
   var COCKPIT_KEY = "blogLarryCockpit"; // saved Cockpit origin, off-tailnet
   var TO_CHAT_KEY = "blogAnnotateToChat"; // "0": notes wait on the Review list
   // The Cockpit Connect pairs with, published with Igor's OK (2026-11-22,
@@ -290,6 +298,7 @@
   var SETTINGS_VERSION = 1;
   var GIVEN = window.blogAnnotateSettings || {};
   var THREAD = GIVEN.thread || null;
+  var GISTS = !THREAD && GIVEN.gist !== false;
   var ENTER_SAVE_MS = 400; // two trailing Enters this close together save the note
   var DOUBLE_PRESS_MS = 500; // two presses this close in time and space are a double-click
   var DOUBLE_PRESS_PX = 24;
@@ -1140,6 +1149,7 @@
   }
   window.blogAnnotate = {
     settingsVersion: SETTINGS_VERSION,
+    chatFollowsPage: true, // the chat and Talk go by page() (see SETTINGS)
     enabled: function () {
       return live;
     },
@@ -1397,8 +1407,11 @@
 
     // ------------------------------------------------------------- storage
     function loadBuffer() {
+      return loadNotes(BUF_KEY);
+    }
+    function loadNotes(key) {
       try {
-        var raw = localStorage.getItem(BUF_KEY);
+        var raw = localStorage.getItem(key);
         if (!raw) return [];
         var parsed = JSON.parse(raw);
         return Array.isArray(parsed) ? parsed : [];
@@ -1785,7 +1798,17 @@
     document.body.appendChild(marks);
     var pop = null;
     var popKey = "";
-    var sentHere = []; // delivered since this page loaded, never stored
+    // Delivered: since this page loaded, or with `keepSent` the stored ones.
+    var sentHere = GIVEN.keepSent ? loadNotes(SENT_KEY) : [];
+    function setSent(list) {
+      sentHere = list;
+      if (GIVEN.keepSent)
+        lsSet(SENT_KEY, JSON.stringify(sentHere.slice(-SENT_MAX)));
+    }
+    function addSent(a) {
+      // from storage: another tab may have sent some meanwhile
+      setSent((GIVEN.keepSent ? loadNotes(SENT_KEY) : sentHere).concat([a]));
+    }
 
     // The quote in the text on show (the diff view while that is open), or
     // null. Whitespace may differ; of repeats, the one whose surroundings
@@ -1918,6 +1941,16 @@
           if (window.confirm("Delete this comment?")) deleteNote(a);
         });
       }
+      if (sent && GIVEN.keepSent)
+        action("Remove mark", function () {
+          setSent(
+            loadNotes(SENT_KEY).filter(function (b) {
+              return noteKey(b) !== noteKey(a);
+            })
+          );
+          closePop();
+          drawMarks();
+        });
       action("Close", function () {
         closePop(true);
       });
@@ -2068,14 +2101,18 @@
       window.MutationObserver &&
       articleRoot() !== document.body
     )
-      new MutationObserver(drawSoon).observe(articleRoot(), {
+      new MutationObserver(function () {
+        drawSoon();
+        followPage();
+      }).observe(articleRoot(), {
         childList: true,
         subtree: true,
         characterData: true,
       });
     window.addEventListener("resize", drawSoon);
     window.addEventListener("storage", function (e) {
-      if (e.key === BUF_KEY) refreshPill();
+      if (e.key === SENT_KEY && GIVEN.keepSent) sentHere = loadNotes(SENT_KEY);
+      if (e.key === BUF_KEY || e.key === SENT_KEY) refreshPill();
     });
     sendLabel();
     refreshPill();
@@ -2336,11 +2373,11 @@
       true
     );
 
-    function noteFrom(sel_info, comment, intent) {
+    function noteFrom(sel_info, comment, intent, on) {
       var entry = {
-        permalink: permalink(),
+        permalink: on ? on.permalink : permalink(),
         origin: ORIGIN,
-        title: title(),
+        title: on ? on.title : title(),
         source: SRC.path,
         quote: sel_info.quote,
         prefix: sel_info.prefix,
@@ -2364,6 +2401,8 @@
     // `edit` is a waiting note to change instead of adding one.
     function openComposer(sel_info, edit) {
       hideBtn();
+      // a page that changes in place may change under the open box (Back)
+      var on = { permalink: permalink(), title: title() };
       var intent =
         edit && INTENTS.indexOf(edit.intent) >= 0
           ? edit.intent
@@ -2451,7 +2490,7 @@
           return;
         }
         // An edited note that was sent meanwhile goes on as a new one.
-        var entry = noteFrom(sel_info, ta.value, intent);
+        var entry = noteFrom(sel_info, ta.value, intent, on);
         if (toChatBox && toChatBox.checked) entry.toChat = true;
         list.push(entry);
         saveBuffer(list);
@@ -2606,7 +2645,7 @@
           (OWNER
             ? '<button type="button" class="blog-annot-ghost" id="blog-annot-copy">Copy to clipboard</button>'
             : '<button type="button" class="blog-annot-primary" id="blog-annot-copy">Copy for Igor</button>') +
-          (!THREAD && (OWNER || lsGet(TOKEN_KEY))
+          (GISTS && (OWNER || lsGet(TOKEN_KEY))
             ? '<button type="button" class="blog-annot-primary" id="blog-annot-gist">Upload to gist</button>'
             : "") +
           '<button type="button" class="blog-annot-ghost" id="blog-annot-close">Close</button>' +
@@ -2752,7 +2791,7 @@
       // means "use the gist"; a bad address sends nothing.
       // A reader with no Larry and no token: nothing to send to, so the
       // review card with Copy for Igor.
-      if (!LARRY && !lsGet(TOKEN_KEY) && (quiet || !OWNER)) {
+      if (!LARRY && !(GISTS && lsGet(TOKEN_KEY)) && (quiet || !OWNER)) {
         if (quiet)
           return Promise.resolve({
             error: "Larry isn't connected in this browser",
@@ -2765,7 +2804,8 @@
       if (!LARRY && !SAME_HOST && OWNER && !quiet) {
         var typed = window.prompt(
           "Cockpit address for Send to Larry (https://…), saved in this " +
-            "browser. Cancel to send to a secret gist instead.",
+            "browser." +
+            (GISTS ? " Cancel to send to a secret gist instead." : ""),
           DEFAULT_COCKPIT
         );
         if (typed && typed.trim()) {
@@ -2788,6 +2828,8 @@
       var cockpitDown = !LARRY;
       var why = "";
       function gist(batch, why) {
+        if (!GISTS)
+          return Promise.reject(new Error(why || "Larry isn't connected"));
         if (!asked) {
           asked = true;
           token = OWNER && !quiet ? getToken() : lsGet(TOKEN_KEY);
@@ -2826,7 +2868,7 @@
               .then(function () {
                 batch.items.forEach(function (a) {
                   sent[noteKey(a)] = true;
-                  sentHere.push(a);
+                  addSent(a);
                 });
               })
               .catch(function (err) {
@@ -2864,7 +2906,8 @@
           document.getElementById("blog-annot-note").textContent =
             "Send to Larry failed (" +
             errors.join("; ") +
-            "). Your notes are kept: upload a gist or copy them instead.";
+            "). Your notes are kept: " +
+            (GISTS ? "upload a gist or copy them instead." : "send them again later.");
         });
     }
 
@@ -2901,7 +2944,7 @@
               function () {
                 batch.items.forEach(function (a) {
                   sent[noteKey(a)] = true;
-                  sentHere.push(a);
+                  addSent(a);
                 });
               },
               function (err) {
@@ -3113,6 +3156,7 @@
           return Promise.resolve({
             error: "Larry isn't connected in this browser",
           });
+        followPage();
         return (
           THREAD
             ? Promise.resolve(THREAD.read())
@@ -3350,6 +3394,7 @@
     // report goes to the clipboard, or to this page's chat thread when the
     // saved Cockpit answered.
     function checkOpen() {
+      followPage();
       showModal(
         "<b>Connection check</b>" +
           '<ul id="blog-annot-check-list" style="margin:10px 0 0;padding:0;' +
@@ -3472,13 +3517,32 @@
     // (site.url + page.url, as Send to Larry sends it) is the thread's
     // identity. `jekyll serve` rewrites site.url to the local server, so a
     // preview gets a thread of its own, apart from the live post's.
-    var CHAT_PAGE = {
-      page_url: ORIGIN + permalink(),
-      permalink: SITE_URL ? SITE_URL + permalink() : "",
-      title: title(),
-      source_repo: SRC.repo,
-      source_path: SRC.path,
-    };
+    function chatPage() {
+      return {
+        page_url: ORIGIN + permalink(),
+        permalink: SITE_URL ? SITE_URL + permalink() : "",
+        title: title(),
+        source_repo: SRC.repo,
+        source_path: SRC.path,
+      };
+    }
+    var CHAT_PAGE = chatPage();
+
+    // A page that changes in place (the `page` setting): the chat becomes the
+    // new page's, and an open panel shows its thread. What is typed stays.
+    // An answer still on its way for the page left is dropped where it lands.
+    function followPage() {
+      var now = chatPage();
+      if (now.page_url === CHAT_PAGE.page_url) return;
+      CHAT_PAGE = now;
+      chatLog.textContent = "";
+      chatStatus("");
+      chatSeen = {};
+      chatDayLast = "";
+      chatLastId = null;
+      chatFails = 0;
+      if (!chatPanel.hidden) chatTick();
+    }
 
     // ------------------------------------------------------------ chat panel
     // A small panel for talking to Larry about THIS page (Cockpit story 171):
@@ -3708,8 +3772,10 @@
           : "");
       var t0 = Date.now();
       var hidden = !!document.hidden;
+      var asked = CHAT_PAGE;
       return chatFetch(q, { cache: "no-store" })
         .then(function (out) {
+          if (asked !== CHAT_PAGE) return true;
           chatRecord({
             at: t0,
             ok: true,
@@ -3743,6 +3809,7 @@
           return true;
         })
         .catch(function (err) {
+          if (asked !== CHAT_PAGE) return true;
           chatLastFail = {
             at: t0,
             ok: false,
@@ -3875,6 +3942,7 @@
           talkRender();
         }
       }
+      followPage();
       chatPanel.hidden = false;
       chatSendBtn.disabled = !LARRY;
       if (!LARRY) {
@@ -3901,17 +3969,21 @@
 
     var chatPrev = "";
     var chatEnterAt = null;
-    var chatFailed = null; // {text, id} of the last send that failed
+    var chatFailed = null; // {text, id, page_url} of the last send that failed
 
     function chatSend() {
       var text = chatTa.value.trim();
       if (!text || chatBusy || !LARRY) return Promise.resolve();
+      followPage();
+      var page = CHAT_PAGE;
       chatBusy = true;
       chatSendBtn.disabled = true;
       // a retry of the same text keeps its id: if the first try landed after
       // all (a timeout), the Cockpit sees a duplicate and wakes nobody twice
       var id =
-        chatFailed && chatFailed.text === text
+        chatFailed &&
+        chatFailed.text === text &&
+        chatFailed.page_url === page.page_url
           ? chatFailed.id
           : "pc-" +
             Date.now().toString(36) +
@@ -3934,6 +4006,7 @@
         body: JSON.stringify(body),
       })
         .then(function (out) {
+          if (page !== CHAT_PAGE) return;
           // chatLastId stays put: a reply that landed before this message
           // still comes in on the next poll, and this one is not shown twice.
           var sent = (out && out.messages && out.messages[0]) || {};
@@ -3944,7 +4017,7 @@
         .catch(function (err) {
           if (el.parentNode) el.parentNode.removeChild(el);
           delete chatSeen[id];
-          chatFailed = { text: text, id: id };
+          chatFailed = { text: text, id: id, page_url: page.page_url };
           if (!chatTa.value) chatTa.value = chatPrev = text;
           chatStatus(
             "Not sent (" +
@@ -4142,6 +4215,7 @@
 
     function talkStart() {
       if (talk || !LARRY || !TALK_OK) return Promise.resolve();
+      followPage();
       talk = { starting: true };
       talkRender("sending", "Mic…");
       return navigator.mediaDevices.getUserMedia({ audio: true }).then(
@@ -4170,6 +4244,7 @@
             y: null,
             p: "",
             cancelled: false,
+            page: CHAT_PAGE, // where it began, should the page change
           };
           var mine = talk;
           rec.ondataavailable = function (e) {
@@ -4246,18 +4321,18 @@
           "pt-" +
           Date.now().toString(36) +
           Math.random().toString(36).slice(2, 10),
-        page_url: CHAT_PAGE.page_url,
+        page_url: mine.page.page_url,
         mime: mine.mime,
         duration_ms: Math.round(mine.started ? Date.now() - mine.started : 0),
         targets: mine.trace.targets,
         trace: mine.trace.samples,
       };
-      if (CHAT_PAGE.permalink) body.permalink = CHAT_PAGE.permalink;
-      if (CHAT_PAGE.title) body.title = CHAT_PAGE.title;
+      if (mine.page.permalink) body.permalink = mine.page.permalink;
+      if (mine.page.title) body.title = mine.page.title;
       if (ALIASES.length) body.aliases = ALIASES;
-      if (CHAT_PAGE.source_repo) body.source_repo = CHAT_PAGE.source_repo;
-      if (CHAT_PAGE.source_repo && CHAT_PAGE.source_path)
-        body.source_path = CHAT_PAGE.source_path;
+      if (mine.page.source_repo) body.source_repo = mine.page.source_repo;
+      if (mine.page.source_repo && mine.page.source_path)
+        body.source_path = mine.page.source_path;
       talkRender("sending");
       return blobBase64(new Blob(mine.chunks, { type: mine.mime })).then(
         function (b64) {

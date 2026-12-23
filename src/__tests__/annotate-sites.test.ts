@@ -286,3 +286,145 @@ describe("a page with its own thread", () => {
     expect(ta.isConnected).toBe(true);
   });
 });
+
+describe("a page that changes in place, with the Cockpit's chat", () => {
+  const HOST = "box.example.ts.net";
+  // happy-dom drops an observer's callback at a garbage collection, so the test tells the page's observers itself
+  let observers: (() => void)[] = [];
+  let at = "/one";
+  let answer: (url: string) => unknown = () => ({});
+
+  function bootInPlace(more: Record<string, unknown> = {}) {
+    localStorage.setItem("blogAnnotate", "1");
+    boot(HOST, "/", "<main><p>The first page.</p></main>", {
+      page: () => ({ permalink: at, title: `Page ${at}` }),
+      ...more,
+    });
+    vi.mocked(fetch).mockImplementation(async (url: any, init?: RequestInit) => {
+      fetched.push({ url: String(url), body: init?.body ? JSON.parse(String(init.body)) : undefined });
+      return new Response(JSON.stringify((await answer(String(url))) || {}));
+    });
+  }
+  const turnTo = async (permalink: string, text: string) => {
+    at = permalink;
+    (document.querySelector("main") as HTMLElement).innerHTML = `<p>${text}</p>`;
+    for (const heard of observers) heard();
+    await settle();
+  };
+  const log = () => [...document.querySelectorAll("#blog-annot-chat-log .bac-msg")].map((m) => m.textContent);
+  const asked = () => fetched.filter((f) => f.url.includes("/page-chat?")).map((f) => /page=([^&]*)/.exec(f.url)?.[1]);
+
+  beforeEach(() => {
+    observers = [];
+    vi.stubGlobal(
+      "MutationObserver",
+      class {
+        constructor(heard: () => void) {
+          observers.push(heard);
+        }
+        observe() {}
+      },
+    );
+    at = "/one";
+    answer = (url) => ({
+      state: "idle",
+      messages: url.includes("/page-chat?")
+        ? [{ id: url, who: "larry", text: `about ${/%2F(\w+)(&|$)/.exec(url)?.[1]}` }]
+        : [],
+    });
+  });
+
+  it("moves an open chat to the new page's thread, keeps what is typed, and sends it there", async () => {
+    bootInPlace();
+    await api().chat.open();
+    expect(log()).toEqual(["about one"]);
+    ($("blog-annot-chat-text") as HTMLTextAreaElement).value = "half a thought";
+    await turnTo("/two", "The second page.");
+    expect(log()).toEqual(["about two"]);
+    expect(($("blog-annot-chat-text") as HTMLTextAreaElement).value).toBe("half a thought");
+    await api().chat.send();
+    const post = fetched.find((f) => f.body?.text === "half a thought");
+    expect(post?.body).toMatchObject({ page_url: expect.stringMatching(/\/two$/), title: "Page /two" });
+  });
+
+  it("drops an answer that lands after the page has changed", async () => {
+    bootInPlace();
+    let land = (_: unknown) => {};
+    const usual = answer;
+    const slow = new Promise((ok) => {
+      land = ok;
+    });
+    answer = (url) => (url.includes("%2Fone") ? slow : usual(url));
+    api().chat.open();
+    await settle();
+    await turnTo("/two", "The second page.");
+    land({ messages: [{ id: "late", who: "larry", text: "about one" }] });
+    await settle();
+    expect(log()).toEqual(["about two"]);
+    expect(asked()).toHaveLength(2);
+  });
+
+  it("keeps a sent note's mark on its own page over a reload, until it is removed", async () => {
+    bootInPlace({ keepSent: true });
+    expect(api().comments.add({ quote: "first page", note: "why first?" }).ok).toBe(true);
+    expect(await api().comments.send()).toEqual({ ok: true, count: 1 });
+    expect(buffer()).toEqual([]);
+    const marks = () =>
+      [...document.querySelectorAll("#blog-annot-marks .bam")].map((b) => b.getAttribute("aria-label"));
+    const reload = () => {
+      document.head.innerHTML = "";
+      bootInPlace({ keepSent: true });
+    };
+    reload();
+    expect(marks()).toEqual(["Sent comment on: first page"]);
+    await turnTo("/two", "Not the first page.");
+    vi.stubGlobal("requestAnimationFrame", (f: () => void) => f());
+    window.dispatchEvent(new Event("resize"));
+    expect(marks()).toEqual([]);
+    at = "/one";
+    reload();
+    (document.querySelector("#blog-annot-marks .bam") as HTMLElement).click();
+    [...document.querySelectorAll<HTMLElement>("#blog-annot-pop button")]
+      .find((b) => b.textContent === "Remove mark")
+      ?.click();
+    expect(marks()).toEqual([]);
+    reload();
+    expect(marks()).toEqual([]);
+  });
+
+  it("stores no sent note without the setting", async () => {
+    bootInPlace();
+    api().comments.add({ quote: "first page", note: "why first?" });
+    await api().comments.send();
+    expect(localStorage.getItem("blogAnnotateSent")).toBeNull();
+  });
+
+  it("files a note under the page its box was opened on", async () => {
+    bootInPlace();
+    api().offer({ kind: "text", quote: "The first page." }, 5, 5);
+    $("blog-annot-btn").click();
+    await turnTo("/two", "The second page.");
+    ($("blog-annot-tochat") as HTMLInputElement).checked = false;
+    ($("blog-annot-text") as HTMLTextAreaElement).value = "started on one";
+    $("blog-annot-save").click();
+    expect(buffer()).toMatchObject([{ permalink: "/one", title: "Page /one", comment: "started on one" }]);
+  });
+
+  it("with gist: false offers no gist and asks for no token, even with one saved", async () => {
+    localStorage.setItem("blogAnnotateToken", "secret");
+    const prompt = vi.fn();
+    vi.stubGlobal("prompt", prompt);
+    bootInPlace({ gist: false });
+    vi.mocked(fetch).mockImplementation(async (url: any) => {
+      fetched.push({ url: String(url) });
+      throw new TypeError("Failed to fetch");
+    });
+    api().comments.add({ quote: "first page", note: "x" });
+    await api().sendToLarry();
+    expect($("blog-annot-gist")).toBeNull();
+    expect($("blog-annot-note").textContent).toMatch(/Your notes are kept: send them again later\.$/);
+    expect(buffer()).toHaveLength(1);
+    expect(prompt).not.toHaveBeenCalled();
+    expect(fetched.every((f) => f.url.startsWith(`https://${HOST}/`))).toBe(true);
+  });
+});
