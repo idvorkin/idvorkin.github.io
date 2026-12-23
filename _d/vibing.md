@@ -21,7 +21,6 @@ I've been spending a lot of time vibing with agents — coding, writing, sometim
   - [Imagining and creating collapse into one step](#imagining-and-creating-collapse-into-one-step)
   - [Constantly in flow](#constantly-in-flow)
   - [Why multi-agent: covering for stalls](#why-multi-agent-covering-for-stalls)
-  - [TikTok hacks flow too](#tiktok-hacks-flow-too)
   - [The flow is familiar](#the-flow-is-familiar)
   - [Tools matter — the mic especially](#tools-matter--the-mic-especially)
   - [No more gaps between contexts](#no-more-gaps-between-contexts)
@@ -59,19 +58,13 @@ Covey says everything is created twice: first mentally, then physically. With ag
 
 ### Constantly in flow
 
-Agents keep you in flow. Whether that's good depends on what you're flowing toward. Flow used to be rare and earned; now it's a default mode you slip into without noticing. That changes its meaning.
+Agents keep you in flow. Whether that's good depends on what you're flowing toward. Flow used to be rare and earned; now it's a default mode you slip into without noticing. That changes its meaning. TikTok hacks flow the same way, and what to do with that is in [Manipulating Attention for Fun and Profit](/manipulating-attention).
 
 ### Why multi-agent: covering for stalls
 
 Flow needs continuous output and no dead time. A single agent stalls — you wait for a response, a build, file I/O — and the dead time breaks you out. Run multiple agents and when one stalls you switch to another, never bottoming out. The key is being continuously engaged. Corollary: if a single agent ran fast enough end-to-end, one would be plenty. Multi-agent isn't a parallelism-of-work win, it's a stall-coverage strategy for flow — which is also why M2/M1 orchestration starts to matter, see [Wally](/wally) for the org-chart-of-bots framing.
 
 The catch: this only works if _you_ don't stall. The whole construction assumes the human is never the bottleneck. When that assumption breaks — when you're the one who needs a beat to think, or the day is heavy, or you're just tired — the magic flips. You end up running five agents at once, not really tracking what any of them are doing, completely overwhelmed. The same multi-agent setup that produces effortless flow on a good day produces incoherent thrash on a bad one. Worth knowing which day you're having before you spawn the fleet.
-
-### TikTok hacks flow too
-
-TikTok sucks up your attention, and something about that feels good, like it hacks flow. It turns out Claude Code with a bunch of terminals hacks flow the same way. Neither one leaves you a gap: the next video is already playing, the next terminal already needs you. It's why TikTok's [stopping energy](/activation#stopping-energy) never drops.
-
-It can go wrong: a stream of TikToks, like a dopamine drip. (For me the pull is less the dopamine than [escaping my thoughts](/addiction#tiktok-thought-escape), and a drip with no gaps is good at that too.) Or it can go right: if we can hack flow, we can use it to make learning really efficient, so I'm continuously learning and getting the best return on my attention.
 
 ### The flow is familiar
 
