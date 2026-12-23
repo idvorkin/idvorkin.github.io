@@ -1,18 +1,11 @@
-// ABOUTME: The annotate tool's chat panel (_includes/annotate.html, Cockpit story 171): a message posts to
+// ABOUTME: The annotate tool's chat panel (assets/js/annotate.js, Cockpit story 171): a message posts to
 // ABOUTME: /page-chat on the page's thread, replies come in by polling while open, and nothing runs while closed.
 
-import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { loadAnnotate } from "./load-annotate";
 
 const TAILNET = "box.example-tail.ts.net";
 const COCKPIT = `https://${TAILNET}`;
-
-const loadAnnotate = () => {
-  const include = readFileSync(resolve(__dirname, "../../_includes/annotate.html"), "utf8");
-  const start = include.lastIndexOf("<script>");
-  new Function(include.slice(start + "<script>".length, include.lastIndexOf("</script>")))();
-};
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });
@@ -40,13 +33,14 @@ const bubbles = () =>
   ]);
 const chatCalls = (calls: Call[]) => calls.filter((c) => c.url.includes("/page-chat"));
 
-function boot(hostname: string, port = "8445") {
+function boot(hostname: string, port = "8445", aliases = "null") {
   window.location.hostname = hostname;
   window.location.port = port;
   window.location.pathname = "/foo";
   document.body.innerHTML =
     '<div id="blog-annot-meta" data-permalink="/foo" data-title="Foo" data-site-url="https://blog.example" data-source-path="_d/foo.md" hidden></div>' +
     '<div id="content-holder"><p>The quick brown fox.</p></div>';
+  (document.getElementById("blog-annot-meta") as HTMLElement).dataset.aliases = aliases;
   localStorage.setItem("blogAnnotate", "1");
   loadAnnotate();
 }
@@ -92,6 +86,26 @@ describe("Chat panel", () => {
     // text, never markup
     expect(bubbles()).toEqual([["larry", "<b>hi</b>"]]);
     expect(document.querySelector("#blog-annot-chat b.bac-msg, #blog-annot-chat .bac-msg b")).toBeNull();
+  });
+
+  it.each([
+    ["a list", '["/old","older"," "]', ["/old", "/older"]],
+    ["one string", '"/old"', ["/old"]],
+    ["none", "null", []],
+    ["not JSON", "[", []],
+  ])("a renamed page reads and posts with its earlier addresses: %s", async (_name, attr, want) => {
+    const calls = stubFetch((url) =>
+      url.includes("/page-chat") ? json({ ok: true, thread: null, messages: [] }) : json({ state: "idle" }),
+    );
+    boot(TAILNET, "8445", attr);
+    await api().chat.open();
+    const read = chatCalls(calls)[0];
+    expect(new URL(read.url).searchParams.getAll("alias")).toEqual(want);
+    expect(read.init?.headers).toBeUndefined(); // no header, so no preflight
+    (document.getElementById("blog-annot-chat-text") as HTMLTextAreaElement).value = "hello";
+    await api().chat.send();
+    const post = chatCalls(calls).find((c) => c.init?.method === "POST");
+    expect(JSON.parse(String(post?.init?.body)).aliases).toEqual(want.length ? want : undefined);
   });
 
   it("sends a message naming the page and its file, then shows the reply from the next poll", async () => {

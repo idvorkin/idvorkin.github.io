@@ -1,15 +1,8 @@
-// ABOUTME: The 💬 toggle and GitHub source link every reader gets from _includes/annotate.html:
+// ABOUTME: The 💬 toggle and GitHub source link every reader gets from assets/js/annotate.js:
 // ABOUTME: no request until used, live on/off, and a reader's Send ends in "Copy for Igor", never a prompt.
 
-import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
-
-const loadAnnotate = () => {
-  const include = readFileSync(resolve(__dirname, "../../_includes/annotate.html"), "utf8");
-  const start = include.lastIndexOf("<script>");
-  new Function(include.slice(start + "<script>".length, include.lastIndexOf("</script>")))();
-};
+import { loadAnnotate } from "./load-annotate";
 
 const api = () => (window as any).blogAnnotate;
 const toggle = () => document.getElementById("blog-annot-toggle") as HTMLButtonElement;

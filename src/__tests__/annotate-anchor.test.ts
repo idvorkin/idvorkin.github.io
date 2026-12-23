@@ -1,11 +1,10 @@
 // ABOUTME: Annotating inside the dev "Diff vs main" view: selections anchor to the real page text, the page
-// ABOUTME: digest ignores the diff DOM, and the real _includes/annotate.html script saves the same note either way.
+// ABOUTME: digest ignores the diff DOM, and the real assets/js/annotate.js script saves the same note either way.
 
-import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { locateInPage, newPageText, selectorFromDiffRange } from "../annotate-anchor";
 import { diffBlocks, extractBlocks, renderDiff, toggleRichDiff } from "../rich-diff";
+import { loadAnnotate } from "./load-annotate";
 
 const OLD = `
 <p>Intro stays the same here.</p>
@@ -179,12 +178,7 @@ describe("annotate.html in the diff view", () => {
       vi.fn(async (url: string) => (url === "/foo" ? html(page(NEW)) : html(page(OLD)))),
     );
     document.body.innerHTML = `<div id="blog-annot-meta" data-permalink="/foo/" hidden></div><div id="content-holder">${NEW}</div>`;
-    const include = readFileSync(resolve(__dirname, "../../_includes/annotate.html"), "utf8");
-    // The last <script> is the tool; the header comment mentions "<script>" in prose.
-    const start = include.lastIndexOf("<script>");
-    const script = include.slice(start + "<script>".length, include.lastIndexOf("</script>"));
-    if (start < 0 || !script.trim()) throw new Error("no <script> in annotate.html");
-    new Function(script)();
+    loadAnnotate();
   });
 
   afterAll(async () => {
