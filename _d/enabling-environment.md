@@ -55,6 +55,7 @@ There's so much to say here. Pulling in some content from Andy:
 - Igor's [about page](/about)
 - Some of the [features](https://github.com/idvorkin/idvorkin.github.io) in the readme.
 - Tons of [VIM/CLI stuff](https://github.com/idvorkin/settings)
+- [The Mac that lets me just talk](/mac-just-talk): how it gives Larry and the agents context
 - My general vim notes
 
 {%include summarize-page.html src="/vim" %}

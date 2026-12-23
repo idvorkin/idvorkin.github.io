@@ -38,7 +38,7 @@ I pretty much use mac exclusively. I have 3 at work, and a mac mini at home, and
 - [Magic Monitor](https://github.com/idvorkin/magic-monitor-native) - A camera practice mirror for sleight of hand: instant replay, zoom that follows my hands, flash detection
 - [obs-cli](https://github.com/idvorkin/obs-cli) - Pan, tilt and zoom my OBSBOT camera from the terminal
 - [s70-cli](https://github.com/idvorkin/s70-cli) - Set my SmallRig S70 wireless mic's noise reduction, gain and EQ from the command line, no phone app
-- Hand control
+- Hand Control - Pinches and fists in front of the camera drive the Mac. It's one piece of [the Mac that lets me just talk](/mac-just-talk#what-acts)
 
 ### Alfred - The everything launcher/doer!
 
