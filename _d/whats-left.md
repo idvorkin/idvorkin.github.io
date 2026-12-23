@@ -59,7 +59,7 @@ For evidence, what works is tests the agent runs, not tests I run. [Tests as the
 
 ### It changes over time
 
-Right on the day it ships isn't enough. The agents have to keep it right through every change after that. This is where correct by construction pays off: the best mistake is one the next agent can't make.
+Right on the day it ships isn't enough. The agents have to keep it right through every change after that. Correct by construction belongs here too, because it has to do with [the architecture](#this-is-what-architecture-was-always-for) and how well it can change over time.
 
 #### The bar moved
 
@@ -94,7 +94,7 @@ This is the new one. Now we have a new type of software, with intelligence embed
 
 Here's the part that made me laugh. I wrote in [Software Design and Architecture](/design), years ago: software is measured in two dimensions, use cases and malleability. Use cases are what the software does for the user. Malleability is how easily you can change it. And malleability is the evaluation function for an architecture, because over the life of a system there will be far more changes than there was original building.
 
-Those are still my two jobs. Job 1 is the use-case dimension. Malleability is the middle of job 2, keeping it right while it changes. The agents didn't invent a new problem; they removed the typing that was hiding the old one.
+Those are still my two jobs. Job 1 is the use-case dimension. Malleability is the middle of job 2, keeping it right while it changes, and it's what makes correct by construction possible. The agents didn't invent a new problem; they removed the typing that was hiding the old one.
 
 What changed is the price of craft. When writing code was the expensive part, "architecture" was the thing you did in the margins, if the PM let you. Now craft is nearly free, so [architecture beats craft](/chop#the-skills-that-matter-now) by a wider margin every month. What didn't change is the test of a good architecture: a person who didn't write the system and can't hold all of it in their head can still find the one place to make a change and make it safely. That was always the junior engineer. Now it's an agent with no memory of last week, a thousand times a day.
 
