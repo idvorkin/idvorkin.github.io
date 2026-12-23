@@ -54,6 +54,7 @@ Larry's superpower is context — the more he knows about my life, the better hi
 - **Goals** — Annual intentions and current focus areas
 - **Todo list** — What's on my plate right now
 - **Health tracking** — HealthKit data via [Context Grabber](https://github.com/idvorkin/context-grabber) (steps, heart rate, sleep, weight, meditation, HRV, exercise minutes) plus [Humane Tracker](https://humane-tracker.surge.sh/) for weekly wellness views
+- **What I'm looking at** — [My Mac](/mac-enabling-environment) sends the page or window along when I talk to him
 - **Direct conversations** — Real-time coaching sessions
 - **Patterns** — What I've committed to before, how many times, what actually happened
 
@@ -123,3 +124,5 @@ This is the evolution of [Time.ltd](/mortality-software) from an idea into a pra
 {% include summarize-page.html src="/mortality-software" %}
 
 {% include summarize-page.html src="/planning" %}
+
+{% include summarize-page.html src="/mac-enabling-environment" %}
