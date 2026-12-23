@@ -31,6 +31,8 @@ If the agent writes the code, reviews the code, and merges the code, what's left
 - [What's Left in Engineering, as of December 2026](#whats-left-in-engineering-as-of-december-2026)
 - [Appendix: Other people's articulations](#appendix-other-peoples-articulations)
   - [Boris Cherny, December 21, 2026](#boris-cherny-december-21-2026)
+  - [Kun Chen, December 2026](#kun-chen-december-2026)
+  - [Steve Yegge, December 2026](#steve-yegge-december-2026)
 
 <!-- vim-markdown-toc-end -->
 <!-- prettier-ignore-end -->
@@ -128,3 +130,23 @@ Boris started the Claude Code team. From [his post on the software singularity](
 > Every day, it feels like the limit is no longer the code – it is my own ability to imagine what's next.
 
 That's my job 1. He doesn't get into checking agents that are part of the product.
+
+### Kun Chen, December 2026
+
+Kun makes no-mistakes and Infinitary, and used to be an L8 engineer at Meta. How he sums up his day at the end of [Agentic Engineering: State of the Art](https://youtu.be/qAfbI1Y8hzk?t=7385) (December 13):
+
+> How I articulate inputs to a single orchestrator first mate. How I apply my judgment and give feedback to the agent one decision at a time.
+
+Those are my two jobs. He also [puts the work in shaping the factory](https://x.com/kunchenguid/status/2130221564482535474) (December 8), which is keeping it right while it changes:
+
+> so what you need is not the factory, but people who can continuously figure out what the right factory should be for your team.
+
+### Steve Yegge, December 2026
+
+From [his post on software factories](https://x.com/Steve_Yegge/status/2127977854944288923) (December 1):
+
+> As all other bottlenecks disappear, your attention is the last constraint. It's the one resource that isn't elastic.
+
+That's my point about assessment becoming the bottleneck. Then he [adds one I don't have](https://x.com/Steve_Yegge/status/2133880704203415654) (December 18):
+
+> But ultimately courage is a human characteristic. And in order to be maximally courageous next year, you will have to ignore LLMs, especially Claude, who want to hold you back.
