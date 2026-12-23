@@ -6,7 +6,7 @@ Work in a scratch run dir. `G` is this repo's `gutter/`.
 ## Two panels a take with Muse
 
 The default: Muse Video 2, two takes of 10 to 14 s. `den-025/` is the worked
-example. A strip costs about \$2 of video, \$0.04 of pictures and 10 to 20
+example. A strip costs about \$2 of video, \$0.04 of pictures and about 35
 ElevenLabs credits.
 
 1. **Shot pictures.** Remove the balloons as in steps 1 to 3 of the Omni runbook
@@ -37,7 +37,7 @@ ElevenLabs credits.
 
 5. **Watch it:** `$G/video/watch.sh clips/takeA.mp4 watchA/ 0.25`, then Read
    `watchA/sheet-*.png`, `watchA/timeline.txt` and `watchA/cuts.txt`. Cuts and
-   lines come 1 to 2 s later than asked, so take every time from the clip.
+   lines mostly come 1 to 3 s later than asked, so take every time from the clip.
    `$G/video/onsets.sh takeA takeB` says when each voice starts and stops.
 6. **Repair, don't respin.** A missing action or a bad join is a new shot of 4 to
    5 s (\$0.32 to \$0.40), not a new take. Start it on the last frame before the

@@ -389,7 +389,7 @@ each shot with a silent moment, and say "A mouth moves only while its own
 character is speaking". When a shot has one speaker, say that the other one "says
 nothing in this shot".
 
-**The times are a guide, not a cut list.** Muse cuts 1 to 2 s later than asked, and
+**The times are a guide, not a cut list.** Muse mostly cuts 1 to 3 s later than asked, and
 the last shot pays for it, so give it slack. Read the real times off the finished
 clip. About 10 s follows a script best and longer clips drift, which is why a take
 is two panels and not four.
