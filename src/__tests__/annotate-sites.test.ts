@@ -392,11 +392,15 @@ describe("a page that changes in place, with the Cockpit's chat", () => {
     expect(marks()).toEqual([]);
   });
 
-  it("stores no sent note without the setting", async () => {
+  it("without the setting a reload drops a sent note's mark, not the note", async () => {
     bootInPlace();
     api().comments.add({ quote: "first page", note: "why first?" });
     await api().comments.send();
-    expect(localStorage.getItem("blogAnnotateSent")).toBeNull();
+    expect(document.querySelectorAll("#blog-annot-marks .bam")).toHaveLength(1);
+    document.head.innerHTML = "";
+    bootInPlace();
+    expect(document.querySelectorAll("#blog-annot-marks .bam")).toHaveLength(0);
+    expect(JSON.parse(localStorage.getItem("blogAnnotateSent") || "[]")).toMatchObject([{ comment: "why first?" }]);
   });
 
   it("files a note under the page its box was opened on", async () => {

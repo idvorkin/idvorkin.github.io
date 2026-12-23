@@ -78,17 +78,27 @@
   Enters and Enters mid-text stay line breaks (see noteEnterStep).
   ON THE PAGE: while Comments are on, each waiting note's quote is highlighted
   with a 💬 after it; click it (or Tab to it and press Enter) for the note,
-  Edit and Delete. A sent note stays, greyed, until the page is reloaded: the
-  buffer drops it, and nothing else is stored. With `keepSent` the last
-  SENT_MAX are kept in this browser (SENT_KEY) instead, and the note's popup
-  has "Remove mark". The highlight is the CSS Custom
+  Edit and Delete. A sent note's mark stays, greyed, until the page is
+  reloaded; with `keepSent` it stays after that too, and its popup has "Remove
+  mark". The highlight is the CSS Custom
   Highlight API, so the article's DOM is never touched; a browser without it
   gets the 💬 alone. A quote no longer on the page is marked in the Review list.
+  WHAT BECAME OF A NOTE (Cockpit story 427, docs/page-comments.md): open, then
+  sent, then handled or won't do, the last two said by Larry on the Cockpit's
+  own machine, by the note's id, with one line on what changed. With a Cockpit
+  known and notes of this page kept here, the page asks GET /page-comments
+  when it loads, when it comes back to the front and with each status check. A
+  note Larry closed moves from the open or sent ones to HANDLED_KEY: it loses
+  its mark, leaves the count, and is under "Handled (n)" on the Review card,
+  with Reopen and Edit. Either one makes it open again, as does an edit made
+  after he closed it. The tool never deletes a note by itself. A page with its
+  own `thread` has none of this.
   FOR TOOLS: `blogAnnotate.comments` is how a browser extension reads and
   writes the notes, by the same paths as the buttons, so it needs no element
   ids. Plain JSON in and out, notes as plain text, ids stable across reloads,
   and never a dialog: anything that cannot be done answers {error}.
-    list() [{id, quote, note, intent}]   this page's waiting notes
+    list() [{id, page, quote, note, intent}]   this page's open notes; id and
+                                         page are what Larry closes one with
     add({quote, note, intent?})          turns Comments on; saves, never sends
     edit(id, {note}), remove(id), show(id)
     send() -> Promise {ok, count}        what Send to Larry does
@@ -278,8 +288,8 @@
   var FLAG_KEY = "blogAnnotate";
   var TOKEN_KEY = "blogAnnotateToken";
   var BUF_KEY = "blogAnnotateBuffer";
-  var SENT_KEY = "blogAnnotateSent"; // sent notes, with the `keepSent` setting
-  var SENT_MAX = 200;
+  var SENT_KEY = "blogAnnotateSent"; // sent notes Larry has not closed
+  var HANDLED_KEY = "blogAnnotateHandled"; // the ones he has, with his line
   var COCKPIT_KEY = "blogLarryCockpit"; // saved Cockpit origin, off-tailnet
   var TO_CHAT_KEY = "blogAnnotateToChat"; // "0": notes wait on the Review list
   // The Cockpit Connect pairs with, published with Igor's OK (2026-11-22,
@@ -1420,15 +1430,37 @@
       }
     }
 
-    function saveBuffer(list, quiet) {
+    function saveNotes(key, list) {
       try {
-        localStorage.setItem(BUF_KEY, JSON.stringify(list));
+        localStorage.setItem(key, JSON.stringify(list));
         return true;
       } catch (e) {
-        if (!quiet)
-          alert("Could not save annotation (localStorage full or blocked).");
         return false;
       }
+    }
+
+    function saveBuffer(list, quiet) {
+      var ok = saveNotes(BUF_KEY, list);
+      if (!ok && !quiet)
+        alert("Could not save annotation (localStorage full or blocked).");
+      return ok;
+    }
+
+    function without(list, a) {
+      return list.filter(function (b) {
+        return noteKey(b) !== noteKey(a);
+      });
+    }
+
+    // Written where it goes before it leaves where it was, so a full storage
+    // loses no note.
+    function putNote(a, key) {
+      return saveNotes(key, without(loadNotes(key), a).concat([a]));
+    }
+    function moveNote(a, from, to) {
+      if (!putNote(a, to)) return false;
+      saveNotes(from, without(loadNotes(from), a));
+      return true;
     }
 
     // ------------------------------------------------------------- selector
@@ -1593,7 +1625,11 @@
       "#blog-annot-card button:disabled{opacity:.45;cursor:default}",
       "#blog-annot-list{margin:10px 0 0;padding:0;list-style:none;",
       "font-size:13px}",
-      "#blog-annot-list li{padding:6px 0;border-top:1px solid #e9ecef}",
+      "#blog-annot-card li{padding:6px 0;border-top:1px solid #e9ecef}",
+      ".blog-annot-fold{margin-top:10px;font-size:13px}",
+      ".blog-annot-fold summary{cursor:pointer;font-weight:600;padding:6px 0}",
+      ".blog-annot-fold ul{margin:0;padding:0;list-style:none}",
+      "#blog-annot-card .blog-annot-fold button{padding:5px 10px;margin:6px 6px 0 0}",
       "#blog-annot-note{margin-top:10px;font-size:12px;color:#495057;",
       "word-break:break-all}",
       "#blog-annot-chat{position:fixed;right:14px;bottom:72px;z-index:99999;",
@@ -1784,10 +1820,12 @@
       pill.hidden = !!THREAD && !text && !loadBuffer().length;
     }
     function refreshPill() {
+      foldHandled();
       var n = loadBuffer().length;
+      var done = THREAD ? 0 : loadNotes(HANDLED_KEY).filter(onPage).length;
       if (THREAD && n) pill.hidden = false;
       document.getElementById("blog-annot-count").textContent =
-        "Review (" + n + ")";
+        "Review (" + n + ")" + (done ? " · Handled (" + done + ")" : "");
       sendBtn.disabled = sending || !n;
       drawMarks();
     }
@@ -1798,17 +1836,128 @@
     document.body.appendChild(marks);
     var pop = null;
     var popKey = "";
-    // Delivered: since this page loaded, or with `keepSent` the stored ones.
+    // Marked as sent: since this page loaded, or with `keepSent` every stored one.
     var sentHere = GIVEN.keepSent ? loadNotes(SENT_KEY) : [];
-    function setSent(list) {
-      sentHere = list;
-      if (GIVEN.keepSent)
-        lsSet(SENT_KEY, JSON.stringify(sentHere.slice(-SENT_MAX)));
-    }
     function addSent(a) {
-      // from storage: another tab may have sent some meanwhile
-      setSent((GIVEN.keepSent ? loadNotes(SENT_KEY) : sentHere).concat([a]));
+      sentHere = without(sentHere, a).concat([a]);
+      if (!THREAD || GIVEN.keepSent) putNote(a, SENT_KEY);
     }
+
+    // ----------------------------------------- see WHAT BECAME OF A NOTE
+    var states = {}; // id -> {state, ts, what, commit}, as the Cockpit last said
+    var asking = Promise.resolve(); // the last ask; never rejects
+
+    function isClosed(s) {
+      return !!s && (s.state === "handled" || s.state === "wont");
+    }
+    // Did `ts` come after `than`? A missing one never did.
+    function isAfter(ts, than) {
+      return Date.parse(ts) > (Date.parse(than) || 0);
+    }
+
+    // Moves what Larry closed out of the open and sent notes, and back what
+    // he opened again. True when a note moved. Not during a send, which holds
+    // the notes it sends; the send ends with a refreshPill.
+    function foldHandled() {
+      if (THREAD || sending) return false;
+      var moved = false;
+      [BUF_KEY, SENT_KEY].forEach(function (from) {
+        loadNotes(from).forEach(function (a) {
+          var s = states[noteId(a)];
+          if (!isClosed(s) || !isAfter(s.ts, a.reopened)) return;
+          if (isAfter(a.edited, s.ts)) return;
+          a.outcome = s;
+          moved = moveNote(a, from, HANDLED_KEY) || moved;
+        });
+      });
+      loadNotes(HANDLED_KEY).forEach(function (a) {
+        var s = states[noteId(a)];
+        if (!s || !isAfter(s.ts, a.outcome.ts)) return;
+        if (isClosed(s)) {
+          a.outcome = s; // he said it again, in other words
+          moved = putNote(a, HANDLED_KEY) || moved;
+        } else if (s.state === "open") moved = reopenNote(a) || moved;
+      });
+      loadNotes(HANDLED_KEY).forEach(function (a) {
+        sentHere = without(sentHere, a);
+      });
+      return moved;
+    }
+
+    // Back to the open notes, where it waits for a Send. The closing it undoes
+    // stays on it, so that one never folds it again.
+    function reopenNote(a) {
+      a.reopened = a.outcome.ts;
+      delete a.outcome;
+      delete a.toChat;
+      return moveNote(a, HANDLED_KEY, BUF_KEY);
+    }
+
+    // Igor's Reopen, or his Edit ({comment, intent}). The Cockpit is told; if
+    // it can't be reached the note is open here all the same.
+    function reopenByHand(a, change) {
+      var closedAt = a.outcome.ts;
+      if (change) {
+        a.comment = change.comment;
+        a.intent = change.intent;
+        a.edited = new Date().toISOString();
+      }
+      if (!reopenNote(a)) {
+        alert("Could not reopen the comment (localStorage full or blocked).");
+        return;
+      }
+      refreshPill();
+      if (LARRY)
+        chatFetch("/page-comments", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            page: pageAddress(a.permalink),
+            id: noteId(a),
+            ts: closedAt,
+            aliases: ALIASES,
+          }),
+        }).catch(function () {});
+    }
+
+    // A Cockpit out of reach, or one without the route, changes nothing.
+    function askStates() {
+      if (THREAD || !LARRY || !live) return asking;
+      var kept = [BUF_KEY, SENT_KEY, HANDLED_KEY].some(function (key) {
+        return loadNotes(key).some(onPage);
+      });
+      if (!kept) return asking;
+      var init = { cache: "no-store" };
+      // Everywhere: a phone can leave a suspended tab's request hanging, and
+      // the notes waiting for the chat wait for this one.
+      if (window.AbortSignal && AbortSignal.timeout)
+        init.signal = AbortSignal.timeout(COCKPIT_TIMEOUT_MS);
+      asking = chatFetch(
+        "/page-comments?page=" +
+          encodeURIComponent(pageAddress(permalink())) +
+          aliasQuery(ALIASES),
+        init
+      ).then(
+        function (out) {
+          var got = (out && out.states) || {};
+          Object.keys(got).forEach(function (id) {
+            states[id] = got[id];
+          });
+          var moved = foldHandled();
+          refreshPill();
+          if (moved && document.getElementById("blog-annot-list")) openReview();
+        },
+        function () {}
+      );
+      return asking;
+    }
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden) askStates();
+    });
+    window.addEventListener("focus", askStates);
+    window.addEventListener("pageshow", function (e) {
+      if (e.persisted) askStates();
+    });
 
     // The quote in the text on show (the diff view while that is open), or
     // null. Whitespace may differ; of repeats, the one whose surroundings
@@ -1943,11 +2092,8 @@
       }
       if (sent && GIVEN.keepSent)
         action("Remove mark", function () {
-          setSent(
-            loadNotes(SENT_KEY).filter(function (b) {
-              return noteKey(b) !== noteKey(a);
-            })
-          );
+          sentHere = without(loadNotes(SENT_KEY), a);
+          saveNotes(SENT_KEY, sentHere);
           closePop();
           drawMarks();
         });
@@ -2112,7 +2258,7 @@
     window.addEventListener("resize", drawSoon);
     window.addEventListener("storage", function (e) {
       if (e.key === SENT_KEY && GIVEN.keepSent) sentHere = loadNotes(SENT_KEY);
-      if (e.key === BUF_KEY || e.key === SENT_KEY) refreshPill();
+      if ([BUF_KEY, SENT_KEY, HANDLED_KEY].indexOf(e.key) >= 0) refreshPill();
     });
     sendLabel();
     refreshPill();
@@ -2474,6 +2620,17 @@
       });
 
       function save() {
+        var closed =
+          edit &&
+          !THREAD &&
+          loadNotes(HANDLED_KEY).filter(function (a) {
+            return noteKey(a) === noteKey(edit);
+          })[0];
+        if (closed) {
+          reopenByHand(closed, { comment: ta.value, intent: intent });
+          hideModal();
+          return;
+        }
         var list = loadBuffer();
         var old =
           edit &&
@@ -2484,6 +2641,7 @@
         if (old) {
           old.comment = ta.value;
           old.intent = intent;
+          old.edited = new Date().toISOString();
           saveBuffer(list);
           refreshPill();
           hideModal();
@@ -2607,9 +2765,52 @@
 
     document.getElementById("blog-annot-open").onclick = openReview;
 
+    // A closed list on the Review card: the page's sent notes, or its handled
+    // ones with Larry's line and the way back.
+    function foldHtml(label, list) {
+      if (!list.length) return "";
+      return (
+        '<details class="blog-annot-fold"><summary>' +
+        label +
+        " (" +
+        list.length +
+        ")</summary><ul>" +
+        list
+          .map(function (a) {
+            var s = a.outcome;
+            return (
+              "<li>" +
+              escapeHtml(a.quote.slice(0, 90)) +
+              (a.quote.length > 90 ? "…" : "") +
+              "<br><i>" +
+              escapeHtml(a.comment || "(no comment)") +
+              "</i>" +
+              (s
+                ? "<br>" +
+                  (s.state === "wont" ? "<b>Won't do:</b> " : "<b>✓</b> ") +
+                  escapeHtml(s.what || "") +
+                  (s.commit
+                    ? " <code>" + escapeHtml(s.commit.slice(0, 9)) + "</code>"
+                    : "") +
+                  '<br><button type="button" class="blog-annot-ghost" data-reopen="' +
+                  noteId(a) +
+                  '">Reopen</button><button type="button" class="blog-annot-ghost" data-edit="' +
+                  noteId(a) +
+                  '">Edit</button>'
+                : "") +
+              "</li>"
+            );
+          })
+          .join("") +
+        "</ul></details>"
+      );
+    }
+
     function openReview() {
       var list = loadBuffer();
       var page = shownText();
+      var sent = THREAD ? [] : loadNotes(SENT_KEY).filter(onPage);
+      var done = THREAD ? [] : loadNotes(HANDLED_KEY).filter(onPage);
       var items = list.length
         ? list
             .map(function (a, i) {
@@ -2640,6 +2841,8 @@
           '<ul id="blog-annot-list">' +
           items +
           "</ul>" +
+          foldHtml("Sent", sent) +
+          foldHtml("Handled", done) +
           '<div class="blog-annot-row">' +
           '<button type="button" class="blog-annot-ghost" id="blog-annot-clear">Clear all</button>' +
           (OWNER
@@ -2655,6 +2858,17 @@
 
       var note = document.getElementById("blog-annot-note");
       document.getElementById("blog-annot-close").onclick = hideModal;
+      done.forEach(function (a) {
+        card.querySelector('[data-reopen="' + noteId(a) + '"]').onclick =
+          function () {
+            reopenByHand(a);
+            openReview();
+          };
+        card.querySelector('[data-edit="' + noteId(a) + '"]').onclick =
+          function () {
+            openComposer(a, a);
+          };
+      });
 
       document.getElementById("blog-annot-clear").onclick = function () {
         if (!confirm("Discard all " + list.length + " annotations?")) return;
@@ -2712,6 +2926,7 @@
     function refreshLarry() {
       if (!LARRY || !live) return Promise.resolve();
       if (THREAD) return flushToCockpit();
+      askStates();
       return fetch(LARRY + "/larry/status", { cache: "no-store" })
         .then(function (res) {
           if (!res.ok) throw new Error("status " + res.status);
@@ -2720,7 +2935,8 @@
         .then(function (s) {
           setDot(s && s.state ? s.state : "down", s);
           offerConnect(false);
-          return flushToCockpit();
+          // after the states: a note he closed meanwhile does not go to him
+          return asking.then(flushToCockpit);
         })
         .catch(function () {
           setDot("unreachable");
@@ -2750,6 +2966,10 @@
         var path = first.permalink || permalink();
         var annotations = items.map(function (a) {
           return {
+            id: noteId(a),
+            // which closing it undoes, so a reopened note is not taken for a
+            // resend of the first one
+            reopened: a.reopened,
             quote: a.quote || "",
             prefix: a.prefix || "",
             suffix: a.suffix || "",
@@ -3026,7 +3246,7 @@
           branch: first.branch,
           created: sentAt,
           version: first.version || null,
-          annotations: batch.items,
+          annotations: batch.items.map(withId),
         },
         null,
         2
@@ -3041,6 +3261,14 @@
     // ------------------------------------------------ tools (FOR TOOLS)
     function noteId(a) {
       return "n" + fnv1a(noteKey(a));
+    }
+    // As a gist or the clipboard carries it, so it can be closed by its id too.
+    function withId(a) {
+      return Object.assign({ id: noteId(a) }, a);
+    }
+    // A page's name at the Cockpit, for its thread and its notes' states.
+    function pageAddress(path) {
+      return (SITE_URL || ORIGIN) + path;
     }
     function waiting(id) {
       return loadBuffer().filter(function (a) {
@@ -3078,6 +3306,7 @@
         return waiting().map(function (a) {
           return {
             id: noteId(a),
+            page: pageAddress(a.permalink || permalink()),
             quote: a.quote,
             note: a.comment || "",
             intent: a.intent || DEFAULT_INTENT,
@@ -3120,7 +3349,9 @@
         return onNote(id, function (a) {
           var list = loadBuffer();
           list.forEach(function (b) {
-            if (noteKey(b) === noteKey(a)) b.comment = note;
+            if (noteKey(b) !== noteKey(a)) return;
+            b.comment = note;
+            b.edited = new Date().toISOString();
           });
           if (!saveBuffer(list, true)) return NOT_SAVED;
           closePop();
@@ -3542,6 +3773,7 @@
       chatLastId = null;
       chatFails = 0;
       if (!chatPanel.hidden) chatTick();
+      askStates();
     }
 
     // ------------------------------------------------------------ chat panel
@@ -4552,7 +4784,7 @@
           source_repo: ON_BLOG ? undefined : SRC.repo,
           source_path: ON_BLOG ? undefined : SRC.path,
           version: pageVersion(),
-          annotations: list,
+          annotations: list.map(withId),
         },
         null,
         2
@@ -4629,6 +4861,7 @@
 
       postGist(token, permalink(), payloadJson(list))
         .then(function (gist) {
+          list.forEach(addSent);
           saveBuffer([]);
           refreshPill();
           note.innerHTML =
