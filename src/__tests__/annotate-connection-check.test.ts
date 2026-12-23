@@ -95,6 +95,23 @@ describe("connectionCheck (the step logic)", () => {
     expect(r).toMatchObject({ cockpit: SAVED, answered: true, statusOk: true });
   });
 
+  it("reads page chat with the page's earlier addresses, as the panel does", async () => {
+    const urls: string[] = [];
+    await api().connectionCheck(
+      env({
+        stored: SAVED,
+        aliases: ["/old", "/older name"],
+        fetch: async (url: string) => {
+          urls.push(url);
+          return json({ thread: "t1", messages: [] });
+        },
+      }),
+    );
+    expect(urls[1]).toBe(
+      `${SAVED}/page-chat?page=${encodeURIComponent("https://idvork.in/foo")}&alias=%2Fold&alias=%2Folder%20name`,
+    );
+  });
+
   it("not paired: says so and tests the published address", async () => {
     const urls: string[] = [];
     const r = await api().connectionCheck(
@@ -186,8 +203,26 @@ describe("connectionCheck (the step logic)", () => {
       detail: "granted",
     });
     const denied = await api().connectionCheck(env({ stored: SAVED, permissions: perm("denied") }));
-    expect(step(denied, "Local network access").status).toBe("fail");
-    expect(step(denied, "Local network access").detail).toMatch(/^denied, so this page cannot reach a tailnet address/);
+    // the Cockpit answered: a note, not a failure that contradicts it
+    expect(step(denied, "Cockpit status").status).toBe("pass");
+    expect(step(denied, "Local network access")).toEqual({
+      name: "Local network access",
+      status: "info",
+      detail: "denied, but the Cockpit answered, so it is not in the way here",
+    });
+    const blocked = await api().connectionCheck(
+      env({
+        stored: SAVED,
+        permissions: perm("denied"),
+        fetch: async () => {
+          throw new TypeError("Failed to fetch");
+        },
+      }),
+    );
+    expect(step(blocked, "Local network access").status).toBe("fail");
+    expect(step(blocked, "Local network access").detail).toMatch(
+      /^denied, so this page cannot reach a tailnet address/,
+    );
     const prompt = await api().connectionCheck(env({ stored: SAVED, permissions: perm("prompt") }));
     expect(step(prompt, "Local network access").detail).toMatch(/^not decided yet/);
     const queried: string[] = [];
