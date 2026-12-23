@@ -8,9 +8,9 @@ tags:
   - ai
 ---
 
-_Manipulating attention in the AI age._
-
 TikTok sucks up your attention, and something about that feels good, like it hacks flow. It turns out Claude Code with a bunch of terminals hacks flow the same way. Can we do it on purpose, and get something good for the time?
+
+_Manipulating attention in the AI age._
 
 {% include ai-slop.html percent="60" %}
 {% include alert.html content="Early draft. I'm still working out what I think here." style="info" %}
