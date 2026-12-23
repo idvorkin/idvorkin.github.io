@@ -138,7 +138,7 @@ Hardware is the bottom layer, so I started there. Voice is the fastest way I hav
 </svg>
 </figure>
 
-Two pieces of hardware make voice work for me. A lapel mic sits close to my mouth, because if the mic can't pick me up, nothing after it matters. A scrolling ring on my finger is the dictation button: a tap starts listening and a click sends. I can talk to an agent from the couch or the treadmill without touching a keyboard. The parts and the wiring are in [Voice Input - The Primary Interface](/ai-cockpit#voice-input---the-primary-interface).
+The mics and buttons that make voice work for me are in [How I signal](/mac-enabling-environment#how-i-signal).
 
 Ink is the slow channel, and I still use it. An iPad and a Pencil are how I draw, and the model in this post started as a board.
 
@@ -154,9 +154,9 @@ The cheapest bytes are the ones I don't send. Input has two sources. I say thing
 <figure style="margin:1.5em auto;max-width:560px;">
 <svg viewBox="-10 -10 380 302" role="img" aria-labelledby="sot-ctx-t sot-ctx-d" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" style="display:block;width:100%;height:auto;">
 <title id="sot-ctx-t">Two sources of input</title>
-<desc id="sot-ctx-d">What I say on purpose comes from me. Reality comes from the world: location, machines, and time and weather exist; calendar is partial; what is on my screen is missing. An Alfred share that sends the page and my selection covers the screen by hand for now. All of it flows into the agent.</desc>
+<desc id="sot-ctx-d">What I say on purpose comes from me. Reality comes from the world: location, machines, and time and weather exist; calendar is partial; what is on my screen exists once I turn it on. All of it flows into the agent.</desc>
 <rect x="-10" y="-10" width="380" height="302" rx="12" fill="#fbfaf7" stroke="#d9d5ca"/>
-<defs><marker id="sot-ctx-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#6b6a65"/></marker><marker id="sot-ctx-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#7a4fa8"/></marker><marker id="sot-ctx-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#b23a2a"/></marker></defs>
+<defs><marker id="sot-ctx-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#6b6a65"/></marker><marker id="sot-ctx-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#7a4fa8"/></marker></defs>
 <text x="8" y="14" font-size="10" fill="#6b6a65" font-weight="650">FROM ME</text>
 <rect x="8" y="22" width="142" height="44" rx="8" fill="#e9f0f7" stroke="#2f5d8a" stroke-width="1.5"/><text x="18" y="41.0" font-size="13" fill="#1d1d1b" font-weight="650">What I say</text><text x="18" y="57.0" font-size="11" fill="#6b6a65">voice · ink · tap</text>
 <text x="166" y="14" font-size="10" fill="#6b6a65" font-weight="650">FROM THE WORLD: REALITY</text>
@@ -172,14 +172,10 @@ The cheapest bytes are the ones I don't send. Input has two sources. I say thing
 <rect x="166" y="118" width="186" height="26" rx="6" fill="#fbf3dc" stroke="#9a6a00" stroke-width="1.5"/>
 <text x="176" y="135" font-size="12" fill="#1d1d1b" font-weight="650">calendar</text>
 <text x="344" y="135" font-size="10" fill="#9a6a00" font-weight="650" text-anchor="end">partial</text>
-<rect x="166" y="150" width="186" height="26" rx="6" fill="#fbeeeb" stroke="#b23a2a" stroke-width="1.5" stroke-dasharray="5 4"/>
+<rect x="166" y="150" width="186" height="26" rx="6" fill="#eaf6f0" stroke="#1f7a55" stroke-width="1.5"/>
 <text x="176" y="167" font-size="12" fill="#1d1d1b" font-weight="650">my screen</text>
-<text x="344" y="167" font-size="10" fill="#b23a2a" font-weight="650" text-anchor="end">missing</text>
-<rect x="30" y="140" width="120" height="46" rx="8" fill="#f3ecfa" stroke="#7a4fa8" stroke-width="1.5"/><text x="40" y="160.0" font-size="13" fill="#1d1d1b" font-weight="650">Alfred share</text><text x="40" y="176.0" font-size="11" fill="#6b6a65">page + selection</text>
-<path d="M166 163 L153 163" fill="none" stroke="#b23a2a" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#sot-ctx-r)"/>
-<text x="30" y="202" font-size="11" fill="#7a4fa8">by hand, for now</text>
-<path d="M18 66 L18 232" fill="none" stroke="#6b6a65" stroke-width="1.5" marker-end="url(#sot-ctx-g)"/>
-<path d="M136 186 L136 232" fill="none" stroke="#7a4fa8" stroke-width="2" marker-end="url(#sot-ctx-p)"/>
+<text x="344" y="167" font-size="10" fill="#1f7a55" font-weight="650" text-anchor="end">once I turn it on</text>
+<path d="M79 66 L79 232" fill="none" stroke="#6b6a65" stroke-width="1.5" marker-end="url(#sot-ctx-g)"/>
 <path d="M332 178 L332 232" fill="none" stroke="#7a4fa8" stroke-width="2" marker-end="url(#sot-ctx-p)"/>
 <text x="322" y="212" font-size="11" fill="#7a4fa8" text-anchor="end">what exists is pushed in</text>
 <rect x="8" y="234" width="344" height="40" rx="8" fill="#1d1d1b" stroke="#1d1d1b" stroke-width="1.5"/><text x="20" y="258.5" font-size="13" fill="#fbfaf7" font-weight="650">The agent starts with all of it</text>
@@ -188,17 +184,15 @@ The cheapest bytes are the ones I don't send. Input has two sources. I say thing
 
 What gets picked up today:
 
-| Reality                         | State   | Saves me saying         |
-| ------------------------------- | ------- | ----------------------- |
-| Location, from my phone         | exists  | where I am              |
-| Machines: load, battery, builds | exists  | which build box is busy |
-| Time and weather                | exists  | nothing, it's free      |
-| Calendar                        | partial | "I have a thing at 3"   |
-| What's on my screen             | missing | "I'm looking at…"       |
+| Reality                         | State                     | Saves me saying         |
+| ------------------------------- | ------------------------- | ----------------------- |
+| Location, from my phone         | exists                    | where I am              |
+| Machines: load, battery, builds | exists                    | which build box is busy |
+| Time and weather                | exists                    | nothing, it's free      |
+| Calendar                        | partial                   | "I have a thing at 3"   |
+| What's on my screen             | exists, once I turn it on | "I'm looking at…"       |
 
-The last row is the one I feel most. What I'm looking at is what I'm thinking about, and the agent can't see it. I describe it, or I paste a screenshot.
-
-My bridge for now is an Alfred share. One key sends the page I'm on, plus the text I've selected, to the agent. It's how I [edit this blog](/blog-editing-workflow). It's still me pushing. Sensing the screen without being asked is the open part.
+The last row is the one I feel most. What I'm looking at is what I'm thinking about. Now [my Mac](/mac-enabling-environment) sees what I see, so "this" is enough.
 
 ### Review surfaces for input
 
