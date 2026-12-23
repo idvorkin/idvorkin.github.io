@@ -1563,7 +1563,7 @@
       "background:var(--annot-bg,#fff);color:var(--annot-fg,#111)}",
       "#blog-annot-intents{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}",
       "#blog-annot-intents button{padding:7px 12px;border:1px solid #ced4da;",
-      "border-radius:14px;background:#f8f9fa;color:#495057;",
+      "border-radius:14px;background:var(--annot-bg,#f8f9fa);color:var(--annot-fg,#495057);",
       "font:600 13px/1.2 system-ui,sans-serif;cursor:pointer;",
       "touch-action:manipulation}",
       "#blog-annot-intents button[aria-pressed='true']{background:var(--annot-accent,#0b5ed7);",
@@ -1571,10 +1571,12 @@
       "#blog-annot-card .blog-annot-row{display:flex;gap:8px;justify-content:flex-end;",
       "margin-top:10px;flex-wrap:wrap;align-items:center}",
       "#blog-annot-card .blog-annot-hint{margin-right:auto;font-size:12px;color:#868e96}",
+      "#blog-annot-tochat-row{display:flex;gap:6px;align-items:center;margin-top:10px}",
+      "#blog-annot-tochat{width:auto;min-height:0;margin:0;padding:0}",
       "#blog-annot-card button{padding:8px 14px;border:0;border-radius:8px;",
       "font:600 13px/1.2 system-ui,sans-serif;cursor:pointer}",
       "#blog-annot-card .blog-annot-primary{background:var(--annot-accent,#0b5ed7);color:var(--annot-accent-fg,#fff)}",
-      "#blog-annot-card .blog-annot-ghost{background:#e9ecef;color:#212529}",
+      "#blog-annot-card .blog-annot-ghost{background:var(--annot-soft,#e9ecef);color:var(--annot-fg,#212529)}",
       "#blog-annot-card button:disabled{opacity:.45;cursor:default}",
       "#blog-annot-list{margin:10px 0 0;padding:0;list-style:none;",
       "font-size:13px}",
@@ -1629,7 +1631,7 @@
       "#blog-annot-chat textarea{background:#2c2f33;color:#e9ecef;border-color:#495057}}",
       "::highlight(blog-annot){background-color:rgba(255,212,59,.45)}",
       "::highlight(blog-annot-sent){background-color:rgba(134,142,150,.22)}",
-      "::highlight(blog-annot-open){background-color:rgba(255,169,40,.75)}",
+      "::highlight(blog-annot-open){background-color:rgba(255,169,40,.75);color:#212529}",
       "#blog-annot-marks{position:absolute;top:0;left:0;width:0;height:0;",
       "z-index:9990;-webkit-user-select:none;user-select:none}",
       "#blog-annot-marks .bam{position:absolute;width:24px;height:24px;min-height:0;padding:0;",
@@ -1646,7 +1648,7 @@
       "max-width:calc(100vw - 16px);padding:12px;background:#fff;color:#111;",
       "border:1px solid #dee2e6;border-radius:12px;text-align:left;",
       "box-shadow:0 4px 18px rgba(0,0,0,.3);font:14px/1.45 system-ui,sans-serif}",
-      "#blog-annot-pop p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;",
+      "#blog-annot-pop p{margin:0;color:inherit;white-space:pre-wrap;overflow-wrap:anywhere;",
       "max-height:40vh;overflow:auto}",
       "#blog-annot-pop .bap-row{display:flex;gap:8px;align-items:center;margin-top:10px}",
       "#blog-annot-pop .bap-row span{margin-right:auto;font-size:12px;color:#6c757d}",
@@ -2459,7 +2461,12 @@
         if (entry.toChat)
           flushToCockpit().then(function (ok) {
             if (ok) return;
-            sendLabel("Chat unreachable: saved to Review", 4000);
+            sendLabel(
+              (THREAD
+                ? "Not sent (" + sendBtn.title + ")"
+                : "Chat unreachable") + ": saved to Review",
+              4000
+            );
           });
         var s = window.getSelection();
         if (s && s.removeAllRanges) s.removeAllRanges();
