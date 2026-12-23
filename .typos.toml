@@ -27,6 +27,7 @@ mis = "mis"  # Token of "mis-hire" (typos splits on the hyphen)
 "heros" = "heros"  # Hero's without apostrophe in TOC anchors
 "succes" = "succes"  # /succes redirect on /made-to-stick (SUCCESs acronym)
 "theatre" = "theatre"  # British spelling used intentionally
+"analyser" = "analyser"  # Web Audio's createAnalyser()
 "gruelling" = "gruelling"  # British spelling used intentionally
 "Flavours" = "Flavours"  # Proper noun — "Flavours of Bergen" food tour (British spelling)
 "Saviour" = "Saviour"  # Proper noun — Church of Our Saviour, Copenhagen (British spelling)
