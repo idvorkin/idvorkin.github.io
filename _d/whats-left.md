@@ -27,8 +27,8 @@ If the agent writes the code, reviews the code, and merges the code, what's left
 - [Job 2: Make sure it's right](#job-2-make-sure-its-right)
   - [Old-school software verification](#old-school-software-verification)
   - [Make sure it can change over time safely](#make-sure-it-can-change-over-time-safely)
-    - [The bar moved](#the-bar-moved)
-    - [What the bar actually demands](#what-the-bar-actually-demands)
+    - [What good software means now](#what-good-software-means-now)
+    - [What makes software safe to change](#what-makes-software-safe-to-change)
   - [When agents are part of the software](#when-agents-are-part-of-the-software)
 - [This is what architecture was always for](#this-is-what-architecture-was-always-for)
 - [What's Left in Engineering, as of December 2026](#whats-left-in-engineering-as-of-december-2026)
@@ -84,7 +84,9 @@ For evidence, what works is tests the agent runs, not tests I run. [Tests as the
 
 Right on the day it ships isn't enough. The agents have to keep it right through every change after that. Correct by construction belongs here too, because it has to do with [the architecture](#this-is-what-architecture-was-always-for) and how well it can change over time.
 
-#### The bar moved
+<a id="the-bar-moved"></a>
+
+#### What good software means now
 
 Most of the code in my projects is dark: I don't read it. Reviewing agent output costs more human time than the agent spent producing it, so human review of every line stopped being a thing a while ago. That changes what "good code" means. The old bar was "would a senior engineer be happy reading this?" The new bar is: **can the next agent make a change here without breaking something it can't see?**
 
@@ -92,7 +94,9 @@ That's not code quality. Pretty code with no tests fails this bar. Ugly code wit
 
 I know what failing looks like. I looked up one day and an agent had built [two complete UIs for my swing analyzer](/dark-factory#complexity-collapse), one in React and one in jQuery. Nothing a test would catch; the system had just lost its center. Every change after that broke something somewhere else. That's the [progress limit](/dark-factory#limit-2-progress-the-one-they-miss) on a dark factory, and this part of job 2 is the work of staying on the right side of it.
 
-#### What the bar actually demands
+<a id="what-the-bar-actually-demands"></a>
+
+#### What makes software safe to change
 
 Beyond the tests, the things that keep an agent from breaking stuff are the boring ones, and none of them are "write nicer code":
 
@@ -101,7 +105,7 @@ Beyond the tests, the things that keep an agent from breaking stuff are the bori
 - **Conventions as code.** The [CLAUDE.md and conventions repo](/how-igor-chops#the-chop-conventions-repo) are the rules this agent follows so the next agent follows them too. A bad convention breaks every future change; a bad function breaks one.
 - **One obvious place for every change.** The cleanest definition of good architecture I know: in a well-structured system there's exactly [one logical place](/dark-factory#complexity-collapse) to make any given change. If the agent has to guess where, it will guess differently each time, and you get two UIs.
 
-My first attempt at measuring this bar on my own blog is [three deterministic checkers](/ai-testing#grading-the-agent-with-smevals): did the edit land, did the generated table of contents stay correct, did anything else change. No judge, no taste. Just "did the agent change what I asked and nothing else." That's the bar, in miniature.
+My first attempt at measuring the new bar on my own blog is [three deterministic checkers](/ai-testing#grading-the-agent-with-smevals): did the edit land, did the generated table of contents stay correct, did anything else change. No judge, no taste. Just "did the agent change what I asked and nothing else." That's the bar, in miniature.
 
 <!-- TODO(igor): your story. Either the time an out-of-context agent change broke something (the 2003 network stack parallel from /chop?), or the time the seams held and an agent made a safe change to code you'd never read. -->
 
