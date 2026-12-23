@@ -1,17 +1,11 @@
-// ABOUTME: Connect to Larry (_includes/annotate.html, Cockpit story 196): a browser with no Cockpit pairs by a
+// ABOUTME: Connect to Larry (assets/js/annotate.js, Cockpit story 196): a browser with no Cockpit pairs by a
 // ABOUTME: challenge from /pair/start and the 6-digit number the Cockpit shows, sent only in a POST body.
 
-import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { loadAnnotate } from "./load-annotate";
 
 const COCKPIT = "https://c-5004.squeaker-teeth.ts.net"; // DEFAULT_COCKPIT, published
-
-const loadAnnotate = () => {
-  const include = readFileSync(resolve(__dirname, "../../_includes/annotate.html"), "utf8");
-  const start = include.lastIndexOf("<script>");
-  new Function(include.slice(start + "<script>".length, include.lastIndexOf("</script>")))();
-};
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), {

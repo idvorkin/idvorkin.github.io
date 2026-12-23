@@ -263,12 +263,12 @@ def test_locate_json_carries_origin_next_to_every_permalink():
 
 # ------------------------------------------------- client/consumer contract
 def test_client_emits_origin_beside_permalink_at_both_levels():
-    """`_includes/annotate.html` is the only producer of these payloads.
+    """`assets/js/annotate.js` is the only producer of these payloads.
 
     There is no JS test harness in this repo, so this guards the one thing
     that silently breaks the consumer: the client dropping the field.
     """
-    js = (REPO_ROOT / "_includes" / "annotate.html").read_text()
+    js = (REPO_ROOT / "assets" / "js" / "annotate.js").read_text()
     # Per-annotation (composer save) and batch-level (payloadJson).
     assert js.count("origin: ORIGIN,") == 2
     # Built from location, never hardcoded to a host.

@@ -1,17 +1,10 @@
-// ABOUTME: The annotate tool's "Send to Larry" (_includes/annotate.html) on a tailnet or localhost host:
+// ABOUTME: The annotate tool's "Send to Larry" (assets/js/annotate.js) on a tailnet or localhost host:
 // ABOUTME: a status dot from the Cockpit on the same hostname, one POST per page, buffer cleared only on 2xx.
 
-import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { loadAnnotate } from "./load-annotate";
 
 const TAILNET = "box.example-tail.ts.net";
-
-const loadAnnotate = () => {
-  const include = readFileSync(resolve(__dirname, "../../_includes/annotate.html"), "utf8");
-  const start = include.lastIndexOf("<script>");
-  new Function(include.slice(start + "<script>".length, include.lastIndexOf("</script>")))();
-};
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });

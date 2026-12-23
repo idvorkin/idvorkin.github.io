@@ -1,18 +1,12 @@
-// ABOUTME: Connection check (_includes/annotate.html, blog-qxt7): the pill's Check runs address, status,
+// ABOUTME: Connection check (assets/js/annotate.js, blog-qxt7): the pill's Check runs address, status,
 // ABOUTME: page-chat and browser steps and reports each as pass/fail/info with the error text.
 
-import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { loadAnnotate } from "./load-annotate";
 
 const COCKPIT = "https://c-5004.squeaker-teeth.ts.net"; // DEFAULT_COCKPIT, published
 const SAVED = "https://box.example-tail.ts.net";
-
-const loadAnnotate = () => {
-  const include = readFileSync(resolve(__dirname, "../../_includes/annotate.html"), "utf8");
-  const start = include.lastIndexOf("<script>");
-  new Function(include.slice(start + "<script>".length, include.lastIndexOf("</script>")))();
-};
 
 type Step = { name: string; status: "pass" | "fail" | "info"; detail: string };
 type Result = { steps: Step[]; cockpit: string; answered: boolean; statusOk: boolean };

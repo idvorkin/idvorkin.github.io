@@ -1,7 +1,7 @@
 // ABOUTME: Anchors an annotate-tool selection made inside the dev "Diff vs main" view to the real page text,
-// ABOUTME: so a note taken on the rich diff is identical to one taken on the page itself (_includes/annotate.html).
+// ABOUTME: so a note taken on the rich diff is identical to one taken on the page itself (assets/js/annotate.js).
 
-/** W3C TextQuoteSelector triple, the shape _includes/annotate.html saves and scripts/blog_review.py locates. */
+/** W3C TextQuoteSelector triple, the shape assets/js/annotate.js saves and scripts/blog_review.py locates. */
 export type Selector = { quote: string; prefix: string; suffix: string };
 
 export type DiffSelector = Selector & {

@@ -1,18 +1,11 @@
-// ABOUTME: Talk while pointing (_includes/annotate.html, Cockpit story 317): the mic and the pointer trace on one
+// ABOUTME: Talk while pointing (assets/js/annotate.js, Cockpit story 317): the mic and the pointer trace on one
 // ABOUTME: clock, posted once to /point-review; nothing listens until Talk, and Comments off stops the mic unsent.
 
-import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { loadAnnotate } from "./load-annotate";
 
 const TAILNET = "box.example-tail.ts.net";
 const COCKPIT = `https://${TAILNET}`;
-
-const loadAnnotate = () => {
-  const include = readFileSync(resolve(__dirname, "../../_includes/annotate.html"), "utf8");
-  const start = include.lastIndexOf("<script>");
-  new Function(include.slice(start + "<script>".length, include.lastIndexOf("</script>")))();
-};
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });

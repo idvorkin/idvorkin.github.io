@@ -127,7 +127,7 @@ test.describe("annotate double-click", () => {
     await expect(page.locator("#blog-annot-text")).toHaveValue("too long");
     await expect(page.locator("#blog-annot-text")).toBeFocused();
     await expect(page.locator('#blog-annot-intents button[data-intent="cut"]')).toHaveAttribute("aria-pressed", "true");
-    await expect(page.locator("#blog-annot-card .hint")).toContainText("Editing saved note");
+    await expect(page.locator("#blog-annot-card .blog-annot-hint")).toContainText("Editing saved note");
     await page.keyboard.type(", cut the middle");
     await page.keyboard.press("Control+Enter");
     expect(await notes(page)).toEqual([

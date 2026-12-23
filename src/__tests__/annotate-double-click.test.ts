@@ -1,9 +1,8 @@
 // ABOUTME: Double-click inside the annotate selection opens the note box, or the saved note on that spot to edit.
-// ABOUTME: Tests the pure double-press rule exposed by the real _includes/annotate.html, then the edit-in-place wiring.
+// ABOUTME: Tests the pure double-press rule exposed by the real assets/js/annotate.js, then the edit-in-place wiring.
 
-import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import { loadAnnotate } from "./load-annotate";
 
 type Press = { t: number; x: number; y: number };
 type Api = {
@@ -37,9 +36,7 @@ beforeAll(() => {
     r.setStart((document.querySelector("#content-holder p") as HTMLElement).firstChild as Node, caretOffset);
     return r;
   };
-  const include = readFileSync(resolve(__dirname, "../../_includes/annotate.html"), "utf8");
-  const start = include.lastIndexOf("<script>");
-  new Function(include.slice(start + "<script>".length, include.lastIndexOf("</script>")))();
+  loadAnnotate();
 });
 
 afterAll(() => {
@@ -126,7 +123,7 @@ describe("double-click inside the selection", () => {
     expect(modalOpen()).toBe(true);
     expect(document.querySelector("#blog-annot-card blockquote")?.textContent).toBe(SENTENCE);
     expect(textarea()?.value).toBe("");
-    expect(document.querySelector("#blog-annot-card .hint")?.textContent).not.toContain("Editing");
+    expect(document.querySelector("#blog-annot-card .blog-annot-hint")?.textContent).not.toContain("Editing");
   });
 
   it("on a spot with a saved note, opens that note with its comment and intent", () => {
@@ -136,7 +133,7 @@ describe("double-click inside the selection", () => {
     expect(document.querySelector("#blog-annot-card blockquote")?.textContent).toBe("brown fox");
     expect(textarea()?.value).toBe("tighten");
     expect(document.querySelector('button[data-intent="cut"]')?.getAttribute("aria-pressed")).toBe("true");
-    expect(document.querySelector("#blog-annot-card .hint")?.textContent).toContain("Editing saved note");
+    expect(document.querySelector("#blog-annot-card .blog-annot-hint")?.textContent).toContain("Editing saved note");
   });
 
   it("Save on a saved note changes it in place and keeps its id", () => {
