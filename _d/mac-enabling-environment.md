@@ -13,7 +13,7 @@ redirect_from:
   - /mac-enable
 ---
 
-Building at the speed of thought makes us rethink everything. I say something, the AI does it, I look, and I say the next thing. Every bit of friction in that loop slows me down, so how do I minimize my input friction?
+[Building at the speed of thought](/building-at-the-speed-of-thought) makes us rethink everything. I say something, the AI does it, I look, and I say the next thing. Every bit of friction in that loop slows me down, so how do I minimize my input friction?
 
 Start with the word _this_. When I tell a friend "this looks wrong", they look where I'm looking, so they know what I mean. _This_ is a pointing word: it only works if you can see what I'm pointing at. My AI can't, so I end up explaining which page, which line and which window. So I set up my Mac to see what I see. Now I say "this", and I just talk.
 
@@ -56,13 +56,12 @@ How I tell the computer what I want keeps climbing. I used to do everything myse
 Three groups of tools get me up there. Some see what's going on, some act for me, and some are how I signal: the buttons, mics and messages I use on purpose.
 
 <figure style="margin:1.5em auto;max-width:560px;">
-<svg viewBox="-10 -10 380 494" role="img" aria-labelledby="mjt-t mjt-d" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" style="display:block;width:100%;height:auto;">
+<svg viewBox="-10 -10 380 468" role="img" aria-labelledby="mjt-t mjt-d" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" style="display:block;width:100%;height:auto;">
 <title id="mjt-t">My Mac enabling environment: what sees, what acts and how I signal</title>
-<desc id="mjt-d">I sit in the middle of three groups of tools. What sees: Live Control, which is still being built, Hand Control and Tab Helper. What acts: Hand Control, Alfred, yabai, the browser bridge, and me by hand. How I signal: talk buttons, microphones, Hand Control, the larry command and calls. What sees sends Larry and the coding agents the page, my selection and the screen. My signals send them my words. Larry hands work to the coding agents, and they reach back through the browser bridge to read and click pages. Below, on their own: IgSnap, for sharing with people, and two related tools, Usage Analytics, my feedback loop, and Context Grabber, for my day.</desc>
-<rect x="-10" y="-10" width="380" height="494" rx="12" fill="#fbfaf7" stroke="#d9d5ca"/>
+<desc id="mjt-d">I sit in the middle of three groups of tools. What sees: Live Control, Hand Control and Tab Helper. What acts: Hand Control, Alfred, yabai, the browser bridge, and me by hand. How I signal: talk buttons, microphones, Hand Control, the larry command and calls. What sees sends Larry and the coding agents the page, my selection and the screen. My signals send them my words. Larry hands work to the coding agents, and they reach back through the browser bridge to read and click pages. Below, on their own: IgSnap, for sharing with people, and two related tools, Usage Analytics, my feedback loop, and Context Grabber, for my day.</desc>
+<rect x="-10" y="-10" width="380" height="468" rx="12" fill="#fbfaf7" stroke="#d9d5ca"/>
 <defs><marker id="mjt-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#6b6a65"/></marker><marker id="mjt-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#7a4fa8"/></marker><marker id="mjt-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#9a6a00"/></marker><marker id="mjt-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1f7a55"/></marker></defs>
 <rect x="4" y="6" width="112" height="93" rx="8" fill="#f3ecfa" stroke="#7a4fa8" stroke-width="1.5"/><text x="14" y="26" font-size="13" fill="#7a4fa8" font-weight="650">Sees</text>
-<rect x="9" y="34" width="102" height="18" rx="5" fill="none" stroke="#7a4fa8" stroke-dasharray="4 3"/>
 <text x="14" y="47" font-size="11.5" fill="#1d1d1b">Live Control</text>
 <text x="14" y="68" font-size="11.5" fill="#1d1d1b">Hand Control</text>
 <text x="14" y="89" font-size="11.5" fill="#1d1d1b">Tab Helper</text>
@@ -99,8 +98,6 @@ Three groups of tools get me up there. Some see what's going on, some act for me
 <text x="318" y="211" font-size="11" fill="#9a6a00" text-anchor="end">my pages</text>
 <rect x="4" y="377" width="112" height="64" rx="8" fill="#ffffff" stroke="#6b6a65" stroke-width="1.5"/><text x="14" y="396" font-size="13" fill="#1d1d1b" font-weight="650">Shares</text><text x="14" y="414" font-size="11.5" fill="#1d1d1b">IgSnap</text><text x="14" y="430" font-size="11" fill="#6b6a65">with people</text>
 <rect x="124" y="377" width="232" height="64" rx="8" fill="#ffffff" stroke="#6b6a65" stroke-width="1.5"/><text x="134" y="396" font-size="13" fill="#1d1d1b" font-weight="650">Related</text><text x="134" y="414" font-size="11.5" fill="#1d1d1b">Usage Analytics<tspan fill="#6b6a65">: feedback loop</tspan></text><text x="134" y="430" font-size="11.5" fill="#1d1d1b">Context Grabber<tspan fill="#6b6a65">: my day</tspan></text>
-<rect x="4" y="453" width="26" height="14" rx="4" fill="none" stroke="#7a4fa8" stroke-dasharray="4 3"/>
-<text x="38" y="464" font-size="11" fill="#6b6a65">still being built</text>
 </svg>
 </figure>
 
@@ -108,8 +105,8 @@ Here's one move, start to finish. I press a talk button and start talking. If I'
 
 ## What sees
 
-- **Live Control** is still being built. When I turn it on, an agent I'm talking to will know what "this" is: the app, the page, my selection and the text on screen. A private window will give only the app's name, and password fields and password apps nothing.
-- **Hand Control** sees my hands through the camera. For now it also reads the screen, until Live Control is ready.
+- **Live Control** is new. When I turn it on, an agent on a call with me can read what "this" is: the app, the window, the page and the text on screen. It's built to give only the app's name for a private window, and nothing for password fields and password apps.
+- **Hand Control** sees my hands through the camera.
 - **[Browser Tab Helper](https://github.com/idvorkin/browser-tab-helper)** is my Edge extension. It tells other tools on the Mac which page is in front and what I've selected there. When "this" is a line on a web page, I select it and talk, which is how I [edit this blog](/blog-editing-workflow).
 
 ## What acts
@@ -143,4 +140,4 @@ This is the part I'm least sure of, so it changes the most. My latest idea is a 
 
 [One script](https://github.com/idvorkin/settings/blob/06cce5759b31fec5f6248305e6a31ab74f93839c/py/install_repos.py) clones these tools onto a new Mac and installs the Mac ones. The rest of the Mac is in [Igor's OSX Tools](/osx).
 
-The idea underneath is an [enabling environment](/enable), a place that makes good work easier. Why sending less by hand matters so much to me is in [Building at the speed of thought](/building-at-the-speed-of-thought#picking-up-context).
+The idea underneath is an [enabling environment](/enable), a place that makes good work easier.
