@@ -2,6 +2,7 @@
 layout: post
 title: "My Mac Enabling Environment"
 permalink: /mac-enabling-environment
+imagefeaturelocal: larry-binoculars-mac.webp
 tags:
   - ai
   - tools
@@ -12,6 +13,8 @@ redirect_from:
   - /osx-enable
   - /mac-enable
 ---
+
+{% include repo_image_float_right.html src="larry-binoculars-mac.webp" alt="Larry, a felt raccoon with a gray beard and a red lobster claw, leaning out of a laptop screen and watching you through big binoculars" %}
 
 [Building at the speed of thought](/building-at-the-speed-of-thought) makes us rethink everything. I say something, the AI does it, I look, and I say the next thing. Every bit of friction in that loop slows me down, so how do I minimize my input friction?
 
@@ -105,7 +108,7 @@ Here's one move, start to finish. I press a talk button and start talking. If I'
 
 ## What sees
 
-- **Live Control** is new. When I turn it on, an agent on a call with me can read what "this" is: the app, the window, the page and the text on screen. It's built to give only the app's name for a private window, and nothing for password fields and password apps.
+- **Live Control** is new. When I turn it on, an agent on a call with me can read what "this" is: the app, the window, the page, the text on screen and whatever I've selected. It's built to give only the app's name for a private window, and nothing for password fields and password apps.
 - **Hand Control** sees my hands through the camera.
 - **[Browser Tab Helper](https://github.com/idvorkin/browser-tab-helper)** is my Edge extension. It tells other tools on the Mac which page is in front and what I've selected there. When "this" is a line on a web page, I select it and talk, which is how I [edit this blog](/blog-editing-workflow).
 
