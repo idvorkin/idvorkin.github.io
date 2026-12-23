@@ -41,15 +41,13 @@ The code was never the point. Somebody hires the app to do a job - that's the jo
 
 Watch what people do, not what they say. [Desire paths](/product#desire-paths-a-methodology-for-discovering-revealed-preferences) - the worn trails that show up where people walk instead of where the planner drew the sidewalk - are the whole method. The app's feedback is the worn grass: the logs, the feature nobody touches, the workaround everyone uses. The speed of that loop is the thing to optimize now, and the loop is mostly not code.
 
-The uncomfortable corollary is that assessment becomes the bottleneck. If one person can run [200 times the projects](/how-igor-chops#what-happens-when-execution-is-no-longer-the-bottleneck), nobody has 200 times the attention to judge them. Which is why evals ([part of job 2](#when-agents-are-part-of-the-software)) matter so much: once the job is written down as a scoring function, the agent can [hill-climb](/hill-climbing) toward it while I look at the result, not the diff.
+The uncomfortable corollary is that assessment becomes the bottleneck. If one person can run [200 times the projects](/how-igor-chops#what-happens-when-execution-is-no-longer-the-bottleneck), nobody has 200 times the attention to judge them. Think of a multimeter: it costs 100 times as much to build as the resistor it checks. So let's not get confused: code is the resistor now, checking it will cost more than building it, and we'll need to find new ways to do verification. Which is why evals ([part of job 2](#when-agents-are-part-of-the-software)) matter so much: once the job is written down as a scoring function, the agent can [hill-climb](/hill-climbing) toward it while I look at the result, not the diff.
 
 <!-- TODO(igor): your story. One app where the JTBD/feedback loop was fast, or one where it wasn't and you shipped the wrong job for a month. Swing analyzer? Stack picker? -->
 
 <a id="job-2-keep-the-code-changeable-by-agents"></a>
 
 ## Job 2: Make sure it's right
-
-The multimeter costs 100 times as much to build as the resistor it checks. So let's not get confused: code is the resistor now, checking it will cost more than building it, and we'll need to find new ways to do verification.
 
 There are three kinds of making sure. Two of them are old, and one is new.
 
