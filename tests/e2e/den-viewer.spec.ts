@@ -158,7 +158,7 @@ test.describe("The Den panel viewer", () => {
 
     await expect(page.locator(".den-video-toast")).toHaveText("Link copied");
     const link = await page.evaluate(() => navigator.clipboard.readText());
-    expect(link).toBe(`${baseURL}/the-den#strip-7`);
+    expect(link).toBe("https://tinyurl.com/igor-blog/?path=the-den%23strip-7");
     await expect(page.locator("#strip-7")).toHaveAttribute("data-num", "7");
     await expect(page.locator("#den-lightbox")).toHaveClass(/is-open/);
   });
@@ -169,7 +169,7 @@ test.describe("The Den panel viewer", () => {
       viewport: { width: 390, height: 844 },
     });
 
-    test("the Share button sends the strip image, title and link to the share sheet", async ({ page, baseURL }) => {
+    test("the Share button sends the strip image, title and link to the share sheet", async ({ page }) => {
       await page.addInitScript(() => {
         const shared: { title?: string; text?: string; url?: string; files?: { name: string; type: string }[] }[] = [];
         (window as unknown as { __shared: typeof shared }).__shared = shared;
@@ -205,7 +205,7 @@ test.describe("The Den panel viewer", () => {
           {
             title: "The Den #7 — Before AI / After AI",
             text: "The Den #7 — Before AI / After AI",
-            url: `${baseURL}/the-den#strip-7`,
+            url: "https://tinyurl.com/igor-blog/?path=the-den%23strip-7",
             files: [{ name: "den-007.webp", type: "image/webp" }],
           },
         ]);

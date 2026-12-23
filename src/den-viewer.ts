@@ -1,7 +1,7 @@
 // ABOUTME: Controls the full-screen panel reader used by Den comic strips and other panel sets.
 // ABOUTME: Steps through one entry's panels, then its full composite, and shares the strip from a Share button.
 
-import { prefersNativeShare, shareOrCopy } from "./den-video";
+import { denShareUrl, prefersNativeShare, shareOrCopy } from "./den-video";
 
 export { setupDenVideos } from "./den-video";
 
@@ -81,9 +81,7 @@ export function denStripPermalink(
   doc: Document = document,
   loc: Location = window.location,
 ): string {
-  const page = `${loc.origin}${loc.pathname}`;
-  const anchor = doc.getElementById(`strip-${entry.num}`);
-  return anchor ? `${page}#${anchor.id}` : page;
+  return denShareUrl(loc, doc.getElementById(`strip-${entry.num}`)?.id);
 }
 
 export class DenViewerManager {

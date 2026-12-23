@@ -71,7 +71,9 @@ test.describe("The Den video share links", () => {
     const toast = page.locator(".den-video-toast");
     await expect(toast).toHaveText("Link copied");
     await expect(toast).toHaveClass(/is-visible/);
-    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(`${baseURL}/the-den#play-21`);
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
+      "https://tinyurl.com/igor-blog/?path=the-den%23play-21",
+    );
     await expect(toast).not.toHaveClass(/is-visible/, { timeout: 4000 });
   });
 
@@ -81,7 +83,7 @@ test.describe("The Den video share links", () => {
       viewport: { width: 390, height: 844 },
     });
 
-    test("the share icon opens the share sheet with the strip's blurb and video link", async ({ page, baseURL }) => {
+    test("the share icon opens the share sheet with the strip's blurb and video link", async ({ page }) => {
       await serveTestClip(page);
       await page.addInitScript(() => {
         const shared: ShareData[] = [];
@@ -104,7 +106,7 @@ test.describe("The Den video share links", () => {
           {
             title: "The Den #18 — Marco",
             text: "A robot has been frozen at its easel for hours, and nobody's job is to notice.",
-            url: `${baseURL}/the-den#play-18`,
+            url: "https://tinyurl.com/igor-blog/?path=the-den%23play-18",
           },
         ]);
       await expect(page.locator(".den-video-toast")).toHaveCount(0);

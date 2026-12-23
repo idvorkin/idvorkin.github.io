@@ -319,7 +319,7 @@ describe("DenViewerManager share button", () => {
     const data = share.mock.calls[0][0] as ShareData;
     expect(data.title).toBe("The Den #7 — Before AI / After AI");
     expect(data.text).toBe("The Den #7 — Before AI / After AI");
-    expect(data.url).toBe(`${window.location.origin}/the-den#strip-7`);
+    expect(data.url).toBe("https://tinyurl.com/igor-blog/?path=the-den%23strip-7");
     expect(data.files).toHaveLength(1);
     expect(data.files?.[0].name).toBe("den-007.webp");
     expect(data.files?.[0].type).toBe("image/webp");
@@ -337,7 +337,7 @@ describe("DenViewerManager share button", () => {
     expect(share).toHaveBeenCalledWith({
       title: "The Den #6 — Do a Russian Accent",
       text: "The Den #6 — Do a Russian Accent",
-      url: `${window.location.origin}/the-den#strip-6`,
+      url: "https://tinyurl.com/igor-blog/?path=the-den%23strip-6",
     });
   });
 
@@ -352,7 +352,7 @@ describe("DenViewerManager share button", () => {
 
     const data = share.mock.calls[0][0] as ShareData;
     expect(data.title).toBe("12 Japanese Wisdoms");
-    expect(data.url).toBe(`${window.location.origin}/the-den`);
+    expect(data.url).toBe("https://tinyurl.com/igor-blog/?path=the-den");
     expect(data.files?.[0].name).toBe("kaizen.webp");
   });
 
@@ -364,8 +364,9 @@ describe("DenViewerManager share button", () => {
     element<HTMLButtonElement>(".den-lightbox__share").click();
     await settle();
 
-    expect(writeText).toHaveBeenCalledWith(`${window.location.origin}/the-den#strip-7`);
+    expect(writeText).toHaveBeenCalledWith("https://tinyurl.com/igor-blog/?path=the-den%23strip-7");
     expect(document.querySelector(".den-video-toast")?.textContent).toBe("Link copied");
-    expect(fetchImage).not.toHaveBeenCalled();
+    // Only the short link's warm-up; the strip image is for phones.
+    expect(fetchImage.mock.calls).toEqual([["https://tinyurl.com/igor-blog/?path=the-den%23strip-7"]]);
   });
 });

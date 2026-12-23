@@ -3,6 +3,7 @@
 
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
+  denShareUrl,
   denVideoShareUrl,
   linkedDenVideo,
   playLinkedDenVideo,
@@ -10,6 +11,7 @@ import {
   setupDenVideos,
   shareDenVideo,
 } from "../den-video";
+import { makeRedirectUrl } from "../shared";
 
 const DESKTOP_UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/130 Safari/537.36";
 const IPHONE_UA = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148";
@@ -48,7 +50,12 @@ afterEach(() => {
 describe("Den video links", () => {
   it("links to the page with the video's id as the fragment", () => {
     const video = installMarkup();
-    expect(denVideoShareUrl(video)).toBe(`${window.location.origin}/the-den#play-21`);
+    expect(denVideoShareUrl(video)).toBe("https://tinyurl.com/igor-blog/?path=the-den%23play-21");
+  });
+
+  it("builds the same short link as the rest of the blog", () => {
+    expect(denShareUrl(window.location, "play-21")).toBe(makeRedirectUrl("the-den", "play-21"));
+    expect(denShareUrl(window.location)).toBe(makeRedirectUrl("the-den"));
   });
 
   it("resolves only fragments that name a strip video", () => {
@@ -115,7 +122,7 @@ describe("shareDenVideo", () => {
     expect(share).toHaveBeenCalledWith({
       title: "The Den #21 — Thinner",
       text: "Igor wants thinner lines.",
-      url: `${window.location.origin}/the-den#play-21`,
+      url: "https://tinyurl.com/igor-blog/?path=the-den%23play-21",
     });
   });
 
@@ -127,7 +134,7 @@ describe("shareDenVideo", () => {
     await shareDenVideo(video);
     expect(share).toHaveBeenCalledWith({
       title: "The Den #21 — Thinner",
-      url: `${window.location.origin}/the-den#play-21`,
+      url: "https://tinyurl.com/igor-blog/?path=the-den%23play-21",
     });
   });
 
@@ -151,7 +158,7 @@ describe("shareDenVideo", () => {
     expect(prefersNativeShare()).toBe(false);
     await expect(shareDenVideo(video)).resolves.toBe("copied");
     expect(share).not.toHaveBeenCalled();
-    expect(writeText).toHaveBeenCalledWith(`${window.location.origin}/the-den#play-21`);
+    expect(writeText).toHaveBeenCalledWith("https://tinyurl.com/igor-blog/?path=the-den%23play-21");
     const toast = document.querySelector(".den-video-toast");
     expect(toast?.textContent).toBe("Link copied");
     expect(toast?.classList.contains("is-visible")).toBe(true);
