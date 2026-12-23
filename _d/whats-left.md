@@ -49,6 +49,8 @@ The uncomfortable corollary is that assessment becomes the bottleneck. If one pe
 
 ## Job 2: Make sure it's right
 
+The multimeter costs 100 times as much to build as the resistor it checks. So let's not get confused: code is the resistor now, checking it will cost more than building it, and we'll need to find new ways to do verification.
+
 There are three kinds of making sure. Two of them are old, and one is new.
 
 ### Old-school software verification
@@ -84,7 +86,7 @@ My first attempt at measuring this bar on my own blog is [three deterministic ch
 
 ### When agents are part of the software
 
-This is the new one. When agents are part of the software, how do I make sure they're doing a good job? All that stuff lives in its own posts: [AI Testing](/ai-testing) is how to measure AI, and [AI Eval Tools](/ai-eval-tools) is the software to run it with.
+This is the new one. Now we have a new type of software, with intelligence embedded in it, and assessing that is super hard. When agents are part of the software, how do I make sure they're doing a good job? That's what evals are all about, and they live in their own posts: [AI Testing](/ai-testing) is how to measure AI, and [AI Eval Tools](/ai-eval-tools) is the software to run it with.
 
 <!-- TODO(igor): link the evals recipe page once it merges -->
 
