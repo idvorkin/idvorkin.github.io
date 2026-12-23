@@ -1,0 +1,55 @@
+{
+  "balloons": [
+    {
+      "panel": "../../../images/den/den-028-p1.webp",
+      "rect": [30, 5, 270, 215],
+      "shift": [-22, -12],
+      "text": "I'M SO HAPPY.",
+      "shot": 0,
+      "at": [0.65, 1.2, 1.75],
+      "end": 7.33
+    },
+    {
+      "panel": "../../../images/den/den-028-p1.webp",
+      "rect": [370, 2, 710, 240],
+      "shift": [-20, 0],
+      "text": "ONE MOMENT. LET ME MEASURE IT.",
+      "shot": 0,
+      "at": [3.65, 4.03, 5.27, 5.6, 5.9, 6.33],
+      "end": 7.33
+    },
+    {
+      "panel": "../../../images/den/den-028-p2.webp",
+      "rect": [60, 5, 280, 200],
+      "text": "HOLD STILL.",
+      "shot": 7.33,
+      "at": [7.7, 8.25],
+      "end": 9.5
+    },
+    {
+      "panel": "../../../images/den/den-028-p3.webp",
+      "rect": [30, 5, 300, 225],
+      "text": "FORGET IT. I'M GOING OUT TO PLAY.",
+      "shot": 9.5,
+      "at": [9.72, 10.2, 10.67, 10.93, 11.33, 11.52, 11.68],
+      "end": 12.9,
+      "fade": 0.25
+    },
+    {
+      "panel": "../../../images/den/den-028-p3.webp",
+      "rect": [460, 40, 690, 245],
+      "text": "IT READS NOTHING.",
+      "shot": 9.5,
+      "at": [13.88, 14.2, 14.65],
+      "end": 15.75
+    },
+    {
+      "panel": "../../../images/den/den-028-p4.webp",
+      "rect": [440, 5, 700, 190],
+      "text": "COME BACK, IT'S WORKING!",
+      "shot": 15.75,
+      "at": [16.26, 16.6, 17.02, 17.24],
+      "end": 19
+    }
+  ]
+}

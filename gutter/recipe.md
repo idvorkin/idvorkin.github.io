@@ -9,7 +9,7 @@ a job runs. Run every command from the repo root.
 | Strip panel                                                                    | Muse Image 2 (`--model muse2`); fallback Muse Image 1 (`--model muse`) | \$0.01          |
 | Cutout                                                                         | Muse Image 1, the script's default                                     | \$0.01          |
 | Set reference panel, new character's first design, or a whole page in one call | GPT Image (`--model gpt`)                                              | \$0.15          |
-| Video of a finished panel                                                      | Gemini Omni; Kling when Omni dissolves a clip                          | see Video below |
+| Video of a finished strip                                                      | Muse Video 2; Gemini Omni panel by panel                               | see Video below |
 
 Don't use Gemini for stills. Muse 2 poses cutouts stiffly and tints metal
 magenta, so cutouts stay on Muse 1.
@@ -327,31 +327,94 @@ a little low; the face stays calm.
 ## Video
 
 Video animates a shipped strip; it never designs a panel. This section is what
-to aim for and why. `video/README.md` has the commands in order, and
-`video/den-021/` and `video/den-027/` hold the prompts and specs of real runs.
+to aim for and why. `video/README.md` has the commands in order.
 
-The house form: each panel is one clip, its balloons pop up as their speaker
-starts, each drawn word appears as it is said, and short in-between clips show
-the action that leads to the next panel.
+| Way                                                     | Use it for                                                                                       | Price                                                                                   |
+| ------------------------------------------------------- | ------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------- |
+| **Whole strip in one take**, Muse Video 2 on Meta's API | The default                                                                                      | \$0.08 a second, so \$1.44 for 18 s                                                     |
+| **Panel by panel**, Gemini Omni                         | Showing the action between two panels, landing exactly on the next one, or Igor in his own voice | \$0.023 a second at 360p, \$0.07 at 720p; a Kling in-between is \$0.63 for 4 s, at 720p |
 
-| Clip                           | Tool                                                              | Price                                                            |
-| ------------------------------ | ----------------------------------------------------------------- | ---------------------------------------------------------------- |
-| Panel                          | `gutter/omni.py`: Gemini Omni on OpenRouter, 3–15 s               | \$0.023 a second at 360p, \$0.07 at 720p; sound is always billed |
-| In-between                     | `gutter/omni_direct.py`: Omni on the Gemini API, 3–10 s           | reports tokens, not a price                                      |
-| In-between that Omni dissolves | `gutter/omni.py --model kwaivgi/kling-v3.0-std --resolution 720p` | \$0.63 for 4 s                                                   |
+Either way, the balloons are the strip's own. They go on last: each pops up as
+its speaker starts, and each drawn word appears as it is said.
+
+### Whole strip in one take
+
+`gutter/video/muse_video.py` sends one prompt and all the pictures, and gets back
+a square 720p clip with hard cuts between the shots, voices and sound effects.
+There is nothing to stitch, dub or mix. The evidence is one strip, "One Moment",
+in two takes; `video/den-028/` has its prompt and balloon spec.
+
+**References**, in this order:
+
+1. A sheet for each character: front, side and back in one image, both hands
+   empty. Reuse `video/refs/larry-sheet.jpg` and `video/refs/igor-sheet.jpg`.
+2. The prop the gag turns on, alone on a plain backdrop.
+3. One picture per shot: the finished panel with its balloons removed and its
+   border cropped off. Each shot opens on it, so fix it there first. A white kite
+   string that was hard to see in the panel came out missing in take 1; redrawn
+   as brown twine in the picture and named in the prompt, it held.
+
+On Meta's own API the `@Image1` tags work. Every image needs a tag in the prompt,
+and the script checks that.
+
+**The prompt**, in order:
+
+1. **The clip:** length, number of shots, set and light, and the look: "the
+   gentle, handmade feel of stop-motion felt animation, with fuzzy wool fur".
+   Give the characters a height ("about three feet tall"). Meta says to avoid
+   "plush", "toy" and "small" for creatures, so don't paste the strip's style
+   block.
+2. **Who is who:** "Larry from @Image1 is the bearded raccoon: …", with his short
+   canon, then the prop, with any lettering quoted and "already printed and
+   unchanged through every shot".
+3. **One paragraph per shot:** "Hard cut to shot 2, 6 to 9 seconds, which opens
+   on @Image5. The camera is still." Then who does what, in order, and who says
+   what.
+4. **The end:** "Each line is spoken once, only by the character named." Then
+   list every sound, and "No music."
+
+**Lines.** Quote each line once, beside its speaker, and describe the voice where
+that character first speaks: "in a calm, dry, kind older man's voice". These are
+cartoon voices made from words. Send no voice samples, and never clone or imitate
+Tori.
+
+**Stop a line from starting early.** In take 1 Igor's shot 3 line was spoken over
+shot 2, while his mouth was shut. Take 2 fixed it from both sides. Shot 2 says
+"These two words are the only speech in shot 2" and gives him a closed mouth.
+Shot 3 opens with him already by the door, "his mouth moving with the words".
+
+**The seconds are a guide, not a cut list.** Both takes ran long in shot 1 and cut
+late from then on: asked for cuts at 6, 9 and 14 s, take 2 made them at 7.3, 9.5
+and 15.75. The last shot pays for it, so give it slack, and time the balloons from
+the finished clip. Meta says about 10 s follows a script best and longer clips
+drift, so keep each shot to one or two beats.
+
+**Fix a small flaw by hand; respin for a big one.** A needle that swung past its
+mark was held still with a patch from a good frame, which works because the camera
+never moves. A line in the wrong shot needs a new take. Change only the sentences
+that failed.
+
+### Panel by panel with Omni
+
+Each panel is one clip, and short in-between clips show the action that leads to
+the next. `video/den-021/` and `video/den-027/` hold the prompts and specs of real
+runs.
+
+| Clip                           | Tool                                                              |
+| ------------------------------ | ----------------------------------------------------------------- |
+| Panel                          | `gutter/omni.py`: Gemini Omni on OpenRouter, 3–15 s               |
+| In-between                     | `gutter/omni_direct.py`: Omni on the Gemini API, 3–10 s           |
+| In-between that Omni dissolves | `gutter/omni.py --model kwaivgi/kling-v3.0-std --resolution 720p` |
 
 In-betweens go to the Gemini API because Omni on OpenRouter fails when the first
 and last frames differ. If a poll dies, pick the job up with
 `--resume <job id>`; submitting again pays twice.
 
-### Panel clips
+#### Panel clips
 
-**Start from a bubble-free plate.** Omni redraws lettering badly, so remove the
-balloons from the panel with one Muse edit, animate that, and lay the real
-balloons back on top. `lettering_reveal.py --plate` keeps the panel's own pixels
-everywhere outside the balloons; list any thought circles it misses in
-`"plate_extra"`. `omni.py` centers the square panel on a 1280x720 cream page,
-because a crop would lose balloons or heads.
+**Start from a balloon-free plate** (README, steps 2 and 3), because Omni redraws
+lettering badly. `omni.py` centers the square panel on a 1280x720 cream page; a
+crop would lose balloons or heads.
 
 The prompt, in order:
 
@@ -365,12 +428,10 @@ The prompt, in order:
    and who is NOT in the panel. Pin the gag's props just as hard ("every robot
    keeps its phone pressed to the next head for the whole clip") or they drift.
 4. **Action**, with the duration in the heading: one small gesture per speaker.
-   Dense panels move gently; big action needs a closer panel or a longer clip.
 5. **No lettering:** "There are NO speech balloons… Never draw a speech balloon."
-6. **Audio, in speaking order:** each speaker named with a voice ("a calm, dry,
-   kind older voice"), each line quoted with a pace ("in under two seconds"),
-   then "Nothing else is spoken. No music." A wordless panel gets sound effects
-   and "No speech".
+6. **Audio, in speaking order:** each speaker named with a voice, each line quoted
+   with a pace ("in under two seconds"), then "Nothing else is spoken. No music."
+   A wordless panel gets sound effects and "No speech".
 
 **One long line per clip.** Two long lines come back swapped or as babble. Split
 the panel into two clips from the same plate, each "ONE speaker only… X says
@@ -378,12 +439,12 @@ nothing", and give the first `--last <the plate>` so the cut doesn't show. Allow
 about 3 s per 10 words, plus 1 s.
 
 **Thoughts:** ask Omni for no voice, with "his MOUTH NEVER OPENS: he is THINKING,
-not speaking", and lay the line in afterwards. No lip sync is needed.
+not speaking", and lay the line in afterwards.
 
 Small text such as TECHNOLOGIST is a smear at 360p. That's the resolution; don't
 chase it.
 
-### Voices
+#### Voices
 
 `gutter/revoice.py` lays ElevenLabs lines over Omni's picture and keeps the
 clip's own ambience.
@@ -391,20 +452,18 @@ clip's own ambience.
 - **Igor** is Igor Pro (`xBlr6Er6jnVgPIGgNJFO`); add `--inner` for a thought.
 - **Larry** keeps Omni's voice. IgLarry (`xJLDwfCvntuBH4HXZstj`) returns 403 until
   Igor verifies it in ElevenLabs.
-- **Tori** keeps Omni's voice. Never clone or imitate her.
+- **Tori** keeps Omni's voice.
 
 Make the line before the clip and quote its exact words in the clip prompt, so
 the mouth lands close. Place each line where the model's own voice starts. Split
 a line with a pause into two files, one per phrase. Set `"lead": 0.3` in the mix,
 which holds frame one so the first balloon has time to pop.
 
-### Lettering that appears as spoken
+#### Balloons
 
 `gutter/lettering_reveal.py SPEC.json`, run on the final mix so the words follow
 the voice you hear. Its docstring documents the spec. What needs your eye:
 
-- Give each balloon a rect holding only that balloon, away from lamps and other
-  pale objects, which pass its paper test. Check the mask on magenta.
 - `"mode"` is `"full"` for a line said in an earlier clip and `"empty"` for one
   said later.
 - A word after a pause shows early. Pin it with `"first"` or `"pins"`, using the
@@ -415,29 +474,18 @@ For a clip that already has balloons drawn in, set `"pop": false`, or lay static
 lettering over it with `gutter/lettering_overlay.py` and
 `ffmpeg -filter_complex overlay=140:0`.
 
-### In-betweens
+#### In-betweens
 
 **A panel is where an action lands.** Ask what action produced each picture, and
-animate that action so it ends exactly on the panel. A viewer should understand
-the picture by watching it happen. No physical action, such as a reaction or a
-time jump, means a hard cut. So does an action the strip hides on purpose.
+animate that action so it ends exactly on the panel. No physical action, such as a
+reaction or a time jump, means a hard cut. So does an action the strip hides on
+purpose.
 
-Write `shot-list.md` in the run dir before any video call, one block per
-transition:
-
-```text
-TRANSITION   P1 → P2
-IN THE PICTURE (P2)  what the next panel shows that P1 doesn't
-ACTION THAT MADE IT  the physical action, start to finish, who does what
-LEGIBILITY           what must read: direction of the stroke, where the paint goes
-BEATS                wind-up · the action · the reaction · land on the panel
-CAMERA               locked, or "moves to the next panel's framing"
-SPEECH               none: balloons pop only on panel clips
-SOUND                the action's sound effects; "No words. No music."
-RENDER               one clip, or midpoint keyframe + two clips; which model
-```
-
-- **Frames:** START is a bubble-free frame from the outgoing clip in `voiced/` at
+- **Plan first.** Write `shot-list.md` in the run dir before any video call, one
+  block per transition: what the next panel shows that this one doesn't, the
+  action that made it, what must read, the camera and the render. Copy
+  `video/den-021/shot-list.md`. In-betweens have sound effects and no words.
+- **Frames:** START is a balloon-free frame from the outgoing clip in `voiced/` at
   its trim end; END is the same from the next clip at its trim start.
 - **When they differ a lot, make a midpoint keyframe.** One Muse edit of the END
   panel's plate: "Reproduce reference 1 EXACTLY… change ONLY this, it is the
@@ -446,22 +494,24 @@ RENDER               one clip, or midpoint keyframe + two clips; which model
 - **Kling** moves the camera and walks the characters where Omni cross-dissolves,
   usually on a framing change. Watch it for dark spectacles, morphs and a claw on
   Igor.
+- **Join** with `gutter/video/stitch.sh`: `+0.25` from a panel clip into its
+  in-between, which also fades the balloon away, and a hard cut or `+0.15` out of
+  it. Don't crossfade into a line that starts in the first 0.4 s; it eats the word.
 
-### Join and check
+### Check a video
 
-`gutter/video/stitch.sh` trims and joins. Use `+0.25` from a panel clip into its
-in-between, which also fades the balloon away, and a hard cut or `+0.15` out of
-it. Don't crossfade into a line that starts in the first 0.4 s; it eats the word.
-
-Watch every clip with `gutter/video/watch.sh` before stitching, and the final
-again after:
+Watch every clip with `gutter/video/watch.sh` before you build on it, and the
+final again after:
 
 - **Check speech with ASR**, since frames can't show swapped, dropped or babbled
-  lines. Use whisperx `--model large-v3` when a line looks wrong. There should be
-  no words in an in-between.
+  lines. Every line is said once, in its own shot, by the right mouth. Use whisperx
+  `--model large-v3` when a line looks wrong.
 - **Look for cheats:** a dissolve, a second claw or one on the wrong character,
-  spectacles going dark, someone moving backwards or leaving one side and
-  returning on the other. Pull a suspect half-second at 12 fps full size, because
-  a contact sheet hides a short dissolve. Regenerate; don't ship it.
+  spectacles going dark, a prop with a missing part, someone moving backwards or
+  leaving one side and returning on the other. Pull a suspect half-second at 12 fps
+  full size, because a contact sheet hides a short dissolve.
+- **The last second:** check that a prop told to stop has stopped.
 - **Loudness:** effects sit under the dialogue. Lower a splash that is louder than
-  the punchline with `-af volume=-6dB` before the stitch.
+  the punchline with `-af volume=-6dB`.
+- **Balloons:** each one clear of faces and of the prop the joke needs, and gone at
+  its shot's cut.

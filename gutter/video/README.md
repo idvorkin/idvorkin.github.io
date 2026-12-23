@@ -1,5 +1,56 @@
 # Den voiced video: the runbook
 
+Commands only; `../recipe.md`, section "Video", says which way to pick and why.
+Work in a scratch run dir. `G` is this repo's `gutter/`.
+
+## Whole strip in one take
+
+The default: Muse Video 2, 18 s for \$1.44. `den-028/` is the worked example.
+
+1. **Shot pictures.** Remove the balloons as in steps 1 to 3 of the Omni runbook
+   below, then crop the border and scale up:
+   `mkdir -p ref clips final && magick plate/pK.png -shave 9x9 -resize 1440x1440 -quality 93 ref/pK.jpg`.
+   (#28 started from its raw 1600 px panels, before the border went on.)
+2. **Other pictures:** `refs/larry-sheet.jpg`, `refs/igor-sheet.jpg`, and the
+   strip's prop drawn alone (`ref/prop.jpg`). A new character needs a front, side
+   and back sheet first; check its back view, where Muse can mix up left and right.
+3. **Prompt.** Copy `den-028/prompt.txt` to `prompt.txt` and edit it.
+4. **Render.** Check the tags and price with `--dry-run`, then drop it. #28 took
+   about 50 s.
+
+   ```bash
+   MODEL_API_KEY="$(jq -r .MUSE_API_KEY "$SECRET_BOX")" \
+     $G/video/muse_video.py prompt.txt clips/take1.mp4 \
+     $G/video/refs/larry-sheet.jpg $G/video/refs/igor-sheet.jpg ref/prop.jpg \
+     ref/p1.jpg ref/p2.jpg ref/p3.jpg ref/p4.jpg --duration 18 --dry-run
+   ```
+
+5. **Watch it:** `$G/video/watch.sh clips/take1.mp4 watch/`, then Read
+   `watch/sheet-*.png`, `watch/timeline.txt` and `watch/cuts.txt` (the real cut
+   times). Respin, or fix by hand. This held #28's dial still from 16.5 s to the
+   end; the circle is its center, then a point on its edge:
+
+   ```bash
+   ffmpeg -ss 16.5 -i clips/take1.mp4 -frames:v 1 hold.png
+   magick -size 720x720 xc:black -fill white -draw "circle 311,567 311,617" -blur 0x2 mask.png
+   magick hold.png mask.png -alpha off -compose CopyOpacity -composite patch.png
+   ffmpeg -i clips/take1.mp4 -i patch.png -filter_complex "[0:v][1:v]overlay=0:0:enable='gte(t,16.5)'" \
+     -c:v libx264 -crf 14 -preset slow -pix_fmt yuv420p -c:a copy clips/fixed.mp4
+   ```
+
+6. **Balloons.** Get the word times with `$G/video/onsets.sh fixed` (it reads
+   `clips/fixed.mp4`). Copy `den-028/balloons.json`, set the panel paths
+   (relative to the spec), rects, times and shot cuts, then
+   `$G/video/pop_balloons.py balloons.json clips/fixed.mp4 final/den-0NN-<slug>-720p.mp4`.
+   Look at a frame at each balloon's pop and end; `"shift"` moves one off a face.
+7. **Ship.** The mp4 goes to idvorkin/blob `blog/den/` by PR from the
+   idvorkin-ai-tools fork. Then a blog PR adds `video`, `video_poster`,
+   `"video_width": 720` and `"video_height": 720` to the strip in
+   `_data/den.json`. The poster is panel 1:
+   `magick den-0NN-p1.webp -resize 720x720 -quality 82 den-0NN-video-poster.webp`.
+
+## Panel by panel with Omni
+
 The commands, in order, that turn a shipped Den strip into its voiced 360p
 video. Why each step is the way it is lives in `../recipe.md` (section
 "Video"); this page is only the sequence. `den-021/` holds every
@@ -67,7 +118,6 @@ scratch run dir; `G` is this repo's `gutter/`.
     `watch/timeline.txt` (loudness, words and cuts per 0.5 s). Look for dead air,
     a bubble up long before its words, voices more than ~4 LU apart, and
     blinks that fill a lens. For lips, crop the face from the clip at 5 fps.
-13. **Ship**: the mp4 goes to idvorkin/blob `blog/den/` by PR from the
-    idvorkin-ai-tools fork; then a blog PR adds `video` and `video_poster` to the
-    strip in `_data/den.json`, the poster being panel 1 pillarboxed:
+13. **Ship** as above, without the width and height (the page assumes 640x360). The
+    poster is panel 1 pillarboxed:
     `magick -size 1280x720 xc:'#F7F0D4' \( den-0NN-p1.webp -resize 720x720 \) -gravity center -composite -quality 82 den-0NN-video-poster.webp`.
