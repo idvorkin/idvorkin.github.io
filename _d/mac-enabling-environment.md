@@ -33,13 +33,13 @@ Three groups of tools do it. Some see what's going on, some act for me, and some
 <figure style="margin:1.5em auto;max-width:560px;">
 <svg viewBox="-10 -10 380 398" role="img" aria-labelledby="mjt-t mjt-d" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" style="display:block;width:100%;height:auto;">
 <title id="mjt-t">My Mac enabling environment: what sees, what acts and how I signal</title>
-<desc id="mjt-d">I sit in the middle of three groups of tools. What sees: Hand Control, including the front window, which is still being built; Tab Helper; IgSnap; Usage Analytics; and Context Grabber. What acts: Hand Control again, Alfred, yabai and the browser bridge. How I signal: talk buttons, microphones, the larry command and calls. What sees sends Larry and the coding agents the page, my selection, a screenshot and my day. My signals send them my words. Larry hands work to the coding agents, and they reach back through the browser bridge to read and click pages.</desc>
+<desc id="mjt-d">I sit in the middle of three groups of tools. What sees: Live Control, which is still being built; Hand Control; Tab Helper; IgSnap; Usage Analytics; and Context Grabber. What acts: Hand Control again, Alfred, yabai and the browser bridge. How I signal: talk buttons, microphones, the larry command and calls. What sees sends Larry and the coding agents the page, my selection, a screenshot and my day. My signals send them my words. Larry hands work to the coding agents, and they reach back through the browser bridge to read and click pages.</desc>
 <rect x="-10" y="-10" width="380" height="398" rx="12" fill="#fbfaf7" stroke="#d9d5ca"/>
 <defs><marker id="mjt-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#6b6a65"/></marker><marker id="mjt-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#7a4fa8"/></marker><marker id="mjt-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#9a6a00"/></marker><marker id="mjt-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1f7a55"/></marker></defs>
 <rect x="4" y="6" width="112" height="156" rx="8" fill="#f3ecfa" stroke="#7a4fa8" stroke-width="1.5"/><text x="14" y="26" font-size="13" fill="#7a4fa8" font-weight="650">Sees</text>
-<text x="14" y="47" font-size="11.5" fill="#1d1d1b">Hand Control</text>
-<rect x="9" y="55" width="102" height="18" rx="5" fill="none" stroke="#7a4fa8" stroke-dasharray="4 3"/>
-<text x="14" y="68" font-size="11.5" fill="#1d1d1b">+ front window</text>
+<text x="14" y="47" font-size="11.5" fill="#1d1d1b">Live Control</text>
+<rect x="9" y="34" width="102" height="18" rx="5" fill="none" stroke="#7a4fa8" stroke-dasharray="4 3"/>
+<text x="14" y="68" font-size="11.5" fill="#1d1d1b">Hand Control</text>
 <text x="14" y="89" font-size="11.5" fill="#1d1d1b">Tab Helper</text>
 <text x="14" y="110" font-size="11.5" fill="#1d1d1b">IgSnap</text>
 <text x="14" y="131" font-size="11.5" fill="#1d1d1b">Usage Analytics</text>
@@ -83,7 +83,8 @@ Here's one move, start to finish. I press a talk button and start talking. If I'
 
 ## What sees
 
-- **Hand Control** sees my hands through the camera, and it's the app that will see my front window. That part is still being built: on a call, Larry would know the app, the page and the text in front of me. I'd turn it on myself, and what's in private windows, password fields and password apps is never shared.
+- **Live Control** is still being built. When I turn it on, an agent I'm talking to will know what "this" is: the app, the page, my selection and the text on screen. A private window will give only the app's name, and password fields and password apps nothing.
+- **Hand Control** sees my hands through the camera.
 - **[Browser Tab Helper](https://github.com/idvorkin/browser-tab-helper)** is my Edge extension. It tells other tools on the Mac which page is in front and what I've selected there. When "this" is a line on a web page, I select it and talk, which is how I [edit this blog](/blog-editing-workflow).
 - **[IgSnap](https://github.com/idvorkin/igsnap)** takes a screenshot of a window or a region and lets me draw on it, for when an arrow is easier than a description.
 - **[Usage Analytics](https://github.com/idvorkin/usage-analytics)** (a private repo, so the link only works for me) records which app and page I'm in over time. It's for questions about a whole day or week.
