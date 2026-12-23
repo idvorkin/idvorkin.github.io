@@ -289,14 +289,14 @@ _Checked through 2026-11-15 23:59 PT; next entry starts from here._
 
 ### Other Projects (2026-11-15)
 
-**[context-grabber](https://github.com/idvorkin/context-grabber)** (iPhone health and context app)
+**context-grabber** (iPhone health and context app)
 
-- **[Whiteboard](https://github.com/idvorkin/context-grabber/commit/e69509871)** - [Retry, Dismiss or Interrupt after 20 seconds](https://github.com/idvorkin/context-grabber/commit/e69509871); Larry's marks [turn purple](https://github.com/idvorkin/context-grabber/commit/4aee2999b), with [Keep and Dismiss on a tap](https://github.com/idvorkin/context-grabber/commit/799018ee2).
-- **[Chat](https://github.com/idvorkin/context-grabber/commit/6d1003e96)** - [Pictures zoom, pan and share](https://github.com/idvorkin/context-grabber/commit/6d1003e96); [tables read as tables](https://github.com/idvorkin/context-grabber/commit/fdb12f044); [the share sheet takes dictation](https://github.com/idvorkin/context-grabber/commit/92850cd9e).
+- **Whiteboard** - Retry, Dismiss or Interrupt after 20 seconds; Larry's marks turn purple, with Keep and Dismiss on a tap.
+- **Chat** - Pictures zoom, pan and share; tables read as tables; the share sheet takes dictation.
 
-**[exercise-analyzer](https://github.com/idvorkin/exercise-analyzer)** (iPhone lift tracker and rep counter)
+**exercise-analyzer** (iPhone lift tracker and rep counter)
 
-- **[Workouts](https://github.com/idvorkin/exercise-analyzer/commit/5dc89236f)** - [Full-screen heart chart on the iPad](https://github.com/idvorkin/exercise-analyzer/commit/5dc89236f); [ellipticals offer no sets](https://github.com/idvorkin/exercise-analyzer/commit/e55413624); [a late watch ending fixes the saved workout](https://github.com/idvorkin/exercise-analyzer/commit/538692ccb).
+- **Workouts** - Full-screen heart chart on the iPad; ellipticals offer no sets; a late watch ending fixes the saved workout.
 
 **New and smaller**
 
@@ -325,7 +325,7 @@ _58 commits this week_
 ### Infrastructure & CI (2026-11-08)
 
 - **[/idvorkin agent skill](https://github.com/idvorkin/idvorkin.github.io/tree/main/skill)** - [An installable skill that answers from the public blog](https://github.com/idvorkin/idvorkin.github.io/commit/ef7bd5a92), with [every citation deep-linked and checked](https://github.com/idvorkin/idvorkin.github.io/commit/1ef848802).
-- **[Random by topic](/random)** - [?topic= rolls from one topic](https://github.com/idvorkin/idvorkin.github.io/commit/1d1d740d7), which Context Grabber's [hold-to-pick tile](https://github.com/idvorkin/context-grabber/commit/765ffa143) uses.
+- **[Random by topic](/random)** - [?topic= rolls from one topic](https://github.com/idvorkin/idvorkin.github.io/commit/1d1d740d7), which Context Grabber's hold-to-pick tile uses.
 - **[Den strips as video](https://github.com/idvorkin/idvorkin.github.io/commit/e78dd4b3f)** - [Bubble words appear as they are spoken](https://github.com/idvorkin/idvorkin.github.io/commit/e78dd4b3f), with [re-voicing](https://github.com/idvorkin/idvorkin.github.io/commit/d8323c5eb); [Den #15 is the first video](https://github.com/idvorkin/blob/commit/2f866d137).
 
 ### chop-conventions (2026-11-08)
@@ -334,15 +334,15 @@ _58 commits this week_
 
 ### Other Projects (2026-11-08)
 
-**[context-grabber](https://github.com/idvorkin/context-grabber)** (iPhone, iPad and Mac context app)
+**context-grabber** (iPhone, iPad and Mac context app)
 
-- **[Whiteboard on paper](https://github.com/idvorkin/context-grabber/commit/a2e922fee)** - [Boards become pages of paper](https://github.com/idvorkin/context-grabber/commit/a2e922fee) with [grid, ruled lines and color](https://github.com/idvorkin/context-grabber/commit/7af07efc1); [paper becomes the only canvas](https://github.com/idvorkin/context-grabber/commit/71bba7e02).
-- **[Larry draws](https://github.com/idvorkin/context-grabber/commit/b1e1b1b7c)** - [Larry draws on the board](https://github.com/idvorkin/context-grabber/commit/b1e1b1b7c); [his ghost marks stay while I draw, then fade](https://github.com/idvorkin/context-grabber/commit/26d9d1180); [pasted text becomes ink](https://github.com/idvorkin/context-grabber/commit/135f67c35).
-- **[Mac app](https://github.com/idvorkin/context-grabber/commit/e171012a9)** - [Runs on the Mac via Catalyst](https://github.com/idvorkin/context-grabber/commit/e171012a9), with [keyboard shortcuts as menu items](https://github.com/idvorkin/context-grabber/commit/c6977e431) and [Report a Problem on any screen](https://github.com/idvorkin/context-grabber/commit/ae8c43854).
+- **Whiteboard on paper** - Boards become pages of paper with grid, ruled lines and color; paper becomes the only canvas.
+- **Larry draws** - Larry draws on the board; his ghost marks stay while I draw, then fade; pasted text becomes ink.
+- **Mac app** - Runs on the Mac via Catalyst, with keyboard shortcuts as menu items and Report a Problem on any screen.
 
-**[exercise-analyzer](https://github.com/idvorkin/exercise-analyzer)** (iPhone lift tracker and rep counter)
+**exercise-analyzer** (iPhone lift tracker and rep counter)
 
-- **[Workout page](https://github.com/idvorkin/exercise-analyzer/commit/7375ddf6b)** - [Live heart rate, large, at top right](https://github.com/idvorkin/exercise-analyzer/commit/7375ddf6b); [Undo trim gives a workout its old end back](https://github.com/idvorkin/exercise-analyzer/commit/c9f889a43).
+- **Workout page** - Live heart rate, large, at top right; Undo trim gives a workout its old end back.
 
 **New and smaller**
 
@@ -361,17 +361,17 @@ _2 commits this week_
 
 ### Other Projects (2026-11-01)
 
-**[context-grabber](https://github.com/idvorkin/context-grabber)** (iPhone health and context app)
+**context-grabber** (iPhone health and context app)
 
-- **[Whiteboard](https://github.com/idvorkin/context-grabber/commit/9c1adc3ad)** - [An Apple Pencil board on the iPad, sent to Larry as a picture](https://github.com/idvorkin/context-grabber/commit/9c1adc3ad); [boards become a list synced over iCloud](https://github.com/idvorkin/context-grabber/commit/f65c023c0).
-- **[Chat voice](https://github.com/idvorkin/context-grabber/commit/f0408536b)** - [Dictate a message with a microphone picker](https://github.com/idvorkin/context-grabber/commit/f0408536b) and [a live input level](https://github.com/idvorkin/context-grabber/commit/5e0cbda9f); [swipe a thread to archive it](https://github.com/idvorkin/context-grabber/commit/61e7f302a).
-- **[Calls](https://github.com/idvorkin/context-grabber/commit/8984bad3b)** - [A call dropped by a cellular-to-Wi-Fi handoff redials on its own](https://github.com/idvorkin/context-grabber/commit/8984bad3b).
+- **Whiteboard** - An Apple Pencil board on the iPad, sent to Larry as a picture; boards become a list synced over iCloud.
+- **Chat voice** - Dictate a message with a microphone picker and a live input level; swipe a thread to archive it.
+- **Calls** - A call dropped by a cellular-to-Wi-Fi handoff redials on its own.
 
-**[exercise-analyzer](https://github.com/idvorkin/exercise-analyzer)** (iPhone lift tracker and rep counter)
+**exercise-analyzer** (iPhone lift tracker and rep counter)
 
-- **[Ending workouts](https://github.com/idvorkin/exercise-analyzer/commit/4c15f1f24)** - The watch [asks if you're done after fifteen quiet minutes](https://github.com/idvorkin/exercise-analyzer/commit/4c15f1f24), can [end when you leave the gym](https://github.com/idvorkin/exercise-analyzer/commit/2eca58fcd), and [the end can be trimmed](https://github.com/idvorkin/exercise-analyzer/commit/8dab0cc23).
-- **[Workout page](https://github.com/idvorkin/exercise-analyzer/commit/39d9a371f)** - [Heart-rate line draws live from the wrist](https://github.com/idvorkin/exercise-analyzer/commit/39d9a371f); [twelve weeks of one exercise's progression](https://github.com/idvorkin/exercise-analyzer/commit/34747c820).
-- **[Watch](https://github.com/idvorkin/exercise-analyzer/commit/c92f196d7)** - [Run, walk, bike, row and yoga workouts](https://github.com/idvorkin/exercise-analyzer/commit/c92f196d7); [wrist motion recorded per filmed set](https://github.com/idvorkin/exercise-analyzer/commit/aacd43bb3) to train a watch-only rep counter.
+- **Ending workouts** - The watch asks if you're done after fifteen quiet minutes, can end when you leave the gym, and the end can be trimmed.
+- **Workout page** - Heart-rate line draws live from the wrist; twelve weeks of one exercise's progression.
+- **Watch** - Run, walk, bike, row and yoga workouts; wrist motion recorded per filmed set to train a watch-only rep counter.
 
 **[bug-kit](https://github.com/idvorkin/bug-kit)** (bug reports for iOS apps)
 
@@ -401,16 +401,16 @@ _12 commits this week_
 
 ### Other Projects (2026-10-25)
 
-**[context-grabber](https://github.com/idvorkin/context-grabber)** (iPhone health and context app)
+**context-grabber** (iPhone health and context app)
 
-- **[Chat with Larry](https://github.com/idvorkin/context-grabber/commit/ff6e3b8ef)** - The Inbox [becomes chat threads with reply notifications](https://github.com/idvorkin/context-grabber/commit/ff6e3b8ef); [add notes with dictation and pasted images](https://github.com/idvorkin/context-grabber/commit/c5a40252f), [queued while offline](https://github.com/idvorkin/context-grabber/commit/7efc955ba).
-- **[Calls](https://github.com/idvorkin/context-grabber/commit/03563d660)** - [Dropped calls record the network and error](https://github.com/idvorkin/context-grabber/commit/03563d660), [a mic that fails to open redials](https://github.com/idvorkin/context-grabber/commit/40f5d77a1), and [a direct-to-Larry call](https://github.com/idvorkin/context-grabber/commit/cfa3db43d).
-- **[Daily strip](https://github.com/idvorkin/context-grabber/commit/b39d4f0a0)** - [Press and hold opens a two-week grid](https://github.com/idvorkin/context-grabber/commit/b39d4f0a0) to mark days; the [Live tile shows today's strip](https://github.com/idvorkin/context-grabber/commit/f02df8c05).
+- **Chat with Larry** - The Inbox becomes chat threads with reply notifications; add notes with dictation and pasted images, queued while offline.
+- **Calls** - Dropped calls record the network and error, a mic that fails to open redials, and a direct-to-Larry call.
+- **Daily strip** - Press and hold opens a two-week grid to mark days; the Live tile shows today's strip.
 
-**[exercise-analyzer](https://github.com/idvorkin/exercise-analyzer)** (iPhone lift tracker and rep counter)
+**exercise-analyzer** (iPhone lift tracker and rep counter)
 
-- **[Exercise drawings](https://github.com/idvorkin/exercise-analyzer/commit/bba46d279)** - The top line [shows the exercise as its drawing, picked from a menu](https://github.com/idvorkin/exercise-analyzer/commit/bba46d279); [swing pills start at Bottom](https://github.com/idvorkin/exercise-analyzer/commit/5aa52e4f6).
-- **[Missing clips](https://github.com/idvorkin/exercise-analyzer/commit/ca2195245)** - A set whose Photos clip is gone [leaves the player](https://github.com/idvorkin/exercise-analyzer/commit/ca2195245) and [explains why](https://github.com/idvorkin/exercise-analyzer/commit/d997cb509).
+- **Exercise drawings** - The top line shows the exercise as its drawing, picked from a menu; swing pills start at Bottom.
+- **Missing clips** - A set whose Photos clip is gone leaves the player and explains why.
 
 **New and smaller**
 
@@ -450,15 +450,15 @@ _69 commits this week_
 
 ### Other Projects (2026-10-18)
 
-**[context-grabber](https://github.com/idvorkin/context-grabber)** (iPhone health and context app)
+**context-grabber** (iPhone health and context app)
 
-- **[Native only](https://github.com/idvorkin/context-grabber/commit/4f13fdde0)** - [The React Native app is gone](https://github.com/idvorkin/context-grabber/commit/4f13fdde0); [every home tile gets drawn raccoon art](https://github.com/idvorkin/context-grabber/commit/aba45f47d), [hold a tile for its choices](https://github.com/idvorkin/context-grabber/commit/61fba6218).
-- **[Daily strip](https://github.com/idvorkin/context-grabber/commit/120d47e5f)** - [Syncs between phone and iPad over iCloud](https://github.com/idvorkin/context-grabber/commit/120d47e5f); [hold a counter to edit its whole week](https://github.com/idvorkin/context-grabber/commit/cfe75b8e0).
+- **Native only** - The React Native app is gone; every home tile gets drawn raccoon art, hold a tile for its choices.
+- **Daily strip** - Syncs between phone and iPad over iCloud; hold a counter to edit its whole week.
 
-**[exercise-analyzer](https://github.com/idvorkin/exercise-analyzer)** (iPhone lift tracker and rep counter)
+**exercise-analyzer** (iPhone lift tracker and rep counter)
 
-- **[Heart rate](https://github.com/idvorkin/exercise-analyzer/commit/32913bc33)** - [Now, average and max during a workout](https://github.com/idvorkin/exercise-analyzer/commit/32913bc33); the watch shows [the drop since the last set](https://github.com/idvorkin/exercise-analyzer/commit/770b5f7cf).
-- **[Clips and reports](https://github.com/idvorkin/exercise-analyzer/commit/1f44bfab2)** - [Trimming swings into runs keeps the sound](https://github.com/idvorkin/exercise-analyzer/commit/1f44bfab2); [bug reports upload themselves](https://github.com/idvorkin/exercise-analyzer/commit/c0509ee95).
+- **Heart rate** - Now, average and max during a workout; the watch shows the drop since the last set.
+- **Clips and reports** - Trimming swings into runs keeps the sound; bug reports upload themselves.
 
 **New and smaller**
 
@@ -494,17 +494,17 @@ _Checked through 2026-10-11 13:55 PT; next entry starts from here._
 
 ### Other Projects (2026-10-11)
 
-**[context-grabber](https://github.com/idvorkin/context-grabber)** (iPhone health and context app)
+**context-grabber** (iPhone health and context app)
 
-- **[Calling Larry](https://github.com/idvorkin/context-grabber/commit/d782599a8)** - The native app gets [the Call screen, with call audio and gist uploads](https://github.com/idvorkin/context-grabber/commit/d782599a8).
-- **[Home screen](https://github.com/idvorkin/context-grabber/commit/5046a3808)** - [Opens on today](https://github.com/idvorkin/context-grabber/commit/5046a3808) with a [daily strip](https://github.com/idvorkin/context-grabber/commit/364d3fa43), usage left, [the eulogy song](https://github.com/idvorkin/context-grabber/commit/2b75d3a27), and an [iPad layout](https://github.com/idvorkin/context-grabber/commit/2c2a6ee1d).
-- **[Bug reports](https://github.com/idvorkin/context-grabber/commit/aa4397d46)** - [BugKit's Mac listener files every report](https://github.com/idvorkin/context-grabber/commit/aa4397d46), and [reports now reach the Mac through iCloud](https://github.com/idvorkin/context-grabber/commit/61eeb4b54).
+- **Calling Larry** - The native app gets the Call screen, with call audio and gist uploads.
+- **Home screen** - Opens on today with a daily strip, usage left, the eulogy song, and an iPad layout.
+- **Bug reports** - BugKit's Mac listener files every report, and reports now reach the Mac through iCloud.
 
-**[exercise-analyzer](https://github.com/idvorkin/exercise-analyzer)** (iPhone lift tracker and rep counter)
+**exercise-analyzer** (iPhone lift tracker and rep counter)
 
-- **[iCloud sync](https://github.com/idvorkin/exercise-analyzer/commit/eb307c575)** - Sets and workouts [reach every device](https://github.com/idvorkin/exercise-analyzer/commit/eb307c575), [edits included](https://github.com/idvorkin/exercise-analyzer/commit/dae2c085e); recordings save to [their own Photos album](https://github.com/idvorkin/exercise-analyzer/commit/d93a1ef6f).
-- **[Watch](https://github.com/idvorkin/exercise-analyzer/commit/a857c5182)** - The workout page [shows sets grouped by exercise, with the drawings](https://github.com/idvorkin/exercise-analyzer/commit/a857c5182).
-- **[Tooling](https://github.com/idvorkin/exercise-analyzer/commit/40bc0d3bd)** - [SwiftLint and swift-format in the gate](https://github.com/idvorkin/exercise-analyzer/commit/40bc0d3bd); [the bug-kit listener files bug reports](https://github.com/idvorkin/exercise-analyzer/commit/c1eb0a934).
+- **iCloud sync** - Sets and workouts reach every device, edits included; recordings save to their own Photos album.
+- **Watch** - The workout page shows sets grouped by exercise, with the drawings.
+- **Tooling** - SwiftLint and swift-format in the gate; the bug-kit listener files bug reports.
 
 **New and smaller**
 
@@ -531,13 +531,13 @@ _48 commits this week_
 
 ### Other Projects (2026-10-04)
 
-**[context-grabber](https://github.com/idvorkin/context-grabber)** (iPhone health and context app)
+**context-grabber** (iPhone health and context app)
 
-- **[Native app](https://github.com/idvorkin/context-grabber/commit/89da0163f)** - A [Swift app beside the React Native one](https://github.com/idvorkin/context-grabber/commit/89da0163f): [Gym Timer](https://github.com/idvorkin/context-grabber/commit/5a284c561), [box breathing](https://github.com/idvorkin/context-grabber/commit/7c4fb3789), and [Places](https://github.com/idvorkin/context-grabber/commit/5daab8f2e).
+- **Native app** - A Swift app beside the React Native one: Gym Timer, box breathing, and Places.
 
-**[exercise-analyzer](https://github.com/idvorkin/exercise-analyzer)** (iPhone lift tracker and rep counter)
+**exercise-analyzer** (iPhone lift tracker and rep counter)
 
-- **[iPad and bell weight](https://github.com/idvorkin/exercise-analyzer/commit/adb45769b)** - A [Workouts sidebar on the iPad](https://github.com/idvorkin/exercise-analyzer/commit/adb45769b); [tap a set to log bell weight](https://github.com/idvorkin/exercise-analyzer/commit/0a6ab954e), and later sets carry it.
+- **iPad and bell weight** - A Workouts sidebar on the iPad; tap a set to log bell weight, and later sets carry it.
 
 **New and smaller**
 
@@ -580,9 +580,9 @@ _47 commits this week_
 - **[pick-links](https://github.com/idvorkin/Settings/commit/4109442a5)** - [Opens OSC 8 hyperlink targets](https://github.com/idvorkin/Settings/commit/4109442a5) and [guesses repos for short refs](https://github.com/idvorkin/Settings/commit/0ff7a1aba) like chop#14; [Enter opens directly on macOS](https://github.com/idvorkin/Settings/commit/5fe04716d).
 - **[Mac fixes](https://github.com/idvorkin/Settings/commit/0c1a70292)** - [caff reacts to power events](https://github.com/idvorkin/Settings/commit/0c1a70292), [LG monitor refresh rate fixed on wake](https://github.com/idvorkin/Settings/commit/6b82f0d1f), [yabai event trace](https://github.com/idvorkin/Settings/commit/7b1e1297f), [new Herdr keys](https://github.com/idvorkin/Settings/commit/21eac52e3).
 
-**[exercise-analyzer](https://github.com/idvorkin/exercise-analyzer)** (iPhone lift tracker and rep counter)
+**exercise-analyzer** (iPhone lift tracker and rep counter)
 
-- **[Watch and counting](https://github.com/idvorkin/exercise-analyzer/commit/0c0770438)** - [add an unrecorded set from the watch](https://github.com/idvorkin/exercise-analyzer/commit/0c0770438); [the first swing off the floor counts](https://github.com/idvorkin/exercise-analyzer/commit/09779df34), [a bell set down does not](https://github.com/idvorkin/exercise-analyzer/commit/c972f6979).
+- **Watch and counting** - add an unrecorded set from the watch; the first swing off the floor counts, a bell set down does not.
 
 **New and smaller**
 
@@ -613,11 +613,11 @@ _58 commits this week_
 
 ### Other Projects (2026-09-21)
 
-**[exercise-analyzer](https://github.com/idvorkin/exercise-analyzer)** (iPhone lift tracker and rep counter)
+**exercise-analyzer** (iPhone lift tracker and rep counter)
 
-- **[Barbell split squat](https://github.com/idvorkin/exercise-analyzer/commit/6d617d87c)** - [new exercise](https://github.com/idvorkin/exercise-analyzer/commit/6d617d87c), [told apart from swings](https://github.com/idvorkin/exercise-analyzer/commit/9b3192376), counted by hip height over the front foot.
-- **[Delete a set](https://github.com/idvorkin/exercise-analyzer/commit/59309e727)** - [from playback or Workouts](https://github.com/idvorkin/exercise-analyzer/commit/59309e727), warning when the app holds the only copy.
-- **[Workouts polish](https://github.com/idvorkin/exercise-analyzer/commit/d6a139f1e)** - [exercise drawings replace names](https://github.com/idvorkin/exercise-analyzer/commit/d6a139f1e); [seek controls persist](https://github.com/idvorkin/exercise-analyzer/commit/49046c0dd) and let the video show through.
+- **Barbell split squat** - new exercise, told apart from swings, counted by hip height over the front foot.
+- **Delete a set** - from playback or Workouts, warning when the app holds the only copy.
+- **Workouts polish** - exercise drawings replace names; seek controls persist and let the video show through.
 
 **[Settings](https://github.com/idvorkin/Settings)** (dotfiles & tools)
 
@@ -651,11 +651,11 @@ _2 commits this week_
 
 ### Other Projects (2026-09-14)
 
-**[exercise-analyzer](https://github.com/idvorkin/exercise-analyzer)** (iPhone exercise form analyzer)
+**exercise-analyzer** (iPhone exercise form analyzer)
 
-- **[New app](https://github.com/idvorkin/exercise-analyzer/commit/1fb9b0a44)** - on-device pose analysis [counts swings, pistol squats, split squats and get-ups](https://github.com/idvorkin/exercise-analyzer/commit/1fb9b0a44), and detects which one you did.
-- **[Apple Watch companion](https://github.com/idvorkin/exercise-analyzer/commit/af22b1103)** - [record, pause, rest](https://github.com/idvorkin/exercise-analyzer/commit/af22b1103) and [frame the shot from the wrist](https://github.com/idvorkin/exercise-analyzer/commit/4bf497b8a).
-- **[Kettlebell tracker](https://github.com/idvorkin/exercise-analyzer/commit/3b997e1e4)** - [a small object detector finds the bell](https://github.com/idvorkin/exercise-analyzer/commit/3b997e1e4) and [keeps it tracked through each rep](https://github.com/idvorkin/exercise-analyzer/commit/85ed8e52e).
+- **New app** - on-device pose analysis counts swings, pistol squats, split squats and get-ups, and detects which one you did.
+- **Apple Watch companion** - record, pause, rest and frame the shot from the wrist.
+- **Kettlebell tracker** - a small object detector finds the bell and keeps it tracked through each rep.
 
 **[swing-analyzer](https://swing-analyzer.surge.sh)** ([browser kettlebell swing analyzer](https://github.com/idvorkin/swing-analyzer))
 
@@ -703,11 +703,11 @@ _15 commits this week_
 
 ### Other Projects (2026-09-07)
 
-**[context-grabber](https://github.com/idvorkin/context-grabber)** (iOS HealthKit and location exporter)
+**context-grabber** (iOS HealthKit and location exporter)
 
-- **[Call diagnostics](https://github.com/idvorkin/context-grabber/commit/7504fa6f6)** - A troubled call [uploads its log to a private gist](https://github.com/idvorkin/context-grabber/commit/7504fa6f6); [dropped audio heals itself](https://github.com/idvorkin/context-grabber/commit/7db050d8a) mid-call.
-- **[Workout timer](https://github.com/idvorkin/context-grabber/commit/be5828e06)** - [LED seven-segment digits](https://github.com/idvorkin/context-grabber/commit/be5828e06) that rotate with the phone; [music ducks under cues, podcasts pause for them](https://github.com/idvorkin/context-grabber/commit/46091691e).
-- **[Memdeck widget](https://github.com/idvorkin/context-grabber/commit/c81b9b16e)** - [A random playing card](https://github.com/idvorkin/context-grabber/commit/c81b9b16e) on the big widget and lock screen, changing every quarter hour.
+- **Call diagnostics** - A troubled call uploads its log to a private gist; dropped audio heals itself mid-call.
+- **Workout timer** - LED seven-segment digits that rotate with the phone; music ducks under cues, podcasts pause for them.
+- **Memdeck widget** - A random playing card on the big widget and lock screen, changing every quarter hour.
 
 **[magic-monitor](https://github.com/idvorkin/magic-monitor)** (magic practice camera and replay)
 
@@ -753,10 +753,10 @@ _41 commits this week_
 
 ### Other Projects (2026-08-31)
 
-**[context-grabber](https://github.com/idvorkin/context-grabber)** (iOS health and location exporter)
+**context-grabber** (iOS health and location exporter)
 
-- **[Cockpit tab](https://github.com/idvorkin/context-grabber/commit/a11f58332)** - [Hosts the tailnet dashboard in the app](https://github.com/idvorkin/context-grabber/commit/a11f58332), with [native mic and speaker pickers](https://github.com/idvorkin/context-grabber/commit/19533fca9).
-- **[Call Larry natively](https://github.com/idvorkin/context-grabber/commit/b8d45ca3b)** - A [lock-screen-proof Call tab](https://github.com/idvorkin/context-grabber/commit/b8d45ca3b), [home-screen widget and Shortcut](https://github.com/idvorkin/context-grabber/commit/8d35bb611), with [hardware echo cancellation](https://github.com/idvorkin/context-grabber/commit/c1600f075).
+- **Cockpit tab** - Hosts the tailnet dashboard in the app, with native mic and speaker pickers.
+- **Call Larry natively** - A lock-screen-proof Call tab, home-screen widget and Shortcut, with hardware echo cancellation.
 
 **[how-long-since-ai](https://idvorkin-how-long-since-ai.surge.sh)** ([LLM release timeline](https://github.com/idvorkin/how-long-since-ai))
 
@@ -1239,11 +1239,11 @@ _33 commits this week_
 
 ### Other Projects (2026-06-01)
 
-**[context-grabber](https://github.com/idvorkin/context-grabber)** (iOS HealthKit + location exporter)
+**context-grabber** (iOS HealthKit + location exporter)
 
-- **[Tabs and Roles](https://github.com/idvorkin/context-grabber/commit/54861c5c1)** - [Body, Move, Mind, Places and Roles tabs](https://github.com/idvorkin/context-grabber/commit/54861c5c1); [role tagging](https://github.com/idvorkin/context-grabber/commit/84e094326), [role-journal links](https://github.com/idvorkin/context-grabber/commit/be2359f74), a eulogy-song player, [CloudKit sync](https://github.com/idvorkin/context-grabber/commit/37f96e443).
-- **[Places map](https://github.com/idvorkin/context-grabber/commit/4cb864100)** - [Real Apple Maps tiles](https://github.com/idvorkin/context-grabber/commit/4cb864100), [today's pins with a current marker](https://github.com/idvorkin/context-grabber/commit/dc781bb55), and a copy button.
-- **[JTBD v2.2 spec](https://github.com/idvorkin/context-grabber/commit/ad23e0304)** - [Updated jobs-to-be-done spec](https://github.com/idvorkin/context-grabber/commit/ad23e0304).
+- **Tabs and Roles** - Body, Move, Mind, Places and Roles tabs; role tagging, role-journal links, a eulogy-song player, CloudKit sync.
+- **Places map** - Real Apple Maps tiles, today's pins with a current marker, and a copy button.
+- **JTBD v2.2 spec** - Updated jobs-to-be-done spec.
 
 ## Week of 2026-05-25
 
@@ -1259,9 +1259,9 @@ _6 commits this week_
 
 ### Other Projects (2026-05-25)
 
-**[context-grabber](https://github.com/idvorkin/context-grabber)** (iOS HealthKit + location exporter)
+**context-grabber** (iOS HealthKit + location exporter)
 
-- **[Mac Catalyst](https://github.com/idvorkin/context-grabber/commit/16a8f7088)** - [Builds and runs its dashboard on macOS](https://github.com/idvorkin/context-grabber/commit/16a8f7088) without HealthKit; [fixed the iOS linker regression](https://github.com/idvorkin/context-grabber/commit/0fa352795) it caused.
+- **Mac Catalyst** - Builds and runs its dashboard on macOS without HealthKit; fixed the iOS linker regression it caused.
 
 ## Week of 2026-05-18
 
@@ -1344,9 +1344,9 @@ _38 commits this week_
 
 ### Other Projects (2026-05-11)
 
-**[context-grabber](https://github.com/idvorkin/context-grabber)** (iOS health app)
+**context-grabber** (iOS health app)
 
-- **[CloudKit journal](https://github.com/idvorkin/context-grabber/commit/3193ef6bb)** - [Sync](https://github.com/idvorkin/context-grabber/commit/3193ef6bb), [journal model](https://github.com/idvorkin/context-grabber/commit/b328209b3), voice recording and [playback](https://github.com/idvorkin/context-grabber/commit/12e6f3464), [a Reflect screen](https://github.com/idvorkin/context-grabber/commit/6e5de74fd) and [widget strip](https://github.com/idvorkin/context-grabber/commit/2e4fd9f30), and [Copy error buttons](https://github.com/idvorkin/context-grabber/commit/1c819cb98).
+- **CloudKit journal** - Sync, journal model, voice recording and playback, a Reflect screen and widget strip, and Copy error buttons.
 
 **New and smaller**
 
@@ -1382,10 +1382,10 @@ _~50 commits this week_
 
 ### Other Projects (2026-05-04)
 
-**[context-grabber](https://github.com/idvorkin/context-grabber)** (iOS health app)
+**context-grabber** (iOS health app)
 
-- **[Workout analysis](https://github.com/idvorkin/context-grabber/commit/a85c07e13)** - [Tap a workout to see sets and reps](https://github.com/idvorkin/context-grabber/commit/a85c07e13) inferred from heart rate; [raw HR export](https://github.com/idvorkin/context-grabber/commit/9f84c1244).
-- **[Launch and refresh](https://github.com/idvorkin/context-grabber/commit/f318e9460)** - [Tiles never blank on cold start](https://github.com/idvorkin/context-grabber/commit/f318e9460); [refresh shows elapsed time and phase](https://github.com/idvorkin/context-grabber/commit/81434c436).
+- **Workout analysis** - Tap a workout to see sets and reps inferred from heart rate; raw HR export.
+- **Launch and refresh** - Tiles never blank on cold start; refresh shows elapsed time and phase.
 
 **[blob](https://github.com/idvorkin/blob)** (image assets)
 
@@ -1420,9 +1420,9 @@ _31 commits this week_
 
 ### Other Projects (2026-04-27)
 
-**[context-grabber](https://github.com/idvorkin/context-grabber)** (iOS health data app)
+**context-grabber** (iOS health data app)
 
-- **[Fresher data](https://github.com/idvorkin/context-grabber/commit/ae0c1d0c4)** - [Re-grabs on returning to the foreground](https://github.com/idvorkin/context-grabber/commit/ae0c1d0c4); GPS asks for a precise fix; box plots label min and max.
+- **Fresher data** - Re-grabs on returning to the foreground; GPS asks for a precise fix; box plots label min and max.
 
 ## Week of 2026-04-20
 
@@ -1541,7 +1541,7 @@ _61 commits this week_
 
 - **[chop-conventions](https://github.com/idvorkin/chop-conventions)** - [architect-review skill](https://github.com/idvorkin/chop-conventions/commit/43ba1bdfd) hardens a spec through sequential review passes until it converges; [docs skill fixes](https://github.com/idvorkin/chop-conventions/commit/7dd0f5b4c).
 - **[Settings](https://github.com/idvorkin/Settings)** - [Tools rebuild automatically after a pull](https://github.com/idvorkin/Settings/commit/7a8b1602a); [rbv prints its install command](https://github.com/idvorkin/Settings/commit/42248d537).
-- **[context-grabber](https://github.com/idvorkin/context-grabber)** - [Sleep detail sheet](https://github.com/idvorkin/context-grabber/commit/7363b9e38), [a merged movement card](https://github.com/idvorkin/context-grabber/commit/6d9b60b7c), [honest transit accounting](https://github.com/idvorkin/context-grabber/commit/16f1be300), OTA updates and [background prefetch](https://github.com/idvorkin/context-grabber/commit/ec1acfc4b).
+- **context-grabber** - Sleep detail sheet, a merged movement card, honest transit accounting, OTA updates and background prefetch.
 - **[activation-energy-game](https://github.com/idvorkin-ai-tools/activation-energy-game)** - [Drop the Rope](https://github.com/idvorkin-ai-tools/activation-energy-game/commit/5f3126de1): an unwinnable tug-of-war against [emotion monsters](https://github.com/idvorkin-ai-tools/activation-energy-game/commit/c36819404) teaching that dropping, not effort, is the lever.
 
 ## Week of 2026-03-30
@@ -1580,10 +1580,10 @@ _28 commits this week_
 - **[Blog links in Neovim](https://github.com/idvorkin/Settings/commit/6bc9feea2)** - gf and [gx](https://github.com/idvorkin/Settings/commit/a585a8884) [follow blog permalinks](https://github.com/idvorkin/Settings/commit/6bc9feea2) to files via back-links.json.
 - **[rmux_helper](https://github.com/idvorkin/Settings/commit/5f8ef186d)** - [side-edit takes file:line](https://github.com/idvorkin/Settings/commit/5f8ef186d); new side-run runs commands in the side pane.
 
-**[context-grabber](https://github.com/idvorkin/context-grabber)** (iOS health & location data)
+**context-grabber** (iOS health & location data)
 
-- **[Gym timer](https://github.com/idvorkin/context-grabber/commit/55032c477)** - [A new timer](https://github.com/idvorkin/context-grabber/commit/55032c477) sharing hooks with igor-timer.
-- **[Places and health](https://github.com/idvorkin/context-grabber/commit/ffa18a780)** - [Per-day places](https://github.com/idvorkin/context-grabber/commit/16388d252), [hourly box plots, activity timeline](https://github.com/idvorkin/context-grabber/commit/ffa18a780); [weight in lbs, richer workouts, HRV export fix](https://github.com/idvorkin/context-grabber/commit/b3f514628).
+- **Gym timer** - A new timer sharing hooks with igor-timer.
+- **Places and health** - Per-day places, hourly box plots, activity timeline; weight in lbs, richer workouts, HRV export fix.
 
 **[chop-conventions](https://github.com/idvorkin/chop-conventions)** (CHOP workflow docs)
 
@@ -1617,9 +1617,9 @@ _24 commits this week_
 
 ### Other Projects (2026-03-16)
 
-**[context-grabber](https://github.com/idvorkin/context-grabber)** (iOS health data export)
+**context-grabber** (iOS health data export)
 
-- **[Stats and places](https://github.com/idvorkin/context-grabber/commit/2f8aaa2a1)** - [Weekly box plots](https://github.com/idvorkin/context-grabber/commit/2f8aaa2a1), known places with radius matching and JSON import, per-source sleep breakdown.
+- **Stats and places** - Weekly box plots, known places with radius matching and JSON import, per-source sleep breakdown.
 
 **[activation-energy-game](https://github.com/idvorkin-ai-tools/activation-energy-game)** (interactive explainer, Nicky Case-inspired)
 
@@ -1658,10 +1658,10 @@ _14 commits this week_
 
 ### Other Projects (2026-03-09)
 
-**[context-grabber](https://github.com/idvorkin/context-grabber)** (iOS health data export)
+**context-grabber** (iOS health data export)
 
-- **[Location clustering](https://github.com/idvorkin/context-grabber/commit/08be4fd2b)** - [Grid-based clustering](https://github.com/idvorkin/context-grabber/commit/08be4fd2b) with run-length timelines.
-- **[More health data](https://github.com/idvorkin/context-grabber/commit/7b52df6a3)** - [HRV, resting HR, exercise minutes, weekly sharing](https://github.com/idvorkin/context-grabber/commit/7b52df6a3), [auto-grab on startup](https://github.com/idvorkin/context-grabber/commit/e299437a4), OTA updates; sleep and weight fixes.
+- **Location clustering** - Grid-based clustering with run-length timelines.
+- **More health data** - HRV, resting HR, exercise minutes, weekly sharing, auto-grab on startup, OTA updates; sleep and weight fixes.
 
 **[magic-monitor](https://magic-monitor.surge.sh)** ([smart mirror](https://github.com/idvorkin/magic-monitor))
 

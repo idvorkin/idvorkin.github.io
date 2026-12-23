@@ -335,7 +335,7 @@ Same principle for giving agents the web: [Browsers for Machines](/browsers-for-
 
 Most of my tools are either command line or PWAs. Command line - obviously, when I'm on the command line, which is often. For everything else, PWAs: local-first, run everywhere, no app store hassle. They're remarkably flexible.
 
-CHOP widened what I'll attempt. iOS apps I'd never have built by hand ([a lift tracker that counts reps from the camera](https://github.com/idvorkin/exercise-analyzer), [a health and location exporter](https://github.com/idvorkin/context-grabber)). [Explainer sites](/explainers), one per course or lecture, [indexed in one place](https://idvorkin-ai-tools.github.io/). [Named agents](/igors-claws) with their own jobs, including [Larry](/larry), who built [his own dashboard](/larry-cockpit). And [The Den](/the-den), a comic strip about running all of them, with the real transcript under each gag.
+CHOP widened what I'll attempt. iOS apps I'd never have built by hand (a lift tracker that counts reps from the camera, a health and location exporter). [Explainer sites](/explainers), one per course or lecture, [indexed in one place](https://idvorkin-ai-tools.github.io/). [Named agents](/igors-claws) with their own jobs, including [Larry](/larry), who built [his own dashboard](/larry-cockpit). And [The Den](/the-den), a comic strip about running all of them, with the real transcript under each gag.
 
 {% include summarize-page.html src="/pet-projects" %}
 

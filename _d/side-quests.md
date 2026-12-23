@@ -72,7 +72,7 @@ _Recall = how many cards it finds. Precision = how often it's right about what i
 
 ### Context Grabber
 
-_Started: 2026-03-14_ | [GitHub](https://github.com/idvorkin/context-grabber)
+_Started: 2026-03-14_
 
 My AI life coach would be way more helpful if it had access to context that's currently trapped in my iPhone — health data (steps, sleep, heart rate), location history, screen time, etc. None of this is easily exportable in a format an LLM can use. Why not build a custom iOS app that extracts this data and makes it available?
 
@@ -83,7 +83,7 @@ My AI life coach would be way more helpful if it had access to context that's cu
 - Background location tracking with SQLite storage for "where was I" context
 - At-a-glance dashboard with summary banner and metric cards
 
-**Status:** Graduated to side project. Core app built — health metrics (steps, heart rate, sleep with bedtime/wake, weight, meditation), background location tracking, dashboard UI, OTA updates, 68 tests. [PR #1](https://github.com/idvorkin/context-grabber/pull/1).
+**Status:** Graduated to side project. Core app built — health metrics (steps, heart rate, sleep with bedtime/wake, weight, meditation), background location tracking, dashboard UI, OTA updates, 68 tests. PR #1.
 
 ## Shelved Quests
 

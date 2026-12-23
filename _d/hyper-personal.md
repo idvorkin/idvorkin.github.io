@@ -100,7 +100,7 @@ When AI makes code cheap enough, hyper-personalization escapes from content into
 
 {% include repo_image_float_right.html src="hyper-personal/grabber-native-tiles.webp" alt="Grabber Native home-screen tiles: a raccoon on the phone, a raccoon at a whiteboard, a cockpit gauge, a mailbox, a map, a stopwatch" %}
 
-Two of mine have exactly one user, and that's why they work. [Context Grabber](/side-quests#context-grabber) ([GitHub](https://github.com/idvorkin/context-grabber)) started as an iPhone app that exports my HealthKit and location data so my AI coach can see my body, not just my words. Grabber Native, the Swift rewrite, kept growing: a native shell around my Cockpit, a whiteboard on the iPad where my coach draws back, an article reader with a chat per article, and a share sheet that sends anything straight to the coach.
+Two of mine have exactly one user, and that's why they work. [Context Grabber](/side-quests#context-grabber) started as an iPhone app that exports my HealthKit and location data so my AI coach can see my body, not just my words. Grabber Native, the Swift rewrite, kept growing: a native shell around my Cockpit, a whiteboard on the iPad where my coach draws back, an article reader with a chat per article, and a share sheet that sends anything straight to the coach.
 
 [Cockpit](/larry-cockpit) is my decision dashboard. My coach files the decisions waiting on me into an Inbox, each thread holds our chat about it, and every gist, page or PR it hands me lands as a find next to the question that asked for it. (These shots run on a demo profile, not my real board.)
 
