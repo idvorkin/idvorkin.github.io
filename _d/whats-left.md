@@ -21,12 +21,12 @@ If the agent writes the code, reviews the code, and merges the code, what's left
 <!-- vim-markdown-toc-start -->
 
 - [Job 1: Articulate what should be built, then iterate](#job-1-articulate-what-should-be-built-then-iterate)
+  - [Old-school understanding requirements](#old-school-understanding-requirements)
   - [Simplify what the AI hands you](#simplify-what-the-ai-hands-you)
   - [Iterate at the speed of thought](#iterate-at-the-speed-of-thought)
-  - [Old-school understanding requirements](#old-school-understanding-requirements)
 - [Job 2: Make sure it's right](#job-2-make-sure-its-right)
   - [Old-school software verification](#old-school-software-verification)
-  - [It changes over time](#it-changes-over-time)
+  - [Make sure it can change over time safely](#make-sure-it-can-change-over-time-safely)
     - [The bar moved](#the-bar-moved)
     - [What the bar actually demands](#what-the-bar-actually-demands)
   - [When agents are part of the software](#when-agents-are-part-of-the-software)
@@ -46,6 +46,14 @@ If the agent writes the code, reviews the code, and merges the code, what's left
 
 The code was never the point. Somebody hires the app to do a job - that's the jobs-to-be-done framing - and the only question that matters is whether the app does the job. When building was expensive, we spent most of our time on the building and called the job "requirements." Now building is close to free, and the loop that's left is: guess the job, ship, watch what people actually do, adjust. Boris Cherny, who started the Claude Code team, [sees the same shift](#boris-cherny-december-21-2026). His version of this job includes "the process for verifying assumptions", so checking them is part of it, not something that comes after.
 
+### Old-school understanding requirements
+
+This part didn't go away. I still have to understand what people need, and what they'd use.
+
+Watch what people do, not what they say. [Desire paths](/product#desire-paths-a-methodology-for-discovering-revealed-preferences) - the worn trails that show up where people walk instead of where the planner drew the sidewalk - are the whole method. The app's feedback is the worn grass: the logs, the feature nobody touches, the workaround everyone uses. The speed of that loop is the thing to optimize now, and the loop is mostly not code.
+
+<!-- TODO(igor): your story. One app where the JTBD/feedback loop was fast, or one where it wasn't and you shipped the wrong job for a month. Swing analyzer? Stack picker? -->
+
 ### Simplify what the AI hands you
 
 <img src="/images/waterfall-agile-ai.webp" alt="Three rows of cartoon vehicles that all end in the same plain pink sedan. Waterfall: a wheel, two wheels on an axle, a chassis, the sedan. Agile: a skateboard, a scooter, a bicycle, a motorbike, the sedan. AI: Homer Simpson in The Homer, a huge green car with fins, bubble domes and horns, then a pink version of it, then a sedan with only fins and an antenna, then the sedan." width="1320" height="771" loading="lazy" decoding="async" style="float:right;width:min(100%,max(52%,370px));height:auto;margin:0 0 1em 1em;" />
@@ -57,14 +65,6 @@ We used to have to build from smallest to biggest. Now we get the opposite probl
 With AI, I find out what I want by saying something, looking at it, and saying the next thing. That's [building at the speed of thought](/building-at-the-speed-of-thought).
 
 The uncomfortable corollary is that assessment becomes the bottleneck. If one person can run [200 times the projects](/how-igor-chops#what-happens-when-execution-is-no-longer-the-bottleneck), nobody has 200 times the attention to judge them. Think of a multimeter: it costs 100 times as much to build as the resistor it checks. So let's not get confused: code is the resistor now, checking it will cost more than building it, and we'll need to find new ways to do verification. Which is why evals ([part of job 2](#when-agents-are-part-of-the-software)) matter so much: once the job is written down as a scoring function, the agent can [hill-climb](/hill-climbing) toward it while I look at the result, not the diff.
-
-### Old-school understanding requirements
-
-This part is still here. I have to understand what people need, and what they'd use.
-
-Watch what people do, not what they say. [Desire paths](/product#desire-paths-a-methodology-for-discovering-revealed-preferences) - the worn trails that show up where people walk instead of where the planner drew the sidewalk - are the whole method. The app's feedback is the worn grass: the logs, the feature nobody touches, the workaround everyone uses. The speed of that loop is the thing to optimize now, and the loop is mostly not code.
-
-<!-- TODO(igor): your story. One app where the JTBD/feedback loop was fast, or one where it wasn't and you shipped the wrong job for a month. Swing analyzer? Stack picker? -->
 
 <a id="job-2-keep-the-code-changeable-by-agents"></a>
 
@@ -78,7 +78,9 @@ Does it do what I asked? In the old school, we did a lot of the testing by hand,
 
 For evidence, what works is tests the agent runs, not tests I run. [Tests as the specification](/how-igor-chops#what-works-well---review-this-weekly): the clearer the tests, the less I intervene. If the agent writes the code and I do the manual testing, I've hired myself as the junior tester. The [SDETs were ahead of their time](/how-igor-chops#revenge-of-the-sdet).
 
-### It changes over time
+<a id="it-changes-over-time"></a>
+
+### Make sure it can change over time safely
 
 Right on the day it ships isn't enough. The agents have to keep it right through every change after that. Correct by construction belongs here too, because it has to do with [the architecture](#this-is-what-architecture-was-always-for) and how well it can change over time.
 
