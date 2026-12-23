@@ -23,6 +23,8 @@ A journal of random explorations in AI. Keeping track of them so I don't get los
 - [What I wrote summary](#what-i-wrote-summary)
 - [Upcoming](#upcoming)
 - [Diary](#diary)
+  - [2026-12-22](#2026-12-22)
+    - [Waterfall, Agile, AI: Start with The Homer, Then Take Things Off](#waterfall-agile-ai-start-with-the-homer-then-take-things-off)
   - [2026-12-16](#2026-12-16)
     - [How the Different AIs See Me](#how-the-different-ais-see-me)
   - [2026-11-24](#2026-11-24)
@@ -283,6 +285,18 @@ let's see if we can simulate him, step #1, let's bring the site down into markdo
 - AI Music: My eulogy as a rap
 
 ## Diary
+
+### 2026-12-22
+
+#### Waterfall, Agile, AI: Start with The Homer, Then Take Things Off
+
+- **TOP Takeaway**: Building with AI means starting with too much and taking things off until it's a car.
+- **Waterfall**: a wheel, an axle, a chassis, a car. Nothing drives until the end.
+- **Agile**: a skateboard, a scooter, a bike, a motorbike, a car. It drives the whole way ([Henrik Kniberg's drawing](https://blog.crisp.se/2016/01/25/henrikkniberg/making-sense-of-mvp)).
+- **AI**: you start with [The Homer](https://en.wikipedia.org/wiki/Oh_Brother,_Where_Art_Thou%3F), the car Homer Simpson designed with every feature he could think of. The work is deciding which fins and bubble domes go.
+- **Where it's from**: [Simon Willison](https://simonwillison.net/2026/Dec/18/hang-xu/) paired it with [Hang Xu](https://www.linkedin.com/posts/haxuco_the-biggest-mindset-shift-ive-seen-with-share-7336093182977318913-TMV8/)'s line that designers "will become de-constructors instead of 'builders'." I don't know who drew it.
+
+<img src="/images/waterfall-agile-ai.webp" alt="Three rows of cartoon vehicles that all end in the same plain pink sedan. Waterfall: a wheel, two wheels on an axle, a chassis, the sedan. Agile: a skateboard, a scooter, a bicycle, a motorbike, the sedan. AI: Homer Simpson in The Homer, a huge green car with fins, bubble domes and horns, then a pink version of it, then a sedan with only fins and an antenna, then the sedan." width="1320" height="771" loading="lazy" decoding="async" style="max-width:720px;width:100%;height:auto;" />
 
 ### 2026-12-16
 
