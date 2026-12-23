@@ -11,7 +11,11 @@
       "/images/den/den-029-p2.webp",
       "/images/den/den-029-p3.webp",
       "/images/den/den-029-p4.webp"
-    ]
+    ],
+    "video": "https://github.com/idvorkin/blob/raw/master/blog/den/den-029-results-720p.mp4",
+    "video_poster": "/images/den/den-029-video-poster.webp",
+    "video_width": 720,
+    "video_height": 720
   },
   {
     "num": 28,
@@ -44,8 +48,10 @@
       "/images/den/den-027-p3.webp",
       "/images/den/den-027-p4.webp"
     ],
-    "video": "https://github.com/idvorkin/blob/raw/master/blog/den/den-027-i-am-now-inbetweens-360p.mp4",
-    "video_poster": "/images/den/den-027-video-poster.webp"
+    "video": "https://github.com/idvorkin/blob/raw/master/blog/den/den-027-i-am-now-720p.mp4",
+    "video_poster": "/images/den/den-027-video-poster.webp",
+    "video_width": 720,
+    "video_height": 720
   },
   {
     "num": 26,
@@ -73,7 +79,11 @@
       "/images/den/den-025-p2.webp",
       "/images/den/den-025-p3.webp",
       "/images/den/den-025-p4.webp"
-    ]
+    ],
+    "video": "https://github.com/idvorkin/blob/raw/master/blog/den/den-025-one-tap-720p.mp4",
+    "video_poster": "/images/den/den-025-video-poster.webp",
+    "video_width": 720,
+    "video_height": 720
   },
   {
     "num": 24,
@@ -115,7 +125,11 @@
       "/images/den/den-022-p2.webp",
       "/images/den/den-022-p3.webp",
       "/images/den/den-022-p4.webp"
-    ]
+    ],
+    "video": "https://github.com/idvorkin/blob/raw/master/blog/den/den-022-what-board-720p.mp4",
+    "video_poster": "/images/den/den-022-video-poster.webp",
+    "video_width": 720,
+    "video_height": 720
   },
   {
     "num": 21,
@@ -130,8 +144,10 @@
       "/images/den/den-021-p3.webp",
       "/images/den/den-021-p4.webp"
     ],
-    "video": "https://github.com/idvorkin/blob/raw/master/blog/den/den-021-thinner-inbetweens-360p.mp4",
-    "video_poster": "/images/den/den-021-video-poster.webp"
+    "video": "https://github.com/idvorkin/blob/raw/master/blog/den/den-021-thinner-720p.mp4",
+    "video_poster": "/images/den/den-021-video-poster.webp",
+    "video_width": 720,
+    "video_height": 720
   },
   {
     "num": 20,
@@ -174,8 +190,10 @@
       "/images/den/den-018-p3.webp",
       "/images/den/den-018-p4.webp"
     ],
-    "video": "https://github.com/idvorkin/blob/raw/master/blog/den/den-018-marco-inbetweens-360p.mp4",
-    "video_poster": "/images/den/den-018-video-poster.webp"
+    "video": "https://github.com/idvorkin/blob/raw/master/blog/den/den-018-marco-720p.mp4",
+    "video_poster": "/images/den/den-018-video-poster.webp",
+    "video_width": 720,
+    "video_height": 720
   },
   {
     "num": 17,
@@ -203,7 +221,11 @@
       "/images/den/den-016-p2.webp",
       "/images/den/den-016-p3.webp",
       "/images/den/den-016-p4.webp"
-    ]
+    ],
+    "video": "https://github.com/idvorkin/blob/raw/master/blog/den/den-016-backwards-720p.mp4",
+    "video_poster": "/images/den/den-016-video-poster.webp",
+    "video_width": 720,
+    "video_height": 720
   },
   {
     "num": 15,
@@ -218,8 +240,10 @@
       "/images/den/den-015-p3.webp",
       "/images/den/den-015-p4.webp"
     ],
-    "video": "https://github.com/idvorkin/blob/raw/master/blog/den/den-015-direct-line-voiced-360p.mp4",
-    "video_poster": "/images/den/den-015-video-poster.webp"
+    "video": "https://github.com/idvorkin/blob/raw/master/blog/den/den-015-direct-line-720p.mp4",
+    "video_poster": "/images/den/den-015-video-poster.webp",
+    "video_width": 720,
+    "video_height": 720
   },
   {
     "num": 14,
@@ -233,7 +257,11 @@
       "/images/den/den-014-p2.webp",
       "/images/den/den-014-p3.webp",
       "/images/den/den-014-p4.webp"
-    ]
+    ],
+    "video": "https://github.com/idvorkin/blob/raw/master/blog/den/den-014-quick-question-720p.mp4",
+    "video_poster": "/images/den/den-014-video-poster.webp",
+    "video_width": 720,
+    "video_height": 720
   },
   {
     "num": 13,
@@ -275,7 +303,11 @@
       "/images/den/den-011-p2.webp",
       "/images/den/den-011-p3.webp",
       "/images/den/den-011-p4.webp"
-    ]
+    ],
+    "video": "https://github.com/idvorkin/blob/raw/master/blog/den/den-011-zero-tokens-720p.mp4",
+    "video_poster": "/images/den/den-011-video-poster.webp",
+    "video_width": 720,
+    "video_height": 720
   },
   {
     "num": 10,

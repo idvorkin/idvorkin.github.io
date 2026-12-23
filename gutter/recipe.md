@@ -329,20 +329,25 @@ a little low; the face stays calm.
 Video animates a shipped strip; it never designs a panel. This section is what
 to aim for and why. `video/README.md` has the commands in order.
 
-| Way                                                     | Use it for                                                                                       | Price                                                                                   |
-| ------------------------------------------------------- | ------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------- |
-| **Whole strip in one take**, Muse Video 2 on Meta's API | The default                                                                                      | \$0.08 a second, so \$1.44 for 18 s                                                     |
-| **Panel by panel**, Gemini Omni                         | Showing the action between two panels, landing exactly on the next one, or Igor in his own voice | \$0.023 a second at 360p, \$0.07 at 720p; a Kling in-between is \$0.63 for 4 s, at 720p |
+| Way                                               | Use it for                                         | Price                                                                                   |
+| ------------------------------------------------- | -------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| **Two panels a take**, Muse Video 2 on Meta's API | The default                                        | \$0.08 a second, so about \$2 a strip                                                   |
+| **Panel by panel**, Gemini Omni                   | Landing exactly on the next panel, frame for frame | \$0.023 a second at 360p, \$0.07 at 720p; a Kling in-between is \$0.63 for 4 s, at 720p |
 
 Either way, the balloons are the strip's own. They go on last: each pops up as
 its speaker starts, and each drawn word appears as it is said.
 
-### Whole strip in one take
+### Two panels a take
 
 `gutter/video/muse_video.py` sends one prompt and all the pictures, and gets back
 a square 720p clip with hard cuts between the shots, voices and sound effects.
-There is nothing to stitch, dub or mix. The evidence is one strip, "One Moment",
-in two takes; `video/den-028/` has its prompt and balloon spec.
+`gutter/video/assemble.py` cuts the takes together, puts Igor's own voice in and
+works out the balloon times. `video/den-025/` has the prompts and the edit.
+
+**Show what happens between the panels.** Ask what action produced the next
+picture, and put it at the end of the shot before: Igor hauls out a megaphone,
+Larry lifts him from the chair. It is part of the joke, not a pause. Skip it when
+the strip hides the action on purpose.
 
 **References**, in this order:
 
@@ -376,18 +381,18 @@ and the script checks that.
 **Lines.** Quote each line once, beside its speaker, and describe the voice where
 that character first speaks: "in a calm, dry, kind older man's voice". These are
 cartoon voices made from words. Send no voice samples, and never clone or imitate
-Tori.
+Tori. Igor's lines are then replaced with Igor Pro (see "Voices" below), laid
+where the mouth opens; Larry keeps the model's voice.
 
-**Stop a line from starting early.** In take 1 Igor's shot 3 line was spoken over
-shot 2, while his mouth was shut. Take 2 fixed it from both sides. Shot 2 says
-"These two words are the only speech in shot 2" and gives him a closed mouth.
-Shot 3 opens with him already by the door, "his mouth moving with the words".
+**Stop a line from starting early.** Give every cut and every line a time, open
+each shot with a silent moment, and say "A mouth moves only while its own
+character is speaking". When a shot has one speaker, say that the other one "says
+nothing in this shot".
 
-**The seconds are a guide, not a cut list.** Both takes ran long in shot 1 and cut
-late from then on: asked for cuts at 6, 9 and 14 s, take 2 made them at 7.3, 9.5
-and 15.75. The last shot pays for it, so give it slack, and time the balloons from
-the finished clip. Meta says about 10 s follows a script best and longer clips
-drift, so keep each shot to one or two beats.
+**The times are a guide, not a cut list.** Muse mostly cuts 1 to 3 s later than asked, and
+the last shot pays for it, so give it slack. Read the real times off the finished
+clip. About 10 s follows a script best and longer clips drift, which is why a take
+is two panels and not four.
 
 **Fix a small flaw by hand; respin for a big one.** A needle that swung past its
 mark was held still with a patch from a good frame, which works because the camera
