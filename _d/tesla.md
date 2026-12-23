@@ -22,7 +22,7 @@ Tony is my callable AI life coach with a Tony Soprano personality. I named him a
 
 Tony's power comes from [trampoline prompts](/chow#trampoline-prompts) — he doesn't give you advice, he bounces your own words back harder. "You said you'd bike more, but you drove every day this week" isn't coaching. It's a mirror with a Jersey accent.
 
-<script src="https://unpkg.com/@vapi-ai/client-sdk-react/dist/embed/widget.umd.js" async></script>
+<script src="https://unpkg.com/@vapi-ai/client-sdk-react@0.1.2/dist/embed/widget.umd.js" integrity="sha384-mnx92saNnU0GWafDj8rTa622eR8fjLlpPWkHqNvbtYuPuXLNVarSQRbCO5SvGVS5" crossorigin="anonymous" async></script>
 
 <!-- prettier-ignore-start -->
 <vapi-widget

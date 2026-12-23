@@ -6,7 +6,7 @@ layout: post
 
 Way back in 2012 I had this idea to make a Smilebox. Here's the original blog post: Nothing makes me happier than seeing someone smile. In fact, seeing others smile makes me smile. As a result, I’m creating a box that captures smiles, which I'm calling a smile box. If you look at the smile box, you’ll see the smiles that are already captured. If you smile at the box, it’ll capture your smile and add it to the box.
 
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/0.100.2/css/materialize.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/0.100.2/css/materialize.css" integrity="sha384-V5uBnzqKGJp3bMXHeNBDzH9cJmVhMoDbC1gouCDaVVZOq1cznn8mzuwGh/a7PSQq" crossorigin="anonymous">
 
 <style>
 #smilebox-app {

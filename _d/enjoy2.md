@@ -9,7 +9,7 @@ redirect_from:
 
 It's easy to forget the many, often tiny things that make me happy. For when that happens, here's some reminders:
 
-<script src="https://cdn.plot.ly/plotly-3.0.1.min.js"></script>
+<script src="https://cdn.plot.ly/plotly-3.0.1.min.js" integrity="sha384-8cEu0XVLh4s92OG4Ua4ZS75MN//b+0KqyCrhQqaXgHMVHnKC3DNVhwUyH5spa1J2" crossorigin="anonymous"></script>
 <div class="alert alert-primary" id="sunburst_text">
     Click in any box or circle
 </div>
