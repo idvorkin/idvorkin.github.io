@@ -53,11 +53,13 @@ There are three kinds of making sure. Two of them are old, and one is new.
 
 ### Old-school software verification
 
-Does it do what I asked? What works is tests the agent runs, not tests I run. [Tests as the specification](/how-igor-chops#what-works-well---review-this-weekly): the clearer the tests, the less I intervene. If the agent writes the code and I do the manual testing, I've hired myself as the junior tester. The [SDETs were ahead of their time](/how-igor-chops#revenge-of-the-sdet).
+Does it do what I asked? In the old school, we did a lot of the testing by hand, just by using the thing while we were building it. That no longer happens. The agent built it, and it could be completely wrong, so verification takes more thinking now. The new focus is on how the agent can bring me the evidence, and how the code can be correct by construction.
+
+For evidence, what works is tests the agent runs, not tests I run. [Tests as the specification](/how-igor-chops#what-works-well---review-this-weekly): the clearer the tests, the less I intervene. If the agent writes the code and I do the manual testing, I've hired myself as the junior tester. The [SDETs were ahead of their time](/how-igor-chops#revenge-of-the-sdet).
 
 ### It changes over time
 
-Right on the day it ships isn't enough. The agents have to keep it right through every change after that.
+Right on the day it ships isn't enough. The agents have to keep it right through every change after that. This is where correct by construction pays off: the best mistake is one the next agent can't make.
 
 #### The bar moved
 
