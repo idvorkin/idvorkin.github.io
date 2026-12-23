@@ -21,6 +21,7 @@ If the agent writes the code, reviews the code, and merges the code, what's left
 <!-- vim-markdown-toc-start -->
 
 - [Job 1: Articulate what should be built, then iterate](#job-1-articulate-what-should-be-built-then-iterate)
+  - [Simplify what the AI hands you](#simplify-what-the-ai-hands-you)
 - [Job 2: Make sure it's right](#job-2-make-sure-its-right)
   - [Old-school software verification](#old-school-software-verification)
   - [It changes over time](#it-changes-over-time)
@@ -46,6 +47,12 @@ Watch what people do, not what they say. [Desire paths](/product#desire-paths-a-
 The uncomfortable corollary is that assessment becomes the bottleneck. If one person can run [200 times the projects](/how-igor-chops#what-happens-when-execution-is-no-longer-the-bottleneck), nobody has 200 times the attention to judge them. Think of a multimeter: it costs 100 times as much to build as the resistor it checks. So let's not get confused: code is the resistor now, checking it will cost more than building it, and we'll need to find new ways to do verification. Which is why evals ([part of job 2](#when-agents-are-part-of-the-software)) matter so much: once the job is written down as a scoring function, the agent can [hill-climb](/hill-climbing) toward it while I look at the result, not the diff.
 
 <!-- TODO(igor): your story. One app where the JTBD/feedback loop was fast, or one where it wasn't and you shipped the wrong job for a month. Swing analyzer? Stack picker? -->
+
+### Simplify what the AI hands you
+
+We used to have to build from smallest to biggest. Now we get the opposite problem: AI makes it far too complicated, and we have to simplify it. You start with [The Homer](/ai-journal#waterfall-agile-ai-start-with-the-homer-then-take-things-off), the car with every feature, and take things off until it's the car you wanted. I don't know who drew this; it came to me through [Simon Willison](https://simonwillison.net/2026/Dec/18/hang-xu/).
+
+<img src="/images/waterfall-agile-ai.webp" alt="Three rows of cartoon vehicles that all end in the same plain pink sedan. Waterfall: a wheel, two wheels on an axle, a chassis, the sedan. Agile: a skateboard, a scooter, a bicycle, a motorbike, the sedan. AI: Homer Simpson in The Homer, a huge green car with fins, bubble domes and horns, then a pink version of it, then a sedan with only fins and an antenna, then the sedan." width="1320" height="771" loading="lazy" decoding="async" style="max-width:720px;width:100%;height:auto;" />
 
 <a id="job-2-keep-the-code-changeable-by-agents"></a>
 
