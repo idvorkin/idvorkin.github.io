@@ -40,6 +40,21 @@
   the first, or one change that appends two or more trailing newlines,
   trims the trailing whitespace and saves with the selected intent. Slow
   Enters and Enters mid-text stay line breaks (see noteEnterStep).
+  ON THE PAGE: while Comments are on, each waiting note's quote is highlighted
+  with a 💬 after it; click it (or Tab to it and press Enter) for the note,
+  Edit and Delete. A sent note stays, greyed, until the page is reloaded: the
+  buffer drops it, and nothing else is stored. The highlight is the CSS Custom
+  Highlight API, so the article's DOM is never touched; a browser without it
+  gets the 💬 alone. A quote no longer on the page is marked in the Review list.
+  FOR TOOLS: `blogAnnotate.comments` is how a browser extension reads and
+  writes the notes, by the same paths as the buttons, so it needs no element
+  ids. Plain JSON in and out, notes as plain text, ids stable across reloads,
+  and never a dialog: anything that cannot be done answers {error}.
+    list() [{id, quote, note, intent}]   this page's waiting notes
+    add({quote, note, intent?})          turns Comments on; saves, never sends
+    edit(id, {note}), remove(id), show(id)
+    send() -> Promise {ok, count}        what Send to Larry does
+    chat() -> Promise {messages: [{author, time, text}]}
   The "Review (N)" pill uploads the batch to a SECRET gist (description
   `blog-review: <permalink>`) or copies it to the clipboard.
 
@@ -828,6 +843,19 @@
     var live = false;
     var started = false;
     var stop = null; // set by start(): closes the bubble and any open card
+    var drawMarks = null; // set by start(): see ON THE PAGE
+    var tools = null; // set by start(): see FOR TOOLS
+    // Builds the notes' code on first use, without turning Comments on.
+    function withTools(name) {
+      return function (a, b) {
+        if (!started) {
+          started = true;
+          document.documentElement.classList.toggle("blog-annot-off", !live);
+          start();
+        }
+        return tools[name](a, b);
+      };
+    }
     window.blogAnnotate = {
       enabled: function () {
         return live;
@@ -850,8 +878,21 @@
         if (live && !started) {
           started = true;
           start();
+        } else if (live && window.blogAnnotate.refreshLarry) {
+          window.blogAnnotate.refreshLarry();
         }
         if (!live && stop) stop();
+        if (drawMarks) drawMarks();
+      },
+      comments: {
+        version: 1,
+        list: withTools("list"),
+        add: withTools("add"),
+        edit: withTools("edit"),
+        remove: withTools("remove"),
+        show: withTools("show"),
+        send: withTools("send"),
+        chat: withTools("chat"),
       },
     };
 
@@ -1024,11 +1065,14 @@
         }
       }
 
-      function saveBuffer(list) {
+      function saveBuffer(list, quiet) {
         try {
           localStorage.setItem(BUF_KEY, JSON.stringify(list));
+          return true;
         } catch (e) {
-          alert("Could not save annotation (localStorage full or blocked).");
+          if (!quiet)
+            alert("Could not save annotation (localStorage full or blocked).");
+          return false;
         }
       }
 
@@ -1221,6 +1265,37 @@
         "#blog-annot-chat .bac-head,#blog-annot-chat .bac-row{border-color:#3a3d42}",
         "#blog-annot-chat .bac-msg[data-who='larry']{background:#2c2f33;color:#e9ecef}",
         "#blog-annot-chat textarea{background:#2c2f33;color:#e9ecef;border-color:#495057}}",
+        "::highlight(blog-annot){background-color:rgba(255,212,59,.45)}",
+        "::highlight(blog-annot-sent){background-color:rgba(134,142,150,.22)}",
+        "::highlight(blog-annot-open){background-color:rgba(255,169,40,.75)}",
+        "#blog-annot-marks{position:absolute;top:0;left:0;width:0;height:0;",
+        "z-index:9990;-webkit-user-select:none;user-select:none}",
+        "#blog-annot-marks .bam{position:absolute;width:24px;height:24px;padding:0;",
+        "border:0;background:none;cursor:pointer;touch-action:manipulation}",
+        // The glyph is CSS, so the button adds no text to the page.
+        "#blog-annot-marks .bam::before{content:'';position:absolute;inset:3px;",
+        "border-radius:9px 9px 9px 2px;background:#f59f00;",
+        "box-shadow:0 0 0 1.5px #fff,0 1px 4px rgba(0,0,0,.45)}",
+        "#blog-annot-marks .bam::after{content:'';position:absolute;left:8px;",
+        "top:9px;width:8px;height:2px;background:#fff;box-shadow:0 4px 0 #fff}",
+        "#blog-annot-marks .bam[data-sent]::before{background:#868e96}",
+        "#blog-annot-marks .bam:focus-visible{outline:3px solid #0b5ed7;border-radius:6px}",
+        "#blog-annot-pop{position:absolute;box-sizing:border-box;width:300px;",
+        "max-width:calc(100vw - 16px);padding:12px;background:#fff;color:#111;",
+        "border:1px solid #dee2e6;border-radius:12px;text-align:left;",
+        "box-shadow:0 4px 18px rgba(0,0,0,.3);font:14px/1.45 system-ui,sans-serif}",
+        "#blog-annot-pop p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;",
+        "max-height:40vh;overflow:auto}",
+        "#blog-annot-pop .bap-row{display:flex;gap:8px;align-items:center;margin-top:10px}",
+        "#blog-annot-pop .bap-row span{margin-right:auto;font-size:12px;color:#6c757d}",
+        "#blog-annot-pop button{padding:7px 12px;border:0;border-radius:8px;",
+        "background:#e9ecef;color:#212529;font:600 13px/1.2 system-ui,sans-serif;",
+        "cursor:pointer}",
+        "@media (prefers-color-scheme:dark){#blog-annot-pop{background:#1e1f22;",
+        "color:#e9ecef;border-color:#3a3d42}#blog-annot-pop .bap-row span{color:#adb5bd}",
+        "#blog-annot-pop button{background:#495057;color:#fff}}",
+        "@media print{#blog-annot-marks{display:none}}",
+        ".blog-annot-off #blog-annot-marks{display:none!important}",
         ".blog-annot-off #blog-annot-btn,.blog-annot-off #blog-annot-pill,",
         ".blog-annot-off #blog-annot-modal,.blog-annot-off #blog-annot-chat{display:none!important}",
       ].join("");
@@ -1307,7 +1382,295 @@
         document.getElementById("blog-annot-count").textContent =
           "Review (" + n + ")";
         document.getElementById("blog-annot-send").disabled = sending || !n;
+        drawMarks();
       }
+
+      // --------------------------------------- notes on the page (ON THE PAGE)
+      var marks = document.createElement("div");
+      marks.id = "blog-annot-marks";
+      document.body.appendChild(marks);
+      var pop = null;
+      var popKey = "";
+      var sentHere = []; // delivered since this page loaded, never stored
+
+      // The quote in the text on show (the diff view while that is open), or
+      // null. Whitespace may differ; of repeats, the one whose surroundings
+      // best match the saved prefix and suffix.
+      function findQuote(page, a) {
+        var words = String(a.quote || "").match(/\S+/g);
+        if (!words) return null;
+        var re = new RegExp(
+          words
+            .map(function (w) {
+              return w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+            })
+            .join("\\s*"),
+          "g"
+        );
+        function squash(t) {
+          return String(t || "").replace(/\s+/g, "");
+        }
+        function same(x, y, fromEnd) {
+          var k = 0;
+          while (
+            k < x.length &&
+            k < y.length &&
+            x.charAt(fromEnd ? x.length - 1 - k : k) ===
+              y.charAt(fromEnd ? y.length - 1 - k : k)
+          )
+            k++;
+          return k;
+        }
+        var before = squash(a.prefix);
+        var after = squash(a.suffix);
+        var best = null;
+        var bestScore = -1;
+        page.hits = 0;
+        for (var m; (m = re.exec(page.text));) {
+          page.hits++;
+          var end = m.index + m[0].length;
+          var score =
+            same(
+              squash(page.text.slice(Math.max(0, m.index - 80), m.index)),
+              before,
+              true
+            ) + same(squash(page.text.slice(end, end + 80)), after, false);
+          if (score > bestScore) {
+            bestScore = score;
+            best = [m.index, end];
+          }
+        }
+        if (!best) return null;
+        var range = document.createRange();
+        page.pieces.forEach(function (p) {
+          var to = p.at + p.node.data.length;
+          if (best[0] >= p.at && best[0] < to)
+            range.setStart(p.node, best[0] - p.at);
+          if (best[1] > p.at && best[1] <= to)
+            range.setEnd(p.node, best[1] - p.at);
+        });
+        return range;
+      }
+
+      function shownText() {
+        var root = document.getElementById("rich-diff-view") || articleRoot();
+        var walker = document.createTreeWalker(root, 4 /* SHOW_TEXT */);
+        var page = { text: "", pieces: [] };
+        for (var n; (n = walker.nextNode());) {
+          if (
+            n.parentElement.closest(
+              "script,style,del,.rd-removed,.rd-li-removed,.rd-note,.rd-summary,[id^=blog-annot]"
+            )
+          )
+            continue;
+          page.pieces.push({ node: n, at: page.text.length });
+          page.text += n.data;
+        }
+        return page;
+      }
+
+      function closePop(refocus) {
+        if (!pop) return;
+        pop.remove();
+        pop = null;
+        var from = refocus && marks.querySelector('[aria-expanded="true"]');
+        popKey = "";
+        drawMarks();
+        if (from) from.focus();
+      }
+
+      function deleteNote(a, quiet) {
+        var ok = saveBuffer(
+          loadBuffer().filter(function (b) {
+            return noteKey(b) !== noteKey(a);
+          }),
+          quiet
+        );
+        closePop();
+        refreshPill();
+        return ok;
+      }
+
+      function openPop(a, sent, button) {
+        closePop();
+        popKey = noteKey(a);
+        pop = document.createElement("div");
+        pop.id = "blog-annot-pop";
+        pop.setAttribute("role", "dialog");
+        pop.setAttribute("aria-label", "Your comment");
+        pop.tabIndex = -1;
+        var text = document.createElement("p");
+        text.textContent = a.comment || "(no comment)";
+        var row = document.createElement("div");
+        row.className = "bap-row";
+        var kind = document.createElement("span");
+        kind.textContent =
+          (a.intent || DEFAULT_INTENT) + (sent ? " · sent" : "");
+        row.appendChild(kind);
+        function action(label, run) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.textContent = label;
+          b.onclick = run;
+          row.appendChild(b);
+        }
+        if (!sent) {
+          action("Edit", function () {
+            closePop();
+            openComposer(a, a);
+          });
+          action("Delete", function () {
+            if (window.confirm("Delete this comment?")) deleteNote(a);
+          });
+        }
+        action("Close", function () {
+          closePop(true);
+        });
+        pop.appendChild(text);
+        pop.appendChild(row);
+        // Next in the tab order after its bubble.
+        button.after(pop);
+        drawMarks();
+        pop.focus({ preventScroll: true });
+      }
+
+      document.addEventListener("keydown", function (e) {
+        if (pop && e.key === "Escape") {
+          e.preventDefault();
+          closePop(true);
+        }
+      });
+      document.addEventListener("click", function (e) {
+        if (pop && !marks.contains(e.target)) closePop();
+      });
+
+      // Bubbles are kept by note, so a redraw never drops focus or the popup.
+      var bubbles = {};
+      drawMarks = function () {
+        var shown = {
+          "blog-annot": [],
+          "blog-annot-sent": [],
+          "blog-annot-open": [],
+        };
+        var notes = live
+          ? sentHere
+              .map(function (a) {
+                return { a: a, sent: true };
+              })
+              .concat(
+                loadBuffer().map(function (a) {
+                  return { a: a, sent: false };
+                })
+              )
+              .filter(function (n) {
+                return (n.a.permalink || PERMALINK) === PERMALINK;
+              })
+          : [];
+        var page = notes.length ? shownText() : null;
+        var origin = marks.getBoundingClientRect();
+        var width = document.documentElement.clientWidth;
+        var kept = {};
+        var spots = [];
+        notes.forEach(function (n) {
+          var range = findQuote(page, n.a);
+          if (!range) return;
+          var key = noteKey(n.a);
+          var name =
+            key === popKey
+              ? "blog-annot-open"
+              : n.sent
+                ? "blog-annot-sent"
+                : "blog-annot";
+          shown[name].push(range);
+          var rects = range.getClientRects ? range.getClientRects() : [];
+          // No box: the quote is in a collapsed section.
+          if (!rects.length) return;
+          var r = rects[rects.length - 1];
+          var b = bubbles[key];
+          if (!b) {
+            b = document.createElement("button");
+            b.type = "button";
+            b.className = "bam";
+            marks.appendChild(b);
+          }
+          kept[key] = bubbles[key] = b;
+          b.setAttribute(
+            "aria-label",
+            (n.sent ? "Sent comment" : "Comment") +
+              " on: " +
+              n.a.quote.trim().replace(/\s+/g, " ").slice(0, 80)
+          );
+          b.setAttribute("aria-expanded", String(key === popKey));
+          b.toggleAttribute("data-sent", n.sent);
+          b.onclick = function () {
+            if (popKey === key) closePop(true);
+            else openPop(n.a, n.sent, b);
+          };
+          var left = Math.min(r.right - 4, width - 26);
+          var top = r.top - 13;
+          // Two notes ending at the same place sit side by side.
+          while (
+            spots.some(function (s) {
+              return Math.abs(s[0] - left) < 22 && Math.abs(s[1] - top) < 20;
+            })
+          ) {
+            left += 22;
+            if (left > width - 26) {
+              left = Math.max(2, r.left);
+              top += 22;
+            }
+          }
+          spots.push([left, top]);
+          b.style.left = Math.round(left - origin.left) + "px";
+          b.style.top = Math.round(top - origin.top) + "px";
+          if (key === popKey && pop) {
+            pop.style.left =
+              Math.round(
+                Math.max(8, Math.min(left, width - pop.offsetWidth - 8)) -
+                  origin.left
+              ) + "px";
+            pop.style.top = Math.round(r.bottom + 6 - origin.top) + "px";
+          }
+        });
+        Object.keys(bubbles).forEach(function (key) {
+          if (kept[key]) return;
+          bubbles[key].remove();
+          delete bubbles[key];
+          if (key !== popKey) return;
+          popKey = "";
+          if (pop) pop.remove();
+          pop = null;
+        });
+        if (!window.CSS || !CSS.highlights || !window.Highlight) return;
+        Object.keys(shown).forEach(function (name) {
+          var h = new Highlight();
+          shown[name].forEach(function (range) {
+            h.add(range);
+          });
+          CSS.highlights.set(name, h);
+        });
+      };
+
+      // Images loading, sections folding, the diff view and rotation all
+      // change a size; another tab changes the buffer.
+      var drawQueued = false;
+      function drawSoon() {
+        if (drawQueued) return;
+        drawQueued = true;
+        requestAnimationFrame(function () {
+          drawQueued = false;
+          drawMarks();
+        });
+      }
+      if (window.ResizeObserver) {
+        var sizes = new ResizeObserver(drawSoon);
+        sizes.observe(document.body);
+        sizes.observe(articleRoot());
+      }
+      window.addEventListener("resize", drawSoon);
+      window.addEventListener("storage", function (e) {
+        if (e.key === BUF_KEY) refreshPill();
+      });
       refreshPill();
 
       function escapeHtml(s) {
@@ -1355,7 +1718,11 @@
         // a selection in the chat panel is not a quote from the page
         var where = range.commonAncestorContainer;
         if (where.nodeType !== 1) where = where.parentNode;
-        if (where && where.closest && where.closest("#blog-annot-chat"))
+        if (
+          where &&
+          where.closest &&
+          where.closest("#blog-annot-chat,#blog-annot-marks")
+        )
           return hideBtn();
         var sel_info = selectorFromRange(range);
         if (!sel_info) return hideBtn();
@@ -1398,7 +1765,26 @@
       ];
       var DEFAULT_INTENT = "note";
 
-      function openComposer(sel_info) {
+      function noteFrom(sel_info, comment, intent) {
+        var entry = {
+          permalink: PERMALINK,
+          origin: ORIGIN,
+          title: TITLE,
+          source: SOURCE_PATH,
+          quote: sel_info.quote,
+          prefix: sel_info.prefix,
+          suffix: sel_info.suffix,
+          comment: comment,
+          intent: intent,
+          ts: new Date().toISOString(),
+          version: pageVersion(),
+        };
+        if (sel_info.diff) entry.diff = sel_info.diff;
+        return entry;
+      }
+
+      // `edit` is a waiting note to change instead of adding one.
+      function openComposer(sel_info, edit) {
         hideBtn();
         var chips = INTENTS.map(function (name) {
           return (
@@ -1420,7 +1806,7 @@
             '<div id="blog-annot-intents">' +
             chips +
             "</div>" +
-            (LARRY
+            (LARRY && !edit
               ? '<label id="blog-annot-tochat-row" class="hint">' +
                 '<input type="checkbox" id="blog-annot-tochat"' +
                 (lsGet(TO_CHAT_KEY) === "0" ? "" : " checked") +
@@ -1436,6 +1822,7 @@
         );
 
         var ta = document.getElementById("blog-annot-text");
+        if (edit) ta.value = edit.comment || "";
         ta.focus();
         var toChatBox = document.getElementById("blog-annot-tochat");
         if (toChatBox)
@@ -1462,23 +1849,29 @@
           // Keep typing where the thumb left off.
           ta.focus();
         });
+        if (edit)
+          chipBox
+            .querySelector('[data-intent="' + (edit.intent || intent) + '"]')
+            .click();
 
         function save() {
           var list = loadBuffer();
-          var entry = {
-            permalink: PERMALINK,
-            origin: ORIGIN,
-            title: TITLE,
-            source: SOURCE_PATH,
-            quote: sel_info.quote,
-            prefix: sel_info.prefix,
-            suffix: sel_info.suffix,
-            comment: ta.value,
-            intent: intent,
-            ts: new Date().toISOString(),
-            version: pageVersion(),
-          };
-          if (sel_info.diff) entry.diff = sel_info.diff;
+          var old =
+            edit &&
+            !sending &&
+            list.filter(function (a) {
+              return noteKey(a) === noteKey(edit);
+            })[0];
+          if (old) {
+            old.comment = ta.value;
+            old.intent = intent;
+            saveBuffer(list);
+            refreshPill();
+            hideModal();
+            return;
+          }
+          // An edited note that was sent meanwhile goes on as a new one.
+          var entry = noteFrom(sel_info, ta.value, intent);
           if (toChatBox && toChatBox.checked) entry.toChat = true;
           list.push(entry);
           saveBuffer(list);
@@ -1529,6 +1922,7 @@
 
       stop = function () {
         hideBtn();
+        closePop();
         hideModal();
       };
 
@@ -1590,6 +1984,7 @@
 
       function openReview() {
         var list = loadBuffer();
+        var page = shownText();
         var items = list.length
           ? list
               .map(function (a, i) {
@@ -1603,7 +1998,12 @@
                   (a.quote.length > 90 ? "…" : "") +
                   "<br><i>" +
                   escapeHtml(a.comment || "(no comment)") +
-                  "</i></li>"
+                  "</i>" +
+                  ((a.permalink || PERMALINK) === PERMALINK &&
+                  !findQuote(page, a)
+                    ? "<br><small>This text is no longer on the page.</small>"
+                    : "") +
+                  "</li>"
                 );
               })
               .join("")
@@ -1751,8 +2151,11 @@
         });
       }
 
-      function sendToLarry() {
-        if (sending) return Promise.resolve();
+      // `quiet` (FOR TOOLS): no prompt and no card; resolves to
+      // {ok, count} or {error}.
+      function sendToLarry(quiet) {
+        if (sending)
+          return Promise.resolve({ error: "a send is already under way" });
         var list = loadBuffer();
         var sendBtn = document.getElementById("blog-annot-send");
         if (!list.length) {
@@ -1760,19 +2163,23 @@
           setTimeout(function () {
             sendBtn.textContent = "Send to Larry";
           }, 1500);
-          return Promise.resolve();
+          return Promise.resolve({ error: "there are no comments to send" });
         }
         // Off the tailnet with no saved address, ask for one once. Cancel
         // means "use the gist"; a bad address sends nothing.
         // A reader with no Larry and no token: nothing to send to, so the
         // review card with Copy for Igor.
-        if (!LARRY && !OWNER && !lsGet(TOKEN_KEY)) {
+        if (!LARRY && !lsGet(TOKEN_KEY) && (quiet || !OWNER)) {
+          if (quiet)
+            return Promise.resolve({
+              error: "Larry isn't connected in this browser",
+            });
           openReview();
           document.getElementById("blog-annot-note").textContent =
             "Larry isn't connected in this browser. Copy your notes and send them to Igor.";
           return Promise.resolve();
         }
-        if (!LARRY && !SAME_HOST && OWNER) {
+        if (!LARRY && !SAME_HOST && OWNER && !quiet) {
           var typed = window.prompt(
             "Cockpit address for Send to Larry (https://…), saved in this " +
               "browser. Cancel to send to a secret gist instead.",
@@ -1799,7 +2206,7 @@
         function gist(batch, why) {
           if (!asked) {
             asked = true;
-            token = OWNER ? getToken() : lsGet(TOKEN_KEY);
+            token = OWNER && !quiet ? getToken() : lsGet(TOKEN_KEY);
           }
           if (!token)
             return Promise.reject(
@@ -1835,6 +2242,7 @@
                 .then(function () {
                   batch.items.forEach(function (a) {
                     sent[noteKey(a)] = true;
+                    sentHere.push(a);
                   });
                 })
                 .catch(function (err) {
@@ -1860,8 +2268,17 @@
               setTimeout(function () {
                 sendBtn.textContent = "Send to Larry";
               }, 2000);
-              return;
+              return { ok: true, count: list.length };
             }
+            if (quiet)
+              return {
+                error:
+                  failed.length +
+                  " of " +
+                  list.length +
+                  " not sent, and kept: " +
+                  errors.join("; "),
+              };
             openReview();
             document.getElementById("blog-annot-note").textContent =
               "Send to Larry failed (" +
@@ -1903,6 +2320,7 @@
                 function () {
                   batch.items.forEach(function (a) {
                     sent[noteKey(a)] = true;
+                    sentHere.push(a);
                   });
                 },
                 function () {
@@ -1976,8 +2394,154 @@
         );
       }
 
-      document.getElementById("blog-annot-send").onclick = sendToLarry;
+      document.getElementById("blog-annot-send").onclick = function () {
+        sendToLarry();
+      };
       window.blogAnnotate.sendToLarry = sendToLarry;
+
+      // ------------------------------------------------ tools (FOR TOOLS)
+      function noteId(a) {
+        return "n" + fnv1a(noteKey(a));
+      }
+      function waiting(id) {
+        return loadBuffer().filter(function (a) {
+          return (
+            (a.permalink || PERMALINK) === PERMALINK &&
+            (id === undefined || noteId(a) === id)
+          );
+        });
+      }
+      // Runs `act` on the waiting note `id`, unless a send has hold of it.
+      function onNote(id, act) {
+        var a = waiting(String(id))[0];
+        if (!a) return { error: "no waiting comment " + id + " on this page" };
+        if (sending) return { error: "a send is already under way" };
+        return act(a);
+      }
+      var NOT_SAVED = { error: "could not save: storage is full or blocked" };
+
+      // Comments coming on also sends any note left waiting for the chat,
+      // which a tool must not set off: null when they are on, or {error}.
+      function turnOn() {
+        if (live) return null;
+        var queued = loadBuffer().some(function (a) {
+          return a.toChat;
+        });
+        if (queued)
+          return {
+            error:
+              "an earlier comment is waiting to go to the chat, and turning " +
+              "Comments on would send it: turn them on by hand first",
+          };
+        window.blogAnnotate.set(true);
+        return null;
+      }
+
+      tools = {
+        list: function () {
+          return waiting().map(function (a) {
+            return {
+              id: noteId(a),
+              quote: a.quote,
+              note: a.comment || "",
+              intent: a.intent || DEFAULT_INTENT,
+            };
+          });
+        },
+        add: function (want) {
+          want = want || {};
+          var note = typeof want.note === "string" ? want.note.trim() : "";
+          if (!note) return { error: "the note is empty" };
+          var intent = want.intent || DEFAULT_INTENT;
+          if (INTENTS.indexOf(intent) < 0)
+            return { error: "intent is one of " + INTENTS.join(", ") };
+          var page = shownText();
+          var range = findQuote(page, { quote: want.quote });
+          if (!range) return { error: "that text is not on the page" };
+          if (page.hits > 1)
+            return {
+              error:
+                "that text is on the page " +
+                page.hits +
+                " times: quote more of it",
+            };
+          var sel_info = selectorFromRange(range);
+          if (!sel_info) return { error: "that text cannot be quoted" };
+          var entry = noteFrom(sel_info, note, intent);
+          // Ids come from the time and the quote: keep two quick ones apart.
+          for (var t = Date.now(); waiting(noteId(entry)).length;)
+            entry.ts = new Date(++t).toISOString();
+          var off = turnOn();
+          if (off) return off;
+          if (!saveBuffer(loadBuffer().concat([entry]), true)) return NOT_SAVED;
+          refreshPill();
+          return { ok: true, id: noteId(entry) };
+        },
+        edit: function (id, change) {
+          var note =
+            change && typeof change.note === "string" ? change.note.trim() : "";
+          if (!note) return { error: "the note is empty" };
+          return onNote(id, function (a) {
+            var list = loadBuffer();
+            list.forEach(function (b) {
+              if (noteKey(b) === noteKey(a)) b.comment = note;
+            });
+            if (!saveBuffer(list, true)) return NOT_SAVED;
+            closePop();
+            refreshPill();
+            return { ok: true };
+          });
+        },
+        remove: function (id) {
+          return onNote(id, function (a) {
+            return deleteNote(a, true) ? { ok: true } : NOT_SAVED;
+          });
+        },
+        show: function (id) {
+          return onNote(id, function (a) {
+            var off = turnOn();
+            if (off) return off;
+            drawMarks();
+            var b = bubbles[noteKey(a)];
+            if (!b)
+              return {
+                error: "its text is not showing: gone, or in a folded section",
+              };
+            b.scrollIntoView({ block: "center" });
+            openPop(a, false, b);
+            return { ok: true };
+          });
+        },
+        send: function () {
+          return sendToLarry(true);
+        },
+        chat: function () {
+          if (!LARRY)
+            return Promise.resolve({
+              error: "Larry isn't connected in this browser",
+            });
+          return chatFetch(
+            "/page-chat?page=" +
+              encodeURIComponent(CHAT_PAGE.permalink || CHAT_PAGE.page_url),
+            { cache: "no-store" }
+          ).then(
+            function (out) {
+              return {
+                messages: (out.messages || []).map(function (m) {
+                  return {
+                    author: String(m.who || ""),
+                    time: m.ts || null,
+                    text: String(m.text || ""),
+                  };
+                }),
+              };
+            },
+            function (err) {
+              return { error: err.message || String(err) };
+            }
+          );
+        },
+      };
       if (LARRY) {
         refreshLarry();
         setInterval(refreshLarry, 60000);
