@@ -31,8 +31,8 @@ If the agent writes the code, reviews the code, and merges the code, what's left
 - [What's Left in Engineering, as of December 2026](#whats-left-in-engineering-as-of-december-2026)
 - [Appendix: Other people's articulations](#appendix-other-peoples-articulations)
   - [Boris Cherny, December 21, 2026](#boris-cherny-december-21-2026)
-  - [Kun Chen, June and September 2026](#kun-chen-june-and-september-2026)
-  - [Steve Yegge, June and August 2026](#steve-yegge-june-and-august-2026)
+  - [Kun Chen, December 2026](#kun-chen-december-2026)
+  - [Steve Yegge, December 2026](#steve-yegge-december-2026)
 
 <!-- vim-markdown-toc-end -->
 <!-- prettier-ignore-end -->
@@ -131,22 +131,22 @@ Boris started the Claude Code team. From [his post on the software singularity](
 
 That's my job 1. He doesn't get into checking agents that are part of the product.
 
-### Kun Chen, June and September 2026
+### Kun Chen, December 2026
 
-Kun makes no-mistakes, and used to be an L8 engineer at Meta. From [his post on agentic engineering](https://blog.bytebytego.com/p/an-ex-meta-l8s-agentic-engineering) (June 23):
+Kun makes no-mistakes and Infinitary, and used to be an L8 engineer at Meta. How he sums up his day at the end of [Agentic Engineering: State of the Art](https://youtu.be/qAfbI1Y8hzk?t=7385) (December 13):
 
-> I stay at the level of deciding what to build and whether it's good, and I've built tooling to handle almost everything in between.
+> How I articulate inputs to a single orchestrator first mate. How I apply my judgment and give feedback to the agent one decision at a time.
 
-That's nearly my two jobs. In [I distilled myself](https://blog.kunchenguid.com/p/i-distilled-myself-and-you-should) (September 9) he goes further, and hands over part of the judgment too:
+Those are my two jobs. He also [puts the work in shaping the factory](https://x.com/kunchenguid/status/2130221564482535474) (December 8), which is keeping it right while it changes:
 
-> I want my agents to have my judgment, so they can keep going without constantly asking me what I think.
+> so what you need is not the factory, but people who can continuously figure out what the right factory should be for your team.
 
-### Steve Yegge, June and August 2026
+### Steve Yegge, December 2026
 
-From [The Flat Curve Society](https://steve-yegge.medium.com/the-flat-curve-society-36c8b01eb33b) (June 19):
+From [his post on software factories](https://x.com/Steve_Yegge/status/2127977854944288923) (December 1):
 
-> We all need to learn the art of task decomposition and breaking up software monoliths, to keep them within those limits. We will still need engineers, and engineering.
+> As all other bottlenecks disappear, your attention is the last constraint. It's the one resource that isn't elastic.
 
-That adds something I don't have: shaping the work so agents can do it. In [The Shape of Things to Come](https://yegge.ai/essays/the-shape-of-things-to-come/) (August) he says to keep reviewing agent code for now, but not for long:
+That's my point about assessment becoming the bottleneck. Then he [adds one I don't have](https://x.com/Steve_Yegge/status/2133880704203415654) (December 18):
 
-> Plan now for that day to arrive, and get ready to replace your human code review with many, many rounds of agentic code review.
+> But ultimately courage is a human characteristic. And in order to be maximally courageous next year, you will have to ignore LLMs, especially Claude, who want to hold you back.
