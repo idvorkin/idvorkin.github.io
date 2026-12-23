@@ -100,7 +100,9 @@
   Cockpit thread keyed by the permalink and made on its first message, so
   the same conversation is in the Cockpit; his replies there show in the
   panel, polled every CHAT_POLL_MS while it is open and the tab is visible.
-  Same Cockpit address as SEND TO LARRY. A Cockpit that predates the
+  A renamed page also sends its earlier addresses (`redirect_from`, as
+  `aliases`), so it keeps their thread (Cockpit story 425); a Cockpit that
+  predates that ignores them. Same Cockpit address as SEND TO LARRY. A Cockpit that predates the
   route looks the same as one out of reach (its 404 has no CORS header):
   the panel says "can't reach the Cockpit, or it has no page chat yet"
   and keeps the text; a resend of the same text reuses its id. The inline
@@ -179,7 +181,8 @@
       `navigator.permissions` (granted, denied, prompt or unknown), read
       after the status fetch since that fetch is what raises the prompt: a
       public page needs it to fetch a tailnet address, and a denied or
-      dismissed prompt fails as that same bare network error. (3) GET `/page-chat` for this page, the poll's query without `after`:
+      dismissed prompt fails as that same bare network error. When the
+      Cockpit answered, a denied or undecided permission is only noted. (3) GET `/page-chat` for this page, the poll's query without `after`:
       status and message count only. (4) The page origin, whether storage
       is persistent (`navigator.storage.persisted()`), and the user agent.
       "Copy report" copies the lines; "Send report to Larry" posts them to
@@ -216,6 +219,7 @@
   data-title="{{ page.title | default: '' | escape }}"
   data-site-url="{{ site.url }}"
   data-source-path="{{ page.path }}"
+  data-aliases="{{ page.redirect_from | jsonify | escape }}"
   hidden
 ></div>
 
@@ -439,6 +443,33 @@
         );
     }
 
+    // A page's earlier addresses (Jekyll's redirect_from: a list, one string or
+    // null, some without the leading slash) as paths.
+    function aliasPaths(raw) {
+      var list;
+      try {
+        list = [].concat(JSON.parse(raw || "null"));
+      } catch (e) {
+        return [];
+      }
+      return list
+        .filter(function (a) {
+          return typeof a === "string" && a.trim();
+        })
+        .map(function (a) {
+          return "/" + a.trim().replace(/^\/+/, "");
+        });
+    }
+
+    // In the query, never a header: the poll stays a request with no preflight.
+    function aliasQuery(aliases) {
+      return (aliases || [])
+        .map(function (a) {
+          return "&alias=" + encodeURIComponent(a);
+        })
+        .join("");
+    }
+
     var LOCAL_NETWORK = {
       granted: ["pass", "granted"],
       denied: [
@@ -456,7 +487,7 @@
 
     // The steps, in order: {name, status: pass|fail|info, detail}. env:
     // stored (raw localStorage value or null), sameHost, host, fallback
-    // (DEFAULT_COCKPIT), page (the page-chat key), pageOrigin, userAgent,
+    // (DEFAULT_COCKPIT), page (the page-chat key), aliases, pageOrigin, userAgent,
     // storage (navigator.storage or null), permissions (navigator.permissions
     // or null), fetch, now, timeoutMs, and an
     // optional onStep called as each line lands. Resolves to {steps,
@@ -546,10 +577,19 @@
                   : "")
             );
           }
+          // The request got through, so a permission not granted broke nothing.
+          var lnaRow =
+            answered && (lna === "denied" || lna === "prompt")
+              ? [
+                  "info",
+                  (lna === "denied" ? "denied" : "not decided yet") +
+                    ", but the Cockpit answered, so it is not in the way here",
+                ]
+              : LOCAL_NETWORK[lna];
           add(
             "Local network access",
-            LOCAL_NETWORK[lna][0],
-            LOCAL_NETWORK[lna][1] +
+            lnaRow[0],
+            lnaRow[1] +
               (lnaBefore !== lna && lnaBefore !== "unknown"
                 ? " (was " + lnaBefore + " before this check's request)"
                 : "")
@@ -560,7 +600,10 @@
           }
           return checkGet(
             env,
-            target + "/page-chat?page=" + encodeURIComponent(env.page)
+            target +
+              "/page-chat?page=" +
+              encodeURIComponent(env.page) +
+              aliasQuery(env.aliases)
           ).then(function (c) {
             if (c.ok) {
               var n = (c.body.messages || []).length;
@@ -1003,6 +1046,7 @@
         window.location.protocol + "//" + window.location.host;
       var SITE_URL = ((meta && meta.dataset.siteUrl) || "").replace(/\/$/, "");
       var SOURCE_PATH = (meta && meta.dataset.sourcePath) || "";
+      var ALIASES = aliasPaths(meta && meta.dataset.aliases);
       // The Cockpit (see SEND TO LARRY): on this same host for a tailnet or
       // localhost page, else the saved address, else "" until a Send asks.
       var HOST = String(window.location.hostname || "").toLowerCase();
@@ -2099,6 +2143,9 @@
               branch: String(window.__GIT_BRANCH__ || ""),
               title: first.title || "",
               annotations: annotations,
+              // this page's own; undefined (left out) for another page's notes
+              aliases:
+                path === PERMALINK && ALIASES.length ? ALIASES : undefined,
             },
           };
         });
@@ -2728,6 +2775,7 @@
           host: HOST,
           fallback: DEFAULT_COCKPIT,
           page: CHAT_PAGE.permalink || CHAT_PAGE.page_url,
+          aliases: ALIASES,
           pageOrigin: ORIGIN,
           userAgent: navigator.userAgent,
           storage: navigator.storage || null,
@@ -2803,6 +2851,7 @@
             };
             if (CHAT_PAGE.permalink) body.permalink = CHAT_PAGE.permalink;
             if (CHAT_PAGE.title) body.title = CHAT_PAGE.title;
+            if (ALIASES.length) body.aliases = ALIASES;
             return chatFetch("/page-chat", {
               method: "POST",
               headers: { "Content-Type": "application/json" },
@@ -3032,6 +3081,7 @@
         var q =
           "/page-chat?page=" +
           encodeURIComponent(CHAT_PAGE.permalink || CHAT_PAGE.page_url) +
+          aliasQuery(ALIASES) +
           (chatLastId && !fromId
             ? "&after=" + encodeURIComponent(chatLastId)
             : "");
@@ -3251,6 +3301,7 @@
         var body = { id: id, text: text, page_url: CHAT_PAGE.page_url };
         if (CHAT_PAGE.permalink) body.permalink = CHAT_PAGE.permalink;
         if (CHAT_PAGE.title) body.title = CHAT_PAGE.title;
+        if (ALIASES.length) body.aliases = ALIASES;
         if (CHAT_PAGE.source_repo) body.source_repo = CHAT_PAGE.source_repo;
         if (CHAT_PAGE.source_repo && CHAT_PAGE.source_path)
           body.source_path = CHAT_PAGE.source_path;
