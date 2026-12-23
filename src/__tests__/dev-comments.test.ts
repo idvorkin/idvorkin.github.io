@@ -1,21 +1,13 @@
-// ABOUTME: The dev banner's "Comments" button toggles the real annotate tool (_includes/annotate.html) live:
+// ABOUTME: The dev banner's "Comments" button toggles the real annotate tool (assets/js/annotate.js) live:
 // ABOUTME: same localStorage flag as ?annotate=1, no reload, and an open "Diff vs main" view stays open.
 
-import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { initDevInfo } from "../dev-info";
 import { toggleRichDiff } from "../rich-diff";
+import { loadAnnotate } from "./load-annotate";
 
 const PAGE = "<p>Intro stays the same here.</p>\n<p>The quick red fox leaps over the lazy dog.</p>";
 const OLD = "<p>Intro stays the same here.</p>\n<p>The quick brown fox jumps over the lazy dog.</p>";
-
-const loadAnnotate = () => {
-  const include = readFileSync(resolve(__dirname, "../../_includes/annotate.html"), "utf8");
-  // The last <script> is the tool; the header comment mentions "<script>" in prose.
-  const start = include.lastIndexOf("<script>");
-  new Function(include.slice(start + "<script>".length, include.lastIndexOf("</script>")))();
-};
 
 const html = (inner: string) =>
   new Response(`<html><body><div id="content-holder">${inner}</div></body></html>`, {

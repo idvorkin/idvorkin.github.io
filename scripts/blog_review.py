@@ -6,7 +6,7 @@
 #   "rich",
 # ]
 # ///
-"""Read blog annotation batches captured by ``_includes/annotate.html``.
+"""Read blog annotation batches captured by ``assets/js/annotate.js``.
 
 Igor highlights a line on the rendered blog, types a comment, and ships the
 batch to a *secret* gist whose description is exactly ``blog-review: <permalink>``.
@@ -70,7 +70,7 @@ CONTENT_DIRS = ("_d", "_td", "_posts", "_ig66", "_gascity")
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
-# One tap at annotation time; keep this list in sync with _includes/annotate.html.
+# One tap at annotation time; keep this list in sync with assets/js/annotate.js.
 INTENTS = ("fix", "cut", "rewrite", "expand", "check", "question", "note")
 DEFAULT_INTENT = "note"
 INTENT_STYLE = {
@@ -436,7 +436,7 @@ def staleness(path: Path, annotated_at: str | None) -> dict:
     """Did the source file change after the annotation was written?
 
     This is the honest per-post version signal: the site itself publishes no
-    build revision (see the module notes in ``_includes/annotate.html``), but
+    build revision (see the module notes in ``assets/js/annotate.js``), but
     git knows exactly when this markdown last moved.
     """
     rel = str(path.relative_to(REPO_ROOT))

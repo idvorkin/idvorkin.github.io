@@ -1,17 +1,10 @@
-// ABOUTME: blogAnnotate.comments (_includes/annotate.html), the page API a browser extension uses for the notes:
+// ABOUTME: blogAnnotate.comments (assets/js/annotate.js), the page API a browser extension uses for the notes:
 // ABOUTME: list, add, edit, remove, show, send and chat, with stable ids, plain text, no dialog and no surprise send.
 
-import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { loadAnnotate } from "./load-annotate";
 
 const TAILNET = "box.example-tail.ts.net";
-
-const loadAnnotate = () => {
-  const include = readFileSync(resolve(__dirname, "../../_includes/annotate.html"), "utf8");
-  const start = include.lastIndexOf("<script>");
-  new Function(include.slice(start + "<script>".length, include.lastIndexOf("</script>")))();
-};
 
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status });
 

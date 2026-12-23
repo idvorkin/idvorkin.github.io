@@ -329,7 +329,7 @@ export async function toggleRichDiff(prUrl?: string): Promise<boolean> {
     document.head.appendChild(s);
   }
 
-  // The annotate tool (_includes/annotate.html) is an inline script; it finds this when a selection lands in the diff.
+  // The annotate tool (assets/js/annotate.js) is a script of its own; it finds this when a selection lands in the diff.
   (window as any).blogAnnotateDiffSelector = selectorFromDiffRange;
 
   const path = window.location.pathname;
