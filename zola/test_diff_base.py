@@ -4,6 +4,8 @@
 Run: uv run --with pytest pytest zola/test_diff_base.py
 """
 
+import http.client
+import os
 import socket
 import subprocess
 import sys
@@ -148,6 +150,36 @@ def test_serve_diff_base_route(tmp_path: Path):
         assert get(port, "/edit") == (200, "<p>branch</p>")
         # A page main does not have: 404, which rich-diff shows as "new page".
         assert get(port, "/_diff-base/new")[0] == 404
+    finally:
+        server.terminate()
+        server.wait()
+
+
+def test_a_plain_link_goes_to_the_secure_page(tmp_path: Path):
+    (tmp_path / "edit.html").write_text("<p>branch</p>")
+    port = free_port()
+    server = subprocess.Popen(
+        [sys.executable, HERE / "serve.py", tmp_path, str(port)],
+        env={**os.environ, "BASE_URL": "https://box.example:8514"},
+    )
+
+    def ask(host: str) -> tuple[int, str | None]:
+        c = http.client.HTTPConnection("127.0.0.1", port)
+        c.request("GET", "/edit?diff=1", headers={"Host": host})
+        r = c.getresponse()
+        return r.status, r.getheader("Location")
+
+    try:
+        for _ in range(50):
+            try:
+                socket.create_connection(("127.0.0.1", port), 0.1).close()
+                break
+            except OSError:
+                time.sleep(0.1)
+        there = "https://box.example:8514/edit?diff=1"
+        assert ask(f"box.example:{port}") == (302, there)
+        assert ask("box.example:8514") == (200, None)  # already there: no loop
+        assert ask(f"localhost:{port}") == (200, None)
     finally:
         server.terminate()
         server.wait()

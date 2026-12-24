@@ -62,6 +62,16 @@ def build_id() -> str:
         return ""
 
 
+def secure_page(host: str) -> str:
+    """The https front (preview.sh's TS_PORT) for a page opened on this port's
+    plain address, else "". A browser gives a plain http page no microphone,
+    so it would have no Talk button."""
+    base = os.environ.get("BASE_URL", "")
+    name, _, at = host.rpartition(":")
+    local = name in ("", "localhost", "127.0.0.1")
+    return base if base.startswith("https://") and at == str(port) and not local else ""
+
+
 class Handler(http.server.SimpleHTTPRequestHandler):
     def translate_path(self, path):
         if under_diff(path):
@@ -76,6 +86,13 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         return p
 
     def do_GET(self):
+        front = secure_page(self.headers.get("Host", ""))
+        if front and not self.path.startswith("/__reload"):
+            self.send_response(302)
+            self.send_header("Location", front + "/" + self.path.lstrip("/"))
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+            return
         if under_diff(self.path) and not diff_base.exists():
             body = b"main's copy is still building; try again in a few seconds\n"
             self.send_response(503)
