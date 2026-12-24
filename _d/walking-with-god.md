@@ -107,7 +107,7 @@ It's designed to be read first thing in the morning, setting the tone for the da
 
 I'm not doing this to become religious. I'm doing it because:
 
-**My 3rd Affirmation** - Of course! [Be a class act](/affirmations#a-class-act-first-understand-appreciate-isnt-that-curious). This devotional practice is part of living that value with integrity.
+**My 3rd Affirmation** - Of course! [Be a class act](/affirmations#a-class-act-first-understand-appreciate-nurture-the-sublime). This devotional practice is part of living that value with integrity.
 
 {%include summarize-page.html src="/affirmations" %}
 
@@ -531,7 +531,7 @@ The secular version is straightforward: Are you actively helping others succeed,
 
 This is [grandmother mind](/grandmother) - being generous with your time, wisdom, and support. Looking for ways to help others without keeping score. "Blowing wind in their sails" means actively looking for opportunities to build them up.
 
-It also connects to my [be a class act affirmation](/affirmations#a-class-act-first-understand-appreciate-isnt-that-curious) - being the kind of person who makes others feel valued, supported, and capable. When you write your [eulogy](/eulogy), are you someone who built others up? That's the kind of person worth being.
+It also connects to my [be a class act affirmation](/affirmations#a-class-act-first-understand-appreciate-nurture-the-sublime) - being the kind of person who makes others feel valued, supported, and capable. When you write your [eulogy](/eulogy), are you someone who built others up? That's the kind of person worth being.
 
 **Important distinction:** This isn't about being selfless to the point of self-destruction or ignoring your own needs. It's about shifting from a zero-sum mindset (their success threatens mine) to an abundance mindset (I can succeed AND help others succeed). Building others up doesn't require tearing yourself down.
 

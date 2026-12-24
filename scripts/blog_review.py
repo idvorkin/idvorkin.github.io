@@ -810,7 +810,8 @@ def show(
         console.print(f"   [dim]…{esc(ctx_prefix)} ⟦quote⟧ {esc(ctx_suffix)}…[/dim]")
         version = annotation_version(ann, batch)
         console.print(
-            f"   [dim]{esc(str(ann.get('ts', '')))} · {version_line(version)}[/dim]"
+            f"   [dim]{esc(str(ann.get('id') or 'no id'))} · "
+            f"{esc(str(ann.get('ts', '')))} · {version_line(version)}[/dim]"
         )
         if version.get("url"):
             console.print(f"   [dim]{esc(str(version['url']))}[/dim]")

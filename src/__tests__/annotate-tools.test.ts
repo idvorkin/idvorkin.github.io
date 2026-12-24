@@ -72,7 +72,13 @@ describe("blogAnnotate.comments", () => {
     expect(added).toEqual({ ok: true, id: expect.any(String) });
     expect(api().enabled()).toBe(true);
     expect(comments().list()).toEqual([
-      { id: added.id, quote: "quick brown fox", note: "<b>who?</b>", intent: "question" },
+      {
+        id: added.id,
+        page: "https://blog.example/foo",
+        quote: "quick brown fox",
+        note: "<b>who?</b>",
+        intent: "question",
+      },
     ]);
     expect(buffer()[0]).toMatchObject({ prefix: "The ", permalink: "/foo", suffix: expect.stringMatching(/^\. Say/) });
     expect(buffer()[0].toChat).toBeUndefined();
@@ -117,7 +123,9 @@ describe("blogAnnotate.comments", () => {
     expect(comments().remove(a)).toEqual({ ok: true });
     expect(comments().remove(a).error).toMatch(/no waiting comment/);
     expect(comments().show("nope").error).toMatch(/no waiting comment/);
-    expect(comments().list()).toEqual([{ id: b, quote: "The quick", note: "two, better", intent: "note" }]);
+    expect(comments().list()).toEqual([
+      { id: b, page: "https://blog.example/foo", quote: "The quick", note: "two, better", intent: "note" },
+    ]);
   });
 
   it("will not turn Comments on when that would send an earlier note", async () => {

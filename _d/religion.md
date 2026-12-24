@@ -271,7 +271,7 @@ The signs aren't just for Christians. They're exactly my ethics, and they map on
 
 {%include summarize-page.html src="/affirmations" %}
 
-**A class act: First Understand. Appreciate. Isn't that Curious**
+**A class act: First Understand. Appreciate. Nurture the Sublime**
 
 - **Sign 1: Be merciful to all.** Not just to people you like, but to everyone — as freely as you hope to receive it.
 - **Sign 3: Give aid to the poor.** Including the poor in tenderness, companionship, and dignity. The sin is indifference, not being unable to help everyone.

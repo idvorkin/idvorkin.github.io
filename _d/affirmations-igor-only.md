@@ -17,7 +17,7 @@ These are my working notes. For the short version, see [Affirmations](/affirmati
 - [Igor's Affirmations](#igors-affirmations)
   - [Do It Anyways: Deliberate. Disciplined. Daily](#do-it-anyways-deliberate-disciplined-daily)
   - [An essentialist: Know Essential. Provide Context. Prioritize Ruthlessly.](#an-essentialist-know-essential-provide-context-prioritize-ruthlessly)
-  - [A class act: First Understand. Appreciate. Isn't that Curious](#a-class-act-first-understand-appreciate-isnt-that-curious)
+  - [A class act: First Understand. Appreciate. Nurture the Sublime](#a-class-act-first-understand-appreciate-nurture-the-sublime)
   - [Calm like water: Be Present. This too shall pass. Work the problem](#calm-like-water-be-present-this-too-shall-pass-work-the-problem)
 - [How to use affirmations](#how-to-use-affirmations)
   - [Level 1: The bare minimum - Write 'em out](#level-1-the-bare-minimum---write-em-out)
@@ -77,7 +77,7 @@ Prioritize Ruthlessly is a core aspect of essentialism, but it's also rule #3.
   - I think what's missing here is the ruthless prioritization, or first things first.
   - Adding Cut Ruthlessly, Prioritize Ruthlessly.
 
-### A class act: First Understand. Appreciate. Isn't that Curious
+### A class act: First Understand. Appreciate. Nurture the Sublime
 
 **People want to do their best and are rational. Seek first to understand, and only then be understood.**
 
@@ -100,13 +100,15 @@ Prioritize Ruthlessly is a core aspect of essentialism, but it's also rule #3.
 
 {%include summarize-page.html src="/class-act" %}
 
-**Think about the sublime states**
+**Nurture the sublime states**
 
 {%include summarize-page.html src="/sublime" %}
 
 - 2025-02-01
   - I think what's missing here is a word around compassion/grandmother mind/isn't that curious
   - Perhaps isn't that curious is the best, as it both applies to my triggers, and my interactions with others.
+- 2025-04
+  - Changed to "Nurture the Sublime". [Isn't that curious](/curious) is still how I meet my triggers.
 
 ### Calm like water: Be Present. This too shall pass. Work the problem
 
