@@ -30,7 +30,6 @@ My son is fifteen and converting to Greek Orthodox Christianity, so I'm learning
 - [Stuff I Like](#stuff-i-like)
 - [Stuff That Would Make It More Compatible With Me](#stuff-that-would-make-it-more-compatible-with-me)
 - [Appendix: Random Connections](#appendix-random-connections)
-- [Appendix: What Appeals to Zach](#appendix-what-appeals-to-zach)
 
 <!-- vim-markdown-toc-end -->
 <!-- prettier-ignore-end -->

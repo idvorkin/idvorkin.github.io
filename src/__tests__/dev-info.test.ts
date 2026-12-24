@@ -132,6 +132,17 @@ describe("dev-info", () => {
       expect(text).toBe("mimo-envs | #933 | Changed: /foo |");
     });
 
+    it("folds a long list of changed pages behind its count", () => {
+      const pages = Array.from({ length: 40 }, (_, i) => `/page-${i}`);
+      (window as any).__GIT_CHANGED__ = pages;
+      document.body.innerHTML = "";
+      initDevInfo();
+      const list = banner().querySelector("details") as HTMLDetailsElement;
+      expect(list.open).toBe(false);
+      expect(list.querySelector("summary")?.textContent?.trim()).toBe("Changed: 40 pages");
+      expect([...list.querySelectorAll("a")].map((a) => a.getAttribute("href"))).toEqual(pages);
+    });
+
     it("keeps a hover tooltip for every icon-only item", () => {
       expect(banner().querySelector('[title="Branch"] code')?.textContent).toBe("mimo-envs");
       expect(banner().querySelector('[title="Port"]')).toBeNull();

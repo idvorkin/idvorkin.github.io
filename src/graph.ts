@@ -329,7 +329,9 @@ export async function initializeGraph() {
     return;
   }
 
-  Graph = ForceGraph()(document.getElementById("graph"))
+  Graph = ForceGraph()(graphElement)
+    // Its default is the whole window, which on a phone is wider than the page's column.
+    .width(graphElement.clientWidth)
     .graphData(build_graph_data(g_pages))
     .nodeLabel("id")
     .nodeAutoColorBy("group")
