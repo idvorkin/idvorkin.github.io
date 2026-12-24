@@ -238,7 +238,7 @@ NOTE: You don't need to own the stock to be able to make money in a put, in our 
 
 #### Uncovered vs Covered
 
-As with buying a put option, you don't need to own the stock to sell the option (this is an uncovered put), however this can cost you a lot of money. Imagine you sold a put option for 1$, but the stock drops 85$ to 15$, at this point you need to buy the stock for 15$, and then sell it for 100$, when this happens you'll lose 85, and gain 1$, giving a **net loss of 84\$**.
+As with buying a put option, you don't need to own the stock to sell the option (this is an uncovered put), however this can cost you a lot of money. Imagine you sold a put option for 1$, but the stock drops 85$ to 15$, at this point you need to buy the stock for 100$ when it's only worth 15$, when this happens you'll lose 85, and gain 1$, giving a **net loss of 84\$**.
 
 #### Selling your options early
 
@@ -252,9 +252,9 @@ Call is the inverse of puts, where you buy the right to "buy", and sell the righ
 
 Imagine you have a grant of 100 stock awards, vesting in a year, for which you had a 10$ strike price - you then have 1000$ in paper money. You'll need that money for your kids education, so you need to guarantee you don't lose money, in that case, buy a put.
 
-#### The company can't go up that high - sell a put
+#### The company can't go up that high - sell a call
 
-Imagine you have a grant of 100 stock awards, vesting in a year, for which you had a 10$ strike price - you then have 1000$ in paper money. You know the CEO and even though you think the stock will go up, you're sure it won't go up above 15$, in that case you can sell a put at 15$, and take some profit.
+Imagine you have a grant of 100 stock awards, vesting in a year, for which you had a 10$ strike price - you then have 1000$ in paper money. You know the CEO and even though you think the stock will go up, you're sure it won't go up above 15$, in that case you can sell a call at 15$, and take some profit.
 
 #### Summary
 
@@ -262,12 +262,12 @@ Imagine a 100$ stock, for which you buy/sell a put/call for 1$ with a strike pri
 
 | Type | Direction | You       | Price = 110 | Price = 90 |
 | ---- | --------- | --------- | ----------- | ---------- |
-| Sell | Put       | Must Sell | Gain 1\$    | Lose 9\$\* |
-| Buy  | Put       | Can Sell  | Lose 1\$    | Gain 9\$\* |
-| Sell | Call      | Must Buy  | Lose 9\$    | Gain 1\$   |
-| Buy  | Call      | Can Buy   | Gain 9\$    | Lose 1\$   |
+| Sell | Put       | Must Buy  | Gain 1\$    | Lose 9\$   |
+| Buy  | Put       | Can Sell  | Lose 1\$    | Gain 9\$   |
+| Sell | Call      | Must Sell | Lose 9\$\*  | Gain 1\$   |
+| Buy  | Call      | Can Buy   | Gain 9\$\*  | Lose 1\$   |
 
-(\*) Even though these are listed at 10$, the loss/gain is unbounded, so if the stock went up 99$ or down 99\$ that would be what you need to pay.
+(\*) A call's gain or loss keeps growing as the stock goes up. A put's stops at 99\$, when the stock hits zero.
 
 ## Metrics
 
