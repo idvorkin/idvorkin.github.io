@@ -334,17 +334,19 @@ describe("a page that changes in place, with the Cockpit's chat", () => {
     });
   });
 
-  it("moves an open chat to the new page's thread, keeps what is typed, and sends it there", async () => {
+  it("moves an open chat to the new page's thread, and what was typed waits on the page it was typed on", async () => {
     bootInPlace();
     await api().chat.open();
     expect(log()).toEqual(["about one"]);
     ($("blog-annot-chat-text") as HTMLTextAreaElement).value = "half a thought";
     await turnTo("/two", "The second page.");
     expect(log()).toEqual(["about two"]);
+    expect(($("blog-annot-chat-text") as HTMLTextAreaElement).value).toBe("");
+    await turnTo("/one", "The first page.");
     expect(($("blog-annot-chat-text") as HTMLTextAreaElement).value).toBe("half a thought");
     await api().chat.send();
     const post = fetched.find((f) => f.body?.text === "half a thought");
-    expect(post?.body).toMatchObject({ page_url: expect.stringMatching(/\/two$/), title: "Page /two" });
+    expect(post?.body).toMatchObject({ page_url: expect.stringMatching(/\/one$/), title: "Page /one" });
   });
 
   it("drops an answer that lands after the page has changed", async () => {

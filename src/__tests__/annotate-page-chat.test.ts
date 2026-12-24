@@ -31,6 +31,11 @@ const bubbles = () =>
     el.getAttribute("data-who"),
     el.textContent,
   ]);
+// the words of the messages marked "Not sent"
+const unsent = () =>
+  Array.from(document.querySelectorAll('#blog-annot-chat .bac-msg[data-state="unsent"]')).map(
+    (el) => el.firstChild?.textContent,
+  );
 const chatCalls = (calls: Call[]) => calls.filter((c) => c.url.includes("/page-chat"));
 
 function boot(hostname: string, port = "8445", aliases = "null") {
@@ -157,8 +162,8 @@ describe("Chat panel", () => {
     const ta = document.getElementById("blog-annot-chat-text") as HTMLTextAreaElement;
     ta.value = "hello";
     await api().chat.send();
-    expect(ta.value).toBe("hello");
-    expect(bubbles()).toEqual([]);
+    expect(ta.value).toBe("");
+    expect(unsent()).toEqual(["hello"]);
     expect(document.getElementById("blog-annot-chat-status")?.textContent).toContain("no page chat yet");
   });
 
@@ -173,7 +178,7 @@ describe("Chat panel", () => {
     const ta = document.getElementById("blog-annot-chat-text") as HTMLTextAreaElement;
     ta.value = "hello";
     await api().chat.send();
-    expect(ta.value).toBe("hello");
+    expect(unsent()).toEqual(["hello"]);
     expect(document.getElementById("blog-annot-chat-status")?.textContent).toContain(
       "can't reach the Cockpit, or it has no page chat yet",
     );

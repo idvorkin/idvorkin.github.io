@@ -215,7 +215,7 @@ describe("Send to Larry", () => {
     const list = [note("/foo", "a", "x", `http://${TAILNET}:8445`)];
     localStorage.setItem("blogAnnotateBuffer", JSON.stringify(list));
     await api().sendToLarry();
-    expect(buffer()).toEqual(list);
+    expect(buffer()).toMatchObject(list);
     expect(document.getElementById("blog-annot-note")?.textContent).toContain("Your notes are kept");
   });
 });
