@@ -10,7 +10,7 @@ setup:
 
 # Build the site into _site/ the way the Pages workflow does
 zola-build:
-    TZ=UTC JEKYLL_CONFIG=_config.yml,_config_ci.yml OUT="$PWD/_site" BACKLINKS=1 PAGEFIND=1 zola/build.sh
+    TZ=UTC JEKYLL_CONFIG=_config.yml,_config_ci.yml OUT="$PWD/_site" STRICT=1 BACKLINKS=1 PAGEFIND=1 zola/build.sh
 
 # Live preview with rebuild-on-save (0.6 s per edit)
 zola-serve port="4471":

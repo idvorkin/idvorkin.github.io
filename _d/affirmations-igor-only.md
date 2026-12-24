@@ -2,6 +2,7 @@
 layout: post
 title: "Affirmations (Igor's working notes)"
 permalink: /affirmations-igor-only
+sitemap: false
 
 tags:
   - wisdom

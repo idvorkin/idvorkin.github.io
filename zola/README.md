@@ -56,6 +56,18 @@ A difference that Jekyll gets wrong and Zola gets right goes in
 | `serve.py`         | Static server that answers `/x` from `x.html`, as GitHub Pages does; `--reload` for previews              |
 | `diff_base.py`     | Preview banner: changed pages, the PR, and main's build served at `/_diff-base/` for "Diff vs main"       |
 
+## What the build refuses or leaves out
+
+- `published: false`, and a post dated in the future, stay out of the site; the
+  build prints each one. A future post appears with the first deploy after its date.
+- Broken front matter stops the build and names the file.
+- One address claimed twice (two permalinks, or a `redirect_from` another page
+  has) stops a `STRICT=1` build: the deploy and `just build`. A preview warns.
+- `sitemap: false` keeps a page out of `sitemap.xml`.
+
+`uv run --with pytest pytest zola/test_build_guards.py` checks these, the sitemap
+and the feed.
+
 ## Known differences from Jekyll
 
 `verify/accepted.txt` is the list, each with its reason: pages where Jekyll's

@@ -28,16 +28,16 @@ include and layout into Tera. Seven weeks of main changed 16 includes, added
 8 and rewrote the annotate tool, and the build broke. The fix is to stop
 translating:
 
-| Layer                                        | October                      | Now                                                                                         |
-| -------------------------------------------- | ---------------------------- | ------------------------------------------------------------------------------------------- |
-| Liquid in posts                              | regex to Tera component call | rendered by python-liquid (`jekyll_liquid.py`)                                              |
-| `_includes/*` (59)                           | 44 Tera components           | rendered by Liquid, no port                                                                 |
-| `_layouts/*` + head, menu, scripts, annotate | hand-ported Tera             | rendered by Liquid around a marker; `finish.py` splices Zola's HTML in                      |
-| Markdown                                     | Zola (pulldown-cmark)        | same, after kramdown-to-CommonMark fixes (`convert.py`, run by `tools/convert` in Rust)     |
-| Typography                                   | Zola smart punctuation       | off; kramdown's quote and symbol rules (`typography.py`, likewise) on the Markdown          |
-| Listing pages (5)                            | hand-ported Tera             | Jekyll's own Liquid over the `site.posts` / `site.collections` / `site.pages` model         |
-| feed.xml, search JSON, links.jsonp, sitemap  | hand-ported Tera / Zola's    | Jekyll's own Liquid over a `site.posts` model, after Zola (`render_feeds`, `write_sitemap`) |
-| Output layout                                | `/x/index.html`              | `/x.html`, Jekyll's own, plus its redirect stubs byte for byte                              |
+| Layer                                        | October                      | Now                                                                                     |
+| -------------------------------------------- | ---------------------------- | --------------------------------------------------------------------------------------- |
+| Liquid in posts                              | regex to Tera component call | rendered by python-liquid (`jekyll_liquid.py`)                                          |
+| `_includes/*` (59)                           | 44 Tera components           | rendered by Liquid, no port                                                             |
+| `_layouts/*` + head, menu, scripts, annotate | hand-ported Tera             | rendered by Liquid around a marker; `finish.py` splices Zola's HTML in                  |
+| Markdown                                     | Zola (pulldown-cmark)        | same, after kramdown-to-CommonMark fixes (`convert.py`, run by `tools/convert` in Rust) |
+| Typography                                   | Zola smart punctuation       | off; kramdown's quote and symbol rules (`typography.py`, likewise) on the Markdown      |
+| Listing pages (5)                            | hand-ported Tera             | Jekyll's own Liquid over the `site.posts` / `site.collections` / `site.pages` model     |
+| feed.xml, search JSON, links.jsonp, sitemap  | hand-ported Tera / Zola's    | Jekyll's own Liquid over a `site.posts` model, after Zola (`render_feeds`)              |
+| Output layout                                | `/x/index.html`              | `/x.html`, Jekyll's own, plus its redirect stubs byte for byte                          |
 
 So Zola does two jobs: Markdown to HTML, and the five listing pages. A new or
 edited include, layout or data file needs no port work.
