@@ -9,6 +9,7 @@ vi.mock("../../src/shared", () => ({
 
 // Create ForceGraph mock function
 const mockForceGraphInstance = {
+  width: vi.fn().mockReturnThis(),
   graphData: vi.fn().mockReturnThis(),
   nodeLabel: vi.fn().mockReturnThis(),
   nodeAutoColorBy: vi.fn().mockReturnThis(),

@@ -269,7 +269,7 @@ export async function initializeGraph() {
 
   const first_expanded = window.location.hash.substr(1);
 
-  // Uncollapse any page wtih the url == eulogy
+  // Uncollapse any page with the url == eulogy
   function is_initial_expanded(node) {
     if (node.url === first_expanded) {
       return true;
@@ -329,7 +329,9 @@ export async function initializeGraph() {
     return;
   }
 
-  Graph = ForceGraph()(document.getElementById("graph"))
+  Graph = ForceGraph()(graphElement)
+    // Its default is the whole window, which on a phone is wider than the page's column.
+    .width(graphElement.clientWidth)
     .graphData(build_graph_data(g_pages))
     .nodeLabel("id")
     .nodeAutoColorBy("group")

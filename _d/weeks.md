@@ -28,6 +28,16 @@ permalink: /weeks
 .float-left{
     float: left!important;
 }
+/* Phone: a note wider than the screen wraps inside its box. */
+@media (max-width: 768px) {
+	.life-in-weeks .week {
+		height: auto !important;
+		max-height: none !important;
+		max-width: calc(100% - 4px);
+		min-height: 2em;
+		white-space: normal;
+	}
+}
 </style>
 
 {% assign data   = site.data[page.datafile] %}
