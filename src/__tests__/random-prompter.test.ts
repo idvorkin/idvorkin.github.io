@@ -14,7 +14,6 @@ import {
   add_random_prompts,
   add_sunburst,
   breadth_first_walk,
-  category_to_prompts,
   category_to_prompts_text,
   extract_tree_from_dom,
   heading_for_label,
@@ -149,11 +148,16 @@ describe("Random Prompter", () => {
     });
   });
 
-  // Skip this test for now as it's causing serialization issues
-  describe.skip("category_to_prompts", () => {
-    it("should extract prompts from categories", () => {
-      // This test is skipped due to serialization issues with mocking the complex DOM traversal
-      expect(true).toBe(true);
+  describe("category_to_prompts", () => {
+    it("finds the prompts of a folded section, under a heading that carries a link icon", () => {
+      document.body.innerHTML = `
+        <h3>Plain<i></i>
+        </h3><p>Intro</p><ul><li>one</li></ul>
+        <h3>Folded
+          <a href="#folded"></a>
+        </h3><div class="collapse show"><p>Intro</p><ul><li>two</li><li>three</li></ul></div>`;
+      const prompts = category_to_prompts_text();
+      expect(Object.fromEntries(prompts)).toEqual({ Plain: ["one"], Folded: ["two", "three"] });
     });
   });
 
@@ -261,31 +265,6 @@ describe("Random Prompter", () => {
 
       expect(result).toBe("Category 1: Prompt 1");
       expect(mockRandomFromList).toHaveBeenCalled();
-    });
-  });
-
-  describe("category_to_prompts_text", () => {
-    it("should convert category elements to text with prompts", () => {
-      // Use a simpler mock that doesn't cause serialization issues
-      const mockMapProvider = vi.fn().mockReturnValue({
-        entries: () => [
-          [{ text: vi.fn().mockReturnValue("Category 1") }, ["Prompt 1"]],
-          [{ text: vi.fn().mockReturnValue("Category 2") }, ["Prompt 2"]],
-        ],
-        size: 2,
-        get: (key) => {
-          if (key === "Category 1") return ["Prompt 1"];
-          if (key === "Category 2") return ["Prompt 2"];
-          return null;
-        },
-        has: (key) => key === "Category 1" || key === "Category 2",
-      });
-
-      const result = category_to_prompts_text(mockMapProvider);
-
-      expect(result.size).toBe(2);
-      expect(result.get("Category 1")).toEqual(["Prompt 1"]);
-      expect(result.get("Category 2")).toEqual(["Prompt 2"]);
     });
   });
 
