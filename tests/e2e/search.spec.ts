@@ -101,6 +101,44 @@ test.describe("Homepage search functionality", () => {
     await expect(page.locator("#featured-results")).toContainText("No results found", { timeout: 15000 });
   });
 
+  test("A slow answer never replaces what was asked for later", async ({ page }) => {
+    // The first search waits for its index; hold that until the box is cleared.
+    let release = () => {};
+    const held = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    await page.route("**/search-titles.json", async (route) => {
+      await held;
+      await route.continue();
+    });
+    const results = page.locator("#featured-results");
+    await expect(results).toContainText("Eulogy");
+
+    await page.locator("#search-input").fill("kettlebell");
+    await expect(results).toContainText("Searching...");
+    await page.locator("#search-input").clear();
+    await expect(results).toContainText("Eulogy");
+    const answered = page.waitForResponse("**/search-titles.json");
+    release();
+    await answered;
+
+    // Long enough for the late answer to be drawn, if it were.
+    await page.waitForTimeout(1000);
+    await expect(results).toContainText("Eulogy");
+    await expect(results).not.toContainText(/kettlebell/i);
+  });
+
+  test("Ctrl-click on a title opens a tab and leaves the home page open", async ({ page, context }) => {
+    const title = page.locator("#featured-results .result-item a").first();
+    await expect(title).toBeVisible();
+
+    const opened = context.waitForEvent("page");
+    await title.click({ modifiers: ["ControlOrMeta"] });
+    await (await opened).waitForLoadState("commit");
+
+    await expect(page).toHaveURL(/\/$/);
+  });
+
   test("Clearing search restores original content", async ({ page }) => {
     // First search for something
     const searchInput = page.locator("#search-input");
