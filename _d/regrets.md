@@ -12,7 +12,7 @@ tags:
 I spent years treating regrets like a cage - replaying decisions I couldn't change, beating myself up over the past. Here's the critical reframe: regrets aren't about the past, they're guides for what you should do next. The past is outside your circle of influence, but regrets are data about your values trying to redirect your future. I've found four main types (foundation, boldness, moral, and connection), and the goal isn't avoiding regrets - it's using them as a compass instead of a cage.
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.6.2/chart.min.js" integrity="sha512-tMabqarPtykgDtdtSqCL3uLVM0gS1ZkUAVhRFu1vSEFgvB73niFQWJuvviDyBGBH22Lcau4rHB5p2K2T0Xvr6Q==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.0.0"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.0.0/dist/chartjs-plugin-datalabels.min.js" integrity="sha384-M00GJNq2IplZCB3+JOJEl2H0un45ODvqJSSnIc4DvG8gPn8RX5ToITFXcv3AvOx5" crossorigin="anonymous"></script>
 <!-- prettier-ignore-start -->
 
 <!-- vim-markdown-toc-start -->

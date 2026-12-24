@@ -2,8 +2,8 @@
 # Language preferences
 locale = "en-us"
 
-# Ignore Amazon ASIN codes in amazon.html includes (random letter pairs get flagged)
-extend-ignore-re = ['asin="[A-Za-z0-9;]+"']
+# Ignore Amazon ASIN codes in amazon.html includes, and integrity hashes (random letter pairs get flagged)
+extend-ignore-re = ['asin="[A-Za-z0-9;]+"', 'sha(256|384|512)-[A-Za-z0-9+/=]+']
 
 [default.extend-words]
 "achievment" = "achievment"  # DOM id #achievment in _ig66/index.md, read by src/ (zola port copies it)

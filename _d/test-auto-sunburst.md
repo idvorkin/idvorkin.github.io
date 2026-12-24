@@ -6,7 +6,7 @@ permalink: /test-auto-sunburst
 
 This page demonstrates the auto-generated sunburst functionality that extracts the tree structure from H2 and H3 elements.
 
-<script src="https://cdn.plot.ly/plotly-3.0.1.min.js"></script>
+<script src="https://cdn.plot.ly/plotly-3.0.1.min.js" integrity="sha384-8cEu0XVLh4s92OG4Ua4ZS75MN//b+0KqyCrhQqaXgHMVHnKC3DNVhwUyH5spa1J2" crossorigin="anonymous"></script>
 <div class="alert alert-primary" id="sunburst_text">
     Click in any box or circle
 </div>
