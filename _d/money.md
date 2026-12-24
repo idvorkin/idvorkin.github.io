@@ -229,7 +229,7 @@ NOTE: You don't need to own the stock to be able to make money in a put, in our 
 
 #### Uncovered vs Covered
 
-As with buying a put option, you don't need to own the stock to sell the option (this is an uncovered put), however this can cost you a lot of money. Imagine you sold a put option for 1$, but the stock drops 85$ to 15$, at this point you need to buy the stock for 100$ when it's only worth 15$, when this happens you'll lose 85, and gain 1$, giving a **net loss of 84\$**.
+As with buying a put option, you don't need to own the stock to sell the option (this is an uncovered put), however this can cost you a lot of money. Imagine you sold a put option for 1$, but the stock drops 85$ to 15$, at this point you need to buy the stock for 100$ when it's only worth 15$. When this happens you'll lose 85, and gain 1$, giving a **net loss of 84\$**.
 
 #### Selling your options early
 
