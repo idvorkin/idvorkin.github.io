@@ -169,16 +169,7 @@ The ACA Marketplace ("Obamacare") is where you go if you need to buy your own he
 
 - Sticker price for a Silver plan: ~$28,000/year ($2,350/month)
 
-But most people pay much less, thanks to income-based subsidies:
-
-- **$150K income:** ~$8,500/year ($710/month)
-- **$250K income:** ~$17,000/year ($1,420/month)
-- **$350K income:** ~$25,000/year ($2,080/month)
-
-(These are estimates; actual costs vary by county and plan. Use the [KFF calculator](https://www.kff.org/interactive/subsidy-calculator/) for your situation.)
-
-- If your income is under 150% FPL, you may pay $0 for a Silver plan.
-- If your income is over $350K, you'll likely pay full price (no subsidy).
+The extra subsidies ended with 2025. For 2027, a family of 4 making over about [$132K](https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines) pays full price. Under that you pay 2% to 10% of your income, and the subsidy covers the rest of the benchmark Silver plan. (Use the [KFF calculator](https://www.kff.org/interactive/subsidy-calculator/) for your situation.)
 
 **But it's not just about the premium.** ACA plans also have:
 
@@ -194,7 +185,7 @@ If you have frequent care needs—like regular physiotherapy, psychiatry, or ong
 COBRA lets you keep your employer's health plan for up to 18 months after you leave your job. The catch? You pay the full cost—your part plus your employer's—plus a 2% admin fee. For many tech jobs, this means $2,000–$3,500/month for a family plan. It's expensive, but it's the easiest way to avoid a coverage gap if you're between jobs or waiting for a new plan to start.
 
 - COBRA is usually best for short transitions (e.g., between jobs, or if you're in the middle of treatment and want to keep your doctors).
-- For longer gaps, compare COBRA to ACA Marketplace plans—Marketplace is often much cheaper, especially if your income drops.
+- For longer gaps, compare COBRA to ACA Marketplace plans—Marketplace is cheaper if your income drops below that line.
 
 #### Medicare
 
