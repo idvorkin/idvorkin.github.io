@@ -123,7 +123,7 @@ Two step-functions to notice:
 | WA state cap gains (LTCG realized minus $278K)      | ($300,000 − $278,000) × 7% = $22K × 7% | $1,540      |
 | **Total**                                           |                                        | **$28,775** |
 
-That's a **9.59% effective rate** on $300K of spending — one-third of the ~29% the same household pays on the same dollar amount during working years (from the table above). Two mechanics drive the swing:
+That's a **9.59% effective rate** on $300K of spending — about 40% of the ~24% the same household pays on the same dollar amount during working years (from the table above). Two mechanics drive the swing:
 
 1. **The 0% LTCG bracket is only accessible without wage income** (wages fill taxable income past $98,900 before any LTCG shows up). Lose your W-2 and the first **$131,100** of realized gains is federally tax-free — the $32,200 standard deduction plus the $98,900 zero-rate ceiling — assuming no other income.
 2. **NIIT's $250K threshold is unindexed** — it still bites, but only on the $50K above the threshold, not the full gain. The "always applies at high income" rule loosens to "applies on the margin."
