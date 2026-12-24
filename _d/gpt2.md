@@ -213,3 +213,5 @@ With source code [here](https://github.com/idvorkin/LinqPadSnippets/blob/master/
 ## Related ideas
 
 - [AI FAQ](/ai-faq) - Open questions about AI: Is it thinking? Who controls it? Where is this going?
+
+{% include asciinema-player.html %}
