@@ -2,7 +2,7 @@
 layout: post
 title: "The AI Cockpit: My Control Surface for Multi-Agent Development"
 permalink: /ai-cockpit
-imagefeature: https://github.com/idvorkin/blob/raw/master/blog/raccoon-cockpit.webp
+imagefeature: https://github.com/idvorkin/blob/raw/master/blog/raccoon-cockpit-next.webp
 tags:
   - ai
   - tools

@@ -4,7 +4,7 @@ title: "The Psychology of Vibing"
 permalink: /vibing
 redirect_from:
   - /psychology-of-vibing
-imagefeature: https://github.com/idvorkin/blob/raw/master/blog/vibing-placeholder.webp
+imagefeature: https://github.com/idvorkin/blob/raw/master/blog/raccoon-vibing-one-more.webp
 tags:
   - emotional-health
   - how igor ticks
