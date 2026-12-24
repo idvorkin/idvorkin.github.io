@@ -5,7 +5,7 @@ permalink: /bc
 redirect_from:
   - /vancouver
   - /chilliwack
-imagefeature: https://github.com/idvorkin/blob/raw/master/blog/raccoon-vacation.webp
+imagefeaturelocal: raccoon-vacation.webp
 tags:
   - travel
   - how igor ticks
