@@ -105,6 +105,12 @@ for (const scheme of ["light", "dark"] as const)
     const row = await fits(page, `${BOX} .bat-row`, 390);
     expect(row.map((b) => b.name)).toEqual(["Discard", "Stop and send", "Send + next"]);
     expect(row.filter((b) => b.filled).map((b) => b.name)).toEqual(["Send + next"]);
+    // No words, but never taken for the plain send arrow: two icons, and twice as wide.
+    const next = page.locator(`${BOX} .bat-next`);
+    await expect(next).toHaveAttribute("title", "Send + next");
+    await expect(next.locator("svg")).toHaveCount(2);
+    expect((await next.locator(".ba-w").boundingBox())?.width).toBeLessThanOrEqual(1);
+    expect(row[2].width).toBeGreaterThanOrEqual(2 * row[1].width);
     for (let i = 1; i < row.length; i++) expect(row[i].left - row[i - 1].right).toBeGreaterThanOrEqual(12);
 
     const { contrast, red } = await page.locator(BOX).evaluate((box) => {

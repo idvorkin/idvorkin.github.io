@@ -194,7 +194,8 @@
   mouse, a finger or the Pencil, press Stop (or it stops at TALK_MAX_MS).
   A box opens at the bottom, in the pill's place, with a bar that moves with
   the sound the mic picks up. The words appear in it as they are said, to be
-  fixed before Send; the send arrow while still talking stops first. "Send + next" sends
+  fixed before Send; the send arrow while still talking stops first. "Send + next" (the arrow
+  and a circular one) sends
   and listens again on the same microphone, for one point after another: the
   send goes on behind the new recording, and one that fails comes back into
   the box once nothing else is in it. The words come from the
@@ -1699,6 +1700,7 @@
       chat: '<path d="M4 5h16v12h-9l-5 4v-4H4z"/>',
       mic: '<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/>',
       send: '<path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/>',
+      again: '<path d="M20 12a8 8 0 1 1-2.3-5.7L20 8.5M20 3v5.5h-5.5"/>',
       list: '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
       check: '<path d="M2 12h5l3-8 4 16 3-8h5"/>',
       link: '<path d="M10 14a4 4 0 0 0 5.7 0l3.5-3.5a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3.5 3.5a4 4 0 0 0 5.7 5.7l1-1"/>',
@@ -1852,6 +1854,8 @@
       // words in place of the icon, narrow enough that no button changes rows
       "#blog-annot-talkbox [data-say] .ba-svg{display:none}",
       "#blog-annot-talkbox .bat-discard[data-say]{width:min-content;padding:4px 0;font-size:13px;line-height:17px}",
+      // two icons, twice as wide as the send arrow beside it
+      "#blog-annot-talkbox .bat-row .bat-next.ba-ico{width:92px}",
       // the one filled button: go on while it records, Send once it has stopped
       "#blog-annot-talkbox[data-rec] .bat-next,#blog-annot-talkbox:not([data-rec]) .bat-send{",
       "background:var(--annot-accent,#0b5ed7);color:var(--annot-accent-fg,#fff);border-color:transparent}",
@@ -5080,7 +5084,10 @@
       '<div class="bat-row">' +
       iconButton('class="bat-discard ba-ico" title="Discard"', "trash", "Discard") +
       iconButton('class="bat-send ba-ico" title="Stop and send"', "send", "Stop and send") +
-      '<button type="button" class="bat-next" title="Send this and start the next one">Send + next</button></div>';
+      iconButton('class="bat-next ba-ico" title="Send + next"', "send", "Send + next") +
+      "</div>";
+    // send, then start over
+    talkBox.querySelector(".bat-next .ba-svg").insertAdjacentHTML("afterend", icon("again"));
     nameOnHold(talkBox);
     if (!THREAD) document.body.appendChild(talkBox);
     var talkTa = talkBox.querySelector("textarea");

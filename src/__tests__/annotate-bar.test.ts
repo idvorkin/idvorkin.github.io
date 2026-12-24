@@ -66,7 +66,7 @@ describe("the bar", () => {
   it("names every icon for a screen reader and in a title", () => {
     boot();
     const icons = [...document.querySelectorAll("#blog-annot-pill .ba-ico, #blog-annot-talkbox .ba-ico")];
-    expect(icons).toHaveLength(6);
+    expect(icons).toHaveLength(7);
     for (const b of icons) {
       expect(b.getAttribute("aria-label")).toBeTruthy();
       expect(b.getAttribute("title")).toBeTruthy();
