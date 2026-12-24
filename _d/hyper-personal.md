@@ -10,19 +10,19 @@ tags:
   - ai
 ---
 
-Jeff Bezos has always had a personal chef who knows he hates capers but loves dill. A butler. A tailor with his measurements. A physician who's known his family for years. None of this is new — Vanderbilts had the same staff a century ago. The middle class had pieces of it — your tailor knew your sleeve, your barber knew your part, your family doctor remembered your kids' names — and the poor had almost none: generic clothes, generic schools, generic medicine. The desire was universal; what gated it was cost. Human attention scales 1:1 with each customer — a butler who tracks 47 people equally well doesn't exist — so personalization stayed scarce, concentrated where the money was, thin everywhere else.
+Jeff Bezos has a personal chef who knows he hates capers and loves dill, a butler, a tailor with his measurements on file, and a doctor who's known his family for years. The rich have always lived like this: the Vanderbilts had much the same staff a century ago. The middle class got pieces of it, like a tailor who knew your sleeve, a barber who knew your part, and a family doctor who remembered your kids' names. The poor got almost none of it, just generic clothes, generic schools and generic medicine. Everyone wanted it, but one person can only look after a few people well, so it went where the money was.
 
 {% include blob_image_float_right.html src="blog/raccoon-hyper-personal-bespoke.webp" alt="Felt raccoon in a top hat, rainbow glasses and a Bespoke shirt sipping tea in a leather armchair while three small raccoons attend: a butler pouring tea, a chef with a covered dish, and a tailor measuring his shoe" %}
 
-**The big shift is the price.** AI dropped the marginal cost of personal attention through the floor. The world Bezos paid for is becoming the everyone-default — same staff, at the cost of a query. And the AI version goes further than Bezos's staff ever could: even his chef didn't know how his blood sugar responded to last week's pasta, his trainer didn't see his HRV trend, his physician couldn't pattern-match across a decade of journal-and-location data. Hyper-personalization isn't just democratizing the old kind. It's reaching into dimensions that didn't exist at any price.
+**The big shift is the price.** AI makes personal attention so cheap that everyone can have what Bezos pays for. It also goes further than his staff ever could. His chef doesn't know what last week's pasta did to his blood sugar, his trainer doesn't see his HRV trend, and his doctor can't look for patterns across ten years of journals and location data. So hyper-personalization brings the old kind to everyone, and adds kinds nobody could buy at any price.
 
-It's also not just words. The same machinery hyper-personalizes images, podcasts, songs, TikToks — your own personalized YouTube channel-of-one. Whatever medium you consume, AI can build a version of it tuned to you alone.
+And it isn't only words. AI can make you images, podcasts, songs and TikToks, even a YouTube channel with an audience of one.
 
-Where does all that newly-cheap personal attention go? **Learning is the headline win.** A student — or any adult trying to pick up a new skill — used to be stuck with the average textbook plus whatever attention they could get from a teacher splitting time across 30 kids. Now: a tutor who knows the specific prior misconception blocking _you_, who already understands what you've grokked, who explains the next concept in vocabulary you ground in. The kid who couldn't get past chapter 4 and the kid who's three chapters ahead get different explanations from the same source, each pitched to where they actually are. That's a step-function improvement in how fast humans can learn anything.
+**Learning is the headline win.** If you wanted to pick up a new skill, you used to get the average textbook, plus whatever attention a teacher could spare across 30 kids. Now you can have a tutor who knows which misconception is blocking _you_, skips what you already grok, and explains the next idea in words you already use. The kid stuck on chapter 4 and the kid three chapters ahead get different explanations from the same source, each starting where they are. That's a step-function improvement in how fast humans can learn anything.
 
-Then **coaching** — a life coach who's read your journal, knows your sleep, sees what you're actually struggling with this season. **Experiences** — a children's book starring your kid, a podcast that walks you through the 7 Habits in your own dialect, a workout titrated to today's HRV. **Entertainment** — jokes in your specific sense of humor, memes that hit because they're tuned to your taste.
+Then there's **coaching**, with a life coach who has read your journal, knows how you slept, and sees what you're struggling with this season. There are **experiences**, like a children's book starring your kid, a podcast that walks you through the 7 Habits in your own dialect, or a workout matched to today's HRV. And there's **entertainment**: jokes in your sense of humor, and memes that hit because they fit your taste.
 
-And the unlock for creators is enormous. The publisher-reader transaction inverts. Today: one book, every reader, the same words. Tomorrow: one source, infinite tailored explanations, each fidelity-checked against intent. A 14-year-old reads one version, a CEO reads another, a domain expert reads a third — all from the same canonical artifact you wrote once. The author scales without losing signal. Your audience isn't readers anymore; it's people for whom the system rewrites your work, with you as the source of truth and an author-agent guarding the fidelity. Make something true once; it lands a thousand different ways without you having to write it a thousand times.
+It changes things for creators too. Today a book says the same words to every reader. Tomorrow you write one source, and a 14-year-old, a CEO and a domain expert each read their own version of it, checked against what you meant. You make something true once, and it lands a thousand different ways without you having to write it a thousand times.
 
 <!-- prettier-ignore-start -->
 <!-- vim-markdown-toc-start -->
@@ -34,6 +34,7 @@ And the unlock for creators is enormous. The publisher-reader transaction invert
   - [Hyper-personalization can go into dimensions you weren't thinking.](#hyper-personalization-can-go-into-dimensions-you-werent-thinking)
   - [The Winchester Mystery House: Hyper-Personalization of Software Itself](#the-winchester-mystery-house-hyper-personalization-of-software-itself)
   - [Your AI Second Brain — The Ultimate Personalization](#your-ai-second-brain--the-ultimate-personalization)
+  - [I tried it: a post that rewrites itself for you](#i-tried-it-a-post-that-rewrites-itself-for-you)
   - [Hyper-personalization to your group or tribe](#hyper-personalization-to-your-group-or-tribe)
 - [Downside of hyper personalization](#downside-of-hyper-personalization)
   - [We want shared experiences](#we-want-shared-experiences)
@@ -112,15 +113,21 @@ No product manager would ship either. Who else wants a dashboard inside their he
 
 The most powerful form of hyper-personalization isn't a product customized for you — it's an [AI second brain](/ai-second-brain) that knows your entire context: what you've read, what you've written, your health data, your goals, your patterns. When AI has that depth of context, everything it does for you becomes hyper-personalized by default. Your life coach knows your actual struggles. Your reading assistant knows your taste. Your coding assistant knows your codebase and conventions. The second brain is the foundation layer that makes all other personalization possible.
 
-Run that to the limit and you get agent-to-agent negotiation. Every piece of content has an **author agent** that holds the author's intent. Every reader has a **reader agent** (their second brain) that holds the reader's understanding, vocabulary, blind spots, and the bar at which they grok. When you encounter the content, the two agents negotiate the explanation:
+Run that to the limit and two agents negotiate. The **author agent** holds what I meant. The **reader agent** (your second brain) holds what you already know, where you get stuck, and what you'd skip. They haggle until there's a version that lands for _you_, and then comes a **fidelity check**: does it still say what I said? Skip that check and you get hyper-personalized bullshit, an echo chamber for one.
 
-1. Reader agent asks for the version that lands for _you_.
-2. Author agent reformulates — different vocabulary, different examples, different scaffolding — drawing from the source.
-3. Reader agent says "still don't grok Win-Win" or "got it, but unpack the trust account part."
-4. Author agent reformulates again, this time grounding in something the reader agent knows the reader already understands.
-5. Crucially: the author agent runs a **fidelity check** on each reformulation — does this still match the source's intent, or did the simplification quietly drop signal? Without the fidelity check, the reader agent would just reformulate toward the reader's existing model and you'd end up with hyper-personalized bullshit (an echo chamber for one). The fidelity check is the moat.
+### I tried it: a post that rewrites itself for you
 
-This is hyper-personalization at the extreme: not "the book recommends itself for you," but "every paragraph rewrites itself for you, while a guardian ensures it still means what the author meant."
+I had my AI run that haggle for real on [four of my posts](https://idvorkin-ai-tools.github.io/posts-that-explain-themselves/): [hobbies](https://idvorkin-ai-tools.github.io/posts-that-explain-themselves/hobby/), [physical health](https://idvorkin-ai-tools.github.io/posts-that-explain-themselves/physical-health/), [producing vs consuming](https://idvorkin-ai-tools.github.io/posts-that-explain-themselves/produce-consume/) and, to be meta, [this one](https://idvorkin-ai-tools.github.io/posts-that-explain-themselves/hyper-personal/). Every post got three made-up readers. Physical health got a van driver who hasn't exercised in years, a woman with a heart stent, and a 24-year-old who lifts six days a week. You can read each haggle, then the version it produced.
+
+What surprised me:
+
+- **The author's agent could say no.** A busy new manager's agent wanted a ten-minute magic routine. I never wrote one, so it refused, even when offered a line marked as not mine.
+- **The readers' agents bargained away the good part.** That same agent got "If you don't have time for a hobby … you should reconsider" cut. That line is _for_ her! So I changed the rules: now every version ends with the line you'd rather skip.
+- **Fidelity breaks at "this one's for you."** In the first six versions after that change, the agent had to say why the line was for that reader. It overreached all six times, and the checkers caught it.
+
+The honest result: accurate, but flatter. And your agent only helps if it talks: the lifter's never mentioned that she sleeps five hours a night, and my post has a whole section on sleep.
+
+You don't always need the haggle. Claude's constitution comes in [ten parts](https://idvorkin-ai-tools.github.io/claude-constitution-field-map/) or [ten minutes](https://idvorkin-ai-tools.github.io/being-right-is-not-enough/): the same content at two depths, and nobody had to ask who you are.
 
 ### Hyper-personalization to your group or tribe
 
