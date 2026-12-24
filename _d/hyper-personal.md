@@ -34,6 +34,7 @@ And the unlock for creators is enormous. The publisher-reader transaction invert
   - [Hyper-personalization can go into dimensions you weren't thinking.](#hyper-personalization-can-go-into-dimensions-you-werent-thinking)
   - [The Winchester Mystery House: Hyper-Personalization of Software Itself](#the-winchester-mystery-house-hyper-personalization-of-software-itself)
   - [Your AI Second Brain — The Ultimate Personalization](#your-ai-second-brain--the-ultimate-personalization)
+  - [I tried it: a post that rewrites itself for you](#i-tried-it-a-post-that-rewrites-itself-for-you)
   - [Hyper-personalization to your group or tribe](#hyper-personalization-to-your-group-or-tribe)
 - [Downside of hyper personalization](#downside-of-hyper-personalization)
   - [We want shared experiences](#we-want-shared-experiences)
@@ -112,15 +113,21 @@ No product manager would ship either. Who else wants a dashboard inside their he
 
 The most powerful form of hyper-personalization isn't a product customized for you — it's an [AI second brain](/ai-second-brain) that knows your entire context: what you've read, what you've written, your health data, your goals, your patterns. When AI has that depth of context, everything it does for you becomes hyper-personalized by default. Your life coach knows your actual struggles. Your reading assistant knows your taste. Your coding assistant knows your codebase and conventions. The second brain is the foundation layer that makes all other personalization possible.
 
-Run that to the limit and you get agent-to-agent negotiation. Every piece of content has an **author agent** that holds the author's intent. Every reader has a **reader agent** (their second brain) that holds the reader's understanding, vocabulary, blind spots, and the bar at which they grok. When you encounter the content, the two agents negotiate the explanation:
+Run that to the limit and two agents negotiate. The **author agent** holds what I meant. The **reader agent** (your second brain) holds what you already know, where you get stuck, and what you'd skip. They haggle until there's a version that lands for _you_, and then comes a **fidelity check**: does it still say what I said? Skip that check and you get hyper-personalized bullshit, an echo chamber for one.
 
-1. Reader agent asks for the version that lands for _you_.
-2. Author agent reformulates — different vocabulary, different examples, different scaffolding — drawing from the source.
-3. Reader agent says "still don't grok Win-Win" or "got it, but unpack the trust account part."
-4. Author agent reformulates again, this time grounding in something the reader agent knows the reader already understands.
-5. Crucially: the author agent runs a **fidelity check** on each reformulation — does this still match the source's intent, or did the simplification quietly drop signal? Without the fidelity check, the reader agent would just reformulate toward the reader's existing model and you'd end up with hyper-personalized bullshit (an echo chamber for one). The fidelity check is the moat.
+### I tried it: a post that rewrites itself for you
 
-This is hyper-personalization at the extreme: not "the book recommends itself for you," but "every paragraph rewrites itself for you, while a guardian ensures it still means what the author meant."
+I had my AI run that haggle for real on [four of my posts](https://idvorkin-ai-tools.github.io/posts-that-explain-themselves/): [hobbies](https://idvorkin-ai-tools.github.io/posts-that-explain-themselves/hobby/), [physical health](https://idvorkin-ai-tools.github.io/posts-that-explain-themselves/physical-health/), [producing vs consuming](https://idvorkin-ai-tools.github.io/posts-that-explain-themselves/produce-consume/) and, to be meta, [this one](https://idvorkin-ai-tools.github.io/posts-that-explain-themselves/hyper-personal/). Every post got three made-up readers. Physical health got a van driver who hasn't exercised in years, a woman with a heart stent, and a 24-year-old who lifts six days a week. You can read each haggle, then the version it produced.
+
+What surprised me:
+
+- **The author's agent could say no.** A busy new manager's agent wanted a ten-minute magic routine. I never wrote one, so it refused, even when offered a line marked as not mine.
+- **The readers' agents bargained away the good part.** That same agent got "If you don't have time for a hobby … you should reconsider" cut. That line is _for_ her! So I changed the rules: now every version ends with the line you'd rather skip.
+- **Fidelity breaks at "this one's for you."** In the first six versions after that change, the agent had to say why the line was for that reader. It overreached all six times, and the checkers caught it.
+
+The honest result: accurate, but flatter. And your agent only helps if it talks: the lifter's never mentioned that she sleeps five hours a night, and my post has a whole section on sleep.
+
+You don't always need the haggle. Claude's constitution comes in [ten parts](https://idvorkin-ai-tools.github.io/claude-constitution-field-map/) or [ten minutes](https://idvorkin-ai-tools.github.io/being-right-is-not-enough/): the same content at two depths, and nobody had to ask who you are.
 
 ### Hyper-personalization to your group or tribe
 
