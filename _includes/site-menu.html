@@ -4,13 +4,14 @@
     class="navbar navbar-expand-lg navbar-dark bg-dark d-flex align-items-center"
     style="padding: 0"
   >
-    <span class="navbar-brand" href="#" style="padding: 0">
-      <img
-        id="autocomplete-search-box-button"
-        src="{{ site.logo-png}}"
-        height="60"
-        alt=""
-      />
+    <span class="navbar-brand" style="padding: 0">
+      <a href="/" aria-label="Home and search"
+        ><img
+          id="autocomplete-search-box-button"
+          src="{{ site.logo-png}}"
+          height="60"
+          alt=""
+      /></a>
     </span>
     <a
       class="nav-link nav-item nav-fa-icon nav-random-dice"
@@ -19,14 +20,23 @@
       aria-label="Random post"
       >🎲</a
     >
-    <a class="nav-link nav-item nav-fa-icon" href="/todo_enjoy">
+    <a
+      class="nav-link nav-item nav-fa-icon"
+      href="/todo_enjoy"
+      aria-label="Things I enjoy"
+    >
       <i class="fas fa-heart"></i>
     </a>
-    <a class="nav-link nav-item nav-fa-icon" href="/ig66">
+    <a
+      class="nav-link nav-item nav-fa-icon"
+      href="/ig66"
+      aria-label="Family journal"
+    >
       <i class="fas fa-baby-carriage"></i>
     </a>
     <button
       id="login-btn"
+      aria-label="Log in"
       class="btn btn-outline-light btn-sm me-2"
       style="display: none"
     >
@@ -35,6 +45,7 @@
     <a
       class="nav-fa-icon"
       href="https://github.com/idvorkin/idvorkin.github.io/blob/main/{{page.path}}"
+      aria-label="This page's source on GitHub"
     >
       <i class="fa fa-github"></i>
     </a>
@@ -50,7 +61,7 @@
         "
       />
     </span>
-    <a class="nav-link nav-item nav-fa-icon" href="/about">
+    <a class="nav-link nav-item nav-fa-icon" href="/about" aria-label="About">
       <i class="fas fa-info-circle"></i>
     </a>
     <button
@@ -65,13 +76,19 @@
       <span class="navbar-toggler-icon"></span>
     </button>
     <div class="collapse navbar-collapse" id="navbarToCollapse">
-      <a class="nav-link nav-item nav-fa-icon" href="/tags"
+      <a class="nav-link nav-item nav-fa-icon" href="/tags" aria-label="Tags"
         ><i class="fas fa-tags"></i
       ></a>
-      <a class="nav-link nav-item nav-fa-icon" href="/7-habits"
+      <a
+        class="nav-link nav-item nav-fa-icon"
+        href="/7-habits"
+        aria-label="7 habits"
         ><i class="fas fa-hammer"></i
       ></a>
-      <a class="nav-link nav-item nav-fa-icon" href="/linkedin"
+      <a
+        class="nav-link nav-item nav-fa-icon"
+        href="/linkedin"
+        aria-label="LinkedIn"
         ><i class="fab fa-linkedin"></i
       ></a>
     </div>
@@ -101,10 +118,5 @@
       // excluded at index time, so there is no query-time filter to pass.
       CreateAutoComplete("#autocomplete-search-box");
     }
-  });
-
-  $("#autocomplete-search-box-button").click(function () {
-    // Redirect to main page for search
-    window.location.href = "/";
   });
 </script>

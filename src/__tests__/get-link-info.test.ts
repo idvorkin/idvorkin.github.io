@@ -137,4 +137,27 @@ describe("get_link_info", () => {
     expect(fetchMock).not.toHaveBeenCalled();
     expect(result).toEqual(mockLinkInfo);
   });
+
+  it("fetches once when several callers ask before it arrives", async () => {
+    const fetchMock = vi.fn().mockResolvedValue({ json: () => Promise.resolve(mockResponse) });
+    window.fetch = fetchMock;
+    const { get_back_links, get_link_info } = await import("../../src/shared");
+
+    const [first, second, whole] = await Promise.all([get_link_info(), get_link_info(), get_back_links()]);
+
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(second).toBe(first);
+    expect(whole).toEqual({ redirects: {}, url_info: mockLinkInfo });
+  });
+
+  it("tries again after a failed fetch", async () => {
+    window.fetch = vi
+      .fn()
+      .mockRejectedValueOnce(new Error("offline"))
+      .mockResolvedValue({ json: () => Promise.resolve(mockResponse) });
+    const { get_link_info } = await import("../../src/shared");
+
+    expect(await get_link_info()).toEqual({});
+    expect(await get_link_info()).toEqual(mockLinkInfo);
+  });
 });

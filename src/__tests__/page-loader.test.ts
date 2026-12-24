@@ -51,6 +51,7 @@ import {
   load_balance,
   load_enjoy2,
   load_ig66,
+  load_plotly,
   load_random_eulogy,
   makePostPreviewHTML,
   make_balance_chart_by_desired_time_rest,
@@ -211,27 +212,68 @@ describe("Page Loader", () => {
     });
   });
 
-  describe("load_7_habits", () => {
-    it("should load content for the 7 Habits page", () => {
-      const mockSunburstAdder = vi.fn();
-      const mockPromptsAdder = vi.fn();
+  describe("load_plotly", () => {
+    // Pages without a Plotly <script> of their own (/balance, /7-habits) showed no charts.
+    const fakeDocument = () => {
+      const script: Record<string, any> = {};
+      const doc = { createElement: vi.fn(() => script), head: { appendChild: vi.fn() } };
+      return { doc: doc as unknown as Document, script, added: doc.head.appendChild };
+    };
 
-      load_7_habits(mockSunburstAdder, mockPromptsAdder);
-
-      expect(mockSunburstAdder).toHaveBeenCalledWith("sunburst", "sunburst_text", expect.any(Object));
-      expect(mockPromptsAdder).toHaveBeenCalled();
+    it("uses the page's own copy when there is one", async () => {
+      const { doc, added } = fakeDocument();
+      expect(await load_plotly(doc)).toBe(global.Plotly);
+      expect(added).not.toHaveBeenCalled();
     });
 
-    it("should handle errors gracefully", () => {
-      const mockSunburstAdder = vi.fn().mockImplementation(() => {
-        throw new Error("Test error");
+    it("fetches a pinned copy when there is none", async () => {
+      const { doc, script, added } = fakeDocument();
+      global.Plotly = undefined;
+      const loading = load_plotly(doc);
+      expect(added).toHaveBeenCalledWith(script);
+      expect(script.src).toMatch(/plotly-\d+\.\d+\.\d+\.min\.js$/);
+      expect(script.integrity).toMatch(/^sha384-/);
+      const plotly = { newPlot: vi.fn() };
+      global.Plotly = plotly;
+      script.onload();
+      expect(await loading).toBe(plotly);
+    });
+
+    it("says so when it cannot be fetched", async () => {
+      const { doc, script } = fakeDocument();
+      global.Plotly = undefined;
+      const loading = load_plotly(doc);
+      script.onerror();
+      await expect(loading).rejects.toThrow("Plotly did not load");
+    });
+  });
+
+  describe("load_7_habits", () => {
+    it("draws the sunburst once Plotly is there", async () => {
+      const order: string[] = [];
+      const sunburst = vi.fn(async () => {
+        order.push("sunburst");
+        return null;
       });
+      const prompts = vi.fn();
+
+      await load_7_habits(sunburst as any, prompts, async () => order.push("plotly"));
+
+      expect(order).toEqual(["plotly", "sunburst"]);
+      expect(sunburst).toHaveBeenCalledWith("sunburst", "sunburst_text", expect.any(Object));
+      expect(prompts).toHaveBeenCalled();
+    });
+
+    it("keeps the prompts when Plotly cannot be fetched", async () => {
       const consoleSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+      const prompts = vi.fn();
+      const sunburst = vi.fn();
 
-      load_7_habits(mockSunburstAdder);
+      await load_7_habits(sunburst, prompts, () => Promise.reject(new Error("offline")));
 
+      expect(prompts).toHaveBeenCalled();
+      expect(sunburst).not.toHaveBeenCalled();
       expect(consoleSpy).toHaveBeenCalled();
-
       consoleSpy.mockRestore();
     });
   });
@@ -260,28 +302,30 @@ describe("Page Loader", () => {
   });
 
   describe("load_balance", () => {
-    it("should load content for the Balance page", () => {
-      const mockRestChartMaker = vi.fn();
-      const mockWorkChartMaker = vi.fn();
-      const mockRadarMapMaker = vi.fn();
+    it("hands Plotly to each of the three charts", async () => {
+      const [rest, work, radar] = [vi.fn(), vi.fn(), vi.fn()];
+      const plotly = { newPlot: vi.fn() };
 
-      load_balance(mockRestChartMaker, mockWorkChartMaker, mockRadarMapMaker);
+      await load_balance(rest, work, radar, async () => plotly);
 
-      expect(mockRestChartMaker).toHaveBeenCalledWith("balance-heatmap-rest");
-      expect(mockWorkChartMaker).toHaveBeenCalledWith("balance-heatmap-work");
-      expect(mockRadarMapMaker).toHaveBeenCalledWith("balance-radar-map-ideal");
+      expect(rest).toHaveBeenCalledWith("balance-heatmap-rest", plotly);
+      expect(work).toHaveBeenCalledWith("balance-heatmap-work", plotly);
+      expect(radar).toHaveBeenCalledWith("balance-radar-map-ideal", plotly);
     });
 
-    it("should handle errors gracefully", () => {
-      const mockRestChartMaker = vi.fn().mockImplementation(() => {
-        throw new Error("Test error");
-      });
+    it("draws all three with nothing passed in", async () => {
+      await load_balance();
+      expect(global.Plotly.newPlot.mock.calls.map(([div]) => div).sort()).toEqual([
+        "balance-heatmap-rest",
+        "balance-heatmap-work",
+        "balance-radar-map-ideal",
+      ]);
+    });
+
+    it("logs an error and does not throw", async () => {
       const consoleSpy = vi.spyOn(console, "error").mockImplementation(() => {});
-
-      load_balance(mockRestChartMaker);
-
+      await load_balance(undefined, undefined, undefined, () => Promise.reject(new Error("offline")));
       expect(consoleSpy).toHaveBeenCalled();
-
       consoleSpy.mockRestore();
     });
   });
