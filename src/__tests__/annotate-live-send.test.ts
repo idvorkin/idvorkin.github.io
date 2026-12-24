@@ -329,7 +329,7 @@ describe("Send to Larry from the live site", () => {
     localStorage.setItem("blogAnnotateBuffer", JSON.stringify(list));
     await api().sendToLarry();
     expect(calls).toHaveLength(before);
-    expect(buffer()).toEqual(list);
+    expect(buffer()).toMatchObject(list);
     expect(document.getElementById("blog-annot-note")?.textContent).toContain("No GitHub token");
   });
 
@@ -461,7 +461,7 @@ describe("Send to Larry from the live site with a saved Cockpit", () => {
     preload(list);
     boot("_d/foo.md");
     await api().sendToLarry();
-    expect(buffer()).toEqual(list);
+    expect(buffer()).toMatchObject(list);
     const msg = document.getElementById("blog-annot-note")?.textContent || "";
     expect(msg).toContain("Failed to fetch");
     expect(msg).toContain("no GitHub token");
