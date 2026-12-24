@@ -29,6 +29,8 @@ repos:
     hooks:
       - id: prettier
         name: Prettier (Markdown & HTML only)
+        # A commit of only .prettierignore'd files is fine, not an error
+        args: [--no-error-on-unmatched-pattern]
         files: \.(md|html)$
         exclude: "^(zz-chop-logs|published-chop-logs)/.*$|back-links.json"
 
