@@ -151,6 +151,8 @@ For content/visual PRs, include a rendered screenshot in the PR description.
 
 **Pictures and pages:** before touching a post's pictures read `.cursor/rules/100-blog-images.mdc` (blob repo, blob includes, never hand-written HTML), and before making or editing a page read `.cursor/rules/103-blog-content.mdc`.
 
+**Links to private repos stay in.** They get a small "private" after them from one rule at the end of `assets/css/style.css`; add a newly private repo there instead of taking links out of posts.
+
 **Post restructures** (split, merge, reorder or modernize a post): build the outline page with the `outline-editor` skill (chop-conventions `skills/outline-editor/`) and let the reviewer drag sections into place, rather than listing proposed moves in chat.
 
 ## AI Slop Label

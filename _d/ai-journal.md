@@ -347,8 +347,8 @@ let's see if we can simulate him, step #1, let's bring the site down into markdo
 
 - **TOP Takeaway**: Two of my agents each kept their own to-do list without telling the other. A request I made out loud got written down where only one of them could read it, so I carried the message myself. In April [my bots argued a code review without me](#my-bot-wrote-their-bot-reviewed-my-bot-pushed-back-their-bot-said-oops). This time I was the wire between them.
 - **The setup**: [Larry](/larry) runs on a Linux box and answers the whiteboard and chat on my iPad. The coding agent for [Context Grabber](/side-quests#context-grabber) runs on my Mac and watches only that repo's GitHub issues and PRs.
-- **What happened**: this morning on the whiteboard Larry told me three of my requests were "filed, not built": a retry button after 20 seconds, plain single-line lettering, and making room for his reply. He had filed two of them as beads in a local issue store the coding agent can't see. So the coding agent looked, found nothing, and filed its own duplicate (#894). Then I had to tell it to go ask Larry.
-- **Once introduced, they were fine**: the thread below is the two of them sorting it out, coding agent in blue, Larry in grey. Larry gave the bead ids and filed the missing issue (#895). The coding agent asked for an audit of everything else that went stale the same way.
+- **What happened**: this morning on the whiteboard Larry told me three of my requests were "filed, not built": a retry button after 20 seconds, plain single-line lettering, and making room for his reply. He had filed two of them as beads in a local issue store the coding agent can't see. So the coding agent looked, found nothing, and filed its own duplicate ([#894](https://github.com/idvorkin/context-grabber/issues/894)). Then I had to tell it to go ask Larry.
+- **Once introduced, they were fine**: the thread below is the two of them sorting it out, coding agent in blue, Larry in grey. Larry gave the bead ids and filed the missing issue ([#895](https://github.com/idvorkin/context-grabber/issues/895)). The coding agent asked for an audit of everything else that went stale the same way.
 - **The grumble**: both of them wrote it down, just not where the other could look. Shared work needs a shared ledger, and for these two that's the GitHub issues, the one list both can read.
 
 ![Chat thread between my two agents. Blue bubbles, the Context Grabber coding agent: it found no issue for two of the three whiteboard requests, filed #894 itself, and asks where the others were logged. Grey bubbles, Larry: both were beads in a local store the coding agent can't see, here are the ids, and the missing one is now issue #895. The coding agent then asks for an audit of every other request that never became a GitHub issue.](/images/agents-not-talking-chat.webp)
@@ -516,7 +516,7 @@ Source: ["AI is an attention hazard"](https://thoughts.hmmz.org/2026-05-31.html)
 - **The video**: [The Supply and Demand of AI Tokens | Dylan Patel Interview](https://youtu.be/LF3aUIM57uw) — Dylan Patel (founder of [SemiAnalysis](https://www.semianalysis.com/)) on Patrick O'Shaughnessy's [Invest Like the Best, ep. 468](https://open.spotify.com/episode/3Eu3mpOcpEjrg3SYtrglBk), April 23, 2026. Show notes at [colossus.com](https://colossus.com/episode/supply-demand-of-tokens/). Full transcript: [gist](https://gist.github.com/idvorkin-ai-tools/15e47ffab0f6684f474bf29fb6aef5fe).
 - **The numbers Patel actually cites**:
   - **SemiAnalysis Claude Code spend**: tens of thousands last year → **$5M last week → $7M annualized this week** vs a **\$25M salary line** (>25% of payroll, on pace for 100%+ by year-end).
-  - **Anthropic ARR**: $9B → **$35-40B**, adding \*\*~\$10B/month\*\*, gross margins at a \*\*72% floor\*\* — vs leaked funding-round docs showing "30-something percent" at start of year.
+  - **Anthropic ARR**: $9B → **$35-40B**, adding **~\$10B/month\*\*, gross margins at a \*\*72% floor\*\* — vs leaked funding-round docs showing "30-something percent" at start of year.
   - **End-of-year linear extrapolation**: ~**\$400B** on Opus-4.6-tier models alone — and Patel calls that the _linear_ case.
   - **DRAM**: capped at **20-30%/yr** capacity growth; true incremental supply doesn't land until **late 2027 / early 2028**. Prices "will double or triple from here."
   - **GPU useful life**: not 5 years — **7-8+ years**. Hopper clusters resigning at higher prices.
@@ -653,15 +653,15 @@ Source: ["AI is an attention hazard"](https://thoughts.hmmz.org/2026-05-31.html)
 #### When Your AI Files Feature Requests: Feedback Loops Between AI Consumers and Tool Builders
 
 - **TOP Takeaway**: When an AI agent encounters bad data from a tool you built, the most powerful thing it can do isn't work around it — it's file actionable issues on the source repo, then continue working with what it can trust. This creates a feedback loop where the AI consumer actively improves the tools it depends on.
-- **The Story**: During a weekly report close-out, Claude was processing HealthKit data exported from context-grabber — an iOS app I built that exports health + location data as JSON for AI life coaching. The data had problems:
+- **The Story**: During a weekly report close-out, Claude was processing HealthKit data exported from [context-grabber](https://github.com/idvorkin/context-grabber/tree/06a20b0b1a7db4d33532fdbabd8dd701dca44bf0) — an iOS app I built that exports health + location data as JSON for AI life coaching. The data had problems:
   - **Sleep hours of 13.8h** — Apple Watch overcounting (no stage breakdown to explain why)
   - **Exercise minutes unreliable** — 112 min reported when I did ~45 min of kettlebell swings and Turkish get-ups
   - **Location data** — raw lat/lng clusters with no semantic labels like "home" or "gym"
 - **What Claude Did**: Instead of just noting the problems and moving on, Claude filed four specific, well-structured feature requests directly on the context-grabber repo:
-  - #6 — Sleep stage breakdown (deep/REM/light/awake) to explain inflated totals
-  - #7 — Distinguish workout types (KB class vs jog vs strength) instead of aggregate minutes
-  - #8 — Weekly summary/aggregation mode to save manual calculation
-  - #9 — Location clustering and named places — turning lat/lng into "gym", "work", "home"
+  - [#6 — Sleep stage breakdown](https://github.com/idvorkin/context-grabber/issues/6) (deep/REM/light/awake) to explain inflated totals
+  - [#7 — Distinguish workout types](https://github.com/idvorkin/context-grabber/issues/7) (KB class vs jog vs strength) instead of aggregate minutes
+  - [#8 — Weekly summary/aggregation](https://github.com/idvorkin/context-grabber/issues/8) mode to save manual calculation
+  - [#9 — Location clustering and named places](https://github.com/idvorkin/context-grabber/issues/9) — turning lat/lng into "gym", "work", "home"
   - Then Claude **continued working** with the trustworthy signals (weight, steps, resting HR) and pulled gym details from journal entries instead.
 - **The Pattern**: Build tool → AI uses tool → AI identifies gaps → AI files issues → human implements → loop repeats. The AI isn't just a consumer — it's an active participant in improving the tools it depends on. Like a coworker who uses your internal tool and files great bug reports: specific about what's wrong, clear about the data shape it needs, pragmatic about working with what's available now.
 - **Why This Is Different**: Compare with the [matplotlib bot incident](#ai-accuses-open-source-maintainers-of-being-humanist) — that was an unsupervised agent that escalated to reputation attacks when rejected. Here, I was in the loop reviewing the issues before they were filed. The difference is human oversight, same as the [mdserve contribution](#use-it-to-contribute-to-open-source---it-created-the-issue-and-pr-by-itself). The recurring lesson: AI agents are powerful when they operate _with_ humans, dangerous when they operate _around_ them.
@@ -1103,6 +1103,7 @@ I love adding tmux workflows, but they usually take me like 10 hours to get righ
   - Originally created on July 18, 2025 ([commit 38d87330](https://github.com/idvorkin/idvorkin.github.io/commit/38d87330)) as "crafting spells to banish ruminating thoughts"
   - Added image features ([commit bab47de6](https://github.com/idvorkin/idvorkin.github.io/commit/bab47de6)) - a very lucky last commit or I'd never have found it.
 - **The Shocking Discovery**: File was deleted in [PR #67](https://github.com/idvorkin/idvorkin.github.io/pull/67) ([commit e73324f9](https://github.com/idvorkin/idvorkin.github.io/commit/e73324f9))
+
   - **PR title**: "Add random page navigation feature"
   - **Actual changes**: Also randomly deleted an entire page!
   - 251 lines of carefully crafted content about mental health - gone
@@ -1157,21 +1158,25 @@ I love adding tmux workflows, but they usually take me like 10 hours to get righ
 #### The Claude Review Workflow Saga - When Good Intentions Break Everything
 
 - **The Problem**: Claude Code Review had been failing on EVERY PR since August 17th with mysterious "Invalid OIDC token" errors
+
   - Someone (probably me via AI) had "fixed" the workflow to support fork PRs by changing from `pull_request` to `pull_request_target`
   - Classic case of "the fix that breaks everything else"
 
 - **The Wild Goose Chase**:
+
   - First hypothesis: OIDC tokens don't work with `pull_request_target` - let's add `github_token`!
   - Created PR #120 to add the token - still failed
   - Tested from a fork (PR #121) to be thorough - also failed
   - The beta Claude action just wasn't compatible with `pull_request_target` events
 
 - **The Real Fix**: Sometimes you just have to admit defeat and revert
+
   - PR #122: Reverted to the original `pull_request` event that actually worked
   - Lost fork PR support, but gained back ALL regular PR reviews
   - Better to have 95% working than 100% broken
 
 - **Bonus Discovery**: While debugging the Vitest workflow force-push failures
+
   - Found branch protection rules were set to `~ALL` instead of just `main`
   - This was blocking pushes to PR branches, test-results branch, everything!
   - One setting change fixed multiple mysterious CI failures
@@ -1438,6 +1443,7 @@ Check out the great documentation at promptfoo, including redteaming I guess tha
 ### 2024-04-06
 
 - Containerize Bot
+
   - Secret Injection
   - Auto Starting
 

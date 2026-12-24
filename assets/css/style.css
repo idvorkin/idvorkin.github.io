@@ -261,3 +261,18 @@ https://css-tricks.com/line-clampin/
 .ai-slop > p {
   margin: 0.4rem 0 0.1rem;
 }
+
+/* Links to private repos stay, for the owner, and say so. A repo that turns
+   private (or public again) changes here, not in the posts. */
+a:is(
+    [href^="https://github.com/idvorkin/context-grabber"],
+    [href^="https://github.com/idvorkin/exercise-analyzer"],
+    [href^="https://github.com/idvorkin/magic-monitor-native"],
+    [href^="https://github.com/idvorkin-ai-tools/barry"]
+  )::after {
+  content: " private";
+  margin-left: 0.15em;
+  color: GrayText;
+  font-size: 0.7em;
+  vertical-align: super;
+}
