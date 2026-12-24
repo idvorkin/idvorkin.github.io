@@ -209,7 +209,7 @@ A good eval isn't the finish line — it's the scoring function that drives a se
 
 ### Human-based blind taste tests Chatbot arena
 
-The gold standard for what LLM is best is asking users to judge. [Chatbot Arena](https://chat.lmsys.org/?leaderboard) does this, from their paper:
+The gold standard for what LLM is best is asking users to judge. [Chatbot Arena](https://arena.ai/leaderboard) does this, from their paper:
 
 _Large Language Models (LLMs) have unlocked new capabilities and applications; however, evaluating the alignment with human preferences still poses significant challenges. To address this issue, we introduce Chatbot Arena, an open platform for evaluating LLMs based on human preferences. Our methodology employs a pairwise comparison approach and leverages input from a diverse user base through crowdsourcing. The platform has been operational for several months, amassing over 240K votes. This paper describes the platform, analyzes the data we have collected so far, and explains the tried-and-true statistical methods we are using for efficient and accurate evaluation and ranking of models. We confirm that the crowdsourced questions are sufficiently diverse and discriminating and that the crowdsourced human votes are in good agreement with those of expert raters. These analyses collectively establish a robust foundation for the credibility of Chatbot Arena. Because of its unique value and openness, Chatbot Arena has emerged as one of the most referenced LLM leaderboards, widely cited by leading LLM developers and companies. Our demo is publicly available at \url{this https URL}._
 
@@ -289,7 +289,7 @@ My recurring real need: a raccoon illustration in the blog's house style. Determ
 
 ### Good books
 
-- [Taming LLMs on Evals](https://www.souzatharsis.com/tamingLLMs/notebooks/evals.html)
+- [Taming LLMs on Evals](https://web.archive.org/web/20260216153018/https://www.tamingllms.com/notebooks/evals.html)
 
 ### Simplest form of testing
 

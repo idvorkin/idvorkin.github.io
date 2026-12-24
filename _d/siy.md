@@ -353,7 +353,7 @@ _Making Profits, Rowing Across Oceans, and Changing The World_
   - Success is 99% failure.
   - You'll suck until you don't
   - Best explorers lost most of the time'.'
-  - Bill gates/Brinn have no idea where they are going till they land it.
+  - Bill Gates/Brin have no idea where they are going till they land it.
   - Optimists: Setbacks are temporary and circumstantial. Overcome by effort and activity, how to overcome.
   - Pessimists: Setbacks make me helpless, I am a failure . Thinks nothing can be done, gives up.
   - Default, negative emotion 3:1 ratio.
@@ -484,7 +484,7 @@ _Being Effective and Loved at the same time_
 
 - Compassion Training For the brave - Tonglen:
   - Advanced practice, come back when you've mastered more exercises.
-  - Like multiplying goodness, but you breathe in suffering, transform it to suffering, and radiate it out.
+  - Like multiplying goodness, but you breathe in suffering, transform it to goodness, and radiate it out.
   - Dalai Lama main practice
   - Trains you that you can transform suffering into goodness.
   - Powerful since teaches you you can avoid aversion because you can remove suffering.

@@ -255,7 +255,7 @@ _NOTE: Exercising the options will still be a taxable event, but you'll feel bet
 
 **The cool new kid on the block**
 
-- [Cache Exchange Funds](https://usecache.com/product/exchange-funds) is one provider offering exchange funds for concentrated stock positions, with quarterly fund launches and professional diversification strategies. Note: 1% management fee + $100K minimum (most other providers require $1M+)
+- [Cache Exchange Funds](https://usecache.com/product/exchange-funds) is one provider offering exchange funds for concentrated stock positions, with quarterly fund launches and professional diversification strategies. Note: ~0.95% management fee + $100K minimum (most other providers require $1M+)
 
 **Management fees vs capital gains tax - the math:**
 

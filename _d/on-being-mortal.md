@@ -61,11 +61,11 @@ This is the most depressing chapter of any book I've ever read. It's the only at
 ### Death Rates by Cause
 
 - Baseline mortality rate [0.9%](https://www.macrotrends.net/countries/USA/united-states/death-rate)
-- US deaths/year [2.8M](https://www.cdc.gov/nchs/data/nvsr/nvsr68/nvsr68_06-508.pdf) Heart: 23%, Cancer: 22%, Accident: 6%, Suicide: 1.5%
+- US deaths/year [2.8M](https://www.cdc.gov/nchs/data/nvsr/nvsr68/nvsr68_06-508.pdf) (2017) Heart: 23%, Cancer: 21%, Accident: 6%, Suicide: 1.7%
 - US deaths/day: 8,000
-- Leading causes from 25-35: Accidents; Homicide; Suicide
-- Global deaths/year: 56M
-- Global deaths/day: 150K
+- Leading causes from 25-34: Accidents; Suicide; Homicide
+- Global deaths/year: [63M](https://ourworldindata.org/births-and-deaths) (2025)
+- Global deaths/day: 170K
 
 Suicide shows up on every one of these lists. My model for it: a [brain attack](/suicide).
 

@@ -130,7 +130,7 @@ Brooks leans on James Fowler's _Stages of Faith_ for this: young adults get put 
 
 Strivers are often the least prepared for this change. On the way up professionally, faith and spirituality might be "nice to have" but not any kind of priority. So they languish when they need it most.
 
-Brooks cites research that religious and spiritual adults are happier, less depressed, healthier and less likely to abuse drugs and alcohol. The catch I keep bumping into: the benefit seems to ride on the community and the practice, not the belief. A study of 7,403 English households found the "spiritual but not religious" group did _worse_ than people who were neither: "People who have a spiritual understanding of life in the absence of a religious framework are vulnerable to mental disorder" ([King et al. 2013](https://pubmed.ncbi.nlm.nih.gov/23174516/)). Which is uncomfortable for someone like me trying to cobble it together alone.
+Brooks cites research that religious and spiritual adults are happier, less depressed, healthier and less likely to abuse drugs and alcohol. The catch I keep bumping into: the benefit seems to ride on the community and the practice, not the belief. A study of 7,403 people in England found the "spiritual but not religious" group did _worse_ than people who were neither: "People who have a spiritual understanding of life in the absence of a religious framework are vulnerable to mental disorder" ([King et al. 2013](https://pubmed.ncbi.nlm.nih.gov/23174516/)). Which is uncomfortable for someone like me trying to cobble it together alone.
 
 **Why Spirituality Helps**
 
@@ -220,7 +220,7 @@ As Brooks shows in the next chapter, however, wanting spiritual depth is not a w
 
 ## Midlife
 
-Book: Learning to love in midlife
+Book: Learning to Love Midlife
 
 - U-shaped happiness curve - dip at 47, comes back up the other side
 - What is good about the other side of life
@@ -264,7 +264,7 @@ Book: Learning to love in midlife
 
 ## Modern Elder
 
-[Learning to Love Midlife: Reasons to Thrive in the Best Years of Your Life](https://www.amazon.com/Learning-Love-Midlife-Reasons-Better/dp/0316567027/)
+[Learning to Love Midlife: 12 Reasons Why Life Gets Better with Age](https://www.amazon.com/Learning-Love-Midlife-Reasons-Better/dp/0316567027/)
 
 ### The skills
 

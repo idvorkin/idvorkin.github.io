@@ -199,7 +199,7 @@ Only the model ships. But all four sit in memory while it runs, and PPO has the 
 <details markdown="1">
 <summary>Prior work</summary>
 
-- [PPO](https://arxiv.org/abs/2203.02155) is the learning rule InstructGPT used; the forecaster starts as a copy of the grader — "The value function is initialized from the RM."
+- [PPO](https://arxiv.org/abs/1707.06347) is the learning rule [InstructGPT](https://arxiv.org/abs/2203.02155) used; the forecaster starts as a copy of the grader — "The value function is initialized from the RM."
 
 </details>
 
