@@ -33,7 +33,6 @@ version: 1.0.0
    - Keep internal module helpers private
 
 4. **Debug with source maps**
-   - Use Parcel without the `--no-source-maps` flag
    - Enable proper TypeScript debugging in browser tools
 
 5. **Use the load_globals pattern**
@@ -90,11 +89,8 @@ version: 1.0.0
    - Follow patterns in `_includes/scripts.html`
    - Avoid adding inline scripts
 
-5. **Jekyll development environment**
-   - Check if Jekyll is already running before starting a new server
-   - Use existing instance at http://localhost:4000 when available
-   - Only use `just jekyll-serve` for new development sessions
-   - Refresh browser to test changes
+5. **Preview**
+   - Use the one at http://localhost:4000 when it is up, else `just serve`
 
 ### Debugging
 

@@ -11,8 +11,8 @@ src/
 ├── vendor/          # Third-party code
 ├── index.ts         # Main entry point (imports all other modules)
 ├── shared.ts        # Shared utilities and types
-├── main.ts          # Main functionality (being phased out)
-├── search.ts        # Search functionality (being phased out)
+├── main.ts          # Site-wide setup: TOC, backlinks, keyboard shortcuts
+├── search.ts        # Search (docs/search.md)
 └── ...
 ```
 
@@ -100,7 +100,7 @@ just js-test
 
 ## Code Style
 
-We use Prettier for code formatting and follow these conventions:
+We use Biome for code formatting and follow these conventions:
 
 - Use camelCase for variables and functions
 - Use PascalCase for classes and interfaces
@@ -128,4 +128,4 @@ For debugging:
 
 ## Deployment
 
-The build process outputs to `assets/js/index.js`. This file is then included in the Jekyll build.
+The build process outputs to `assets/js/index.js`. The site build copies it as is.

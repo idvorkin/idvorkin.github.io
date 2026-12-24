@@ -20,7 +20,7 @@ Parse the user's input for:
 
 ### Phase 1: Prerequisites
 
-1. **Check Jekyll server is running:**
+1. **Check the preview is running:**
 
    ```bash
    running-servers check .
