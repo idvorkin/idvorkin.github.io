@@ -49,7 +49,7 @@ Everything here assumes you're roughly in Hannah's shoes: a software engineer at
 Income is the money you make. That starts by being your wages, but as you get assets like stocks, bonds and houses, things get a bit more complex. Let's start with easy sources of income:
 
 Wages + Bonus: What you're paid at work; you pay the marginal tax rate.
-Interest on Savings and Bonds and Stock Dividends: What you're paid to hold an investment (to assume the risk); you pay the marginal tax rate.
+Interest on Savings and Bonds and Stock Dividends: What you're paid to hold an investment (to assume the risk); you pay the marginal tax rate (most stock dividends are "qualified" and get the lower capital-gains rate).
 
 Capital Gains: If you have assets (houses, shares of companies), you may not get interest, but the asset can appreciate. You need to pay tax on those gains. In general capital gains can be short (STCG) or long term (LTCG), with short term being at the marginal tax rate, and long term having tax benefits (Hannah: 15% LTCG, vs 35% marginal tax rate).
 
