@@ -87,7 +87,7 @@ I've tried lots of things, being consistent is hard, especially when you get dep
 An extremely well written book about depression. It helps a reader understand the experience of depression from a superb story teller. This is written by the author of the ted talk.
 
 [An Unquiet Mind: A Memoir of Moods and Madness](http://www.amazon.com/Unquiet-Mind-Memoir-Moods-Madness/dp/0679763309/ref=sr_1_1?ie=UTF8&qid=1455117218&sr=8-1&keywords=unquit+mind)
-A psychiatrist's story of bi-polar disorder, a very well written personal memoir. It gives a good feeling of the highs of Mania as well as the lows of depression.
+A clinical psychologist's story of bi-polar disorder, a very well written personal memoir. It gives a good feeling of the highs of Mania as well as the lows of depression.
 
 [Bipolar Disorder Survival Guide, Second Edition](http://www.amazon.com/Bipolar-Disorder-Survival-Guide-Second/dp/1606235427/ref=sr_1_1?ie=UTF8&qid=1455117269&sr=8-1&keywords=bipolar+survival+guide)
 An engineering manual for laymen on bi-polar disorder. This is a great book if you'd like to understand the current medical knowledge around bi-polar disorder, as well as what you can do for yourself and your loved ones.
@@ -110,10 +110,10 @@ I find these videos great discussions on how to head off depression, especially 
 
 ### Stats
 
-From [CDC](https://www.cdc.gov/nchs/products/databriefs/db76.htm)
+From [CDC](https://www.cdc.gov/nchs/products/databriefs/db76.htm) (2005-2008)
 
 - 11% of US 12+ take antidepressants
-- 22.8% of Females 40-50 take anti-depressants
+- 22.8% of Females 40-59 take anti-depressants
 
 From [John Hopkins Medicine](https://www.hopkinsmedicine.org/health/wellness-and-prevention/mental-health-disorder-statistics)
 
@@ -122,5 +122,5 @@ From [John Hopkins Medicine](https://www.hopkinsmedicine.org/health/wellness-and
 
 From: [National Institute of Mental Health](https://www.nimh.nih.gov/health/statistics/mental-illness.shtml)
 
-- 19% of US adults have Any Mental Illness (AMI)
-- 5% of US adults have Severe Mental Illness (SMI). SMI implies illness substantially interferes with or limits one or more major life activities.
+- 23% of US adults have Any Mental Illness (AMI), as of 2022
+- 6% of US adults have Serious Mental Illness (SMI). SMI implies illness substantially interferes with or limits one or more major life activities.

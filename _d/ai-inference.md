@@ -52,7 +52,7 @@ The single most useful mental model. Inference runs in two phases that look noth
 - **Prefill** — read the whole prompt at once. Every token of the prompt goes through the model in parallel, so prefill is **compute-bound**: it's bottlenecked on raw GPU math (FLOPs). This sets your **time-to-first-token**. A huge prompt means a long prefill before the first word appears.
 - **Decode** — generate the answer one token at a time. Each new token depends on the previous one, so it's sequential — no parallelism to hide behind. For _every single token_, the GPU has to stream the entire model's weights (plus the cache below) out of memory. That makes decode **memory-bandwidth-bound**, not compute-bound. The GPU's math units sit mostly idle, waiting on memory.
 
-The payoff: **long outputs are decode-bound, and decode is gated by memory bandwidth.** That's why a long response feels slow even on a fast GPU — you're not short on math, you're short on how fast you can move weights. Almost every speedup trick below is really "move fewer bytes per token." ([A good prefill-vs-decode explainer](https://vllm.ai/blog/2023-06-20-vllm).)
+The payoff: **long outputs are decode-bound, and decode is gated by memory bandwidth.** That's why a long response feels slow even on a fast GPU — you're not short on math, you're short on how fast you can move weights. Almost every speedup trick below is really "move fewer bytes per token." ([vLLM's launch post on why memory is the bottleneck](https://vllm.ai/blog/2023-06-20-vllm).)
 
 ### The KV cache
 
@@ -80,7 +80,7 @@ The cheapest token is the one a cheaper model serves. Three ways the model itsel
 
 One user can't keep a GPU busy — decode leaves the math units idle waiting on memory, so you stuff more users through on the same weight-load. The trick is doing it without making everyone wait for the slowest request in the batch.
 
-**Continuous (in-flight) batching** does this: instead of waiting for a whole batch to finish, the scheduler adds and evicts requests token-by-token, so a finished request frees its slot immediately and a waiting one slides in. [vLLM](https://vllm.ai/blog/2023-06-20-vllm) pairs this with **PagedAttention**, which stores the KV cache in fixed-size pages (like OS virtual memory) instead of one big contiguous block — that cuts memory waste and pushes cache utilization from ~40% to ~96%, which means more users fit, which means more throughput. The tension never goes away though: bigger batches = better throughput and $/token, worse per-user latency.
+**Continuous (in-flight) batching** does this: instead of waiting for a whole batch to finish, the scheduler adds and evicts requests token-by-token, so a finished request frees its slot immediately and a waiting one slides in. [vLLM](https://vllm.ai/blog/2023-06-20-vllm) pairs this with **PagedAttention**, which stores the KV cache in fixed-size pages (like OS virtual memory) instead of one big contiguous block — that cuts memory waste and pushes cache utilization from 20-40% to ~96%, which means more users fit, which means more throughput. The tension never goes away though: bigger batches = better throughput and $/token, worse per-user latency.
 
 ## Serving stacks
 

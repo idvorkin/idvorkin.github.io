@@ -47,6 +47,7 @@ The Tailwind story shows both dying at once.
 **The old model:**
 
 Tailwind CSS was free. The business model was a discovery funnel:
+
 1. Developers visit docs to learn Tailwind
 2. Browse docs for examples and patterns
 3. Discover Tailwind Plus ($299 component collections)
@@ -56,7 +57,7 @@ Free docs → Traffic → Discovery → $299 sale
 
 **What AI killed:**
 
-In early 2025, Tailwind Labs laid off 75% of their engineering team. Documentation traffic dropped 40%. But Tailwind CSS usage kept growing.
+In January 2026, Tailwind Labs laid off 75% of their engineering team. Documentation traffic was down about 40% from early 2023. But Tailwind CSS usage kept growing.
 
 CEO Adam Wathan: "75% of the people on our engineering team lost their jobs...because of the brutal impact AI has had on our business."
 
@@ -88,6 +89,7 @@ This kills businesses built on selling specifications: template marketplaces, co
 Even if your paid product isn't specifiable, AI threatens traffic-based discovery models.
 
 The old funnel:
+
 1. Search Google for a problem
 2. Land on free content (docs, blog, tutorial)
 3. Browse around
@@ -97,6 +99,7 @@ The old funnel:
 AI breaks step 1. I don't search anymore. I ask Claude. No Google search. No landing on your site. No browsing. No discovery moment.
 
 This puts at risk:
+
 - **Freemium models** that depend on free users discovering premium features
 - **Content marketing** that drives awareness through SEO
 - **Documentation sites** that upsell to paid tiers

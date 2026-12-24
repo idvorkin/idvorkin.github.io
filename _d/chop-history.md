@@ -34,7 +34,7 @@ Each era ends with what survived. The prose I wrote at the time is under the fol
 
 Cursor's tab completion was the hot thing: complete the code before and after the cursor, jump to the next edit, complete a comment into working code. I tried [Aider](https://github.com/paul-gauthier/aider) on the command line and [Avante](https://github.com/yetone/avante.nvim) in nvim the same month. Steve Yegge published [The Death of the Stubborn Developer](https://gist.github.com/idvorkin/694561bfe1fcc89a0e911255b5183e76) and gave the thing a name, and I started this page on 2024-08-26 with a three-stage story: AI as the shop hand, then the apprentice, then the master mechanic.
 
-The first real CHOP win was a bug in an nvim plugin I use for tables of contents. I filed [the issue](https://github.com/hedyhli/markdown-toc.nvim/issues/8), cloned the repo, asked Cursor to [fix it](https://gist.github.com/idvorkin/f8d67556fca16d776133a7a7c949f16c), had it build a test system the repo didn't have, and sent [the PR](https://github.com/hedyhli/markdown-toc.nvim/pull/9).
+The first real CHOP win came in February 2025: a bug in an nvim plugin I use for tables of contents. I filed [the issue](https://github.com/hedyhli/markdown-toc.nvim/issues/8), cloned the repo, asked Cursor to [fix it](https://gist.github.com/idvorkin/f8d67556fca16d776133a7a7c949f16c), had it build a test system the repo didn't have, and sent [the PR](https://github.com/hedyhli/markdown-toc.nvim/pull/9).
 
 **Survived:** the word CHOP, and the habit of sending the PR.
 
@@ -114,7 +114,7 @@ Cursor grew a Composer-Agent mode and I turned on YOLO for tests: let it run `py
 
 ## 2025 H2: Claude Code Becomes the Present
 
-The worktree-and-draft-PR workflow went in on 2025-07-30, the first version of [the loop](/chop#the-loop): a worktree per feature, a draft PR as the shared context, commit often, convert to ready. Two weeks later I wrote the multi-agent stress section: don't run four agents, default to one strong agent with clear specs and tests. In October, smart versus fast. In November, the YOLO containers section: Docker containers on a desktop, each with its own Tailscale hostname and the agent's own GitHub identity, cattle not pets. And in the same month Gemini, the new Codex, and Opus 4.5 leapfrogged each other three days apart, which is when I stopped switching and standardized on Claude Code.
+The worktree-and-draft-PR workflow went in on 2025-07-30, the first version of [the loop](/chop#the-loop): a worktree per feature, a draft PR as the shared context, commit often, convert to ready. Two weeks later I wrote the multi-agent stress section: don't run four agents, default to one strong agent with clear specs and tests. In October, smart versus fast. In November, the YOLO containers section: Docker containers on a desktop, each with its own Tailscale hostname and the agent's own GitHub identity, cattle not pets. And in the same month Gemini, the new Codex, and Opus 4.5 leapfrogged each other inside a week, which is when I stopped switching and standardized on Claude Code.
 
 **Survived:** nearly all of it, with the shapes changed. Worktrees became a worktree per agent from a pre-warmed pool. The containers became [OrbStack VMs](/how-igor-chops#vm-setup-cattle-not-pets) with the same principles. "Don't run four agents" is the one that reversed; see [the scorecard](#the-2024-predictions-graded-in-2026).
 

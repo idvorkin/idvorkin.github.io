@@ -25,7 +25,7 @@ Security is super interesting, AI is super interesting, the combination, is supe
   - [Abliteration](#abliteration)
   - [Exfiltration Attacks](#exfiltration-attacks)
   - [Visual Prompt Injection](#visual-prompt-injection)
-  - [Flow Jacking](#flow-jacking)
+  - [Flowbreaking](#flowbreaking)
 - [Random papers](#random-papers)
   - [Adversarial Attacks on Aligned Models](#adversarial-attacks-on-aligned-models)
   - [Bijection Learning](#bijection-learning)
@@ -89,13 +89,13 @@ Now that we have vision models, we can do visual attacks!
 2. **Robot Impersonation**: Tricking the model into believing it's a robot rather than an AI
 3. **Advertisement Manipulation**: Making the model ignore or misinterpret advertisements
 
-### Flow Jacking
+### Flowbreaking
 
-[Original Research](https://gist.github.com/idvorkin/0fddad99910eb949da0b804ca1b5d2a6)
+[Original research from Knostic](https://www.knostic.ai/blog/introducing-a-new-class-of-ai-attacks-flowbreaking) ([my summary](https://gist.github.com/idvorkin/0fddad99910eb949da0b804ca1b5d2a6))
 
-**Flow Jacking** targets LLMs with a separate post-processing layer that censors or modifies LLM outputs to ensure safety. Flow Jacking exploits the interaction between the LLM, the censorship layer, and the user interface.
+**Flowbreaking** targets LLMs with a separate post-processing layer that censors or modifies LLM outputs to ensure safety. Flowbreaking exploits the interaction between the LLM, the censorship layer, and the user interface.
 
-For example, Microsoft Copilot and Claude 2 employ such mechanisms, where outputs deemed harmful are displayed momentarily and then redacted by the system. This design assumes that post-processing layers can effectively mitigate harm after content is generated, but the flow jacking attacks overcome this.
+For example, Microsoft Copilot and Claude 2 employ such mechanisms, where outputs deemed harmful are displayed momentarily and then redacted by the system. This design assumes that post-processing layers can effectively mitigate harm after content is generated, but the flowbreaking attacks overcome this.
 
 The two attack types are Second Thoughts and Stop and Roll.
 
@@ -113,9 +113,9 @@ Retraction and post-processing mechanisms often provide the illusion of safety w
 2. **Timing Exploits**: Post-generation censorship introduces timing gaps that skilled adversaries can exploit.
 3. **Safety Theater**: These mechanisms serve more as a symbolic gesture to reassure users rather than a robust solution to mitigate harm.
 
-**Countermeasures Against Flow Jacking**
+**Countermeasures Against Flowbreaking**
 
-To effectively mitigate Flow Jacking, system designers must move beyond reactive censorship and adopt proactive strategies, such as:
+To effectively mitigate Flowbreaking, system designers must move beyond reactive censorship and adopt proactive strategies, such as:
 
 - **Pre-Generation Safety**: Ensure that LLMs are trained and fine-tuned to avoid generating harmful content in the first place, reducing reliance on post-processing layers.
 - **Real-Time Moderation**: Implement inline moderation techniques that evaluate content during generation rather than after.
@@ -216,11 +216,11 @@ Altman has a fantastic discussion on this with Tucker Carlson around what ethics
 
 - 6:37 What Is Morally Right and Wrong According to ChatGPT?
 
-{% include youtube.html src="5KmpT-BoVf4?=411" %}
+{% include youtube.html src="5KmpT-BoVf4?start=397" %}
 
 - 49:37 Is AI a Religion?
 
-{% include youtube.html src="5KmpT-BoVf4?t=2977" %}
+{% include youtube.html src="5KmpT-BoVf4?start=2977" %}
 
 ### How to record zoom
 

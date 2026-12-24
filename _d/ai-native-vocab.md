@@ -81,7 +81,7 @@ My take: this lands on you whether you want it or not, in three places. (1) **Wh
 
 ## Deep Blue
 
-[Deep Blue](https://simonwillison.net/2026/Feb/15/deep-blue/) is the psychological ennui leading into existential dread that software engineers feel when AI encroaches on their craft. Named after IBM's chess computer that beat Kasparov in 1997, it was coined by Adam Leventhal on the Oxide and Friends podcast. The core feeling: "I dedicated my career to learning this thing and now it does it. What am I even for?"
+[Deep Blue](https://simonwillison.net/2026/Feb/15/deep-blue/) is the psychological ennui leading into existential dread that software engineers feel when AI encroaches on their craft. Named after IBM's chess computer that beat Kasparov in 1997, it was coined by Adam Leventhal on the Oxide and Friends podcast. The core feeling: "I dedicated my career to learning this thing and now it just does it. What am I even for?"
 
 My take: this is the emotion underneath the [Fear](/ai-native-manager#the-ai-chasm-assessment-and-adoption-stages) stage. When someone is stuck in Fear, they're probably experiencing Deep Blue — they just don't have a word for it. Giving it a name makes it easier to discuss. "I think you might be feeling some Deep Blue" is more useful than "are you worried about AI?" Chess players and Go players went through this and came out stronger. But they needed time, space, and the realization that being good at chess still mattered even after machines were better at it. Same thing here — the skills still matter, the role just changes.
 
@@ -115,11 +115,11 @@ Yegge nails this one in his [Gas Town Emergency User Manual](https://steve-yegge
 
 His example is "idle polecats" — a concept that doesn't exist in Gas Town but keeps reappearing:
 
-{% include quote.html text='"Idle polecats" is an example of a heresy that plagues Gas Town. There is no such thing as an idle polecat; it&apos;s not a pool, and they vanish when their work is done. So "idle polecats" make it back into the code base, comments, and docs all the time.' author="Steve Yegge" url="https://steve-yegge.medium.com/gas-town-emergency-user-manual-cf0e4556d74b" %}
+{% include quote.html text='"Idle polecats" is an example of a heresy that plagues Gas Town. There is no such thing as an idle polecat; it&apos;s not a pool, and they vanish when their work is done. [...] So "idle polecats" make it back into the code base, comments, and docs all the time.' author="Steve Yegge" url="https://steve-yegge.medium.com/gas-town-emergency-user-manual-cf0e4556d74b" %}
 
 That's the part that makes heresies so maddening. You correct it. It comes back. You correct it again. It comes back in a different file. You add it to your CLAUDE.md. It _still_ comes back, because some other agent read the enshrined heresy in a comment before it read your instructions. It's not a one-time fix — it's a recurring battle against false beliefs that have infected your codebase.
 
-{% include quote.html text="I've found the most helpful way to rid yourself of persistent heresies is to capture your guiding principles in the agent priming (onboarding). The more coverage you can get with them, the more classes of heresy you can avoid or easily correct simply by pointing at the principle they violate." author="Steve Yegge" url="https://steve-yegge.medium.com/gas-town-emergency-user-manual-cf0e4556d74b" %}
+{% include quote.html text="I've found the most helpful way to rid yourself of persistent heresies is to capture your guiding principles in the agent priming (onboarding). [...] [T]he more coverage you can get with them, the more classes of heresy you can avoid or easily correct simply by pointing at the principle they violate." author="Steve Yegge" url="https://steve-yegge.medium.com/gas-town-emergency-user-manual-cf0e4556d74b" %}
 
 In other words, your CLAUDE.md and onboarding docs aren't just nice-to-haves — they're your immune system against heresies.
 
@@ -143,7 +143,7 @@ The real question isn't "which mode should we be in?" — it's "are we actually 
 
 A term borrowed from machine learning: data the model has seen during training is "in distribution," and data it hasn't seen is "out of distribution." In practice, this means agents already know about tools, libraries, and patterns that were in their training data — they'll reach for them naturally, use them correctly, and even prefer them over alternatives. Anything out of distribution requires expensive prompting, documentation, and hand-holding at inference time.
 
-Yegge identifies this as one of his [six levers for software survival](https://steve-yegge.medium.com/software-survival-3-0-97a2a6255f7b) — he calls it the "Awareness" lever. Tools like Git and Postgres have essentially zero awareness cost because every model has been trained on mountains of content about them. Your team's internal CLI tool? Completely out of distribution. You're paying the awareness tax every time an agent encounters it.
+Yegge identifies this as one of his [six levers for software survival](https://steve-yegge.medium.com/software-survival-3-0-97a2a6255f7b) — he calls it the "Publicity" lever, and what it pays down is awareness cost. Tools like Git and Postgres have essentially zero awareness cost because every model has been trained on mountains of content about them. Your team's internal CLI tool? Completely out of distribution. You're paying the awareness tax every time an agent encounters it.
 
 My take: this matters because it changes how you think about tooling decisions. When your team picks a well-known tool over a technically superior but obscure one, that's not just "going with the safe choice" — it's a rational calculation about agent effectiveness. Your CLAUDE.md files, your onboarding docs, your custom slash commands — these are all attempts to push out-of-distribution knowledge into the agent's working context. The better you are at this, the more effective your AI-augmented team becomes. And when you're evaluating whether to build custom tooling vs. using something standard, "will agents already know how to use it?" is now a legitimate engineering criterion.
 
@@ -165,7 +165,7 @@ The teams that struggle most are the ones where nobody has permission to say "th
 
 ## Reverse Centaur
 
-A [centaur](https://pluralistic.net/2025/12/05/pop-that-bubble/) is a human assisted by a machine: the human is the head, the machine is the body — your judgment in charge, its horsepower doing the lifting. A reverse centaur flips the anatomy: the AI is the head, but it has no hands, so it wears a human as its body. The person becomes the appendage — doing the parts the machine can't reach, at the machine's pace. Cory Doctorow's example is the Amazon delivery driver hemmed in by [in-cab AI cameras](https://locusmag.com/feature/commentary-cory-doctorow-reverse-centaurs/), a living peripheral for a van that can't carry a parcel to the porch on its own.
+A [centaur](https://locusmag.com/feature/commentary-cory-doctorow-reverse-centaurs/) is a human assisted by a machine: the human is the head, the machine is the body — your judgment in charge, its horsepower doing the lifting. A reverse centaur flips the anatomy: the AI is the head, but it has no hands, so it wears a human as its body. The person becomes the appendage — doing the parts the machine can't reach, at the machine's pace. Cory Doctorow's example is the Amazon delivery driver hemmed in by [in-cab AI cameras](https://pluralistic.net/2025/12/05/pop-that-bubble/), a living peripheral for a van that can't carry a parcel to the porch on its own.
 
 Framed that way it sounds grim, but it's really supervision rearranged. We've always had humans supervising other humans to get work done — the reverse centaur just hands part of that supervising to an AI. Whether it's dystopian or merely efficient comes down to who's holding the reins.
 
