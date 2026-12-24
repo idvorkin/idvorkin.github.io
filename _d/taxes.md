@@ -77,7 +77,7 @@ Below is tax rate by taxable income in 2026.
 
 ### Washington State Capital Gains Tax
 
-Washington has a state-level long-term capital gains tax, enacted by [ESSB 5096 (2021)](https://lawfilesext.leg.wa.gov/biennium/2021-22/Pdf/Bills/Session%20Laws/Senate/5096-S.SL.pdf) and upheld as an excise tax — not an income tax — by the WA Supreme Court in [Quinn v. State (2023)](https://www.courts.wa.gov/opinions/pdf/1004200.pdf). The 2.9% surcharge tier was added by [ESSB 5813 (2025)](https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bill%20Reports/Senate/5813-S.E%20SBR%20FBR%2025.pdf), retroactive to Jan 1, 2025. Schedule below is the **2025** one: DOR re-indexes the deduction each October and has not published 2026, so every WA figure in this post is a 2025 amount and runs a few thousand dollars conservative.
+Washington has a state-level long-term capital gains tax, enacted by [ESSB 5096 (2021)](https://lawfilesext.leg.wa.gov/biennium/2021-22/Pdf/Bills/Session%20Laws/Senate/5096-S.SL.pdf) and upheld as an excise tax — not an income tax — by the WA Supreme Court in [Quinn v. State (2023)](https://www.courts.wa.gov/opinions/pdf/1004200.pdf). The 2.9% surcharge tier was added by [ESSB 5813 (2025)](https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bill%20Reports/Senate/5813-S.E%20SBR%20FBR%2025.pdf), retroactive to Jan 1, 2025. Schedule below is the **2025** one. DOR has since set the 2026 deduction at [$290,000](https://dor.wa.gov/node/151401#Amount), so for a 2026 sale the WA figures here run up to about $1,200 high.
 
 | Annual LTCG (before the deduction)       | WA rate                    |
 | ---------------------------------------- | -------------------------- |
