@@ -90,6 +90,7 @@ defer(() => {
         ]
       },
       options: {
+        aspectRatio: 1,
         plugins: {
           title: {
             display: true,
