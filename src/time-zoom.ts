@@ -1,11 +1,18 @@
-// ABOUTME: Draws the "larger time frame" slider on /anxiety: one spike, seen through a window from an hour to 20 years.
+// ABOUTME: Draws the picture on /anxiety: a problem as anticipated, as it was, and in a window from an hour to 20 years.
 // ABOUTME: The line is an illustration, not data. The still picture in _includes/time-zoom.html comes from the same functions.
 
 /** The slider's whole-number stops, in hours. */
 const STOPS = [1, 24, 168, 730, 8760, 175200];
 const LAST_STOP = STOPS.length - 1;
+const THREE_MONTHS = 2190;
+/** The slider position of the "in context" view: three months. */
+const CONTEXT = 3.5;
+/** How tall the problem turns out, as a share of the one anticipated. */
+const ACTUAL = 0.45;
 
 export interface Drawing {
+  /** The problem as anticipated: a bigger peak around the same moment. */
+  feared: string;
   /** The whole line. */
   line: string;
   /** The spike's own stretch of the line. */
@@ -40,9 +47,14 @@ export function windowLabel(hours: number): string {
   return "an hour";
 }
 
-/** How tall the spike stands, as a share of its height in the one-hour view. */
+// A window `hours` wide draws a problem that lasts `lasts` hours this tall: the longer it lasts, the bigger it is.
+function shareOf(lasts: number, hours: number): number {
+  return (lasts / hours) ** 0.3;
+}
+
+/** How tall a problem of an hour stands, as a share of its height in the one-hour view. It never quite disappears. */
 export function spikeShare(hours: number): number {
-  return hours ** -0.2;
+  return 0.03 + 0.97 * shareOf(1, hours);
 }
 
 // A fixed pseudo-random value in -1..1 for each lattice point, so every visit draws the same line.
@@ -57,7 +69,7 @@ function wave(x: number): number {
   return lattice(i) + (lattice(i + 1) - lattice(i)) * f * f * (3 - 2 * f);
 }
 
-// The rest of life: waves of every length from an hour up. The ones that suit the window show; the rest fade.
+// The ordinary ups and downs: waves of every length from an hour up. The ones that suit the window show; the rest fade.
 function everythingElse(t: number, hours: number): number {
   let sum = 0;
   for (let k = 0; k < 13; k++) {
@@ -68,20 +80,53 @@ function everythingElse(t: number, hours: number): number {
   return sum;
 }
 
-/** The line across a `width` x `height` box, with the spike at its middle. */
-export function draw(hours: number, width: number, height: number, points = 120): Drawing {
-  const share = spikeShare(hours);
+function peakShape(distance: number, reach: number): number {
+  return Math.exp(-((Math.abs(distance) / reach) ** 1.2));
+}
+
+// The other problems, each at its own fixed time and lasting from three hours to years: the tallest one at `t`, as a
+// share of the box. They come in as the view widens and stand at full height from three months out.
+function otherPeaks(t: number, hours: number): number {
+  const seen = Math.min(1, Math.log(hours) / Math.log(THREE_MONTHS)) ** 2;
+  let tallest = 0;
+  for (let k = 1; k < 11; k++) {
+    const lasts = 3 ** k;
+    const size = lasts / hours;
+    // Too thin to draw on one side, wider than the view on the other.
+    const fits = Math.min(1, Math.max(0, size * 40 - 1)) * Math.min(1, Math.max(0, 2 - size * 4));
+    if (!fits) continue;
+    const every = lasts * 5;
+    const cell = Math.round(t / every);
+    for (let i = cell - 1; i <= cell + 1; i++) {
+      const at = (i + 0.35 * lattice(i * 3 + k * 101)) * every;
+      // Some stretches have none, and the spike keeps the ground around it.
+      if (lattice(i * 7 + k * 53) < -0.3 || Math.abs(at) < lasts) continue;
+      const height = 0.85 + 0.3 * lattice(i * 5 + k * 31);
+      tallest = Math.max(tallest, fits * height * shareOf(lasts, hours) * peakShape(t - at, 0.17 * lasts));
+    }
+  }
+  return seen * tallest;
+}
+
+/** The line across a `width` x `height` box, the spike at its middle. `happened` runs from 0 (not yet) to 1. */
+export function draw(hours: number, width: number, height: number, points = 360, happened = 1): Drawing {
+  const share = Math.max(ACTUAL * spikeShare(hours), 0.045) * happened;
   const zoom = Math.log(hours) / Math.log(STOPS[LAST_STOP]);
-  const reach = 0.17 * hours ** -0.33; // half-width of the spike, as a share of the window
+  const feared = 0.17 * hours ** -0.33; // half-width of the one anticipated, as a share of the window
+  const reach = 0.7 * feared;
   const edge = Math.min(0.5, reach * 2.6);
   const at = (u: number, withSpike = true): string => {
-    const spike = withSpike ? share * Math.exp(-((Math.abs(u) / reach) ** 1.2)) : 0;
-    const rest = (0.015 + 0.075 * zoom) * everythingElse(u * hours, hours);
-    return `${((u + 0.5) * width).toFixed(1)} ${(height * (0.82 - 0.76 * spike - rest)).toFixed(1)}`;
+    const others = otherPeaks(u * hours, hours);
+    const tallest = Math.max(others, withSpike ? share * peakShape(u, reach) : 0);
+    const rest = (0.015 + 0.04 * zoom) * everythingElse(u * hours, hours);
+    return `${((u + 0.5) * width).toFixed(1)} ${(height * (0.86 - 0.8 * tallest - rest)).toFixed(1)}`;
   };
   const across = (from: number, to: number, n: number, withSpike = true): string =>
     Array.from({ length: n + 1 }, (_, i) => at(from + ((to - from) * i) / n, withSpike)).join("L");
   const side = Math.round(points / 3);
+  const wide = Math.min(0.5, feared * 2.6);
+  const fearedAt = (u: number): string =>
+    `${((u + 0.5) * width).toFixed(1)} ${(height * (0.86 - 0.8 * spikeShare(hours) * peakShape(u, feared))).toFixed(1)}`;
   const middle = across(-edge, edge, points / 2);
 
   let ticks = "";
@@ -95,6 +140,7 @@ export function draw(hours: number, width: number, height: number, points = 120)
     }
   }
   return {
+    feared: `M${Array.from({ length: side * 2 + 1 }, (_, i) => fearedAt(wide * (i / side - 1))).join("L")}`,
     line: `M${edge < 0.5 ? `${across(-0.5, -edge, side)}L` : ""}${middle}${edge < 0.5 ? `L${across(edge, 0.5, side)}` : ""}`,
     spike: `M${middle}`,
     area: `M${middle}L${across(edge, -edge, side, false)}Z`,
@@ -110,9 +156,14 @@ const EASE_MS = 220;
 const LIVE_HTML = `
   <div class="tz-view">
     <svg viewBox="0 0 ${VIEW_WIDTH} ${VIEW_HEIGHT}" preserveAspectRatio="none" aria-hidden="true">
-      <path class="tz-ticks"/><path class="tz-line"/><path class="tz-area"/><path class="tz-spike"/>
+      <path class="tz-ticks"/><path class="tz-feared"/><path class="tz-line"/><path class="tz-area"/><path class="tz-spike"/>
     </svg>
     <span class="tz-window" aria-hidden="true"></span>
+  </div>
+  <div class="tz-steps" role="group" aria-label="Three ways to see one problem">
+    <button type="button">Anticipated problem</button>
+    <button type="button">Actual problem</button>
+    <button type="button">Actual problem in context</button>
   </div>
   <div class="tz-control">
     <span aria-hidden="true">an hour</span>
@@ -131,55 +182,81 @@ export function setupTimeZoom(root: ParentNode = document): void {
   live.innerHTML = LIVE_HTML;
   const slider = live.querySelector("input") as HTMLInputElement;
   const label = live.querySelector(".tz-window") as HTMLElement;
+  const steps = Array.from(live.querySelectorAll("button"));
   const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
-  let shown = 0;
+  let happened = false;
+  // What is on screen now: the slider's position, and how far the actual problem has grown.
+  let shown = [0, 0];
   let frame = 0;
 
-  const show = (position: number): void => {
-    shown = position;
-    const drawing = draw(windowHours(position), VIEW_WIDTH, VIEW_HEIGHT);
-    for (const part of ["ticks", "line", "area", "spike"] as const) {
-      live.querySelector(`.tz-${part}`)?.setAttribute("d", drawing[part]);
+  const show = (position: number, grown: number): void => {
+    shown = [position, grown];
+    const drawing = draw(windowHours(position), VIEW_WIDTH, VIEW_HEIGHT, 360, grown);
+    for (const part of ["ticks", "feared", "line", "area", "spike"] as const) {
+      const path = live.querySelector<SVGPathElement>(`.tz-${part}`);
+      path?.setAttribute("d", drawing[part]);
+      // Nothing orange before it happens, and what never came fades as the view widens.
+      if (part === "area" || part === "spike") path?.setAttribute("opacity", String(grown));
+      if (part === "feared") path?.setAttribute("opacity", String(Math.max(0, 1 - position / 2)));
     }
   };
 
   const update = (): void => {
     const target = Number(slider.value);
+    if (target > 0) happened = true;
+    const step = target > 0 ? 2 : happened ? 1 : 0;
+    steps.forEach((button, i) => {
+      button.setAttribute("aria-pressed", String(i === step));
+    });
     const hours = windowHours(target);
     const name = windowLabel(hours);
     label.textContent = name;
     const height = Math.round(spikeShare(hours) * 100);
     slider.setAttribute(
       "aria-valuetext",
-      height === 100 ? `${name}: the spike fills the view` : `${name}: the spike is ${height}% as tall`,
+      target > 0
+        ? `${name}: the problem is ${height}% as tall as it was up close`
+        : `${name}: ${happened ? "the actual problem, less than half as tall as anticipated" : "the anticipated problem fills the view"}`,
     );
+    const grown = happened ? 1 : 0;
     cancelAnimationFrame(frame);
     if (calm.matches) {
-      show(target);
+      show(target, grown);
       return;
     }
-    const from = shown;
+    const [fromPosition, fromGrown] = shown;
+    // A tap on "in context" crosses the whole scale, so it takes longer than a nudge of the slider.
+    const time = EASE_MS * (1 + 2 * Math.min(1, Math.abs(target - fromPosition) / CONTEXT));
     let start: number | undefined;
-    const step = (now: number): void => {
+    const tick = (now: number): void => {
       start ??= now;
-      const done = Math.min((now - start) / EASE_MS, 1);
-      show(from + (target - from) * (1 - (1 - done) ** 2));
-      if (done < 1) frame = requestAnimationFrame(step);
+      const done = Math.min((now - start) / time, 1);
+      const eased = 1 - (1 - done) ** 2;
+      show(fromPosition + (target - fromPosition) * eased, fromGrown + (grown - fromGrown) * eased);
+      if (done < 1) frame = requestAnimationFrame(tick);
     };
-    frame = requestAnimationFrame(step);
+    frame = requestAnimationFrame(tick);
   };
 
+  steps.forEach((button, i) => {
+    button.addEventListener("click", () => {
+      happened = i > 0;
+      slider.value = String(i === 2 ? CONTEXT : 0);
+      update();
+    });
+  });
   slider.addEventListener("input", update);
   // A finger that lands on the slider and then scrolls the page moves the slider first; put it back.
-  let before = slider.value;
+  let before = { value: slider.value, happened };
   slider.addEventListener("pointerdown", () => {
-    before = slider.value;
+    before = { value: slider.value, happened };
   });
   slider.addEventListener("pointercancel", () => {
-    slider.value = before;
+    slider.value = before.value;
+    happened = before.happened;
     update();
   });
-  show(0);
+  show(0, 0);
   update();
   stage.append(live);
   figure.classList.add("is-live");

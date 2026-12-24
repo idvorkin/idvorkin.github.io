@@ -45,9 +45,32 @@ describe("the drawing", () => {
     for (let i = 1; i < shares.length; i++) expect(shares[i]).toBeLessThan(shares[i - 1]);
   });
 
-  it("fills most of the box in the one-hour view and little of it in 20 years", () => {
-    expect(peak(draw(1, 360, 120).spike, 120)).toBeGreaterThan(100);
-    expect(peak(draw(175200, 360, 120).spike, 120)).toBeLessThan(45);
+  it("draws the anticipated problem over the whole box, and the actual one less than half as tall", () => {
+    const { feared, spike } = draw(1, 360, 120);
+    const ground = 120 * 0.14;
+    expect(peak(feared, 120)).toBeGreaterThan(110);
+    expect((peak(spike, 120) - ground) / (peak(feared, 120) - ground)).toBeCloseTo(0.45, 1);
+  });
+
+  it("has no actual problem before it happens", () => {
+    const { line, spike } = draw(1, 360, 120, 360, 0);
+    expect(peak(line, 120)).toBeLessThan(25);
+    expect(peak(spike, 120)).toBeLessThan(25);
+  });
+
+  it.each([2190, 8760, 4 * 8760, 175200])("makes it a small bump among taller peaks in %i hours", (hours) => {
+    const { line, spike } = draw(hours, 360, 120);
+    expect(peak(spike, 120)).toBeLessThan(35);
+    expect(peak(line, 120)).toBeGreaterThan(peak(spike, 120) + 20);
+  });
+
+  it("keeps every other problem at its own time as the view widens", () => {
+    const tallestAt = (hours: number): number => {
+      const points = [...draw(hours, 1000, 120, 2000).line.matchAll(/[ML](\S+) (\S+?)(?=[LZ]|$)/g)];
+      const top = points.reduce((a, b) => (Number(b[2]) < Number(a[2]) ? b : a));
+      return (Number(top[1]) / 1000 - 0.5) * hours;
+    };
+    expect(tallestAt(2190 * 1.03) / tallestAt(2190)).toBeCloseTo(1, 1);
   });
 
   it("keeps the line inside the box at every step", () => {
@@ -67,13 +90,13 @@ describe("the page", () => {
   });
   afterEach(() => vi.unstubAllGlobals());
 
-  it("has a still that matches the drawing code (rerun the drawing at 114 x 150, 60 points, if this fails)", () => {
+  it("has a still that matches the drawing code (rerun the drawing at 114 x 194, 120 points, if this fails)", () => {
     const panels = document.querySelectorAll<SVGGElement>(".tz-still g");
-    expect([...panels].map((g) => g.dataset.hours)).toEqual(["1", "168", "175200"]);
+    expect([...panels].map((g) => g.dataset.hours)).toEqual(["1", "1", "2190"]);
     for (const panel of panels) {
-      const drawing = draw(Number(panel.dataset.hours), 114, 150, 60);
-      for (const part of ["line", "area", "spike", "ticks"] as const) {
-        expect(panel.querySelector(`.tz-${part}`)?.getAttribute("d") ?? "").toBe(drawing[part]);
+      const drawing = draw(Number(panel.dataset.hours), 114, 194, 120, Number(panel.dataset.happened));
+      for (const path of panel.querySelectorAll("path")) {
+        expect(path.getAttribute("d")).toBe(drawing[path.getAttribute("class")?.slice(3) as keyof typeof drawing]);
       }
     }
   });
@@ -92,12 +115,33 @@ describe("the page", () => {
   it("redraws, renames the window and says it aloud when the slider moves", () => {
     setupTimeZoom();
     const slider = document.querySelector("input") as HTMLInputElement;
-    expect(slider.getAttribute("aria-valuetext")).toBe("an hour: the spike fills the view");
+    expect(slider.getAttribute("aria-valuetext")).toBe("an hour: the anticipated problem fills the view");
     slider.value = "2";
     slider.dispatchEvent(new Event("input"));
     expect(document.querySelector(".tz-window")?.textContent).toBe("a week");
-    expect(slider.getAttribute("aria-valuetext")).toBe("a week: the spike is 36% as tall");
+    expect(slider.getAttribute("aria-valuetext")).toBe("a week: the problem is 24% as tall as it was up close");
     expect(document.querySelector(".tz-live .tz-line")?.getAttribute("d")).toBe(draw(168, 360, 120).line);
+  });
+
+  it("steps from the anticipated problem to the actual one to the actual one in context", () => {
+    setupTimeZoom();
+    const [anticipated, actual, context] = document.querySelectorAll("button");
+    const slider = document.querySelector("input") as HTMLInputElement;
+    const pressed = () => [...document.querySelectorAll("button")].map((b) => b.getAttribute("aria-pressed")).join();
+    const spike = document.querySelector(".tz-live .tz-spike");
+    expect(pressed()).toBe("true,false,false");
+    expect(spike?.getAttribute("opacity")).toBe("0");
+    actual.click();
+    expect(pressed()).toBe("false,true,false");
+    expect(spike?.getAttribute("opacity")).toBe("1");
+    context.click();
+    expect(pressed()).toBe("false,false,true");
+    expect(document.querySelector(".tz-window")?.textContent).toBe("3 months");
+    slider.value = "0";
+    slider.dispatchEvent(new Event("input"));
+    expect(pressed()).toBe("false,true,false");
+    anticipated.click();
+    expect(pressed()).toBe("true,false,false");
   });
 
   it("puts the slider back when a touch on it turns into a page scroll", () => {
@@ -109,6 +153,7 @@ describe("the page", () => {
     slider.dispatchEvent(new Event("pointercancel"));
     expect(slider.value).toBe("0");
     expect(document.querySelector(".tz-window")?.textContent).toBe("an hour");
+    expect(document.querySelector("button")?.getAttribute("aria-pressed")).toBe("true");
   });
 
   it("does nothing on a page without the figure", () => {

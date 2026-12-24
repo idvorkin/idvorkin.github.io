@@ -14,6 +14,8 @@ test.describe("Anxiety time zoom", () => {
     await page.goto("/anxiety");
     const slider = page.getByRole("slider", { name: "How does this look in a larger time frame?" });
     await expect(slider).toHaveAttribute("aria-valuetext", /^an hour/);
+    await page.getByRole("button", { name: "Actual problem", exact: true }).click();
+    await expect(page.locator(".tz-live .tz-spike")).toHaveAttribute("opacity", "1");
     const tall = await spikeHeight(page);
 
     await slider.focus();
@@ -27,6 +29,7 @@ test.describe("Anxiety time zoom", () => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/anxiety");
     const slider = page.locator(".tz input");
+    await page.getByRole("button", { name: "Actual problem", exact: true }).click();
     const tall = await spikeHeight(page);
 
     await slider.hover();
@@ -39,6 +42,16 @@ test.describe("Anxiety time zoom", () => {
     expect(await spikeHeight(page)).toBeLessThan(tall / 4);
   });
 
+  test("in context, the problem is small and other peaks are taller", async ({ page }) => {
+    await page.goto("/anxiety");
+    await page.getByRole("button", { name: "Actual problem in context" }).click();
+    await expect(page.locator(".tz-window")).toHaveText("3 months");
+    const height = (part: string) =>
+      page.locator(`.tz-live .tz-${part}`).evaluate((path) => path.getBoundingClientRect().height);
+    await expect.poll(() => height("spike")).toBeLessThan(25);
+    expect(await height("line")).toBeGreaterThan(2 * (await height("spike")));
+  });
+
   test("the live view takes exactly the still's room and fits the phone", async ({ page }) => {
     await page.goto("/anxiety");
     await expect(page.locator(".tz-live")).toBeVisible();
@@ -49,7 +62,7 @@ test.describe("Anxiety time zoom", () => {
     expect(await page.locator(".tz").evaluate((el) => el.scrollWidth - el.clientWidth)).toBe(0);
   });
 
-  test("print shows the three windows instead of the slider", async ({ page }) => {
+  test("print shows the three pictures instead of the slider", async ({ page }) => {
     await page.goto("/anxiety");
     await expect(page.locator(".tz-live")).toBeVisible();
     await page.emulateMedia({ media: "print" });
@@ -64,7 +77,7 @@ test.describe("Anxiety time zoom without JavaScript", () => {
   test("the still stands in for the slider", async ({ page }) => {
     await page.goto("/anxiety");
     await expect(page.locator(".tz-still")).toHaveCSS("opacity", "1");
-    await expect(page.locator(".tz-still text")).toHaveText([/an hour/, /a week/, /20 years/]);
+    await expect(page.locator(".tz-still text")).toHaveText([/Anticipated/, /Actual/, /In context/]);
     await expect(page.locator(".tz input")).toHaveCount(0);
   });
 });
