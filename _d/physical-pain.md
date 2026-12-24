@@ -121,8 +121,8 @@ The classic mistakes that destroy tendons:
    - This isn't conservative, it's the MAXIMUM safe rate
    - After time off, start even slower
 3. **Ignoring early warning signs** - "It's just a little stiff, I'll run through it"
-   - That stiffness IS the warning — you've already damaged the tendon
-   - Stop immediately, rest, and restart more gradually
+   - That stiffness IS the warning
+   - Back off to what doesn't flare it up, then build again gradually. Total rest isn't the fix, tendons need load
 
 **Reminder to self on rebuilding running:** Even if my ticker feels good, take it easy. My cardiovascular system recovers faster than my tendons.
 
