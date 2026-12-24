@@ -1,0 +1,151 @@
+{%- comment -%} Styles and script for the two animations on /anxiety. Each of
+their includes brings this in; it lands on the page once. No parameters. Used
+by: _includes/anxiety-gap.html, _includes/anxiety-view.html {%- endcomment -%}
+{%- unless anxiety_assets_done -%}{%- assign anxiety_assets_done = true -%}
+<style>
+  .anx {
+    --anx-ink: #1b1f24;
+    --anx-soft: #5a636e;
+    --anx-panel: #f4f5f7;
+    --anx-rule: #c9cdd3;
+    --anx-hot: #c2410c;
+    clear: both;
+    max-width: 480px;
+    margin: 1rem auto 1.25rem;
+    padding: 10px 12px;
+    border: 1px solid var(--anx-rule);
+    border-radius: 10px;
+    background: var(--anx-panel);
+    color: var(--anx-ink);
+  }
+  @media screen and (prefers-color-scheme: dark) {
+    .anx {
+      --anx-ink: #e5e7eb;
+      --anx-soft: #a3abb6;
+      --anx-panel: #1f2328;
+      --anx-rule: #4a5059;
+      --anx-hot: #fb923c;
+    }
+  }
+  [data-bs-theme="dark"] .anx {
+    --anx-ink: #e5e7eb;
+    --anx-soft: #a3abb6;
+    --anx-panel: #1f2328;
+    --anx-rule: #4a5059;
+    --anx-hot: #fb923c;
+  }
+  /* Room for two lines, so a longer sentence never moves the picture. */
+  .anx .anx-say {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3em;
+    margin: 0 0 8px;
+    font-weight: 700;
+    line-height: 1.4;
+    text-align: center;
+    text-wrap: balance;
+  }
+  .anx svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .anx svg text {
+    fill: var(--anx-ink);
+    font-size: 14px;
+  }
+  .anx svg .anx-soft {
+    fill: var(--anx-soft);
+  }
+  .anx svg .anx-hot-text {
+    fill: var(--anx-hot);
+    font-weight: 700;
+  }
+  .anx path,
+  .anx rect {
+    fill: none;
+    stroke: var(--anx-ink);
+    stroke-width: 2;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+  .anx circle {
+    fill: var(--anx-ink);
+    stroke: none;
+  }
+  .anx .anx-dashed {
+    stroke-dasharray: 6 5;
+  }
+  .anx .anx-thin {
+    stroke-width: 1.5;
+  }
+  .anx .anx-frame {
+    stroke: var(--anx-rule);
+    stroke-width: 1;
+  }
+  .anx .anx-area {
+    fill: var(--anx-hot);
+    fill-opacity: 0.25;
+    stroke: none;
+  }
+  .anx .anx-hot {
+    stroke: var(--anx-hot);
+    stroke-width: 3;
+  }
+  .anx .anx-box {
+    stroke: var(--anx-hot);
+    stroke-width: 1.5;
+  }
+  .anx figcaption {
+    margin-top: 6px;
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--anx-soft);
+  }
+  .anx-control {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    margin-top: 6px;
+    visibility: hidden;
+  }
+  .anx.is-live .anx-control {
+    visibility: visible;
+  }
+  .anx-control button {
+    flex: none;
+    width: 6.5rem;
+    min-height: 44px;
+    padding: 2px 4px;
+    border: 1px solid var(--anx-soft);
+    border-radius: 6px;
+    background: none;
+    color: var(--anx-ink);
+    font: inherit;
+    font-size: 0.9rem;
+  }
+  .anx-control input {
+    flex: 1;
+    min-width: 0;
+    height: 44px;
+    margin: 0;
+    accent-color: var(--anx-hot);
+    /* A swipe up or down that starts on the slider still scrolls the page. */
+    touch-action: pan-y;
+  }
+  @media print {
+    .anx {
+      break-inside: avoid;
+    }
+    .anx .anx-control {
+      display: none;
+    }
+  }
+</style>
+<script type="module">
+  import { setupAnxietyAnimations } from "/assets/js/anxiety-animations.js";
+  setupAnxietyAnimations();
+</script>
+{%- endunless -%}
