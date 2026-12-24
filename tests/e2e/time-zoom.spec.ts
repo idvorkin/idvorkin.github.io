@@ -43,12 +43,14 @@ test.describe("Anxiety time zoom", () => {
   });
 
   test("in context, the problem is small and other peaks are taller", async ({ page }) => {
+    // The end state, not the animation on the way there.
+    await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/anxiety");
     await page.getByRole("button", { name: "Actual problem in context" }).click();
     await expect(page.locator(".tz-window")).toHaveText("3 months");
     const height = (part: string) =>
       page.locator(`.tz-live .tz-${part}`).evaluate((path) => path.getBoundingClientRect().height);
-    await expect.poll(() => height("spike")).toBeLessThan(25);
+    expect(await height("spike")).toBeLessThan(25);
     expect(await height("line")).toBeGreaterThan(2 * (await height("spike")));
   });
 
