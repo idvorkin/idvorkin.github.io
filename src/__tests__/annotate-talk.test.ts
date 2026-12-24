@@ -308,6 +308,285 @@ describe("Talk while pointing", () => {
   });
 });
 
+// A stand-in for the Cockpit's TextBox.dictate: the test says the words.
+class FakeWords {
+  own: any = null;
+  field: HTMLTextAreaElement | null = null;
+  tail = "";
+  drops = false; // its relay fails to hand over the last words
+  prepare = vi.fn(async (_ctx: unknown) => {});
+  dictate = (field: HTMLTextAreaElement, own: any) => {
+    this.field = field;
+    this.own = own;
+    return true;
+  };
+  dictating = (f: unknown) => (this.own && this.field === f ? {} : null);
+  hear(text: string) {
+    (this.field as HTMLTextAreaElement).value = text;
+  }
+  end(whole: boolean) {
+    const own = this.own;
+    this.own = null;
+    own.done({ note: "", whole });
+  }
+  stop = () => {
+    if (this.tail) this.hear(this.tail);
+    this.end(!this.drops);
+  };
+}
+
+class FakeAudio {
+  static level = 0;
+  state = "running";
+  closed = 0;
+  createAnalyser() {
+    return { fftSize: 0, getFloatTimeDomainData: (b: Float32Array) => b.fill(FakeAudio.level) };
+  }
+  createMediaStreamSource() {
+    return { connect: () => {} };
+  }
+  close() {
+    this.closed++;
+  }
+}
+
+describe("Talk with live words", () => {
+  let words: FakeWords;
+  let stream: FakeStream;
+  let calls: Call[];
+  let answer: () => Response;
+  const box = () => byId("blog-annot-talkbox");
+  const text = () => byId("blog-annot-talk-text") as HTMLTextAreaElement;
+  const part = (name: string) => box().querySelector(`.bat-${name}`) as HTMLButtonElement;
+  const bodies = () => posts(calls).map((c) => JSON.parse(String(c.init?.body)));
+
+  beforeEach(() => {
+    localStorage.clear();
+    FakeAudio.level = 0;
+    words = new FakeWords();
+    stream = new FakeStream();
+    answer = () => json({ ok: true, text_used: true });
+    vi.stubGlobal("MediaRecorder", FakeRecorder);
+    vi.stubGlobal("AudioContext", FakeAudio);
+    vi.stubGlobal("TextBox", words);
+    Object.defineProperty(navigator, "mediaDevices", {
+      configurable: true,
+      value: { getUserMedia: vi.fn(async () => stream) },
+    });
+    calls = stubFetch((url) => (url.endsWith("/point-review") ? answer() : json({ state: "idle" })));
+    boot();
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+    localStorage.clear();
+    (window as any).blogAnnotate = undefined;
+    document.documentElement.classList.remove("blog-annot-off");
+    document.head.innerHTML = "";
+    document.body.innerHTML = "";
+    window.location.hostname = "localhost";
+    window.location.pathname = "/";
+  });
+
+  it("shows the words as they come, and sends them only on Send, as edited", async () => {
+    expect(box().hidden).toBe(true);
+    await api().talk.start();
+    expect(box().hidden).toBe(false);
+    expect(words.own.stream).toBe(stream); // one microphone, the recording's
+    expect(words.prepare).toHaveBeenCalledWith(words.own.ctx); // listening before it says so
+    words.hear("Make this bigg");
+    expect(text().value).toBe("Make this bigg");
+    point("fox", "pointerdown", "touch");
+    words.tail = "Make this bigger";
+    part("stop").click();
+    await flush();
+    expect(stream.stopped).toBe(1);
+    expect(posts(calls)).toHaveLength(0);
+    expect(part("said").textContent).toBe("Fix anything, then Send.");
+    text().value = "Make this smaller";
+    part("send").click();
+    await flush();
+    expect(bodies()).toHaveLength(1);
+    expect(bodies()[0]).toMatchObject({ text: "Make this smaller", targets: [{ id: "fox" }] });
+    expect(bodies()[0].text_whole).toBeUndefined();
+    expect(atob(bodies()[0].audio)).toBe("webm-bytes");
+    expect(box().hidden).toBe(true);
+  });
+
+  it("Send while talking waits for the last words", async () => {
+    await api().talk.start();
+    words.hear("Cut");
+    words.tail = "Cut this table";
+    part("send").click();
+    await flush();
+    expect(bodies().map((b) => b.text)).toEqual(["Cut this table"]);
+  });
+
+  it("the bar moves with the sound, and silence is said", async () => {
+    vi.useFakeTimers();
+    await api().talk.start();
+    const bar = part("level").firstElementChild as HTMLElement;
+    vi.advanceTimersByTime(3500);
+    expect(bar.style.width).toBe("0%");
+    expect(part("said").textContent).toContain("No sound yet");
+    FakeAudio.level = 0.1;
+    vi.advanceTimersByTime(100);
+    expect(bar.style.width).toBe("42%");
+    expect(part("said").textContent).toContain("Listening");
+  });
+
+  it("live words that never come leave the recording, sent on Stop", async () => {
+    await api().talk.start();
+    words.end(false);
+    expect(text().hidden).toBe(true);
+    expect(part("said").textContent).toContain("can't show up live");
+    expect(stream.stopped).toBe(0); // still recording
+    part("send").click();
+    await flush();
+    expect(bodies()).toHaveLength(1);
+    expect(bodies()[0].text).toBeUndefined();
+    expect(atob(bodies()[0].audio)).toBe("webm-bytes");
+  });
+
+  it("live words that stop half way are said to be, and never pass for all of it", async () => {
+    await api().talk.start();
+    words.hear("The first half");
+    words.end(false);
+    expect(part("said").textContent).toContain("The live words stopped");
+    expect(stream.stopped).toBe(0);
+    part("stop").click();
+    await flush();
+    expect(posts(calls)).toHaveLength(0);
+    part("send").click();
+    await flush();
+    expect(bodies()[0]).toMatchObject({ text: "The first half", text_whole: false });
+  });
+
+  it("a lost ending is not passed off as whole either", async () => {
+    await api().talk.start();
+    words.hear("Most of");
+    words.drops = true;
+    part("send").click();
+    await flush();
+    expect(bodies()[0]).toMatchObject({ text: "Most of", text_whole: false });
+  });
+
+  it("a failed send keeps the words and the recording, with the same id", async () => {
+    answer = () => json({ ok: false, error: "down" }, 502);
+    await api().talk.start();
+    words.hear("Keep me");
+    part("send").click();
+    await flush();
+    expect(box().hidden).toBe(false);
+    expect(text().value).toBe("Keep me");
+    expect(part("said").textContent).toContain("Not sent (down)");
+    answer = () => json({ ok: true, text_used: true });
+    part("send").click();
+    await flush();
+    expect(bodies()).toHaveLength(2);
+    expect(bodies()[0].id).toBe(bodies()[1].id);
+    expect(box().hidden).toBe(true);
+  });
+
+  it("Comments off stops the mic, sends nothing, and the words are there when they come back", async () => {
+    await api().talk.start();
+    words.hear("Not lost");
+    api().set(false);
+    await flush();
+    expect(stream.stopped).toBe(1);
+    expect(words.own).toBeNull();
+    expect(posts(calls)).toHaveLength(0);
+    api().set(true);
+    expect(box().hidden).toBe(false);
+    expect(text().value).toBe("Not lost");
+    part("send").click();
+    await flush();
+    expect(bodies()[0].text).toBe("Not lost");
+  });
+
+  it("Discard asks once, then stops the mic and forgets it", async () => {
+    await api().talk.start();
+    words.hear("Never mind");
+    part("discard").click();
+    expect(part("discard").textContent).toBe("Really discard?");
+    expect(stream.stopped).toBe(0);
+    part("discard").click();
+    await flush();
+    expect(stream.stopped).toBe(1);
+    expect(box().hidden).toBe(true);
+    expect(posts(calls)).toHaveLength(0);
+    expect(talkBtn().textContent).toBe("🎙 Talk");
+  });
+
+  it("a box emptied by hand does not send the words deleted from it", async () => {
+    await api().talk.start();
+    words.hear("Oops");
+    part("stop").click();
+    await flush();
+    text().value = "";
+    text().dispatchEvent(new Event("input"));
+    expect(part("send").disabled).toBe(true);
+  });
+
+  it("says so when an older Cockpit took the recording and not the edits", async () => {
+    answer = () => json({ ok: true });
+    await api().talk.start();
+    words.hear("Hello");
+    part("send").click();
+    await flush();
+    expect(talkBtn().textContent).toBe("✓ Sent, without edits");
+  });
+});
+
+describe("where the dictation code may come from", () => {
+  let asked: string[];
+  beforeEach(() => {
+    localStorage.clear();
+    asked = [];
+    vi.stubGlobal("MediaRecorder", FakeRecorder);
+    vi.stubGlobal("AudioContext", FakeAudio);
+    Object.defineProperty(navigator, "mediaDevices", {
+      configurable: true,
+      value: { getUserMedia: vi.fn(async () => new FakeStream()) },
+    });
+    stubFetch(() => json({ ok: true }));
+    const add = document.head.appendChild.bind(document.head);
+    vi.spyOn(document.head, "appendChild").mockImplementation((n: any) => {
+      if (n.tagName !== "SCRIPT") return add(n);
+      asked.push(n.src);
+      setTimeout(() => n.onerror?.(new Event("error")), 0);
+      return n;
+    });
+  });
+  afterEach(() => {
+    vi.restoreAllMocks();
+    vi.unstubAllGlobals();
+    localStorage.clear();
+    (window as any).blogAnnotate = undefined;
+    document.head.innerHTML = "";
+    document.body.innerHTML = "";
+    window.location.hostname = "localhost";
+    window.location.pathname = "/";
+  });
+
+  it("the page's own host, and only once Talk is pressed", async () => {
+    boot();
+    expect(asked).toEqual([]);
+    await api().talk.start();
+    expect(asked).toEqual([`${COCKPIT}/assets/textbox.js`]);
+  });
+
+  it("never a saved address that is not the published Cockpit", async () => {
+    localStorage.setItem("blogLarryCockpit", "https://other.example-tail.ts.net");
+    boot("blog.example");
+    expect(talkBtn().hidden).toBe(false);
+    await api().talk.start();
+    expect(asked).toEqual([]);
+    expect(api().talk.state()).not.toBeNull(); // it records all the same
+  });
+});
+
 describe("pointTrace", () => {
   afterEach(() => {
     (window as any).blogAnnotate = undefined;

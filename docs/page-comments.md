@@ -1,0 +1,92 @@
+# Page comments: ids and what became of them
+
+One tool, `assets/js/annotate.js`, on the blog, the explainers and the hubs. A
+comment has one id from the page to Larry and back, so he can close it however
+it reached him. The Cockpit's half is `page_comments.py` (its story 427).
+
+## The id
+
+`n` and eight hex digits, as `n8b0cd805`. It is made from the time and the
+quote, so editing the note or its intent keeps it.
+
+## Passing comments on without Send
+
+A tool that reads the page (the Edge bridge) takes them from
+`blogAnnotate.comments.list()`:
+
+```json
+[
+  {
+    "id": "n8b0cd805",
+    "page": "https://idvork.in/staying-afloat",
+    "quote": "the exact words",
+    "note": "what Igor said",
+    "intent": "fix"
+  }
+]
+```
+
+It lists the page's open comments: not the sent ones, and not the ones Larry
+has closed as far as the page knows (it asks only while Comments are on).
+
+Give Larry `id` and `page` with each comment, both unchanged. One line each:
+
+```
+n8b0cd805 https://idvork.in/staying-afloat [fix] "the exact words" — what Igor said
+```
+
+`page` is the tool's own name for the page. On a preview it can differ from the
+address bar, and a comment filed under the wrong one never folds.
+
+## Closing them
+
+On the Cockpit's machine, from `~/gits/cockpit`:
+
+```bash
+./page_comments.py handled n8b0cd805 "cut the second table" --commit abc1234
+./page_comments.py wont    n8b0cd805 "the joke is the point"
+./page_comments.py reopen  n8b0cd805
+```
+
+Add `--page <page>` for a comment that was never sent: the Cockpit has not seen
+its id. A sent one shows its id at the end of its line in the chat:
+`1. [fix] "the exact words" — what Igor said (n8b0cd805)`.
+
+## The states
+
+| State   | Set by                             | On the page                                         |
+| ------- | ---------------------------------- | --------------------------------------------------- |
+| open    | Igor                               | marked, and in the Review count                     |
+| sent    | Send                               | grey mark until a reload; under "Sent (n)"          |
+| handled | Larry's command                    | under "Handled (n)" with his line, out of the count |
+| wont    | Larry's command                    | the same, reading "Won't do"                        |
+| open    | Igor's Reopen or edit, or `reopen` | back in the count, waiting for Send                 |
+
+A comment edited after Larry closed it stays open. The tool never deletes one
+by itself.
+
+## The wire
+
+`GET <Cockpit>/page-comments?page=<page>[&alias=<path>]...`
+
+```json
+{
+  "ok": true,
+  "states": {
+    "n8b0cd805": {
+      "state": "handled",
+      "ts": "2026-12-23T10:41:07.512-08:00",
+      "what": "cut the second table",
+      "commit": "abc1234"
+    }
+  }
+}
+```
+
+An id that is not there is open. A public site gets only its own pages.
+
+`POST <Cockpit>/page-comments {page, id, ts, aliases?}` reopens the comment
+closed at `ts`. No request can mark one handled.
+
+`POST <Cockpit>/blog-review` carries `id` on each annotation, and `reopened`
+(the `ts` of the closing it undoes) on one Igor reopened.
