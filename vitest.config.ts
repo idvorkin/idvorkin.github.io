@@ -16,15 +16,13 @@ export default mergeConfig(
           "src/__tests__/",
           "assets/",
           "_site/",
-          "cypress/",
           "tests/",
           "*.config.ts",
           "*.setup.ts",
         ],
       },
-      reporters: ["default", "verbose"],
       globals: true,
       setupFiles: ["./vitest.setup.ts"],
     },
-  })
+  }),
 );

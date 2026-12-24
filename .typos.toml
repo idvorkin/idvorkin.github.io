@@ -156,7 +156,6 @@ extend-exclude = [
     "assets/models/**",
     "images/*.excalidraw",
     "old_blog/**",
-    "assets/arbor/**",
     "static/**",
     "_ig66/ig66-export.json",
 ]

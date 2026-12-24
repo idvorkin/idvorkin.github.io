@@ -91,7 +91,6 @@ exclude:
     "chop-logs",
     "zz-chop-logs",
     ".aider.tags.cache.v3",
-    ".husky",
     ".vscode",
     "blog.chroma.db",
     "devdocker",
