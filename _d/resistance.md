@@ -23,6 +23,7 @@ The seminal work on the resistance is [Flinch](https://github.com/idvorkin/blob/
   - [Pain vs Suffering](#pain-vs-suffering)
   - [At the extreme - Addiction](#at-the-extreme---addiction)
   - [Magic Tricks for strangers](#magic-tricks-for-strangers)
+  - [Looking at the number](#looking-at-the-number)
 - [Fighting the resistance](#fighting-the-resistance)
   - [The 3 lies of laziness](#the-3-lies-of-laziness)
   - [If you don't beat it back, it will get stronger](#if-you-dont-beat-it-back-it-will-get-stronger)
@@ -59,6 +60,14 @@ But I always freeze before asking someone if they want to see a trick, sometimes
 I've **never** regretted showing someone a magic trick, I've never regretted being told someone doesn't want to do a magic trick, but I frequently regret not doing a magic trick.
 
 At my very best, I applied a powerful antidote. I told myself I'd ask the first person I saw if they wanted to see a magic trick, I'd repeat this for each person I saw till I completed a magic trick. This worked well, but I still have a long way to go.
+
+### Looking at the number
+
+I step on the scale when I think my weight went down. I check the stock market when it's up. When I expect bad news, I suddenly don't feel like looking.
+
+That's the resistance too, and it's sneaky because not looking doesn't feel like quitting. Researchers call it the [ostrich effect](https://ssrn.com/abstract=772125): people look up their investments more when the market rises than when it's flat or falling.
+
+The day I don't want to look is the day I need to. So I weigh myself every morning. The number doesn't have to be good, it reminds me to pay attention.
 
 ## Fighting the resistance
 
