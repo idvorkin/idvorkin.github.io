@@ -1,0 +1,29 @@
+{% comment %} Plays every
+<asciinema-player src="….cast" poster="npt:0:14">
+  on the page. Include once, at the end of a page that has one; no other page
+  loads the player. {% endcomment %}
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/asciinema-player@3.19.0/dist/bundle/asciinema-player.css"
+    integrity="sha384-Yn8PvH1/b3JcY3/foiDV8Uh+1CrHj//nlQEvCkWelMiyeP864lRMxx4ywG2RYNqj"
+    crossorigin="anonymous"
+  />
+  <style>
+    asciinema-player {
+      display: block;
+      margin: 1rem 0;
+    }
+  </style>
+  <script
+    src="https://cdn.jsdelivr.net/npm/asciinema-player@3.19.0/dist/bundle/asciinema-player.min.js"
+    integrity="sha384-qTBQdeRrowWuLIkBCroZZq9W/+FD0pN2NB9VTcRb+4N3PacAr77DxMj5acMuPtmQ"
+    crossorigin="anonymous"
+  ></script>
+  <script>
+    for (const el of document.querySelectorAll("asciinema-player")) {
+      AsciinemaPlayer.create(el.getAttribute("src"), el, {
+        poster: el.getAttribute("poster"),
+      });
+    }
+  </script>
+</asciinema-player>

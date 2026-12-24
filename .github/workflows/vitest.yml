@@ -32,10 +32,10 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
 
       - name: Setup Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           node-version: "20"
           cache: "npm"
@@ -52,7 +52,7 @@ jobs:
         run: npm ci
 
       - name: Install just
-        uses: extractions/setup-just@v3
+        uses: extractions/setup-just@f8a3cce218d9f83db3a2ecd90e41ac3de6cdfd9b # v3.1.0
 
       - name: Run Vitest tests and generate badge data
         id: vitest
@@ -119,7 +119,7 @@ jobs:
 
       - name: Deploy test results to test-results branch
         if: always() && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
-        uses: JamesIves/github-pages-deploy-action@v4
+        uses: JamesIves/github-pages-deploy-action@fa24774553152dd7873cd16ebd8d959b010c5445 # v4.9.0
         with:
           folder: test-results
           target-folder: test-results
@@ -128,7 +128,7 @@ jobs:
 
       - name: Upload test coverage as artifact
         if: always()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: vitest-coverage
           path: coverage/
@@ -136,7 +136,7 @@ jobs:
 
       - name: Upload verbose test output as artifact
         if: always()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: vitest-verbose-output
           path: test-results/vitest/test-verbose-output.txt

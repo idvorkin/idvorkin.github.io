@@ -10,12 +10,12 @@
 agent: [grok, codex, claude]
 
 commands:
-  prepare: "bundle install && npm ci"
+  prepare: "zola/install.sh"
   # Same fast checks the pre-commit hook runs, scoped to the branch's own diff.
   lint: "pre-commit run --from-ref \"$(git merge-base HEAD origin/main)\" --to-ref HEAD"
   # Targeted local validation, not CI parity: the site must build and the fast
   # unit suite must pass. Playwright is driven by test.instructions below.
-  test: "just jekyll-build && just fast-test"
+  test: "just build && just fast-test"
 
 # The PR Review Checklist from content_guidelines.md, as a command.
 # Structural failures (front matter, redirect links, opening paragraph, include
@@ -62,7 +62,7 @@ document:
 test:
   instructions: |
     For a content change: serve the site on a free port that is NOT 4000
-    (`SERVER_PORT=<port> just jekyll-serve <port>`; playwright.config.ts reuses
+    (`SERVER_PORT=<port> just serve <port>`; playwright.config.ts reuses
     any server already on its port, so sharing a port silently tests someone
     else's checkout). Open the changed page, confirm it renders with no console
     errors, and screenshot it. Run only the Playwright specs the change can

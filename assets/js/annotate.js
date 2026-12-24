@@ -252,10 +252,10 @@
       Private-Network preflight). The address is saved once, either by the
       prompt on the first Send or by opening any page with the fragment
       `#larry-cockpit=<origin>` (a fragment, never a query, so it stays out
-      of server logs; it strips itself, and asks before replacing a
-      different saved address). The fragment is saved only in the owner's
+      of server logs; it strips itself, and asks before saving, naming the
+      address, with No as the default). The fragment is saved only in the owner's
       browser (see OWNER vs READER); on a new device use Connect (below)
-      or open `?annotate=1#larry-cockpit=<origin>`. Only an https origin on a tailnet name or
+      or open `?annotate=1#larry-cockpit=<origin>` and tap Yes. Only an https origin on a tailnet name or
       localhost is accepted, origin only, re-checked on every read. A POST
       that fails, errors or hangs past COCKPIT_TIMEOUT_MS sends that batch
       and the rest of the Send to gists below (token asked for only then).
@@ -1109,10 +1109,59 @@
     }
   }
 
-  // #larry-cockpit=<origin> saves the address and strips itself. A fragment
-  // never reaches a server log. Replacing a DIFFERENT saved address asks
-  // first: anyone can own a tailnet name, so a crafted link must not
-  // silently redirect the notes.
+  // Ask before saving an address that came from a link. A <dialog> and not
+  // window.confirm, whose default button is OK: here No has the focus, and
+  // Escape is No. Yes saves and reloads, so everything built since the page
+  // opened starts again with the address, as after pairing.
+  function askCockpit(origin, prev) {
+    var dlg = document.createElement("dialog");
+    dlg.id = "blog-annot-ask";
+    dlg.setAttribute("aria-labelledby", "blog-annot-ask-title");
+    dlg.style.cssText =
+      "box-sizing:border-box;width:calc(100vw - 32px);max-width:440px;padding:16px;" +
+      "border:0;border-radius:12px;text-align:left;font:15px/1.45 system-ui,sans-serif;" +
+      "background:var(--annot-bg,#fff);color:var(--annot-fg,#111)";
+    var button =
+      "min-height:44px;padding:8px 16px;border:0;border-radius:8px;cursor:pointer;" +
+      "font:600 14px/1.2 system-ui,sans-serif;";
+    dlg.innerHTML =
+      '<strong id="blog-annot-ask-title">Connect this browser to this address?</strong>' +
+      '<p id="blog-annot-ask-origin" style="margin:10px 0;font-weight:600;overflow-wrap:anywhere"></p>' +
+      '<p id="blog-annot-ask-why" style="margin:0 0 14px;overflow-wrap:anywhere"></p>' +
+      '<div style="display:flex;gap:8px;justify-content:flex-end">' +
+      '<button type="button" id="blog-annot-ask-yes" style="' +
+      button +
+      'background:var(--annot-soft,#e9ecef);color:var(--annot-fg,#212529)">Yes, connect</button>' +
+      '<button type="button" id="blog-annot-ask-no" autofocus style="' +
+      button +
+      'background:var(--annot-accent,#0b5ed7);color:var(--annot-accent-fg,#fff)">No</button></div>';
+    document.body.appendChild(dlg);
+    var by = function (id) {
+      return dlg.querySelector("#blog-annot-ask-" + id);
+    };
+    by("origin").textContent = origin;
+    by("why").textContent =
+      "Your comments, chat and Talk recordings on this site would go there" +
+      (prev ? " instead of " + prev : "") +
+      ". The link you opened asked for this: say yes only if it is your own Cockpit.";
+    var no = function () {
+      dlg.remove();
+    };
+    dlg.addEventListener("cancel", no);
+    by("no").addEventListener("click", no);
+    by("yes").addEventListener("click", function () {
+      dlg.remove();
+      saveCockpit(origin);
+      window.location.reload();
+    });
+    if (dlg.showModal) dlg.showModal();
+    else dlg.setAttribute("open", "");
+    by("no").focus();
+  }
+
+  // #larry-cockpit=<origin> offers the address and strips itself. A fragment
+  // never reaches a server log. It always asks first: anyone can own a
+  // tailnet name, so a link alone must never decide where the notes go.
   (function readCockpitFragment() {
     var hash = String(window.location.hash || "");
     var prefix = "#larry-cockpit=";
@@ -1132,8 +1181,7 @@
     } catch (e) {
       /* the address is still read; the hash just stays visible */
     }
-    // A reader's browser never takes an address from a link: anyone can
-    // own a tailnet name, and a crafted link must not route their notes.
+    // A reader's browser is not even asked.
     if (!owner()) return;
     var origin = cockpitOrigin(raw);
     if (!origin) {
@@ -1143,15 +1191,10 @@
       return;
     }
     var prev = savedCockpit();
-    if (
-      prev &&
-      prev !== origin &&
-      !window.confirm(
-        "Send to Larry now posts to " + prev + ". Switch to " + origin + "?"
-      )
-    )
-      return;
-    saveCockpit(origin);
+    if (prev === origin) return;
+    whenBody(function () {
+      askCockpit(origin, prev);
+    });
   })();
 
   // The keyboard toggle is the only listener a normal reader ever pays for.

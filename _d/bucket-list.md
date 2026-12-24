@@ -23,7 +23,7 @@ I keep a bucket list. You probably do too. But here's what I learned from Arthur
 - [The Satisfaction Formula](#the-satisfaction-formula)
 - [The Reverse Bucket List Method](#the-reverse-bucket-list-method)
   - [How it works](#how-it-works)
-  - [The dragon's protest](#the-dragon-s-protest)
+  - [The dragon's protest](#the-dragons-protest)
 - [My Reverse Bucket List](#my-reverse-bucket-list)
   - [What I crossed out](#what-i-crossed-out)
   - [What was never on my list, but is common for others](#what-was-never-on-my-list-but-is-common-for-others)

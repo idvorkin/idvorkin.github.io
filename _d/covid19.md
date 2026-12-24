@@ -8,7 +8,6 @@ permalink: /covid
 redirect_from:
   - /corona
   - /virus
-  - /cv
   - /covid19
 ---
 

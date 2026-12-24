@@ -42,7 +42,7 @@ For RSUs, stock options, metrics, health insurance, and money philosophy, see th
 
 ## Hannah — assumptions
 
-Everything here assumes you're roughly in Hannah's shoes: a software engineer at a big company, maxing a 401k, earning too much to deduct a Roth, with a 35% federal marginal rate and 15% long-term capital gains rate. Retirement-account mechanics (IRAs, 401(k)s, Roth rules, 529s) are covered below — the RSU grants, stock-option strategy, and money philosophy live on the [money post](/money).
+Everything here assumes you're roughly in Hannah's shoes: a software engineer at a big company, maxing a 401k, earning too much to contribute to a Roth, with a 35% federal marginal rate and 15% long-term capital gains rate. Retirement-account mechanics (IRAs, 401(k)s, Roth rules, 529s) are covered below — the RSU grants, stock-option strategy, and money philosophy live on the [money post](/money).
 
 ## Taxable income, and capital gains
 
@@ -51,7 +51,7 @@ Income is the money you make. That starts by being your wages, but as you get as
 Wages + Bonus: What you're paid at work; you pay the marginal tax rate.
 Interest on Savings and Bonds and Stock Dividends: What you're paid to hold an investment (to assume the risk); you pay the marginal tax rate.
 
-Capital Gains: If you have assets (houses, shares of companies), you may not get interest, but the asset can appreciate. You need to pay tax on those gains. In general capital gains can be short (STCG) or long term (LTCG), with short term being at the marginal tax rate, and long term having tax benefits (Hannah: 15% LTCG, vs 34% marginal tax rate).
+Capital Gains: If you have assets (houses, shares of companies), you may not get interest, but the asset can appreciate. You need to pay tax on those gains. In general capital gains can be short (STCG) or long term (LTCG), with short term being at the marginal tax rate, and long term having tax benefits (Hannah: 15% LTCG, vs 35% marginal tax rate).
 
 When retired, you need to get money out of your savings, which you can do by taking interest/dividends or by selling assets. When selling assets, you pay capital gains. This raises a question: should you keep your capital gains inside or outside your IRAs (where they have tax-free growth)?
 
@@ -67,18 +67,19 @@ Taxes are like a step function. From 0 - K1 you pay rate t1, From K1 - K2 you pa
 
 Short-term capital gains are the same as income, but long-term capital gains (assets held longer than a year) are taxed at a lower rate:
 
-Below is tax rate by income in 2020.
+Below is tax rate by taxable income in 2026.
 
 | Tax Rate | Married Filing Jointly |
 | -------- | ---------------------- |
-| 15%      | Up to 488K             |
-| 20%      | Above 488K             |
+| 0%       | Up to $98,900          |
+| 15%      | $98,900 to $613,700    |
+| 20%      | Above $613,700         |
 
 ### Washington State Capital Gains Tax
 
 Washington has a state-level long-term capital gains tax, enacted by [ESSB 5096 (2021)](https://lawfilesext.leg.wa.gov/biennium/2021-22/Pdf/Bills/Session%20Laws/Senate/5096-S.SL.pdf) and upheld as an excise tax — not an income tax — by the WA Supreme Court in [Quinn v. State (2023)](https://www.courts.wa.gov/opinions/pdf/1004200.pdf). The 2.9% surcharge tier was added by [ESSB 5813 (2025)](https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bill%20Reports/Senate/5813-S.E%20SBR%20FBR%2025.pdf), retroactive to Jan 1, 2025. Schedule below is the **2025** one: DOR re-indexes the deduction each October and has not published 2026, so every WA figure in this post is a 2025 amount and runs a few thousand dollars conservative.
 
-| Annual LTCG (after exemption)            | WA rate                    |
+| Annual LTCG (before the deduction)       | WA rate                    |
 | ---------------------------------------- | -------------------------- |
 | $0 – $278,000 (standard deduction)       | 0%                         |
 | $278,001 – $1,278,000                    | 7%                         |
@@ -94,7 +95,7 @@ The tax applies to individuals, including those with ownership interests in pass
 
 Note: WA does **not** conform to the federal [§1202 QSBS exclusion](https://www.law.cornell.edu/uscode/text/26/1202) — qualifying small-business-stock gains are federally excluded but still fully WA-taxable.
 
-**Hypothetical worked example** — a married-filing-jointly household already above the [$250K NIIT threshold](https://www.irs.gov/individuals/net-investment-income-tax) on wages, so NIIT applies to the full gain. Federal LTCG at 20% (top bracket, MFJ > $613,700 taxable income — [Rev. Proc. 2025-32 §3.03](https://www.irs.gov/pub/irs-drop/rp-25-32.pdf)) + 3.8% NIIT = 23.8%. Realizations chosen to sit **at or just past the WA step-function kinks** so the marginal bite is visible:
+**Hypothetical worked example** — a married-filing-jointly household already above the [$250K NIIT threshold](https://www.irs.gov/individuals/net-investment-income-tax) on wages, so NIIT applies to the full gain. Federal LTCG at 20% (top bracket, MFJ > $613,700 taxable income — [Rev. Proc. 2025-32 §4.03](https://www.irs.gov/pub/irs-drop/rp-25-32.pdf)) + 3.8% NIIT = 23.8%. Realizations chosen to sit **at or just past the WA step-function kinks** so the marginal bite is visible:
 
 | LTCG realized | Where it sits                                       | Total    | **Effective** | **Marginal at this tier** |
 | ------------- | --------------------------------------------------- | -------- | ------------- | ------------------------- |
@@ -111,7 +112,7 @@ Two step-functions to notice:
 
 **Planning implication.** Splitting a $2M realization into two $1M tax years saves the 2.9% surcharge on the ~$722K above $1.278M — roughly $21K/yr. Every dollar above the surcharge kink pays nearly 10% more than the dollar just below it. See [installment sales under IRC §453](https://www.irs.gov/publications/p537) for the standard mechanism to spread across tax years.
 
-**Retirement scenario — living on LTCG with no wage income.** The picture flips dramatically when there's no salary in the mix. Gains stack _above_ ordinary income ([IRC §1(h)](https://www.law.cornell.edu/uscode/text/26/1)), so deleting the wages is exactly what frees up the bottom brackets: a retired MFJ household gets the **0% federal LTCG bracket** (taxable income ≤ $98,900) and the **15%** bracket (up to $613,700) instead of the 20% top rate — [Rev. Proc. 2025-32 §3.03](https://www.irs.gov/pub/irs-drop/rp-25-32.pdf). Example: living on $300K/yr, all from LTCG realizations, MFJ, using the 2026 standard deduction of **$32,200** ([Rev. Proc. 2025-32 §3.14](https://www.irs.gov/pub/irs-drop/rp-25-32.pdf), summarized in the [IRS 2026 inflation-adjustment release](https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill)):
+**Retirement scenario — living on LTCG with no wage income.** The picture flips dramatically when there's no salary in the mix. Gains stack _above_ ordinary income ([IRC §1(h)](https://www.law.cornell.edu/uscode/text/26/1)), so deleting the wages is exactly what frees up the bottom brackets: a retired MFJ household gets the **0% federal LTCG bracket** (taxable income ≤ $98,900) and the **15%** bracket (up to $613,700) instead of the 20% top rate — [Rev. Proc. 2025-32 §4.03](https://www.irs.gov/pub/irs-drop/rp-25-32.pdf). Example: living on $300K/yr, all from LTCG realizations, MFJ, using the 2026 standard deduction of **$32,200** ([Rev. Proc. 2025-32 §4.14](https://www.irs.gov/pub/irs-drop/rp-25-32.pdf), summarized in the [IRS 2026 inflation-adjustment release](https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill)):
 
 | Layer                                               | Math                                   | Tax         |
 | --------------------------------------------------- | -------------------------------------- | ----------- |
@@ -146,7 +147,7 @@ Between $300K and $500K, the marginal on the next dollar is flat at **25.8%** (1
 
 **Coming in 2028 — millionaires' income tax.** [ESSB 6346](https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/Senate/6346-S.SL.pdf) (signed March 30, 2026) layers a 9.9% state income tax on household income above $1M/yr, effective Jan 1, 2028. MFJ couples share a single $1M deduction (not doubled). Credits against WA cap-gains tax and other states' income tax prevent stacking. A legal challenge is in progress; monitor before 2028 planning.
 
-Sources at the federal layer: [Rev. Proc. 2025-32](https://www.irs.gov/pub/irs-drop/rp-25-32.pdf) — §3.03 for the 2026 LTCG breakpoints ($98,900 / $613,700 MFJ), §3.14 for the $32,200 standard deduction · [IRC §1(h)](https://www.law.cornell.edu/uscode/text/26/1) for gains stacking above ordinary income · [IRS — Net Investment Income Tax](https://www.irs.gov/individuals/net-investment-income-tax) for the 3.8% and its unindexed $250K MFJ threshold. [IRS Topic 409](https://www.irs.gov/taxtopics/tc409) is the friendlier read but still shows 2025 amounts — take the numbers from the revenue procedure.
+Sources at the federal layer: [Rev. Proc. 2025-32](https://www.irs.gov/pub/irs-drop/rp-25-32.pdf) — §4.03 for the 2026 LTCG breakpoints ($98,900 / $613,700 MFJ), §4.14 for the $32,200 standard deduction · [IRC §1(h)](https://www.law.cornell.edu/uscode/text/26/1) for gains stacking above ordinary income · [IRS — Net Investment Income Tax](https://www.irs.gov/individuals/net-investment-income-tax) for the 3.8% and its unindexed $250K MFJ threshold. [IRS Topic 409](https://www.irs.gov/taxtopics/tc409) is the friendlier read but still shows 2025 amounts — take the numbers from the revenue procedure.
 
 ### Step-Up in Basis at Death - The Ultimate Tax Escape
 
@@ -263,6 +264,6 @@ An education-only after-tax savings account. You put in money after tax, get tax
 
 ## Standard deduction + 0% LTCG
 
-If long-term capital gains are your only income, the standard deduction stacks on top of the 0% bracket. For 2026, married filing jointly gets a $32,200 standard deduction and pays 0% federal LTCG on the first $98,900 of taxable income ([Rev. Proc. 2025-32](https://www.irs.gov/pub/irs-drop/rp-25-32.pdf), §3.14 and §3.03). Stacked, that's **$131,100 of appreciated stock sold with zero federal tax** — and Washington adds nothing until $278,000 of gains.
+If long-term capital gains are your only income, the standard deduction stacks on top of the 0% bracket. For 2026, married filing jointly gets a $32,200 standard deduction and pays 0% federal LTCG on the first $98,900 of taxable income ([Rev. Proc. 2025-32](https://www.irs.gov/pub/irs-drop/rp-25-32.pdf), §4.14 and §4.03). Stacked, that's **$131,100 of appreciated stock sold with zero federal tax** — and Washington adds nothing until $278,000 of gains.
 
 However, in practice, most people will have at least some dividend or interest income from fixed income positions (like bonds, CDs, or high-yield savings). These count toward your taxable income and reduce the amount of capital gains that can be taxed at the 0% rate. Be sure to include all sources of income when planning your withdrawals and tax strategy.

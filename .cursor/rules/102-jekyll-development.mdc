@@ -19,7 +19,7 @@ version: 1.0.0
 ## Requirements
 
 1. Local Development Setup
-   - Jekyll must be running locally on port 4000
+   - The preview (`just serve`) runs locally on port 4000
    - Use localhost for all testing
 
 2. Post Preview
@@ -64,9 +64,9 @@ version: 1.0.0
 <example>
 # Good Practice: Local Development
 
-1. Start Jekyll server:
+1. Start the preview:
    ```bash
-   bundle exec jekyll serve
+   just serve
    ```
 
 2. Preview full post:

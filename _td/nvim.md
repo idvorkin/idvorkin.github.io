@@ -3,8 +3,6 @@ layout: post
 title: Neovim
 permalink: /neovim
 mermaid: True
-redirect-from:
-  - /nvim
 ---
 
 Long ago a fork from vim emerged. Neovim! I avoided it for a long time, but when Bram (the inventor of vim) died, I decided it was time to switch. Now that I've sucked up the 20-40 hours in the conversion, I'm thrilled I did. Turns out all the "kids" have been using and developing on neovim. This results in 1, good tools, and nice best practices.

@@ -41,13 +41,13 @@ Launch psql
 
 ```
 "C:\Program Files\PostgreSQL\10\bin\psql.exe"
-psql -h idvorkin1.co7ezfmxj5tg.us-east-1.redshift.amazonaws.com -p 5439 -d idvorkin1 -U idvorkin
+psql -h <cluster-host> -p 5439 -d <database> -U <user>
 ```
 
 See tables
 
 ```
-idvorkin1=# SELECT distinct(schemaname)  from pg_catalog.pg_tables;
+<database>=# SELECT distinct(schemaname)  from pg_catalog.pg_tables;
 
      schemaname
 --------------------
@@ -73,7 +73,7 @@ SET  search_path TO public
 Reverse engineer using peewee:
 
 ```
-python -m pwiz -H idvorkin1.co7ezfmxj5tg.us-east-1.redshift.amazonaws.com -p 5439 -e postgresql -u idvorkin idvorkin1 -P idvorkin1
+python -m pwiz -H <cluster-host> -p 5439 -e postgresql -u <user> -P <database>
 ```
 
 Create helper table (notice no primary key as serial columns are **not** supported):

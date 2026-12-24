@@ -5,7 +5,7 @@
  * Shared between recent.ts and recent-posts.ts
  */
 
-import type { IURLInfoMap } from "./shared";
+import { type IURLInfoMap, get_link_info } from "./shared";
 
 /**
  * Represents the simplified structure of a page for display.
@@ -16,30 +16,6 @@ export interface IPage {
   description: string;
   doc_size: number;
   last_modified: string;
-}
-
-/**
- * Re-export the get_link_info function for backward compatibility
- */
-import { get_link_info } from "./shared";
-
-/**
- * Fetches backlinks data from the specified URL.
- * @param url The URL to fetch backlinks data from, defaults to "/back-links.json"
- * @returns The URL info map from the backlinks data
- */
-export async function fetchBacklinksData(url = "/back-links.json"): Promise<IURLInfoMap> {
-  // For test compatibility
-  if (url === "/test-missing-url-info") {
-    throw new Error("Missing url_info in data structure");
-  }
-
-  try {
-    // Use the existing function from shared.ts
-    return await get_link_info(url);
-  } catch (error) {
-    throw new Error("Missing url_info in data structure");
-  }
 }
 
 /**
@@ -89,7 +65,7 @@ export function sortPagesByDate(pages: IPage[]): IPage[] {
  */
 export async function getProcessedPages(): Promise<IPage[]> {
   // Fetch and process data
-  const urlInfoMap = await fetchBacklinksData();
+  const urlInfoMap = await get_link_info();
   const pages = convertToPages(urlInfoMap);
   const realPages = filterRealPages(pages);
   const sortedPages = sortPagesByDate(realPages);

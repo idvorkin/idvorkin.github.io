@@ -96,7 +96,7 @@ You're in the same boat as Hannah. A normal software engineer at big companies w
 **Hannah** assumptions:
 
 - Has a 401k with her company which she maxes annually
-- Ineligible for Roth deductions
+- Ineligible for direct Roth contributions
 - Marginal tax rate of 35%
 - Long Term Capital Gains Rates of 15%
 
@@ -408,7 +408,7 @@ A "cheap" P/E of 10 might be expensive if earnings are about to collapse. A "ric
 | 7   | Tesla        | Auto/EV      | $1,296B    | 200+ | +63%  | 0%       | Priced for perfection              |
 | 8   | Broadcom     | Semis        | $1,087B    | N/A  | +110% | 1.3%     | M&A machine, best tech yield       |
 | 9   | Berkshire    | Conglomerate | $977B      | 17   | +28%  | 0%       | Buffett's value fortress           |
-| 10  | Eli Lilly    | Pharma       | $733B      | 45   | +35%  | 1.0%     | Ozempic winner                     |
+| 10  | Eli Lilly    | Pharma       | $733B      | 45   | +35%  | 1.0%     | Zepbound winner                    |
 | 11  | Walmart      | Retail       | $726B      | 39   | +55%  | 1.0%     | Retail dominance, AI shopper       |
 | 12  | JPMorgan     | Banking      | $675B      | 12   | +40%  | 2.5%     | Best big bank, solid yield         |
 | 13  | Visa         | Payments     | $612B      | 32   | +25%  | 0.7%     | Toll booth on spending             |
@@ -586,15 +586,15 @@ Absolute
 
 Relative
 
-| Year | % Gain 1%      | % Gain 5%     | % Gain 20%    | % Gain 50%    |
-| ---- | -------------- | ------------- | ------------- | ------------- |
-| 2000 | —              | —             | —             | —             |
-| 2004 | 7.1% (7.1%)    | 12.0% (12.0%) | 10.8% (10.8%) | 7.1% (7.1%)   |
-| 2008 | 15.0% (23.2%)  | 10.7% (24.7%) | 8.3% (20.1%)  | 4.4% (11.8%)  |
-| 2012 | 14.2% (41.0%)  | 11.9% (39.3%) | 16.9% (40.0%) | 8.5% (21.3%)  |
-| 2016 | 14.2% (62.5%)  | 12.4% (55.6%) | 9.7% (52.7%)  | 12.9% (37.7%) |
-| 2020 | 18.0% (94.8%)  | 12.8% (74.0%) | 10.0% (67.9%) | 17.2% (61.7%) |
-| 2024 | 18.9% (134.3%) | 13.6% (98.5%) | 9.1% (82.2%)  | 19.4% (91.1%) |
+| Year | % Gain 1%      | % Gain 5%      | % Gain 20%    | % Gain 50%    |
+| ---- | -------------- | -------------- | ------------- | ------------- |
+| 2000 | —              | —              | —             | —             |
+| 2004 | 7.1% (7.1%)    | 12.0% (12.0%)  | 10.8% (10.8%) | 7.1% (7.1%)   |
+| 2008 | 15.0% (23.2%)  | 10.7% (24.0%)  | 8.3% (20.0%)  | 4.4% (11.9%)  |
+| 2012 | 14.2% (40.7%)  | 11.6% (38.4%)  | 16.7% (40.0%) | 8.5% (21.4%)  |
+| 2016 | 14.2% (60.7%)  | 12.7% (56.0%)  | 9.9% (53.8%)  | 13.7% (38.1%) |
+| 2020 | 18.0% (89.6%)  | 12.8% (76.0%)  | 10.0% (69.2%) | 17.2% (61.9%) |
+| 2024 | 19.0% (125.7%) | 13.6% (100.0%) | 9.1% (84.6%)  | 19.1% (92.9%) |
 
 ### Blast From the Past — My Budget as a College Student
 

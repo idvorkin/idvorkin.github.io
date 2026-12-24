@@ -60,6 +60,32 @@ pre {
   overflow-wrap: break-word;
 }
 
+/* Phone: one wide table or long link must not make the whole page slide
+   sideways. Long words break; a wide table, formula or code line scrolls in
+   its own box. */
+@media (max-width: 768px) {
+  #content-holder {
+    overflow-wrap: break-word;
+  }
+
+  #content-holder table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    width: max-content;
+  }
+
+  #content-holder iframe {
+    max-width: 100%;
+  }
+
+  #content-holder mjx-container {
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+}
+
 /* Make UL's in tables have no margin-bottom (override reboot) */
 .table ul {
   margin-bottom: 0;
@@ -260,4 +286,18 @@ https://css-tricks.com/line-clampin/
 }
 .ai-slop > p {
   margin: 0.4rem 0 0.1rem;
+}
+
+/* Links to private repos stay, for the owner, with a lock. A repo that turns
+   private (or public again) changes here, not in the posts. */
+a:is(
+    [href^="https://github.com/idvorkin/context-grabber"],
+    [href^="https://github.com/idvorkin/exercise-analyzer"],
+    [href^="https://github.com/idvorkin/magic-monitor-native"],
+    [href^="https://github.com/idvorkin-ai-tools/barry"]
+  )::after {
+  content: "\00a0\1F512";
+  content: "\00a0\1F512" / "private";
+  font-size: 0.7em;
+  vertical-align: 0.15em;
 }

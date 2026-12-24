@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import * as shared from "../../src/shared";
 
@@ -9,6 +11,7 @@ vi.mock("../../src/shared", () => ({
 
 // Create ForceGraph mock function
 const mockForceGraphInstance = {
+  width: vi.fn().mockReturnThis(),
   graphData: vi.fn().mockReturnThis(),
   nodeLabel: vi.fn().mockReturnThis(),
   nodeAutoColorBy: vi.fn().mockReturnThis(),
@@ -38,6 +41,9 @@ describe("Graph Module", () => {
   beforeEach(() => {
     // Reset mocks
     vi.resetAllMocks();
+    ForceGraphMock.mockReturnValue(mockForceGraphGenerator);
+    mockForceGraphGenerator.mockReturnValue(mockForceGraphInstance);
+    for (const step of Object.values(mockForceGraphInstance)) step?.mockReturnThis();
 
     // Mock console methods
     console.log = vi.fn();
@@ -47,7 +53,7 @@ describe("Graph Module", () => {
       <div id="graph"></div>
       <div id="detail"></div>
       <button id="center_control">Center</button>
-      <button id="goto_control">Go To</button>
+      <button id="open_control">Go To</button>
       <button id="collapse_control">Collapse</button>
     `;
 
@@ -135,7 +141,7 @@ describe("Graph Module", () => {
     // Create a more complete jQuery mock
     const jQueryMock = vi.fn().mockImplementation((selector) => {
       // Different behavior based on the selector
-      if (selector === "#center_control" || selector === "#goto_control" || selector === "#collapse_control") {
+      if (selector === "#center_control" || selector === "#open_control" || selector === "#collapse_control") {
         return {
           on: vi.fn((event, handler) => {
             // Store the handler so we can trigger it in tests
@@ -179,8 +185,7 @@ describe("Graph Module", () => {
     expect(console.log).toHaveBeenCalledWith("Load force graph in TS v 0.9");
   });
 
-  it.skip("should initialize the graph when the DOM element exists", async () => {
-    // This test needs more work to properly mock the ForceGraph function chain
+  it("should initialize the graph when the DOM element exists", async () => {
     // Import and run the initialize function
     const graphModule = await import("../../src/graph");
     await graphModule.initializeGraph();
@@ -198,6 +203,18 @@ describe("Graph Module", () => {
     expect(mockForceGraphInstance.nodePointerAreaPaint).toHaveBeenCalled();
     expect(mockForceGraphInstance.onNodeRightClick).toHaveBeenCalled();
     expect(mockForceGraphInstance.onNodeClick).toHaveBeenCalled();
+  });
+
+  it("listens to the buttons graph.html has", async () => {
+    const page = readFileSync(resolve(__dirname, "../../graph.html"), "utf8");
+    document.body.innerHTML = page.slice(page.indexOf('<div id="detail"'), page.indexOf('<div id="below"'));
+    const buttons = [...document.querySelectorAll("button")];
+    const listened = buttons.map((button) => vi.spyOn(button, "addEventListener"));
+
+    await (await import("../../src/graph")).initializeGraph();
+
+    expect(buttons).toHaveLength(3);
+    for (const listen of listened) expect(listen).toHaveBeenCalledWith("click", expect.any(Function));
   });
 
   it("should not initialize the graph when the DOM element doesn't exist", async () => {
@@ -262,15 +279,15 @@ describe("Graph Module", () => {
     expect(mockNode.__bckgDimensions).toBeDefined();
   });
 
-  it("should handle goto control click", async () => {
+  it("should handle open control click", async () => {
     // Import the module directly
     const graphModule = await import("../../src/graph");
 
     // Manually set the last detail node
     graphModule.update_detail(mockNode);
 
-    // Call the goto function directly
-    graphModule.open_goto_control();
+    // Call it directly
+    graphModule.open_active_page();
 
     // Check that window.open was called with the right URL
     expect(window.open).toHaveBeenCalledWith("/test-page", "_blank");

@@ -34,7 +34,7 @@ This [blog](https://idvork.in) contains my [evergreen notes](https://notes.andym
     - [Author: Keyboard shortcuts](#author-keyboard-shortcuts)
 - [Technical Wizardry](#technical-wizardry)
     - [Typescript - Reduce the easy Javascript Errors](#typescript---reduce-the-easy-javascript-errors)
-    - [Cypress - E2E and Unit Testing](#cypress---e2e-and-unit-testing)
+    - [Playwright - E2E Testing](#playwright---e2e-testing)
     - [Vitest - Unit Testing](#vitest---unit-testing)
     - [Useful scripts](#useful-scripts)
     - [Re-writing from scratch](#re-writing-from-scratch)
@@ -75,22 +75,17 @@ The Pages workflow (`.github/workflows/pages.yml`) runs the same build. Jekyll i
 
 ### Select a Random Page
 
-- Click the monkey on this page!
+- 🎲 in the header; [/random?topic=ai](https://idvork.in/random?topic=ai) stays in one topic
 
 ### Keyboard features
 
 - ? - See help while in a post
-- t - Toggle ToC
+- t - Pin the ToC to the side
 
 ### Comments
 
-Not yet implemented, however a few things I tried that I disliked:
-
-- Disquis
-- Gitter
-- hackmd
-
-Something that seems good (for developers), is direct linking to the page on GitHub master so you can comment. However this [isn't supported](https://github.com/isaacs/github/issues/284)
+- 💬 in the header turns on comments: select text, write a note, send it. How it works is at the top of `assets/js/annotate.js`.
+- The GitHub icon beside it opens the page's source.
 
 ## Key authoring features
 
@@ -119,9 +114,7 @@ Runs locally in the browser — no search service, no API key, no quota. See
 
 ### Author: No broken links
 
-I use a [python script](https://github.com/idvorkin/LinqPadSnippets/blob/master/python/linkchecker.py)
-
-    ~/gits/linqpadsnippets/python(master⚡) » ./checklinks.sh
+The commit hooks check links and anchors (`.pre-commit-hooks/`), and `just broken-links` crawls a running preview.
 
 ### Author: Keyboard shortcuts
 
@@ -131,9 +124,9 @@ This blog also serves as a home to let me experiment with fun tech. Here's some 
 
 ### Typescript - Reduce the easy Javascript Errors
 
-### Cypress - E2E and Unit Testing
+### Playwright - E2E Testing
 
-Cypress is used for end-to-end testing and some unit testing. The tests are located in the `cypress/e2e` directory.
+Browser tests are in `tests/e2e`; `just pw-test` runs them against the preview on :4000 (`SERVER_PORT=<port>` for another).
 
 ### Vitest - Unit Testing
 
@@ -159,10 +152,8 @@ just js-test-html
 
 ### Useful scripts
 
-- js.sh - Legacy Jekyll dev server; the everyday preview is `just serve`
 - prettier - Opinionated consistent formatting, auto run on git commit
-- vim-toc-generator - Auto generate TOCs, auto run on save
-- checklinks.sh- Check for [broken links](https://github.com/idvorkin/LinqPadSnippets/blob/master/python/checklinks.sh) - Runs manually from other repo
+- `.claude/skills/toc/toc.py` - Generate a post's TOC
 
 ### Re-writing from scratch
 

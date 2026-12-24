@@ -30,7 +30,7 @@ Parse the user's input for:
    fi
    ```
 
-2. **Check Jekyll server is running:**
+2. **Check the preview is running:**
 
    ```bash
    running-servers check .
@@ -129,7 +129,7 @@ For each screenshot in /tmp/show-your-work/${SAFE_BRANCH}/:
 
 - Blank/white → retry with `--wait-for-timeout 6000`
 - 404 or error page → the permalink is wrong, re-check the frontmatter
-- Partially loaded (missing styles, broken layout) → wait longer or check if Jekyll finished building
+- Partially loaded (missing styles, broken layout) → wait longer or check if the build finished
 - Wrong page → the permalink extraction was incorrect
 
 **Do not proceed to hosting until all screenshots pass visual inspection.** Bad screenshots in a PR are worse than no screenshots.

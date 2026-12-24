@@ -2,7 +2,7 @@
 layout: post
 title: Igor's Tech, Tricks, and Tools
 permalink: /tools
-redirect-from:
+redirect_from:
   - /cli
   - /tool
 ---

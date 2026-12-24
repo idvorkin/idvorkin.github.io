@@ -2,12 +2,11 @@
 layout: post
 title: "Time.ltd - Mortality Software"
 permalink: /mortality-software
-redirect-from:
-  - life_ltd
-  - time_ltd
-  - time-ltd
-  - life-ltd
-  - mortality
+redirect_from:
+  - /life_ltd
+  - /time_ltd
+  - /time-ltd
+  - /life-ltd
 imagefeature: https://raw.githubusercontent.com/idvorkin/ipaste/main/20250427_060414.webp
 ---
 
@@ -353,7 +352,7 @@ No - the system is designed to be flexible and adapt with you. While it's recomm
 
 ### Aren't checklists too rigid and mechanical?
 
-While checklists may seem overly rigid at first glance, they actually serve an important purpose. As explained in [The Checklist Manifesto](/checklist), having clear structure and clarity around your goals and values makes it easier to prioritize and make decisions. The framework isn't meant to be restrictive, but rather to provide helpful guideposts while still allowing for flexibility and spontaneity in how you achieve your goals.
+While checklists may seem overly rigid at first glance, they actually serve an important purpose. As explained in The Checklist Manifesto, having clear structure and clarity around your goals and values makes it easier to prioritize and make decisions. The framework isn't meant to be restrictive, but rather to provide helpful guideposts while still allowing for flexibility and spontaneity in how you achieve your goals.
 
 ## Other concepts to explore
 

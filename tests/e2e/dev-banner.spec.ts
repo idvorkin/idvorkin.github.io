@@ -3,7 +3,7 @@ import { expect, test } from "./base-test";
 test.describe("Dev Info Banner", () => {
   test("should display branch info on dev server", async ({ page }) => {
     // Test on default port 4000 with feature branch
-    await page.goto("http://localhost:4000");
+    await page.goto("/");
 
     // Wait for page to load
     await page.waitForLoadState("networkidle");
@@ -72,7 +72,7 @@ test.describe("Dev Info Banner", () => {
 
   test("should display clickable PR link when on feature branch with PR", async ({ page }) => {
     // This test assumes we're on a branch with an open PR
-    await page.goto("http://localhost:4000");
+    await page.goto("/");
     await page.waitForLoadState("networkidle");
 
     const prInfo = await page.evaluate(() => (window as any).__GIT_PR__);

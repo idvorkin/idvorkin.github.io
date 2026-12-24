@@ -68,40 +68,24 @@ export function render_prompt_for_category(
 }
 
 /**
- * Extracts prompts from categories on the page
- * @param jQueryProvider jQuery function (default: global $)
- * @returns Map of category elements to their prompts
+ * The page's prompts: each H3 with the items of the list under it. The list may
+ * sit inside the <div> that folds the section.
  */
-export function category_to_prompts(jQueryProvider = $) {
-  // prompt_categories are H3s with a UL under them, and the li's under there are the prompt.
-  const starting_node = jQueryProvider("h3").first();
-  let current_category = starting_node;
-  let prompts_for_category = [];
-  const map_category_to_prompts = new Map();
-
-  for (let node = starting_node; node.length !== 0; node = jQueryProvider(node).next()) {
-    if (node.prop("tagName") === "H3") {
-      // Build prompt map
-      map_category_to_prompts.set(current_category, prompts_for_category);
-
-      // start processing next categroy
-      current_category = node;
-      prompts_for_category = [];
-      continue;
+export function category_to_prompts(): Map<HTMLElement, string[]> {
+  const prompts = new Map<HTMLElement, string[]>();
+  let category: HTMLElement | null = null;
+  for (let node: Element | null = document.querySelector("h3"); node; node = node.nextElementSibling) {
+    if (node.tagName === "H3") {
+      category = node as HTMLElement;
+      prompts.set(category, []);
+    } else if (node.matches("ul, :has(ul)")) {
+      prompts.set(
+        category,
+        Array.from(node.querySelectorAll("li"), (li) => li.textContent.trim()),
+      );
     }
-
-    // in a category, prompts are the children of the first unordered list, so skip
-    // stuff that isn't a list
-    if (node.prop("tagName") !== "UL") {
-      continue;
-    }
-    // we should now be the first list in the category
-    prompts_for_category = Array.from(jQueryProvider(node).find("li")).map((li) => jQueryProvider(li).text());
   }
-
-  map_category_to_prompts.set(current_category, prompts_for_category);
-
-  return map_category_to_prompts;
+  return prompts;
 }
 
 /**
@@ -145,15 +129,9 @@ export function tree_to_plotly_data_format(root) {
   };
 }
 
-/**
- * Converts category elements to category text with their associated prompts
- * @param mapProvider Function that provides category-to-prompts mapping (default: internal implementation)
- * @returns Map of category texts to their prompts
- */
-export function category_to_prompts_text(mapProvider = category_to_prompts) {
-  const map = mapProvider();
-  const list = Array.from(map.entries()).map(([k, v], _index) => [(k as any).text(), v]);
-  return new Map(list as any);
+/** category_to_prompts, keyed by the heading's text as the chart shows it. */
+export function category_to_prompts_text(mapProvider = category_to_prompts): Map<string, string[]> {
+  return new Map(Array.from(mapProvider(), ([heading, prompts]) => [heading.textContent.trim(), prompts]));
 }
 
 /**

@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { load_globals, random_from_list, shuffle } from "../../src/main";
+import { graphUrl, load_globals, random_from_list, replaceListPlaceholdersInTables, shuffle } from "../../src/main";
 import * as recent from "../../src/recent";
 import * as recentPosts from "../../src/recent-posts";
 import * as shared from "../../src/shared";
@@ -9,6 +9,7 @@ vi.mock("../../src/shared", () => ({
   random_from_list: vi.fn((list) => list[0]),
   shuffle: vi.fn((list) => [...list].reverse()),
   append_randomizer_div: vi.fn(),
+  get_back_links: vi.fn().mockResolvedValue({ redirects: {}, url_info: {} }),
   get_link_info: vi.fn().mockResolvedValue({
     "/test-page": {
       url: "/test-page",
@@ -64,6 +65,28 @@ describe("Main module functions", () => {
     });
   });
 
+  it("graphUrl keeps the inner slashes, which /graph needs to find the page", () => {
+    expect(graphUrl("/eulogy")).toBe("/graph#eulogy");
+    expect(graphUrl("/td/ios")).toBe("/graph#td/ios");
+  });
+
+  describe("replaceListPlaceholdersInTables", () => {
+    it("moves each list to its link, past one that has no link", () => {
+      document.body.innerHTML = `
+        <table><tr><td id="a"><a href="l2">..</a></td><td id="b"><a href="l3">..</a></td></tr></table>
+        <ul><li>l1</li><li>nobody links here</li></ul>
+        <ul><li>l2</li><li>two</li></ul>
+        <ul><li><p>l3</p></li><li>three</li></ul>
+        <ul><li>learn</li></ul>`;
+
+      replaceListPlaceholdersInTables();
+
+      expect(document.getElementById("a")?.innerHTML).toBe("<ul><li>two</li></ul>");
+      expect(document.getElementById("b")?.innerHTML).toBe("<ul><li>three</li></ul>");
+      expect(document.querySelectorAll("ul")).toHaveLength(4);
+    });
+  });
+
   describe("load_globals function", () => {
     beforeEach(() => {
       // Reset global flags to allow multiple test runs
@@ -104,20 +127,6 @@ describe("Main module functions", () => {
 
       // Add the makeArray method to jQuery
       global.$.makeArray = vi.fn().mockImplementation((arr) => []);
-
-      // Mock $.getJSON
-      global.$.getJSON = vi.fn().mockResolvedValue({
-        redirects: {},
-        url_info: {
-          "/test-page": {
-            url: "/test-page",
-            title: "Test Page",
-            description: "A test page",
-            outgoing_links: ["/linked-page"],
-            incoming_links: ["/incoming-page"],
-          },
-        },
-      });
 
       // Mock window.location and document.URL
       Object.defineProperty(window, "location", {

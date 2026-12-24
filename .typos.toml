@@ -2,8 +2,8 @@
 # Language preferences
 locale = "en-us"
 
-# Ignore Amazon ASIN codes in amazon.html includes (random letter pairs get flagged)
-extend-ignore-re = ['asin="[A-Za-z0-9;]+"']
+# Ignore Amazon ASIN codes in amazon.html includes, and integrity hashes (random letter pairs get flagged)
+extend-ignore-re = ['asin="[A-Za-z0-9;]+"', 'sha(256|384|512)-[A-Za-z0-9+/=]+']
 
 [default.extend-words]
 "achievment" = "achievment"  # DOM id #achievment in _ig66/index.md, read by src/ (zola port copies it)
@@ -24,6 +24,7 @@ mis = "mis"  # Token of "mis-hire" (typos splits on the hyphen)
 "vizualization" = "vizualization"  # In JS library
 "youre" = "youre"  # Intentional usage in TOC/headers
 "alls" = "alls"  # All's in TOC anchor (All's Right with the World)
+"lifes" = "lifes"  # Life's in TOC anchors (/retire)
 "heros" = "heros"  # Hero's without apostrophe in TOC anchors
 "succes" = "succes"  # /succes redirect on /made-to-stick (SUCCESs acronym)
 "theatre" = "theatre"  # British spelling used intentionally
@@ -156,7 +157,6 @@ extend-exclude = [
     "assets/models/**",
     "images/*.excalidraw",
     "old_blog/**",
-    "assets/arbor/**",
     "static/**",
     "_ig66/ig66-export.json",
 ]

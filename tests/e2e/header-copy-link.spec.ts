@@ -144,11 +144,13 @@ test.describe("Header Copy Link Feature", () => {
       // Initially, copy link should be hidden (opacity 0)
       await expect(copyLink).toHaveCSS("opacity", "0");
 
-      // Hover over header
-      await headerWithCopyLink.hover();
-
-      // Copy link should become visible (opacity 1)
-      await expect(copyLink).toHaveCSS("opacity", "1");
+      // Hover over header: the copy link should become visible (opacity 1). On a
+      // branch that changes pages, the preview's banner arrives late and pushes the
+      // header out from under the mouse, so hover again when that happens.
+      await expect(async () => {
+        await headerWithCopyLink.hover();
+        await expect(copyLink).toHaveCSS("opacity", "1", { timeout: 1000 });
+      }).toPass({ timeout: 10000 });
 
       // Move away from header - hover on the footer or a different element far from headers
       const footer = page.locator("footer").first();

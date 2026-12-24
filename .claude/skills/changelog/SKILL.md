@@ -1,7 +1,7 @@
 ---
 name: changelog
 description: Generate weekly changelog entries for blog and all GitHub repos. Use when asked to summarize changes, update the changelog, or at the end of a productive week. Analyzes git history across repos and creates curated summaries with deep links.
-allowed-tools: Bash, Read, Edit, Write
+allowed-tools: Read, Grep, Glob, Edit(_d/changelog.md), Bash(.claude/skills/changelog/partial_week.py:*), Bash(.claude/skills/changelog/changed_files.py:*), Bash(.claude/skills/changelog/scan_repos.py:*), Bash(.claude/skills/toc/toc.py:*), Bash(gh api repos/idvorkin*), Bash(date:*), Bash(TZ=America/Los_Angeles date:*)
 ---
 
 # Changelog Generator
@@ -99,7 +99,7 @@ For other repos, get diff summaries:
 
 ```bash
 # Get commit with file changes and patch preview
-gh api "repos/idvorkin/REPO/commits/HASH" \
+gh api repos/idvorkin/REPO/commits/HASH \
   --jq '{message: .commit.message, files: [.files[] | {name: .filename, patch: .patch[0:500]}]}'
 ```
 

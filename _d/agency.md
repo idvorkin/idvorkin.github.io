@@ -38,7 +38,7 @@ Now Claude can scaffold the database, wire up auth and write the tests. You stil
 
 Technologists aren't obsolete. The point where you need one has moved much later.
 
-<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin: 2rem 0;">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 2rem; margin: 2rem 0;">
   <div>
     <canvas id="chart-pre-ai"></canvas>
   </div>
@@ -90,6 +90,7 @@ defer(() => {
         ]
       },
       options: {
+        aspectRatio: 1,
         plugins: {
           title: {
             display: true,

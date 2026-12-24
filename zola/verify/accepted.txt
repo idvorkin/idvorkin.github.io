@@ -10,6 +10,9 @@ reflect-tool.html
 tags.html
 search.json
 search-titles.json
+redirects.json
+
+# Their content, by design: the feed dates an undated post by its first commit
+# (site.feed, which Jekyll does not have), and lists _d and _td.
 feed.xml
 sitemap.xml
-redirects.json

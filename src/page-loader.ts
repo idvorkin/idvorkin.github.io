@@ -4,6 +4,28 @@ import { append_randomizer_div, get_link_info, random_from_list } from "./index"
 // This allows code to seet things to refactor
 import { TreeNode, add_random_prompts, add_sunburst, add_sunburst_from_dom } from "./random-prompter";
 
+const PLOTLY_URL = "https://cdn.plot.ly/plotly-3.0.1.min.js";
+const PLOTLY_INTEGRITY = "sha384-8cEu0XVLh4s92OG4Ua4ZS75MN//b+0KqyCrhQqaXgHMVHnKC3DNVhwUyH5spa1J2";
+
+/**
+ * Plotly, fetched the first time a page needs it. It is about 4.5 MB, so
+ * the layout does not carry it: a page either has its own <script> tag or
+ * draws through a loader below that asks here.
+ */
+export function load_plotly(doc: Document = document): Promise<unknown> {
+  const loaded = () => (globalThis as { Plotly?: unknown }).Plotly;
+  if (loaded()) return Promise.resolve(loaded());
+  return new Promise((resolve, reject) => {
+    const script = doc.createElement("script");
+    script.src = PLOTLY_URL;
+    script.integrity = PLOTLY_INTEGRITY;
+    script.crossOrigin = "anonymous";
+    script.onload = () => resolve(loaded());
+    script.onerror = () => reject(new Error("Plotly did not load"));
+    doc.head.appendChild(script);
+  });
+}
+
 /**
  * Class representing the Seven Habits tree structure
  */
@@ -176,11 +198,17 @@ export function load_enjoy2(
  * Loads content for the 7 Habits page
  * @param {Function} sunburstAdder Function to add sunburst (default: add_sunburst)
  * @param {Function} promptsAdder Function to add random prompts (default: add_random_prompts)
+ * @param {Function} plotlyLoader Function to fetch Plotly (default: load_plotly)
  */
-export function load_7_habits(sunburstAdder = add_sunburst, promptsAdder = add_random_prompts) {
+export async function load_7_habits(
+  sunburstAdder = add_sunburst,
+  promptsAdder = add_random_prompts,
+  plotlyLoader = load_plotly,
+) {
   try {
-    sunburstAdder("sunburst", "sunburst_text", new SevenHabits().get_tree());
     promptsAdder();
+    await plotlyLoader();
+    await sunburstAdder("sunburst", "sunburst_text", new SevenHabits().get_tree());
   } catch (error) {
     console.error("Error loading 7 habits page:", error);
   }
@@ -203,16 +231,21 @@ export function load_ig66(postsAdder = add_imported_blog_posts) {
  * @param {Function} restChartMaker Function to make rest chart (default: make_balance_chart_by_desired_time_rest)
  * @param {Function} workChartMaker Function to make work chart (default: make_balance_chart_by_work)
  * @param {Function} radarMapMaker Function to make radar map (default: make_radar_map)
+ * @param {Function} plotlyLoader Function to fetch Plotly (default: load_plotly)
  */
-export function load_balance(
+export async function load_balance(
   restChartMaker = make_balance_chart_by_desired_time_rest,
   workChartMaker = make_balance_chart_by_work,
   radarMapMaker = make_radar_map,
+  plotlyLoader = load_plotly,
 ) {
   try {
-    restChartMaker("balance-heatmap-rest");
-    workChartMaker("balance-heatmap-work");
-    radarMapMaker("balance-radar-map-ideal");
+    const plotly = await plotlyLoader();
+    await Promise.all([
+      restChartMaker("balance-heatmap-rest", plotly),
+      workChartMaker("balance-heatmap-work", plotly),
+      radarMapMaker("balance-radar-map-ideal", plotly),
+    ]);
   } catch (error) {
     console.error("Error loading balance page:", error);
   }

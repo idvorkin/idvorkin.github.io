@@ -25,7 +25,11 @@ const PAGES: SmokePage[] = [
   { path: "/graph#eulogy", visible: ["#detail", "#controls", "#center_control"] },
   { path: "/test-auto-sunburst", title: /TEST AUTO-GENERATED SUNBURST/i, visible: ["#sunburst svg"] },
   { path: "/featured/" },
-  { path: "/7-habits" },
+  { path: "/7-habits", visible: ["#sunburst svg"] },
+  {
+    path: "/balance",
+    visible: ["#balance-radar-map-ideal svg", "#balance-heatmap-work svg", "#balance-heatmap-rest svg"],
+  },
   { path: "/save-the-soup" },
   { path: "/activation" },
   { path: "/prompts" },
@@ -40,7 +44,6 @@ const WARNING_PATTERNS = [
   /ResizeObserver loop limit exceeded/,
   /ResizeObserver loop completed with undelivered notifications/,
   /Script error/,
-  /Plotly is not defined/,
 ];
 
 // Long enough for deferred page scripts to run and throw.

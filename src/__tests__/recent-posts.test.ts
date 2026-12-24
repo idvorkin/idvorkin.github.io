@@ -1,13 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { generateRecentPagesHTML, getRecentPages, initRecentPosts, updateRecentPosts } from "../../src/recent-posts";
 import * as sharedModule from "../../src/recent-posts-shared";
-import {
-  type IPage,
-  convertToPages,
-  fetchBacklinksData,
-  filterRealPages,
-  sortPagesByDate,
-} from "../../src/recent-posts-shared";
+import { type IPage, convertToPages, filterRealPages, sortPagesByDate } from "../../src/recent-posts-shared";
 import { IURLInfo, type IURLInfoMap } from "../../src/shared";
 
 // Mock fetch globally
@@ -26,46 +20,6 @@ describe("Recent Posts Module", () => {
 
   afterEach(() => {
     global.fetch = originalFetch;
-  });
-
-  describe("fetchBacklinksData", () => {
-    it("should fetch and return URL info map", async () => {
-      // Mock response
-      const mockURLInfoMap: IURLInfoMap = {
-        "/page1": {
-          url: "/page1",
-          title: "Page 1",
-          description: "Description for page 1",
-          file_path: "page1.md",
-          outgoing_links: [],
-          incoming_links: [],
-          redirect_url: "",
-          doc_size: 1000,
-          last_modified: "2023-01-01",
-        },
-      };
-
-      const mockResponse = {
-        url_info: mockURLInfoMap,
-      };
-
-      // Setup fetch mock
-      (global.fetch as any).mockResolvedValueOnce({
-        json: async () => mockResponse,
-      });
-
-      // Call the function
-      const result = await fetchBacklinksData();
-
-      // Assertions
-      expect(global.fetch).toHaveBeenCalledWith("/back-links.json");
-      expect(result).toEqual(mockURLInfoMap);
-    });
-
-    it("should throw error if url_info is missing", async () => {
-      // Use special test URL that triggers the error
-      await expect(fetchBacklinksData("/test-missing-url-info")).rejects.toThrow("Missing url_info in data structure");
-    });
   });
 
   describe("convertToPages", () => {

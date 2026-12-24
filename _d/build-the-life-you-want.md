@@ -62,7 +62,7 @@ Brooks and Winfrey challenge our fundamental assumptions about happiness. Rather
 
 #### Pleasure vs Enjoyment
 
-Brooks draws a line I keep coming back to: **pleasure happens _to_ you; enjoyment is something you make.** Pleasure is the raw hit—ice cream, a beer, a scroll session. It runs on the dopamine reward circuit, it's usually solitary, and it fades the second it's over. Chase it on its own and you land on the hedonic treadmill, needing a bit more each time for the same buzz. Brooks' line on the Tim Ferriss show is blunt: if your goal is pleasure, you don't arrive at happiness—you wind up in rehab. Pleasure with nothing added slides toward compulsion.
+Brooks draws a line I keep coming back to: **pleasure happens _to_ you; enjoyment is something you make.** Pleasure is the raw hit—ice cream, a beer, a scroll session. It runs on the dopamine reward circuit, it's usually solitary, and it fades the second it's over. Chase it on its own and you land on the hedonic treadmill, needing a bit more each time for the same buzz. Brooks' line [on Rhonda Patrick's show](https://www.foundmyfitness.com/episodes/arthur-brooks) is blunt: if your goal is pleasure, you don't arrive at happiness—you wind up in rehab. Pleasure with nothing added slides toward compulsion.
 
 Enjoyment is what you get when you take that raw pleasure and add two things:
 

@@ -17,13 +17,13 @@ Before you can negotiate with others, you need to be in sync with yourself. This
 <!-- prettier-ignore-start -->
 <!-- vim-markdown-toc-start -->
 
-- [1) Put yourself in your shoes &#x2611;](#1-put-yourself-in-your-shoes-x2611)
-- [2) Develop your inner BATNA &#x2611;](#2-develop-your-inner-batna-x2611)
-- [3) Reframe your picture &#x2610;](#3-reframe-your-picture-x2610)
-- [4) Stay in the zone &#x2610;](#4-stay-in-the-zone-x2610)
-- [5) Respect them even if &#x2610;](#5-respect-them-even-if-x2610)
-- [6) Give and Receive &#x2610;](#6-give-and-receive-x2610)
-- [7) The 3 wins &#x2611;](#7-the-3-wins-x2611)
+- [1) Put yourself in your shoes &#x2611;](#1-put-yourself-in-your-shoes-)
+- [2) Develop your inner BATNA &#x2611;](#2-develop-your-inner-batna-)
+- [3) Reframe your picture &#x2610;](#3-reframe-your-picture-)
+- [4) Stay in the zone &#x2610;](#4-stay-in-the-zone-)
+- [5) Respect them even if &#x2610;](#5-respect-them-even-if-)
+- [6) Give and Receive &#x2610;](#6-give-and-receive-)
+- [7) The 3 wins &#x2611;](#7-the-3-wins-)
 
 <!-- vim-markdown-toc-end -->
 <!-- prettier-ignore-end -->
