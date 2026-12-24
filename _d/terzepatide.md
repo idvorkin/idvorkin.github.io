@@ -105,8 +105,8 @@ Tirzepatide — like plenty of other meds — wants to stay cold. Three things m
 
 ### Did you get a 'script, isn't there a shortage? Is this some grey market \$hit?
 
-I use [lifemd](http://www.lifemd.com), they give you a Dr to help you decide and check in on side effects, and then co-ordinate with a compounding pharmacy. Ends up about 500\$/month, which probably I save half of that on food.
+When I started I used [lifemd](http://www.lifemd.com), they gave you a Dr to help you decide and check in on side effects, and then co-ordinated with a compounding pharmacy. Ended up about 500\$/month, which probably I saved half of that on food.
 
-I think there is some shenanigans with compounding pharmacies and copyright and emergency use when shortages. So I'm not getting the brand name Zepbound (get the pun on the name), I'm getting a blend of tirzepatide and something else (some places did Vitamin D). I don't get the fancy dispenser, but need to inject myself (which Tori originally did, but decided I'm a grown up and can do it myself).
+Back then there was a shortage, so compounding pharmacies were allowed to make copies. The FDA called the shortage [over in December 2024](https://www.fda.gov/drugs/drug-alerts-and-statements/fda-clarifies-policies-compounders-national-glp-1-supply-begins-stabilize), and that leeway ended in early 2025. So I wasn't getting the brand name Zepbound (get the pun on the name), I was getting a blend of tirzepatide and something else (some places did Vitamin D). I didn't get the fancy dispenser, but needed to inject myself (which Tori originally did, but decided I'm a grown up and can do it myself).
 
 More details on [how it's done and the risks](https://www.drugs.com/medical-answers/you-tirzepatide-compounding-pharmacy-3575862/).
