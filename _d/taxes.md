@@ -95,7 +95,7 @@ The tax applies to individuals, including those with ownership interests in pass
 
 Note: WA follows the federal [§1202 QSBS exclusion](https://www.law.cornell.edu/uscode/text/26/1202): gain that's excluded federally [isn't taxed by WA either](https://dor.wa.gov/taxes-rates/other-taxes/capital-gains-tax/frequently-asked-questions-about-washingtons-capital-gains-tax).
 
-**Hypothetical worked example** — a married-filing-jointly household already above the [$250K NIIT threshold](https://www.irs.gov/individuals/net-investment-income-tax) on wages, so NIIT applies to the full gain. Federal LTCG at 20% (top bracket, MFJ > $613,700 taxable income — [Rev. Proc. 2025-32 §4.03](https://www.irs.gov/pub/irs-drop/rp-25-32.pdf)) + 3.8% NIIT = 23.8%. Realizations chosen to sit **at or just past the WA step-function kinks** so the marginal bite is visible:
+**Hypothetical worked example** — a married-filing-jointly household already above $613,700 of taxable income on wages, so the 20% rate and [NIIT](https://www.irs.gov/individuals/net-investment-income-tax) apply to the full gain. Federal LTCG at 20% (top bracket, MFJ > $613,700 taxable income — [Rev. Proc. 2025-32 §4.03](https://www.irs.gov/pub/irs-drop/rp-25-32.pdf)) + 3.8% NIIT = 23.8%. Realizations chosen to sit **at or just past the WA step-function kinks** so the marginal bite is visible:
 
 | LTCG realized | Where it sits                                       | Total    | **Effective** | **Marginal at this tier** |
 | ------------- | --------------------------------------------------- | -------- | ------------- | ------------------------- |
