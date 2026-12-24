@@ -13,8 +13,6 @@ tags:
 
 I got asked that the other day, and thought, boy, there is a lot here, I need to think this through. Here's my thinking so far.
 
-{% include alert.html content="🚧 Construction Zone 🚧 This post is in heavy progress! 🔨 Check back later for updates ⏳" style="warning" %}
-
 <!-- prettier-ignore-start -->
 <!-- vim-markdown-toc GFM -->
 

@@ -222,7 +222,7 @@ dimensions of the design.
 - Don't try to fake it nor worry about speed. Manager’s coding skills are often rusty and we don't expect you to write lots of code (most questions can be answered in under 25 lines of code) nor write code fast. We do expect you to be able to solve 1 or 2 basic coding problems in 45 minutes.
 - Feel free to peruse the following coding resources that may give you a better idea of what you can expect and ways to prepare:
 - Cracking the Coding Interview (notably the best resource successful leadership candidates have used
-- Video on The Approach https://vimeo.com/157480836 Password: FB_IPS
+- Video on The Approach https://vimeo.com/157480836
 
 ## COMMON ERRORS
 

@@ -146,8 +146,6 @@ So the honest answer to "what's left?" starts with the two things that were alwa
 
 ## What's Left in Engineering, as of December 2026
 
-{% include alert.html content="There's some probability that there will be no jobs left. Until that point, so long as there are jobs, I'm pretty sure I'll have one." style="info" %}
-
 On one hand, it seems like everything we used to do is now done by agents. On the other hand, we all seem to be busier than ever. Everybody I know in software engineering is a hell of a lot busier at work, and now has infinite stuff they can do at home. That's my early read on whether there will be jobs left.
 
 <!-- TODO(igor): your own example. What are you busier with now, at work and at home, that you couldn't have taken on before agents? -->

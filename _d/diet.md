@@ -6,7 +6,7 @@ tags:
   - weight-loss
 
 permalink: /diet
-redirect-from:
+redirect_from:
   - /weight
 ---
 

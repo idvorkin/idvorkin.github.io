@@ -2,7 +2,7 @@
 layout: post
 title: AI Image Generation
 permalink: /ai-image
-redirect-from:
+redirect_from:
   - /ai-imagegen
 ai_default_image: true
 ---

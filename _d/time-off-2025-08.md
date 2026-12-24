@@ -406,7 +406,7 @@ Gym Days: -
 
 ### Diet
 
-- Even though I'm on [Terzepatide](/terzepatie) weight has been sneaking up. Need to pay attention, or up dosage.
+- Even though I'm on [Terzepatide](/terzepatide) weight has been sneaking up. Need to pay attention, or up dosage.
 - First time bringing terzepatide with me, I have a travel container
 - Bring a cooler
 - I really like cauliflower rice

@@ -78,8 +78,6 @@ Vancouver's food scene is incredible:
 - Fresh seafood
 - Food trucks
 
-Let me provide a detailed section about suspension bridges near Vancouver.
-
 ### Hotels I like
 
 I love staying on the water. I think English Bay
@@ -183,10 +181,6 @@ The Yellow Deli is more than just a restaurant - it's an experience. You can rea
 Has a water slide, great gym, and a really "Happiness" Theme
 
 ### Waterfalls
-
-Let me search for waterfalls near Chilliwack to provide accurate information.
-
-I'll use the web_search tool to find the other major waterfalls in the area.
 
 There's a great waterfall super easy to drive and walk to:
 
