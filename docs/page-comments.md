@@ -56,7 +56,7 @@ its id. A sent one shows its id at the end of its line in the chat:
 
 | State   | Set by                             | On the page                                         |
 | ------- | ---------------------------------- | --------------------------------------------------- |
-| open    | Igor                               | marked, and in the Review count                     |
+| open    | Igor                               | marked, and counted on More                         |
 | sent    | Send                               | grey mark until a reload; under "Sent (n)"          |
 | handled | Larry's command                    | under "Handled (n)" with his line, out of the count |
 | wont    | Larry's command                    | the same, reading "Won't do"                        |

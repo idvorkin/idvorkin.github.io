@@ -84,14 +84,14 @@
   reloaded; with `keepSent` it stays after that too, and its popup has "Remove
   mark". The highlight is the CSS Custom
   Highlight API, so the article's DOM is never touched; a browser without it
-  gets the 💬 alone. A quote no longer on the page is marked in the Review list.
+  gets the 💬 alone. A quote no longer on the page is marked in the comments list.
   WHAT BECAME OF A NOTE (Cockpit story 427, docs/page-comments.md): open, then
   sent, then handled or won't do, the last two said by Larry on the Cockpit's
   own machine, by the note's id, with one line on what changed. With a Cockpit
   known and notes of this page kept here, the page asks GET /page-comments
   when it loads, when it comes back to the front and with each status check. A
   note Larry closed moves from the open or sent ones to HANDLED_KEY: it loses
-  its mark, leaves the count, and is under "Handled (n)" on the Review card,
+  its mark, leaves the count, and is under "Handled (n)" on the comments card,
   with Reopen and Edit. Either one makes it open again, as does an edit made
   after he closed it. The tool never deletes a note by itself. A page with its
   own `thread` has none of this.
@@ -113,8 +113,18 @@
   select. If the double-clicked spot already carries a saved, not-yet-sent
   note on this page, that note opens for editing instead (Save replaces it).
   With no selection, a double-click keeps the browser's word select.
-  The "Review (N)" pill uploads the batch to a SECRET gist (description
-  `blog-review: <permalink>`) or copies it to the clipboard.
+  "Read comments" lists them, and there the batch goes to a SECRET gist
+  (description `blog-review: <permalink>`) or to the clipboard.
+
+  THE BAR (Apple's guidelines, blog-qt4x): "the pill" in these notes. On a phone
+  (PHONE) it is three 44 px icons, More, Chat and Talk, with Talk the one
+  filled. More opens a menu above it with the rest as icon and words; its badge
+  is the number of comments to send, or "!" when Larry is out of reach. An icon
+  shows its name while held (which does nothing else) or focused from the
+  keyboard, and spells out what it can't say alone ("Chat · draft", "Retry
+  talk"). How a send went shows for a moment above the bar. On a wide screen
+  everything is in the bar, with words. A page with its own `thread` has no
+  More: Read comments and Send are the whole bar.
 
   INTENT: one tap, seven choices (fix / cut / rewrite / expand / check /
   question / note), default `note`. Phone annotation produces terse comments
@@ -178,13 +188,13 @@
   and wait, the Cockpit host and whether the tab was hidden; "Details"
   opens the Check card, whose report carries the last 20 polls.
 
-  TALK WHILE POINTING (Cockpit story 317, cockpit-86l): "🎙 Talk" in the
+  TALK WHILE POINTING (Cockpit story 317, cockpit-86l): the microphone in the
   pill, shown only with a Cockpit address and a browser that records
   (MediaRecorder + getUserMedia). Press it, talk while pointing with the
   mouse, a finger or the Pencil, press Stop (or it stops at TALK_MAX_MS).
   A box opens at the bottom, in the pill's place, with a bar that moves with
   the sound the mic picks up. The words appear in it as they are said, to be
-  fixed before Send; Send while still talking stops first. "Send + next" sends
+  fixed before Send; the send arrow while still talking stops first. "Send + next" sends
   and listens again on the same microphone, for one point after another: the
   send goes on behind the new recording, and one that fails comes back into
   the box once nothing else is in it. The words come from the
@@ -212,7 +222,7 @@
   NOTHING TYPED IS LOST. What is in the note box, the chat box and Talk's box
   is kept as it is typed, by page and by spot (the quote, or the note being
   edited), so a reload, a tap outside the box, Escape or another page never
-  costs a word. The same spot opens with it again, and Review lists it under
+  costs a word. The same spot opens with it again, and Read comments lists it under
   "Unfinished". It ends when it is saved, sent, discarded or emptied. A chat
   message is stored with its id before it goes and leaves only once the Cockpit
   has it; until then its bubble says "Not sent", with Retry (the same id, which
@@ -238,8 +248,9 @@
 
   Larry reads the batches back with scripts/blog_review.py.
 
-  SEND TO LARRY: the pill always has a "Send to Larry" button next to Open,
-  greyed out while nothing is buffered or a send is in flight. Send groups
+  SEND TO LARRY: the pill has a Send button ("Send 2 comments") beside Read
+  comments, greyed out while nothing is buffered or a send is in flight; on a
+  phone it is then left out. Send groups
   the buffer into one batch per page and clears only the batches that were
   delivered; on any failure the buffer stays and the review card opens with
   the gist/clipboard fallback. Where a batch goes depends on the host:
@@ -273,7 +284,7 @@
       if that one can't be reached. The Cockpit's box also offers one-click
       `#larry-cockpit=` links for a browser with the Cockpit open.
     * Check (blog-qxt7, Igor 2026-11-27: "maybe add a debug button"): the
-      pill's Check opens a CONNECTION CHECK card that says, line by line,
+      pill's Check connection opens a CONNECTION CHECK card that says, line by line,
       where the link to the Cockpit breaks. (1) The address: this host on
       the tailnet, else the saved `blogLarryCockpit`, a saved value the
       validator rejects (shown raw), or "not paired", in which case it tests
@@ -1682,6 +1693,48 @@
     }
 
     // ------------------------------------------------------------------ UI
+    // Inline, in the text's own colour.
+    var ICONS = {
+      more: '<g fill="currentColor"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></g>',
+      chat: '<path d="M4 5h16v12h-9l-5 4v-4H4z"/>',
+      mic: '<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/>',
+      send: '<path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/>',
+      list: '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
+      check: '<path d="M2 12h5l3-8 4 16 3-8h5"/>',
+      link: '<path d="M10 14a4 4 0 0 0 5.7 0l3.5-3.5a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3.5 3.5a4 4 0 0 0 5.7 5.7l1-1"/>',
+      pr: '<circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M6 7.5v9M18 16.5V9a4 4 0 0 0-4-4h-3"/>',
+      trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6"/>',
+      stop: '<rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/>',
+    };
+    function icon(name) {
+      return (
+        '<svg class="ba-svg" viewBox="0 0 24 24" aria-hidden="true">' +
+        ICONS[name] +
+        "</svg>"
+      );
+    }
+    // A button that is an icon where there is little room: `ba-w` is its name.
+    function iconButton(attrs, name, text) {
+      return (
+        '<button type="button" ' + attrs + ' aria-label="' + text +
+        '">' + icon(name) + '<span class="ba-w">' + text + "</span></button>"
+      );
+    }
+    // `say`: the words tell more than the icon does, so they show.
+    function setWords(el, text, say) {
+      var w = el.querySelector(".ba-w");
+      if (w.textContent !== text) w.textContent = text;
+      el.setAttribute("aria-label", text);
+      if (say) el.setAttribute("data-say", "");
+      else el.removeAttribute("data-say");
+    }
+    var PHONE = "@media (max-width:899px),(max-height:480px)";
+    // Where a .ba-ico is only its icon: [at-rule and brace, selector]
+    var ICON_ONLY = [
+      [PHONE + "{", "#blog-annot-pill .ba-ico"],
+      ["", "#blog-annot-talkbox .ba-ico"],
+    ];
+
     var style = document.createElement("style");
     style.textContent = [
       "#blog-annot-btn{position:absolute;z-index:99999;display:none;",
@@ -1690,57 +1743,127 @@
       "background:var(--annot-accent,#0b5ed7);border:0;border-radius:16px;cursor:pointer;",
       "box-shadow:0 2px 8px rgba(0,0,0,.3);touch-action:manipulation}",
       "#blog-annot-pill[hidden]{display:none}",
-      "#blog-annot-pill{position:fixed;right:14px;bottom:14px;z-index:99999;",
-      "display:flex;gap:6px;align-items:center;padding:8px 12px;",
-      "font:600 13px/1.2 system-ui,sans-serif;color:#fff;background:#212529;",
-      "border-radius:20px;box-shadow:0 2px 10px rgba(0,0,0,.35);",
-      "flex-wrap:wrap;max-width:calc(100vw - 28px);box-sizing:border-box}",
-      "#blog-annot-prs a{color:#a5d8ff}",
+      "#blog-annot-pill{position:fixed;right:16px;bottom:14px;z-index:99999;",
+      "display:flex;gap:8px;align-items:center;padding:6px;",
+      "font:600 15px/20px system-ui,sans-serif;color:#fff;background:#212529;",
+      "border-radius:28px;box-shadow:0 2px 10px rgba(0,0,0,.35);",
+      "flex-wrap:wrap;max-width:calc(100vw - 32px);box-sizing:border-box}",
+      "#blog-annot-pill [hidden]{display:none!important}",
+      "#blog-annot-rest{display:contents}",
+      "#blog-annot-count{padding-left:12px}",
+      "#blog-annot-prs{order:1;padding:0 12px}",
+      "#blog-annot-prs a{color:#a5d8ff;display:inline-block;padding:12px 4px}",
       // Sit above the rich diff's change navigator (#rd-nav) instead of over it.
       "body:has(#rd-nav) #blog-annot-pill{bottom:70px}",
-      "#blog-annot-pill button{font:600 12px/1.2 system-ui,sans-serif;",
-      "min-height:0;padding:5px 9px;border:0;border-radius:12px;cursor:pointer;",
+      "#blog-annot-pill button{font:inherit;display:flex;align-items:center;",
+      "justify-content:center;gap:8px;min-width:44px;min-height:44px;margin:0;padding:4px 14px;",
+      "border:0;border-radius:22px;cursor:pointer;touch-action:manipulation;",
       "background:#495057;color:#fff}",
       "#blog-annot-pill button:disabled{opacity:.45;cursor:default}",
-      "#blog-annot-pill #blog-annot-talk[hidden]{display:none}",
+      "#blog-annot-pill button:active,#blog-annot-talkbox button:active{filter:brightness(.8)}",
+      ":is(#blog-annot-pill,#blog-annot-talkbox) button:focus-visible{",
+      "outline:3px solid #74c0fc;outline-offset:2px}",
+      "#blog-annot-pill :is(#blog-annot-talk,.ba-main:enabled){",
+      "background:var(--annot-accent,#0b5ed7);color:var(--annot-accent-fg,#fff)}",
       "#blog-annot-pill #blog-annot-talk[data-state='rec']{background:#e03131}",
       "#blog-annot-pill #blog-annot-talk[data-state='retry']{background:#f59f00;color:#212529}",
+      "#blog-annot-pill small,#blog-annot-pill #blog-annot-more{display:none}",
+      ".ba-svg{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;",
+      "stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}",
+      // words are enough where there is room for them
+      "#blog-annot-rest .ba-svg{display:none}",
+      "#blog-annot-badge{position:absolute;top:-4px;right:-4px;min-width:18px;box-sizing:border-box;",
+      "padding:0 4px;border-radius:9px;font-size:12px;line-height:18px;text-align:center;",
+      "background:#fff;color:#212529}",
+      "#blog-annot-badge[data-bad]{background:#c92a2a;color:#fff}",
+      "#blog-annot-report{display:none}",
+      // A button that is only an icon keeps its name for a screen reader, and
+      // shows it while held or focused from the keyboard.
+      ".ba-ico{position:relative;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}",
+      ICON_ONLY.map(function (at) {
+        return (
+          at[0] +
+          at[1] +
+          ":not([data-say]) .ba-w{position:absolute;width:1px;height:1px;" +
+          "overflow:hidden;clip-path:inset(50%);white-space:nowrap}" +
+          at[1] +
+          ":not([data-say]){padding:0!important;width:44px;flex:none}" +
+          at[1] +
+          ":not([data-say]):is(.ba-named,:focus-visible)::after{content:attr(aria-label);" +
+          "position:absolute;bottom:calc(100% + 8px);right:0;padding:6px 10px;border-radius:8px;" +
+          "background:#212529;color:#fff;font:600 13px/18px system-ui,sans-serif;white-space:nowrap;" +
+          "box-shadow:0 0 0 1px rgba(255,255,255,.3),0 2px 8px rgba(0,0,0,.35);pointer-events:none}" +
+          (at[0] ? "}" : "")
+        );
+      }).join(""),
+      // On a phone: More, Chat and Talk as icons, and the rest in a menu above.
+      PHONE + "{",
+      "#blog-annot-pill #blog-annot-more{display:flex}",
+      "#blog-annot-pill .ba-ico:not(#blog-annot-talk){background:none}",
+      "#blog-annot-count{display:none}",
+      "#blog-annot-pill #blog-annot-send:disabled{display:none}",
+      "#blog-annot-pill.ba-menu #blog-annot-rest,#blog-annot-report:not(:empty){",
+      "position:absolute;right:0;bottom:calc(100% + 8px);width:max-content;",
+      "max-width:calc(100vw - 32px);box-sizing:border-box;background:#212529;color:#fff;",
+      "border-radius:16px;box-shadow:0 2px 10px rgba(0,0,0,.35)}",
+      "#blog-annot-report:not(:empty){display:block;padding:12px 16px;overflow-wrap:anywhere}",
+      "#blog-annot-pill:has(#blog-annot-more[aria-expanded='true']) #blog-annot-report,",
+      "#blog-annot-pill:not(.ba-menu):has(#blog-annot-send:enabled) #blog-annot-report{display:none}",
+      "#blog-annot-pill.ba-menu #blog-annot-rest{display:none;min-width:240px;padding:8px;",
+      "flex-direction:column;max-height:calc(100vh - 160px);overflow:auto}",
+      "#blog-annot-pill:has(#blog-annot-more[aria-expanded='true']) #blog-annot-rest{display:flex}",
+      "#blog-annot-pill.ba-menu #blog-annot-rest>:not(#blog-annot-count,#blog-annot-send:disabled){",
+      "display:flex;align-items:center;justify-content:flex-start;gap:12px;flex:none;",
+      "min-height:44px;padding:4px 12px;border-radius:8px;background:none;text-align:left}",
+      "#blog-annot-pill.ba-menu #blog-annot-rest #blog-annot-prs{order:0}",
+      "#blog-annot-pill.ba-menu #blog-annot-rest .ba-svg{display:block}",
+      "#blog-annot-pill small{display:block;font-size:13px;line-height:18px;font-weight:400;color:#ced4da}",
+      "#blog-annot-pill small:empty{display:none}",
+      "}",
+      "@media (prefers-color-scheme:dark){#blog-annot-pill,#blog-annot-pill.ba-menu #blog-annot-rest,",
+      "#blog-annot-report{outline:1px solid #495057}}",
       "#blog-annot-talkbox{position:fixed;right:14px;bottom:14px;z-index:99999;",
-      "width:420px;max-width:calc(100vw - 28px);box-sizing:border-box;padding:10px 12px;",
-      "display:flex;flex-direction:column;gap:8px;text-align:left;",
+      "width:420px;max-width:calc(100vw - 28px);box-sizing:border-box;padding:12px;",
+      "display:flex;flex-direction:column;gap:12px;text-align:left;",
       "background:var(--annot-bg,#fff);color:var(--annot-fg,#111);border:1px solid #ced4da;",
-      "border-radius:12px;box-shadow:0 4px 18px rgba(0,0,0,.3);font:14px/1.4 system-ui,sans-serif}",
+      "border-radius:12px;box-shadow:0 4px 18px rgba(0,0,0,.3);font:15px/20px system-ui,sans-serif}",
       "#blog-annot-talkbox [hidden],#blog-annot-talkbox[hidden]{display:none!important}",
       "body:has(#rd-nav) #blog-annot-talkbox{bottom:70px}",
       "body:has(#blog-annot-talkbox:not([hidden])) :is(#blog-annot-pill,#blog-annot-chat){display:none}",
-      "#blog-annot-talkbox .bat-bar{display:flex;align-items:center;gap:8px;",
+      "#blog-annot-talkbox .bat-bar{display:flex;align-items:center;gap:12px;",
       "font-variant-numeric:tabular-nums}",
       "#blog-annot-talkbox .bat-level{flex:1;height:8px;border-radius:4px;overflow:hidden;",
       "background:rgba(134,142,150,.3)}",
       "#blog-annot-talkbox .bat-level i{display:block;height:100%;width:0;background:#2f9e44;",
       "transition:width .08s linear}",
-      "#blog-annot-talkbox .bat-said{font-size:13px}",
       "#blog-annot-talkbox .bat-said:empty{display:none}",
       "#blog-annot-talkbox textarea{width:100%;height:92px;resize:none;padding:6px 8px;margin:0;",
-      "font:16px/1.35 system-ui,sans-serif;border:1px solid #ced4da;border-radius:8px;",
+      "font:17px/22px system-ui,sans-serif;border:1px solid #ced4da;border-radius:8px;",
       "background:var(--annot-bg,#fff);color:var(--annot-fg,#111);box-sizing:border-box}",
-      "#blog-annot-talkbox .bat-row{display:flex;gap:6px;justify-content:flex-end}",
-      "#blog-annot-talkbox button{min-height:44px;min-width:min-content;padding:4px 10px;border:0;border-radius:8px;",
-      "font:600 14px/1.2 system-ui,sans-serif;cursor:pointer;touch-action:manipulation;",
-      "background:var(--annot-soft,#e9ecef);color:var(--annot-fg,#212529)}",
-      "#blog-annot-talkbox .bat-discard{margin-right:auto}",
-      // four in one row on a phone: a label takes two lines before one sticks out
-      "@media (max-width:480px){#blog-annot-talkbox button{padding:4px 8px}}",
-      "#blog-annot-talkbox .bat-stop{background:#e03131;color:#fff}",
-      "#blog-annot-talkbox :is(.bat-send,.bat-next){background:var(--annot-accent,#0b5ed7);color:var(--annot-accent-fg,#fff)}",
+      "#blog-annot-talkbox .bat-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:flex-end}",
+      "#blog-annot-talkbox button{display:flex;align-items:center;justify-content:center;gap:8px;",
+      "min-width:44px;min-height:44px;margin:0;padding:4px 12px;border:1px solid #868e96;border-radius:22px;",
+      "font:600 15px/20px system-ui,sans-serif;cursor:pointer;touch-action:manipulation;",
+      "background:none;color:inherit}",
+      // red, and dark or light enough for whatever the page puts behind it
+      "#blog-annot-talkbox .bat-discard{margin-right:auto;border-color:transparent;color:#c92a2a;",
+      "color:color-mix(in srgb,#e03131 65%,var(--annot-fg,#111))}",
+      "#blog-annot-talkbox .bat-discard.ba-ico::after{right:auto;left:0}",
+      // words in place of the icon, narrow enough that no button changes rows
+      "#blog-annot-talkbox [data-say] .ba-svg{display:none}",
+      "#blog-annot-talkbox .bat-discard[data-say]{width:min-content;padding:4px 0;font-size:13px;line-height:17px}",
+      // the one filled button: go on while it records, Send once it has stopped
+      "#blog-annot-talkbox[data-rec] .bat-next,#blog-annot-talkbox:not([data-rec]) .bat-send{",
+      "background:var(--annot-accent,#0b5ed7);color:var(--annot-accent-fg,#fff);border-color:transparent}",
       "#blog-annot-talkbox button:disabled{opacity:.45;cursor:default}",
       "@media (prefers-color-scheme:dark){#blog-annot-talkbox{background:var(--annot-bg,#1e1f22);",
       "color:var(--annot-fg,#e9ecef);border-color:#3a3d42}#blog-annot-talkbox textarea{",
       "background:var(--annot-bg,#2c2f33);color:var(--annot-fg,#e9ecef);border-color:#495057}",
-      "#blog-annot-talkbox .bat-discard{background:var(--annot-soft,#495057);color:var(--annot-fg,#fff)}}",
+      "#blog-annot-talkbox .bat-discard{color:#ff8787;",
+      "color:color-mix(in srgb,#e03131 65%,var(--annot-fg,#e9ecef))}}",
       ".blog-annot-pointing{outline:2px solid rgba(224,49,49,.55)!important;",
       "outline-offset:3px;border-radius:2px}",
-      "#blog-annot-larry-dot{width:10px;height:10px;border-radius:50%;",
+      "#blog-annot-larry-dot{flex:none;width:10px;height:10px;border-radius:50%;",
       "background:#868e96;display:inline-block}",
       "#blog-annot-larry-dot[data-state='idle']{background:#2f9e44}",
       "#blog-annot-larry-dot[data-state='busy']{background:#f59f00}",
@@ -1787,7 +1910,7 @@
       "#blog-annot-said:empty{display:none}",
       "#blog-annot-note{margin-top:10px;font-size:12px;color:#495057;",
       "word-break:break-all}",
-      "#blog-annot-chat{position:fixed;right:14px;bottom:72px;z-index:99999;",
+      "#blog-annot-chat{position:fixed;right:14px;bottom:80px;z-index:99999;",
       "width:360px;max-width:calc(100vw - 28px);max-height:min(60vh,480px);",
       "display:flex;flex-direction:column;box-sizing:border-box;background:#fff;",
       "color:#111;border:1px solid #dee2e6;border-radius:12px;text-align:left;",
@@ -1882,28 +2005,142 @@
     btn.textContent = "💬 Comment";
     document.body.appendChild(btn);
 
+    var TALK_TITLE =
+      "Talk while pointing: what you say goes to Larry with what you point at";
     var pill = document.createElement("div");
     pill.id = "blog-annot-pill";
+    if (!THREAD) pill.className = "ba-menu";
     pill.innerHTML =
-      '<span id="blog-annot-count">Review (0)</span>' +
-      '<button type="button" id="blog-annot-open">Open</button>' +
-      (LARRY && !THREAD
-        ? '<span id="blog-annot-larry-dot" data-state="unknown" title="Larry: checking…"></span>'
-        : "") +
-      '<button type="button" id="blog-annot-send">Send to Larry</button>' +
+      '<span id="blog-annot-report" role="status"></span>' +
+      '<span id="blog-annot-rest"><span id="blog-annot-count">Review (0)</span>' +
+      '<button type="button" id="blog-annot-send"' +
+      (THREAD ? ' class="ba-main"' : "") +
+      ">" +
+      icon("send") +
+      '<span class="ba-w"></span></button>' +
+      '<button type="button" id="blog-annot-open">' +
+      icon("list") +
+      '<span>Read comments<small id="blog-annot-more-count"></small></span></button>' +
       (THREAD
         ? ""
-        : '<button type="button" id="blog-annot-chat-toggle">Chat</button>' +
-          '<button type="button" id="blog-annot-check" title="Connection check">Check</button>' +
-          '<button type="button" id="blog-annot-talk" hidden ' +
-          'title="Talk while pointing: what you say goes to Larry with what you point at">🎙 Talk</button>') +
+        : '<button type="button" id="blog-annot-check" title="See if this page can reach Larry">' +
+          icon("check") +
+          "<span>Check connection" +
+          (LARRY
+            ? '<small id="blog-annot-larry-says">Larry: checking…</small></span>' +
+              '<span id="blog-annot-larry-dot" data-state="unknown" title="Larry: checking…"></span>'
+            : "</span>") +
+          "</button>") +
       (SAME_HOST
         ? ""
         : '<button type="button" id="blog-annot-connect"' +
           (LARRY ? " hidden" : "") +
-          ">Connect to Larry</button>") +
-      '<span id="blog-annot-prs" hidden></span>';
+          ">" +
+          icon("link") +
+          "Connect to Larry</button>") +
+      '<span id="blog-annot-prs" hidden></span></span>' +
+      (THREAD
+        ? ""
+        : iconButton(
+            'id="blog-annot-more" class="ba-ico" title="More" ' +
+              'aria-expanded="false" aria-controls="blog-annot-rest"',
+            "more",
+            "More"
+          ) +
+          iconButton(
+            'id="blog-annot-chat-toggle" class="ba-ico" title="Chat with Larry about this page"',
+            "chat",
+            "Chat"
+          ) +
+          iconButton(
+            'id="blog-annot-talk" class="ba-ico" hidden title="' + TALK_TITLE + '"',
+            "mic",
+            "Talk"
+          ));
     document.body.appendChild(pill);
+
+    // More opens the rest above the bar; anything else tapped closes it.
+    var moreBtn = document.getElementById("blog-annot-more");
+    function setMore(open) {
+      if (moreBtn) moreBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+    function moreOpen() {
+      return !!moreBtn && moreBtn.getAttribute("aria-expanded") === "true";
+    }
+    if (moreBtn) {
+      var badge = document.createElement("span");
+      badge.id = "blog-annot-badge";
+      badge.setAttribute("aria-hidden", "true");
+      badge.hidden = true;
+      moreBtn.appendChild(badge);
+      pill.addEventListener("click", function (e) {
+        setMore(moreBtn.contains(e.target) && !moreOpen());
+      });
+      document.addEventListener("pointerdown", function (e) {
+        if (!pill.contains(e.target)) setMore(false);
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key !== "Escape" || !moreOpen()) return;
+        setMore(false);
+        moreBtn.focus();
+      });
+    }
+    // What More holds that should not wait for a tap: comments to send, or
+    // Larry out of reach.
+    var larryDown = false;
+    function paintMore() {
+      if (!moreBtn) return;
+      var n = loadBuffer().length;
+      badge.textContent = larryDown ? "!" : n;
+      badge.hidden = !larryDown && !n;
+      if (larryDown) badge.setAttribute("data-bad", "");
+      else badge.removeAttribute("data-bad");
+      moreBtn.setAttribute(
+        "aria-label",
+        "More" +
+          (n ? ", " + n + (n === 1 ? " comment" : " comments") + " not sent" : "") +
+          (larryDown ? ", can't reach Larry" : "")
+      );
+    }
+
+    // Holding an icon shows its name and does nothing else.
+    function nameOnHold(root) {
+      var timer = null;
+      var held = null;
+      function end() {
+        clearTimeout(timer);
+        if (held) held.classList.remove("ba-named");
+      }
+      root.addEventListener("pointerdown", function (e) {
+        end();
+        held = null;
+        var b = e.target.closest(".ba-ico");
+        if (!b || b.hasAttribute("data-say") || b.querySelector(".ba-w").offsetWidth > 1)
+          return;
+        timer = setTimeout(function () {
+          held = b;
+          b.classList.add("ba-named");
+        }, 500);
+      });
+      ["pointerup", "pointercancel", "pointerleave"].forEach(function (type) {
+        root.addEventListener(type, end);
+      });
+      root.addEventListener("contextmenu", function (e) {
+        if (e.target.closest(".ba-ico")) e.preventDefault();
+      });
+      root.addEventListener(
+        "click",
+        function (e) {
+          var was = held;
+          held = null;
+          if (!was || !e.detail || !was.contains(e.target)) return;
+          e.preventDefault();
+          e.stopPropagation();
+        },
+        true
+      );
+    }
+    nameOnHold(pill);
 
     var modal = document.createElement("div");
     modal.id = "blog-annot-modal";
@@ -1978,21 +2215,31 @@
       if (pending) openComposer(pending);
     });
 
-    // The pill's Send is greyed out with nothing buffered or mid-send.
+    // Send is greyed out with nothing buffered or mid-send.
     // On a page with its own thread the pill shows only while it has something
     // to say: notes waiting, or how a send went.
     var sending = false;
     var sendBtn = document.getElementById("blog-annot-send");
     var labelTimer = null;
+    var report = ""; // how a send went, for a moment
     function sendLabel(text, ms) {
       clearTimeout(labelTimer);
-      sendBtn.textContent = text || "Send to Larry";
+      report = text || "";
       if (ms)
         labelTimer = setTimeout(function () {
           if (!sending) sendLabel();
         }, ms);
+      paintSend();
       pill.hidden =
         !!THREAD && !text && !loadBuffer().length && !drafts().length;
+    }
+    // On a phone Send is in the menu, so the report shows above the bar too.
+    function paintSend() {
+      var n = loadBuffer().length;
+      sendBtn.querySelector(".ba-w").textContent =
+        report ||
+        (n ? "Send " + n + (n === 1 ? " comment" : " comments") : "Send to Larry");
+      document.getElementById("blog-annot-report").textContent = report;
     }
     function countNotes() {
       var n = loadBuffer().length;
@@ -2005,7 +2252,15 @@
         ")" +
         (half ? " · Unfinished (" + half + ")" : "") +
         (done ? " · Handled (" + done + ")" : "");
+      document.getElementById("blog-annot-more-count").textContent = [
+        half ? half + " unfinished" : "",
+        done ? done + " handled" : "",
+      ]
+        .filter(Boolean)
+        .join(", ");
       sendBtn.disabled = sending || !n;
+      paintSend();
+      paintMore();
     }
     function refreshPill() {
       foldHandled();
@@ -2906,7 +3161,7 @@
             sendLabel(
               (THREAD
                 ? "Not sent (" + sendBtn.title + ")"
-                : "Chat unreachable") + ": saved to Review",
+                : "Chat unreachable") + ": saved in your comments",
               4000
             );
           });
@@ -2949,6 +3204,7 @@
     }
 
     stop = function () {
+      setMore(false);
       hideBtn();
       closePop();
       hideModal();
@@ -3128,7 +3384,7 @@
         : "<li>Nothing captured yet.</li>";
 
       showModal(
-        "<b>Annotations (" +
+        "<b>Comments (" +
           list.length +
           ")</b>" +
           '<ul id="blog-annot-list">' +
@@ -3222,6 +3478,9 @@
       if (state === "down" && status && status.why)
         t += " (" + status.why + ")";
       dot.title = t;
+      document.getElementById("blog-annot-larry-says").textContent = t;
+      larryDown = dot.getAttribute("data-state") === "down";
+      paintMore();
     }
 
     function refreshLarry() {
@@ -3446,7 +3705,7 @@
             };
           // never over a note being written
           if (composerKeys) {
-            sendLabel("Not sent: kept in Review", 4000);
+            sendLabel("Not sent: kept in your comments", 4000);
             return;
           }
           openReview();
@@ -4605,15 +4864,18 @@
         el.appendChild(row);
         chatLog.scrollTop = chatLog.scrollHeight;
       });
-      document.getElementById("blog-annot-chat-toggle").textContent =
-        "Chat" +
-        (!chatPanel.hidden
-          ? ""
-          : list.length
-            ? " · not sent"
-            : chatTa.value.trim()
-              ? " · draft"
-              : "");
+      var state = !chatPanel.hidden
+        ? ""
+        : list.length
+          ? " · not sent"
+          : chatTa.value.trim()
+            ? " · draft"
+            : "";
+      setWords(
+        document.getElementById("blog-annot-chat-toggle"),
+        "Chat" + state,
+        !!state
+      );
     }
     // Back in the box, to change or copy. Sent as it was, it keeps its id.
     function chatEdit(m) {
@@ -4802,15 +5064,24 @@
     talkBox.hidden = true;
     // data-no-mic: a page with the Cockpit's text box puts no second mic here
     talkBox.innerHTML =
-      '<div class="bat-bar"><span>🎙</span><span class="bat-level" aria-hidden="true"><i></i></span>' +
-      '<span class="bat-clock">0:00</span></div>' +
+      '<div class="bat-bar">' +
+      icon("mic") +
+      '<span class="bat-level" aria-hidden="true"><i></i></span>' +
+      '<span class="bat-clock">0:00</span>' +
+      iconButton(
+        'class="bat-stop ba-ico" title="Stop, and look at the words first"',
+        "stop",
+        "Stop"
+      ) +
+      "</div>" +
       '<div class="bat-said" role="status"></div>' +
       '<textarea id="blog-annot-talk-text" data-no-mic aria-label="Your words" ' +
       'placeholder="Your words show up here as you speak"></textarea>' +
-      '<div class="bat-row"><button type="button" class="bat-discard">Discard</button>' +
-      '<button type="button" class="bat-stop">■ Stop</button>' +
-      '<button type="button" class="bat-next" title="Send this and start the next one">Send + next</button>' +
-      '<button type="button" class="bat-send">Send</button></div>';
+      '<div class="bat-row">' +
+      iconButton('class="bat-discard ba-ico" title="Discard"', "trash", "Discard") +
+      iconButton('class="bat-send ba-ico" title="Stop and send"', "send", "Stop and send") +
+      '<button type="button" class="bat-next" title="Send this and start the next one">Send + next</button></div>';
+    nameOnHold(talkBox);
     if (!THREAD) document.body.appendChild(talkBox);
     var talkTa = talkBox.querySelector("textarea");
     function talkPart(name) {
@@ -4826,15 +5097,18 @@
       var it = rec ? talk : talkPending;
       talkBox.hidden = !it;
       if (!it) return;
+      if (rec) talkBox.setAttribute("data-rec", "");
+      else talkBox.removeAttribute("data-rec");
       talkPart("bar").hidden = !rec;
       talkTa.hidden = !it.live;
       talkPart("stop").hidden = !rec || !it.live;
       talkPart("stop").disabled = talkSending;
-      talkPart("discard").textContent =
-        Date.now() < talkSure ? "Really discard?" : "Discard";
+      var sure = Date.now() < talkSure;
+      setWords(talkPart("discard"), sure ? "Really discard?" : "Discard", sure);
       talkPart("discard").disabled = talkSending;
       talkTa.readOnly = talkSending; // what is typed now would not go with it
-      talkPart("send").textContent = rec && !it.live ? "Stop and send" : "Send";
+      setWords(talkPart("send"), rec ? "Stop and send" : "Send", !rec);
+      talkPart("send").title = rec ? "Stop and send" : "Send";
       // every word deleted is for Discard, not a send of the words he deleted
       talkPart("send").disabled = talkPart("next").disabled =
         talkSending || (!rec && it.live && it.whole && it.heard && !talkTa.value.trim());
@@ -4855,15 +5129,16 @@
       talkBtn.setAttribute("data-state", state);
       talkBtn.setAttribute("aria-pressed", state === "rec" ? "true" : "false");
       talkBtn.disabled = state === "sending";
-      talkBtn.textContent =
+      var words =
         label ||
         {
-          idle: "🎙 Talk",
+          idle: "Talk",
           rec: "■ Stop",
           draft: "Send talk",
           retry: "↻ Retry talk",
           sending: "Sending…",
         }[state];
+      setWords(talkBtn, words, words !== "Talk");
       talkPaint();
     }
 
@@ -5189,7 +5464,7 @@
         function (err) {
           if (ctx) ctx.close();
           talk = null;
-          talkRender("idle", "🎙 No mic");
+          talkRender("idle", "No mic");
           talkBtn.title = "Mic not available: " + ((err && err.message) || err);
           setTimeout(function () {
             talkRender();
@@ -5423,7 +5698,9 @@
           keep(talkKey(it), null);
           // a Cockpit older than the box took the recording and not the text
           var old = text && !j.text_used;
-          talkBtn.title = old ? "Larry got the recording, not your edits" : "";
+          talkBtn.title = old
+            ? "Larry got the recording, not your edits"
+            : TALK_TITLE;
           talkRender("idle", old ? "✓ Sent, without edits" : "✓ Sent");
           talkComeBack();
           setTimeout(
@@ -5584,12 +5861,14 @@
         );
       });
       el.innerHTML =
-        "This page has " +
+        icon("pr") +
+        "<span>This page has " +
         mine.length +
         " open PR" +
         (mine.length === 1 ? "" : "s") +
         ": " +
-        links.join(" ");
+        links.join(" ") +
+        "</span>";
       el.hidden = false;
     }
 

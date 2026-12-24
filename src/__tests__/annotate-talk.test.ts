@@ -124,7 +124,7 @@ describe("Talk while pointing", () => {
     const calls = stubFetch(() => json({ state: "idle" }));
     boot();
     expect(talkBtn().hidden).toBe(false);
-    expect(talkBtn().textContent).toBe("🎙 Talk");
+    expect(talkBtn().textContent).toBe("Talk");
     point("fox");
     expect(getUserMedia).not.toHaveBeenCalled();
     expect(posts(calls)).toHaveLength(0);
@@ -301,7 +301,7 @@ describe("Talk while pointing", () => {
     const calls = stubFetch(() => json({ state: "idle" }));
     boot();
     await api().talk.start();
-    expect(talkBtn().textContent).toBe("🎙 No mic");
+    expect(talkBtn().textContent).toBe("No mic");
     expect(talkBtn().title).toContain("Permission denied");
     expect(api().talk.state()).toBeNull();
     expect(posts(calls)).toHaveLength(0);
@@ -590,7 +590,7 @@ describe("Talk with live words", () => {
     expect(stream.stopped).toBe(1);
     expect(box().hidden).toBe(true);
     expect(posts(calls)).toHaveLength(0);
-    expect(talkBtn().textContent).toBe("🎙 Talk");
+    expect(talkBtn().textContent).toBe("Talk");
   });
 
   it("a box emptied by hand does not send the words deleted from it", async () => {

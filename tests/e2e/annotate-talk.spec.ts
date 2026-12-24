@@ -133,7 +133,7 @@ test("no dictation client: it records, the bar still moves, and Stop sends", asy
 test("Send + next sends, and the next one hears words on the same microphone", async ({ page }, info) => {
   const sent = await cockpit(page, "up");
   await expect(text(page)).toHaveValue("make this");
-  // Its four buttons fit a small phone, asking about Discard too.
+  // Its buttons fit a small phone, asking about Discard too.
   await page.setViewportSize({ width: 320, height: 700 });
   await button(page, "discard").click();
   await expect(button(page, "discard")).toHaveText("Really discard?");
