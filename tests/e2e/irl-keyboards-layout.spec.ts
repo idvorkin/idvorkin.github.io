@@ -1,44 +1,6 @@
 import { expect, test } from "./base-test";
 
 test.describe("IRL Keyboards Section - Layout Testing", () => {
-  test("desktop layout - full width", async ({ page }) => {
-    await page.setViewportSize({ width: 1920, height: 1080 });
-    await page.goto("/irl#keyboards");
-    await page.waitForLoadState("networkidle");
-    await page.waitForTimeout(3000);
-
-    // Find the keyboards section
-    const keyboardsSection = page.locator('h3:has-text("Keyboards")').locator("..");
-    await keyboardsSection.scrollIntoViewIfNeeded();
-    await page.waitForTimeout(1000);
-
-    // Take screenshot of the entire keyboards section
-    await keyboardsSection.screenshot({
-      path: "test-results/irl-keyboards-desktop.png",
-    });
-
-    console.log("✓ Desktop layout screenshot saved");
-  });
-
-  test("mobile layout - 375px width", async ({ page }) => {
-    await page.setViewportSize({ width: 375, height: 812 });
-    await page.goto("/irl#keyboards");
-    await page.waitForLoadState("networkidle");
-    await page.waitForTimeout(3000);
-
-    // Find the keyboards section
-    const keyboardsSection = page.locator('h3:has-text("Keyboards")').locator("..");
-    await keyboardsSection.scrollIntoViewIfNeeded();
-    await page.waitForTimeout(1000);
-
-    // Take screenshot of the entire keyboards section
-    await keyboardsSection.screenshot({
-      path: "test-results/irl-keyboards-mobile.png",
-    });
-
-    console.log("✓ Mobile layout screenshot saved");
-  });
-
   // The keyboard details moved from /irl to their own /keyboard post
   // (2ce9f165d); /irl#keyboards is now a one-line pointer to it.
   test("verify alert box is visible and properly positioned", async ({ page }) => {

@@ -2,7 +2,7 @@ import { expect, test } from "./base-test";
 
 test.describe("Sidebar TOC rendering", () => {
   test("sidebar TOC entries should have normal spacing without icon text", async ({ page }) => {
-    await page.goto("http://localhost:4000/eulogy");
+    await page.goto("/eulogy");
 
     // Wait for sidebar to be visible
     await page.waitForSelector("#right-sidebar", { timeout: 5000 });
@@ -47,7 +47,7 @@ test.describe("Sidebar TOC rendering", () => {
 
   test("TOC should exclude header icons but include other inline elements", async ({ page }) => {
     // Create a test page with various header types
-    await page.goto("http://localhost:4000/7h");
+    await page.goto("/7h");
 
     // Wait for TOC
     await page.waitForSelector("#ui-toc-affix", { timeout: 5000 });
@@ -72,7 +72,7 @@ test.describe("Sidebar TOC rendering", () => {
   });
 
   test("TOC links should navigate to correct sections", async ({ page }) => {
-    await page.goto("http://localhost:4000/eulogy");
+    await page.goto("/eulogy");
 
     // Wait for TOC
     await page.waitForSelector("#ui-toc-affix a", { timeout: 5000 });
@@ -117,14 +117,14 @@ test.describe("Sidebar TOC rendering", () => {
 
   test("TOC should update when navigating between pages", async ({ page }) => {
     // Start on one page
-    await page.goto("http://localhost:4000/eulogy");
+    await page.goto("/eulogy");
     await page.waitForSelector("#ui-toc-affix a", { timeout: 5000 });
 
     const eulogyFirstLink = await page.locator("#ui-toc-affix a").first();
     const eulogyFirstText = await eulogyFirstLink.textContent();
 
     // Navigate to a different page
-    await page.goto("http://localhost:4000/7h");
+    await page.goto("/7h");
     await page.waitForSelector("#ui-toc-affix a", { timeout: 5000 });
 
     const habitsFirstLink = await page.locator("#ui-toc-affix a").first();
