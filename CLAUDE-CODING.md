@@ -83,7 +83,7 @@ Names MUST tell what code does, not how it's implemented or its history:
 
 ### Checking Running Servers
 
-Use `/serve` to check or start Jekyll servers. Or run `running-servers status` directly.
+Use `/serve` to check or start the preview. Or run `running-servers status` directly.
 
 ## Systematic Debugging Process
 
@@ -182,7 +182,6 @@ bd list --status in_progress       # Your active work
 bd show <id>                       # Issue details
 bd update <id> --status in_progress  # Claim work
 bd close <id>                      # Mark complete
-bd sync                            # Sync with git remote
 ```
 
 For full beads documentation, run `bd --help` or see the beads skill.

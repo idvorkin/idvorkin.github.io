@@ -68,7 +68,7 @@ Comprehensive workflow for working on blog content (new or existing) following p
    git checkout {branch-name}
    ```
 
-### Phase 3: Check/Start Jekyll Server
+### Phase 3: Check/Start the Preview
 
 **Use `running-servers` to check status (see CLAUDE-CODING.md for details):**
 
