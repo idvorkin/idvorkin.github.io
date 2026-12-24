@@ -93,6 +93,55 @@ describe("Chat panel", () => {
     expect(document.querySelector("#blog-annot-chat b.bac-msg, #blog-annot-chat .bac-msg b")).toBeNull();
   });
 
+  it("draws Larry's Markdown as nodes, and the reader's words as typed", async () => {
+    const text = [
+      "**Two [merges](https://x.example/a_(b)) wait.** Use `**as is**`, *please*, 2 * 3 * 4.",
+      "",
+      "1. **First:** see https://x.example/one.",
+      "2. Second",
+      "",
+      "- a <img src=x onerror=alert(1)>",
+      "",
+      "> quoted",
+      "",
+      "![Phone](https://x.example/p.png)",
+      "[bad](javascript:alert(1))",
+    ].join("\n");
+    stubFetch((url) =>
+      url.includes("/page-chat")
+        ? json({
+            ok: true,
+            thread: "t-1",
+            messages: [
+              { id: "m1", who: "larry", text },
+              { id: "m2", who: "igor", text: "**mine**" },
+            ],
+          })
+        : json({ state: "idle" }),
+    );
+    boot(TAILNET);
+    await api().chat.open();
+    const [larry, mine] = Array.from(document.querySelectorAll("#blog-annot-chat .bac-msg"));
+    const texts = (sel: string) => Array.from(larry.querySelectorAll(sel)).map((el) => el.textContent);
+    expect(texts("p > strong")).toEqual(["Two merges wait."]);
+    expect(texts("code")).toEqual(["**as is**"]);
+    expect(texts("em")).toEqual(["please"]);
+    expect(larry.textContent).toContain("2 * 3 * 4.");
+    expect(texts("ol > li")).toEqual(["First: see https://x.example/one.", "Second"]);
+    expect(texts("ul > li")).toEqual(["a <img src=x onerror=alert(1)>"]);
+    expect(texts("blockquote")).toEqual(["quoted"]);
+    expect(Array.from(larry.querySelectorAll("a")).map((a) => a.getAttribute("href"))).toEqual([
+      "https://x.example/a_(b)",
+      "https://x.example/one",
+      "https://x.example/p.png",
+    ]);
+    expect(Array.from(larry.querySelectorAll("img")).map((i) => [i.getAttribute("src"), i.alt])).toEqual([
+      ["https://x.example/p.png", "Phone"],
+    ]);
+    expect(larry.textContent).toContain("[bad](javascript:alert(1))");
+    expect(mine.innerHTML).toBe("**mine**");
+  });
+
   it.each([
     ["a list", '["/old","older"," "]', ["/old", "/older"]],
     ["one string", '"/old"', ["/old"]],

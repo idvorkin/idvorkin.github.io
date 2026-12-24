@@ -1960,6 +1960,15 @@
       "#blog-annot-chat .bac-row button:disabled{opacity:.5;cursor:default}",
       "#blog-annot-chat #blog-annot-chat-copy{background:#495057}",
       "#blog-annot-chat .bac-msg a{color:inherit;text-decoration:underline}",
+      "#blog-annot-chat .bac-msg :is(p,ul,ol,blockquote,pre){margin:0 0 8px;font:inherit;color:inherit}",
+      "#blog-annot-chat .bac-msg > :last-child{margin-bottom:0}",
+      "#blog-annot-chat .bac-msg :is(ul,ol){padding:0 0 0 20px;white-space:normal}",
+      "#blog-annot-chat .bac-msg li{margin:0 0 4px;font:inherit}",
+      "#blog-annot-chat .bac-msg blockquote{padding:0 0 0 10px;border:0;border-left:3px solid currentColor}",
+      "#blog-annot-chat .bac-msg :is(code,pre){font:0.92em/1.4 ui-monospace,Menlo,monospace;color:inherit;",
+      "background:rgba(128,128,128,.18);border-radius:4px;padding:1px 4px}",
+      "#blog-annot-chat .bac-msg pre{padding:8px;white-space:pre-wrap}",
+      "#blog-annot-chat .bac-msg img{display:block;max-width:100%;height:auto;border-radius:8px;margin:4px 0}",
       "@media (prefers-color-scheme:dark){#blog-annot-chat{background:#1e1f22;",
       "color:#e9ecef;border-color:#3a3d42}",
       "#blog-annot-chat .bac-head,#blog-annot-chat .bac-row{border-color:#3a3d42}",
@@ -4525,6 +4534,122 @@
       el.appendChild(document.createTextNode(text.slice(at)));
     }
 
+    // Larry writes light Markdown. It is drawn as nodes, never through
+    // innerHTML, so markup inside a message stays text. Only http(s) links and
+    // pictures; anything it doesn't know is shown as written.
+    var MD_INLINE =
+      /`([^`\n]+)`|(!?)\[([^\]\n]*)\]\((https?:\/\/[^\s()<>"']*(?:\([^\s()<>"']*\)[^\s()<>"']*)*)\)|\*\*(\S(?:[^\n]*?\S)?)\*\*|(^|[^\w*])\*([^\s*](?:[^*\n]*[^\s*])?)\*(?![\w*])|https?:\/\/[^\s<>"'`]+/;
+    function chatInline(el, text) {
+      var m;
+      while ((m = MD_INLINE.exec(text))) {
+        var lead = m[6] || "";
+        var used = m[0].length;
+        var node;
+        el.appendChild(
+          document.createTextNode(text.slice(0, m.index) + lead)
+        );
+        if (m[1] != null) {
+          node = document.createElement("code");
+          node.textContent = m[1];
+        } else if (m[4]) {
+          node = chatLink(m[4]);
+          if (m[2]) {
+            var img = document.createElement("img");
+            img.src = m[4];
+            img.alt = m[3];
+            img.referrerPolicy = "no-referrer";
+            img.addEventListener("load", chatKeepEnd);
+            node.appendChild(img);
+          } else chatInline(node, m[3] || m[4]);
+        } else if (m[5] != null) {
+          node = document.createElement("strong");
+          chatInline(node, m[5]);
+        } else if (m[7] != null) {
+          node = document.createElement("em");
+          chatInline(node, m[7]);
+        } else {
+          var url = m[0].replace(/[.,;:!?)\]*]+$/, "");
+          node = chatLink(url);
+          node.textContent = url;
+          used = url.length;
+        }
+        el.appendChild(node);
+        text = text.slice(m.index + used);
+      }
+      if (text) el.appendChild(document.createTextNode(text));
+    }
+
+    function chatLink(url) {
+      var a = document.createElement("a");
+      a.href = url;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      return a;
+    }
+
+    // A picture arrives after its message is drawn: stay at the end if the
+    // reader was there.
+    function chatKeepEnd() {
+      var gap =
+        chatLog.scrollHeight - chatLog.scrollTop - chatLog.clientHeight;
+      if (gap < this.offsetHeight + 40) chatLog.scrollTop = chatLog.scrollHeight;
+    }
+
+    // Paragraphs, headings, quotes, lists (one level) and fenced code.
+    function chatBlocks(el, text) {
+      var lines = text.replace(/\r/g, "").split("\n");
+      var i = 0;
+      function add(tag, into) {
+        return (into || el).appendChild(document.createElement(tag));
+      }
+      function run(re) {
+        var out = [];
+        while (i < lines.length && re.test(lines[i])) out.push(lines[i++]);
+        return out;
+      }
+      var ITEM = /^\s*(?:[-*+]|\d+[.)])\s+/;
+      while (i < lines.length) {
+        var line = lines[i];
+        var m;
+        if (!line.trim()) i++;
+        else if (/^\s*```/.test(line)) {
+          i++;
+          add("pre").textContent = run(/^(?!\s*```)/).join("\n");
+          i++;
+        } else if ((m = /^#{1,6}\s+(.+)/.exec(line))) {
+          chatInline(add("strong", add("p")), m[1]);
+          i++;
+        } else if (/^>/.test(line)) {
+          chatBlocks(
+            add("blockquote"),
+            run(/^>/)
+              .map(function (l) {
+                return l.replace(/^>\s?/, "");
+              })
+              .join("\n")
+          );
+        } else if (ITEM.test(line)) {
+          m = /^\s*(\d+)/.exec(line);
+          var list = add(m ? "ol" : "ul");
+          if (m) list.start = +m[1];
+          var kind = m ? /^\s*\d+[.)]\s+/ : /^\s*[-*+]\s+/;
+          run(kind).forEach(function (l) {
+            chatInline(add("li", list), l.replace(ITEM, ""));
+          });
+        } else {
+          var para = [lines[i++]];
+          while (
+            i < lines.length &&
+            lines[i].trim() &&
+            !/^(?:>|#{1,6}\s|\s*```)/.test(lines[i]) &&
+            !ITEM.test(lines[i])
+          )
+            para.push(lines[i++]);
+          chatInline(add("p"), para.join("\n"));
+        }
+      }
+    }
+
     // "1 day ago" / "3 days ago" for a ts on an earlier local calendar day,
     // "" for today, the future or no ts.
     function chatDaysAgo(ts) {
@@ -4540,7 +4665,7 @@
       return days === 1 ? "1 day ago" : days + " days ago";
     }
 
-    // One bubble per message id, text only (never HTML). The first message of
+    // One bubble per message id: Larry's Markdown, the reader's words as typed. The first message of
     // each earlier day gets a line above it saying how long ago that was.
     function chatAdd(m, state) {
       var el = m.id ? chatSeen[m.id] : null;
@@ -4560,7 +4685,10 @@
         if (m.id) chatSeen[m.id] = el;
       }
       el.setAttribute("data-who", m.who === "larry" ? "larry" : "igor");
-      chatSetText(el, String(m.text || ""));
+      if (m.who === "larry") {
+        el.textContent = "";
+        chatBlocks(el, String(m.text || ""));
+      } else chatSetText(el, String(m.text || ""));
       if (state) el.setAttribute("data-state", state);
       else el.removeAttribute("data-state");
       chatMark(el, m.receipt);
