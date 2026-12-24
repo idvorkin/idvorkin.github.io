@@ -64,6 +64,8 @@ A way to automatically increase perspective is humor, it breaks us out of our re
 
 Interesting, I picked up a mantra, "This too shall pass", with the idea of smoothing out the highs and the lows, the Psychiatrist observed this is the Buddhist impermanence idea, which BTW is not apathy. So this is helpful as it reduces suffering, which is attachment, to cut attachment, the good isn't as valuable, and the bad isn't as concerning. Yup, I wonder if switching my mantra from this too shall pass to more, how does this look in a larger time frame?
 
+{% include time-zoom.html %}
+
 ### Perspective
 
 Perspective can be imagined in two dimensions - X=time and Y=Co(t).

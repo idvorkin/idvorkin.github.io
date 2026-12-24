@@ -1,0 +1,244 @@
+{%- comment -%} The slider on /anxiety: one spike seen through a window that
+widens from an hour to 20 years. Without JavaScript, in print and in reader view
+it is the still below, three of those windows side by side. src/time-zoom.ts
+draws both; src/__tests__/time-zoom.test.ts fails if the still's paths no longer
+match it. The still keeps its place under the live view, so nothing moves when
+the script loads. The strokes and fills are attributes as well as CSS for
+readers that drop the stylesheet, and the stage is a section because they drop a
+div with so few words in it. No parameters. Used by: _d/anxiety.md {%-
+endcomment -%}
+<style>
+  .tz {
+    --tz-ink: #1b1f24;
+    --tz-soft: #5a636e;
+    --tz-panel: #f4f5f7;
+    --tz-rule: #d8dbe0;
+    --tz-hot: #c2410c;
+    clear: both;
+    max-width: 560px;
+    margin: 1rem auto 1.25rem;
+    padding: 10px 12px;
+    border: 1px solid var(--tz-rule);
+    border-radius: 10px;
+    background: var(--tz-panel);
+    color: var(--tz-ink);
+  }
+  @media screen and (prefers-color-scheme: dark) {
+    .tz {
+      --tz-ink: #e5e7eb;
+      --tz-soft: #a3abb6;
+      --tz-panel: #1f2328;
+      --tz-rule: #4a5059;
+      --tz-hot: #fb923c;
+    }
+  }
+  [data-bs-theme="dark"] .tz {
+    --tz-ink: #e5e7eb;
+    --tz-soft: #a3abb6;
+    --tz-panel: #1f2328;
+    --tz-rule: #4a5059;
+    --tz-hot: #fb923c;
+  }
+  .tz p {
+    margin: 0 0 8px;
+    text-align: center;
+  }
+  .tz figcaption {
+    margin-top: 6px;
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--tz-soft);
+  }
+  .tz-stage {
+    position: relative;
+  }
+  .tz svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .tz svg text {
+    fill: var(--tz-ink);
+    font-size: 14px;
+  }
+  .tz path {
+    fill: none;
+    stroke: var(--tz-ink);
+    stroke-width: 2;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+  .tz .tz-frame {
+    fill: none;
+    stroke: var(--tz-rule);
+  }
+  .tz .tz-ticks {
+    stroke: var(--tz-soft);
+    stroke-width: 1;
+  }
+  .tz .tz-area {
+    fill: var(--tz-hot);
+    fill-opacity: 0.25;
+    stroke: none;
+  }
+  .tz .tz-spike {
+    stroke: var(--tz-hot);
+    stroke-width: 3;
+  }
+  .tz.is-live .tz-still {
+    opacity: 0;
+  }
+  .tz-live {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .tz-view {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    border: 1px solid var(--tz-rule);
+    border-radius: 6px;
+  }
+  .tz-view svg {
+    position: absolute;
+    height: 100%;
+  }
+  .tz-window {
+    position: absolute;
+    top: 4px;
+    left: 10px;
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+  .tz-control {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.85rem;
+    white-space: nowrap;
+  }
+  .tz-control input {
+    flex: 1;
+    min-width: 0;
+    height: 44px;
+    margin: 0;
+    accent-color: var(--tz-hot);
+    /* A swipe up or down that starts on the slider still scrolls the page. */
+    touch-action: pan-y;
+  }
+  @media print {
+    .tz.is-live .tz-still {
+      opacity: 1;
+    }
+    .tz-live {
+      display: none;
+    }
+    .tz {
+      break-inside: avoid;
+    }
+  }
+</style>
+<figure class="tz">
+  <p id="tz-question">How does this look in a larger time frame?</p>
+  <section class="tz-stage">
+    <svg
+      class="tz-still"
+      viewBox="0 0 360 178"
+      role="img"
+      aria-label="The same spike in three windows of time. In an hour it fills the view. In a week it is about a third as tall. In 20 years it is one small bump in a line full of ups and downs."
+      fill="none"
+      stroke="currentColor"
+    >
+      <g transform="translate(0 0)" data-hours="1">
+        <rect class="tz-frame" width="114" height="150" rx="6" />
+        <path
+          class="tz-line"
+          d="M0.0 120.4L0.3 120.3L0.7 120.3L1.0 120.2L1.3 120.1L1.7 120.0L2.0 119.9L2.3 119.8L2.6 119.7L3.0 119.6L3.3 119.5L3.6 119.4L4.0 119.3L4.3 119.2L4.6 119.1L5.0 119.0L5.3 118.9L5.6 118.8L6.0 118.6L6.3 118.5L6.6 118.4L6.6 118.4L10.0 117.0L13.3 115.2L16.7 113.0L20.0 110.2L23.4 106.8L26.8 102.6L30.1 97.4L33.5 91.1L36.8 83.5L40.2 74.5L43.6 63.8L46.9 51.5L50.3 37.7L53.6 22.9L57.0 9.8L60.4 22.9L63.7 37.6L67.1 51.4L70.4 63.7L73.8 74.3L77.2 83.3L80.5 90.9L83.9 97.1L87.2 102.2L90.6 106.4L94.0 109.8L97.3 112.6L100.7 114.7L104.0 116.4L107.4 117.8L107.4 117.8L107.7 117.9L108.0 118.0L108.4 118.1L108.7 118.2L109.0 118.3L109.4 118.4L109.7 118.5L110.0 118.6L110.4 118.7L110.7 118.8L111.0 118.9L111.4 118.9L111.7 119.0L112.0 119.1L112.3 119.2L112.7 119.3L113.0 119.3L113.3 119.4L113.7 119.5L114.0 119.5"
+        />
+        <path
+          class="tz-area"
+          d="M6.6 118.4L10.0 117.0L13.3 115.2L16.7 113.0L20.0 110.2L23.4 106.8L26.8 102.6L30.1 97.4L33.5 91.1L36.8 83.5L40.2 74.5L43.6 63.8L46.9 51.5L50.3 37.7L53.6 22.9L57.0 9.8L60.4 22.9L63.7 37.6L67.1 51.4L70.4 63.7L73.8 74.3L77.2 83.3L80.5 90.9L83.9 97.1L87.2 102.2L90.6 106.4L94.0 109.8L97.3 112.6L100.7 114.7L104.0 116.4L107.4 117.8L107.4 122.7L102.3 122.8L97.3 122.8L92.3 122.8L87.2 122.9L82.2 123.1L77.2 123.3L72.1 123.5L67.1 123.7L62.0 123.8L57.0 123.8L52.0 123.8L46.9 123.7L41.9 123.6L36.8 123.5L31.8 123.4L26.8 123.3L21.7 123.2L16.7 123.2L11.7 123.2L6.6 123.3Z"
+        />
+        <path
+          class="tz-spike"
+          d="M6.6 118.4L10.0 117.0L13.3 115.2L16.7 113.0L20.0 110.2L23.4 106.8L26.8 102.6L30.1 97.4L33.5 91.1L36.8 83.5L40.2 74.5L43.6 63.8L46.9 51.5L50.3 37.7L53.6 22.9L57.0 9.8L60.4 22.9L63.7 37.6L67.1 51.4L70.4 63.7L73.8 74.3L77.2 83.3L80.5 90.9L83.9 97.1L87.2 102.2L90.6 106.4L94.0 109.8L97.3 112.6L100.7 114.7L104.0 116.4L107.4 117.8"
+        />
+        <text
+          fill="currentColor"
+          stroke="none"
+          x="57"
+          y="170"
+          text-anchor="middle"
+        >
+          an hour
+        </text>
+      </g>
+      <g transform="translate(123 0)" data-hours="168">
+        <rect class="tz-frame" width="114" height="150" rx="6" />
+        <path
+          class="tz-ticks"
+          d="M16.3 150v-4.0M32.6 150v-4.0M48.9 150v-4.0M65.1 150v-4.0M81.4 150v-4.0M97.7 150v-4.0"
+        />
+        <path
+          class="tz-line"
+          d="M0.0 131.0L2.4 130.1L4.8 127.4L7.2 128.6L9.5 129.9L11.9 130.8L14.3 127.6L16.7 125.1L19.1 126.7L21.5 130.6L23.9 132.0L26.2 127.6L28.6 125.3L31.0 123.7L33.4 126.9L35.8 127.7L38.2 128.5L40.6 129.7L42.9 131.1L45.3 126.4L47.7 121.6L47.7 121.6L48.3 120.4L48.9 119.0L49.6 117.2L50.2 115.2L50.8 112.9L51.4 110.7L52.0 108.8L52.7 106.4L53.3 102.9L53.9 98.7L54.5 94.0L55.1 89.4L55.8 84.9L56.4 80.4L57.0 76.1L57.6 80.8L58.2 86.0L58.9 91.0L59.5 95.9L60.1 100.2L60.7 104.1L61.3 107.4L62.0 109.6L62.6 111.4L63.2 113.4L63.8 115.7L64.4 117.8L65.1 119.4L65.7 120.4L66.3 121.0L66.3 121.0L68.7 123.1L71.1 126.0L73.4 127.6L75.8 126.9L78.2 127.0L80.6 125.7L83.0 122.1L85.4 122.9L87.8 125.5L90.1 125.8L92.5 126.2L94.9 129.2L97.3 129.6L99.7 125.7L102.1 120.2L104.5 118.6L106.8 116.3L109.2 113.6L111.6 114.2L114.0 115.5"
+        />
+        <path
+          class="tz-area"
+          d="M47.7 121.6L48.3 120.4L48.9 119.0L49.6 117.2L50.2 115.2L50.8 112.9L51.4 110.7L52.0 108.8L52.7 106.4L53.3 102.9L53.9 98.7L54.5 94.0L55.1 89.4L55.8 84.9L56.4 80.4L57.0 76.1L57.6 80.8L58.2 86.0L58.9 91.0L59.5 95.9L60.1 100.2L60.7 104.1L61.3 107.4L62.0 109.6L62.6 111.4L63.2 113.4L63.8 115.7L64.4 117.8L65.1 119.4L65.7 120.4L66.3 121.0L66.3 122.8L65.4 122.5L64.4 121.5L63.5 119.7L62.6 118.8L61.6 119.0L60.7 118.5L59.8 117.6L58.9 116.9L57.9 117.0L57.0 117.0L56.1 116.3L55.1 115.3L54.2 115.8L53.3 117.3L52.4 118.1L51.4 118.1L50.5 119.4L49.6 120.9L48.6 122.2L47.7 123.3Z"
+        />
+        <path
+          class="tz-spike"
+          d="M47.7 121.6L48.3 120.4L48.9 119.0L49.6 117.2L50.2 115.2L50.8 112.9L51.4 110.7L52.0 108.8L52.7 106.4L53.3 102.9L53.9 98.7L54.5 94.0L55.1 89.4L55.8 84.9L56.4 80.4L57.0 76.1L57.6 80.8L58.2 86.0L58.9 91.0L59.5 95.9L60.1 100.2L60.7 104.1L61.3 107.4L62.0 109.6L62.6 111.4L63.2 113.4L63.8 115.7L64.4 117.8L65.1 119.4L65.7 120.4L66.3 121.0"
+        />
+        <text
+          fill="currentColor"
+          stroke="none"
+          x="57"
+          y="170"
+          text-anchor="middle"
+        >
+          a week
+        </text>
+      </g>
+      <g transform="translate(246 0)" data-hours="175200">
+        <rect class="tz-frame" width="114" height="150" rx="6" />
+        <path
+          class="tz-ticks"
+          d="M2.9 150v-2.7M8.5 150v-2.7M14.3 150v-2.7M19.9 150v-2.7M25.6 150v-2.7M31.3 150v-2.7M37.0 150v-2.7M42.8 150v-2.7M48.5 150v-2.7M54.1 150v-2.7M59.9 150v-2.7M65.5 150v-2.7M71.3 150v-2.7M77.0 150v-2.7M82.7 150v-2.7M88.3 150v-2.7M94.1 150v-2.7M99.8 150v-2.7M105.5 150v-2.7M111.2 150v-2.7"
+        />
+        <path
+          class="tz-line"
+          d="M0.0 126.8L2.8 123.3L5.6 117.4L8.4 113.4L11.2 124.4L14.0 125.6L16.8 122.7L19.6 118.6L22.4 121.2L25.2 125.4L28.0 132.2L30.8 131.4L33.6 123.0L36.4 125.6L39.2 122.3L42.0 119.1L44.9 115.9L47.7 115.0L50.5 117.6L53.3 118.9L56.1 117.2L56.1 117.2L56.1 116.9L56.2 116.5L56.3 116.1L56.3 115.6L56.4 115.1L56.4 114.6L56.5 113.9L56.6 113.2L56.6 112.3L56.7 111.3L56.8 110.1L56.8 108.8L56.9 107.4L56.9 105.9L57.0 104.5L57.1 105.5L57.1 106.6L57.2 107.7L57.2 108.7L57.3 109.4L57.4 110.1L57.4 110.6L57.5 111.0L57.6 111.3L57.6 111.6L57.7 111.7L57.7 111.8L57.8 111.9L57.9 112.0L57.9 112.0L57.9 112.0L60.7 114.5L63.5 121.6L66.3 130.4L69.1 132.4L72.0 131.3L74.8 126.9L77.6 128.4L80.4 137.2L83.2 134.5L86.0 133.0L88.8 125.3L91.6 125.9L94.4 126.1L97.2 133.6L100.0 133.8L102.8 130.4L105.6 120.2L108.4 126.6L111.2 128.8L114.0 113.6"
+        />
+        <path
+          class="tz-area"
+          d="M56.1 117.2L56.1 116.9L56.2 116.5L56.3 116.1L56.3 115.6L56.4 115.1L56.4 114.6L56.5 113.9L56.6 113.2L56.6 112.3L56.7 111.3L56.8 110.1L56.8 108.8L56.9 107.4L56.9 105.9L57.0 104.5L57.1 105.5L57.1 106.6L57.2 107.7L57.2 108.7L57.3 109.4L57.4 110.1L57.4 110.6L57.5 111.0L57.6 111.3L57.6 111.6L57.7 111.7L57.7 111.8L57.8 111.9L57.9 112.0L57.9 112.0L57.9 112.4L57.8 112.6L57.7 112.8L57.7 113.0L57.6 113.2L57.5 113.4L57.4 113.7L57.3 113.9L57.2 114.2L57.1 114.4L57.0 114.7L56.9 115.0L56.8 115.3L56.7 115.6L56.6 115.9L56.5 116.1L56.4 116.4L56.3 116.7L56.3 117.0L56.2 117.3L56.1 117.6Z"
+        />
+        <path
+          class="tz-spike"
+          d="M56.1 117.2L56.1 116.9L56.2 116.5L56.3 116.1L56.3 115.6L56.4 115.1L56.4 114.6L56.5 113.9L56.6 113.2L56.6 112.3L56.7 111.3L56.8 110.1L56.8 108.8L56.9 107.4L56.9 105.9L57.0 104.5L57.1 105.5L57.1 106.6L57.2 107.7L57.2 108.7L57.3 109.4L57.4 110.1L57.4 110.6L57.5 111.0L57.6 111.3L57.6 111.6L57.7 111.7L57.7 111.8L57.8 111.9L57.9 112.0L57.9 112.0"
+        />
+        <text
+          fill="currentColor"
+          stroke="none"
+          x="57"
+          y="170"
+          text-anchor="middle"
+        >
+          20 years
+        </text>
+      </g>
+    </svg>
+  </section>
+  <figcaption>
+    The spike stays the same; the view widens. An illustration, not data.
+  </figcaption>
+</figure>
+<script type="module">
+  import { setupTimeZoom } from "/assets/js/time-zoom.js";
+  setupTimeZoom();
+</script>

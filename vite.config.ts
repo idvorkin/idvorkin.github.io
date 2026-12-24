@@ -10,6 +10,7 @@ export default defineConfig({
       entry: {
         index: resolve(__dirname, "src/index.ts"),
         "den-viewer": resolve(__dirname, "src/den-viewer.ts"),
+        "time-zoom": resolve(__dirname, "src/time-zoom.ts"),
       },
       fileName: (_format, entryName) => `${entryName}.js`,
       formats: ["es"],
