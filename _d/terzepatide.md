@@ -35,7 +35,7 @@ redirect_from:
 
 To quote Ammon again. "It's kind of how I imagined normal people are - they eat, they enjoy the food, savoring it, and then they stop". That's exactly what it's like.
 
-Do I magically lose weight? No! There is no physics defying magic here. It's still calories in minus calories out. The magic here is your body feels full, by drastically slowing your digestion and messing with some digestive plumbing.
+Do I magically lose weight? No! There is no physics defying magic here. It's still calories in minus calories out. The magic here is your appetite drops, mostly in your brain, and your stomach empties slower too, especially at the start.
 
 Interesting it's volume based, so if you wolf down calorie dense foods, you can still gain weight.
 
