@@ -54,7 +54,7 @@ Sleep well.
 
 ### Sleep and Calorie Restriction: Less Sleep - Find food instead!
 
-When I am dieting heavily, I need less sleep. As I understand it there are two action mechanisms here:
+When I am dieting heavily, I sleep less. That's me: in a [2-year trial](https://pubmed.ncbi.nlm.nih.gov/27136347/) people eating 25% less slept no worse. My guess at why:
 
 - CR mimics natural fasting states, and evolutionarily, a starving animal couldn't afford long sleep sessions.
 - Instead of deep, prolonged sleep, shorter but more efficient sleep bouts evolved to enhance survival.
@@ -66,7 +66,7 @@ When I am dieting heavily, I need less sleep. As I understand it there are two a
 | 🧠 Glycogen Depletion in Brain | Shorter sleep bouts, more naps                                |
 | 🏋️ More Slow-Wave Sleep (SWS)  | Faster recovery, less total sleep                             |
 | 🛌 Less REM Sleep              | Reduces total sleep need but increases daytime sleep pressure |
-| 🚀 Higher Orexin & Ghrelin     | Increased daytime alertness, favors naps                      |
+| 🚀 Higher Orexin               | Increased daytime alertness, favors naps                      |
 | ⚡ AMPK & Metabolic Shift      | Sleep cycles adapt to a more efficient energy state           |
 | ⏳ Circadian Cortisol Changes  | Shorter nighttime sleep, more daytime napping                 |
 
