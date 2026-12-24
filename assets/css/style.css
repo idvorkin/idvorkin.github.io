@@ -262,7 +262,7 @@ https://css-tricks.com/line-clampin/
   margin: 0.4rem 0 0.1rem;
 }
 
-/* Links to private repos stay, for the owner, and say so. A repo that turns
+/* Links to private repos stay, for the owner, with a lock. A repo that turns
    private (or public again) changes here, not in the posts. */
 a:is(
     [href^="https://github.com/idvorkin/context-grabber"],
@@ -270,9 +270,8 @@ a:is(
     [href^="https://github.com/idvorkin/magic-monitor-native"],
     [href^="https://github.com/idvorkin-ai-tools/barry"]
   )::after {
-  content: " private";
-  margin-left: 0.15em;
-  color: GrayText;
+  content: "\00a0\1F512";
+  content: "\00a0\1F512" / "private";
   font-size: 0.7em;
-  vertical-align: super;
+  vertical-align: 0.15em;
 }
