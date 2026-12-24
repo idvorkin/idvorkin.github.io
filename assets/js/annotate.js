@@ -184,7 +184,10 @@
   mouse, a finger or the Pencil, press Stop (or it stops at TALK_MAX_MS).
   A box opens at the bottom, in the pill's place, with a bar that moves with
   the sound the mic picks up. The words appear in it as they are said, to be
-  fixed before Send; Send while still talking stops first. They come from the
+  fixed before Send; Send while still talking stops first. "Send + next" sends
+  and listens again on the same microphone, for one point after another: the
+  send goes on behind the new recording, and one that fails comes back into
+  the box once nothing else is in it. The words come from the
   Cockpit's one dictation client, `<Cockpit>/assets/textbox.js`
   (`TextBox.prepare` and `dictate`, its story 429), loaded on the first Talk and fed the
   recording's own microphone. Where it can't be had, or its relay drops, the
@@ -1533,7 +1536,8 @@
     }
     // Leaving would lose something: words not stored, or a recording.
     function askToStay(e) {
-      if (!Object.keys(inMemory).length && !talk && !talkPending) return;
+      if (!Object.keys(inMemory).length && !talk && !talkPending && !talkOut.length)
+        return;
       e.preventDefault();
       e.returnValue = "";
     }
@@ -1720,13 +1724,15 @@
       "#blog-annot-talkbox textarea{width:100%;height:92px;resize:none;padding:6px 8px;margin:0;",
       "font:16px/1.35 system-ui,sans-serif;border:1px solid #ced4da;border-radius:8px;",
       "background:var(--annot-bg,#fff);color:var(--annot-fg,#111);box-sizing:border-box}",
-      "#blog-annot-talkbox .bat-row{display:flex;gap:8px;justify-content:flex-end}",
-      "#blog-annot-talkbox button{min-height:44px;padding:8px 16px;border:0;border-radius:8px;",
+      "#blog-annot-talkbox .bat-row{display:flex;gap:6px;justify-content:flex-end}",
+      "#blog-annot-talkbox button{min-height:44px;min-width:min-content;padding:4px 10px;border:0;border-radius:8px;",
       "font:600 14px/1.2 system-ui,sans-serif;cursor:pointer;touch-action:manipulation;",
       "background:var(--annot-soft,#e9ecef);color:var(--annot-fg,#212529)}",
       "#blog-annot-talkbox .bat-discard{margin-right:auto}",
+      // four in one row on a phone: a label takes two lines before one sticks out
+      "@media (max-width:480px){#blog-annot-talkbox button{padding:4px 8px}}",
       "#blog-annot-talkbox .bat-stop{background:#e03131;color:#fff}",
-      "#blog-annot-talkbox .bat-send{background:var(--annot-accent,#0b5ed7);color:var(--annot-accent-fg,#fff)}",
+      "#blog-annot-talkbox :is(.bat-send,.bat-next){background:var(--annot-accent,#0b5ed7);color:var(--annot-accent-fg,#fff)}",
       "#blog-annot-talkbox button:disabled{opacity:.45;cursor:default}",
       "@media (prefers-color-scheme:dark){#blog-annot-talkbox{background:var(--annot-bg,#1e1f22);",
       "color:var(--annot-fg,#e9ecef);border-color:#3a3d42}#blog-annot-talkbox textarea{",
@@ -4775,6 +4781,10 @@
     // A finished recording not yet sent: {body, live, whole, failed}. `live`:
     // words were put in the box; `whole`: all of them.
     var talkPending = null;
+    // Sent by "Send + next", not yet answered or failed; `words` is their text.
+    var talkOut = [];
+    var TALK_KEPT =
+      "Listening. One before this wasn't sent. It is kept, and comes back after this one.";
     var talkSending = false;
     var talkSure = 0; // Discard was tapped once, until this time
     var talkTick = null;
@@ -4799,6 +4809,7 @@
       'placeholder="Your words show up here as you speak"></textarea>' +
       '<div class="bat-row"><button type="button" class="bat-discard">Discard</button>' +
       '<button type="button" class="bat-stop">■ Stop</button>' +
+      '<button type="button" class="bat-next" title="Send this and start the next one">Send + next</button>' +
       '<button type="button" class="bat-send">Send</button></div>';
     if (!THREAD) document.body.appendChild(talkBox);
     var talkTa = talkBox.querySelector("textarea");
@@ -4825,7 +4836,7 @@
       talkTa.readOnly = talkSending; // what is typed now would not go with it
       talkPart("send").textContent = rec && !it.live ? "Stop and send" : "Send";
       // every word deleted is for Discard, not a send of the words he deleted
-      talkPart("send").disabled =
+      talkPart("send").disabled = talkPart("next").disabled =
         talkSending || (!rec && it.live && it.whole && it.heard && !talkTa.value.trim());
     }
 
@@ -5040,7 +5051,13 @@
         if (!box) return done();
         mine.live = true;
         talkPaint(); // the box must be showing to be written in
-        say("Listening. Point at things as you talk.");
+        say(
+          talkOut.some(function (o) {
+            return o.failed;
+          })
+            ? TALK_KEPT
+            : "Listening. Point at things as you talk."
+        );
         var on = box.dictate(talkTa, {
           stream: mine.stream,
           ctx: mine.ctx,
@@ -5084,21 +5101,24 @@
       keep(talkKey(it), text ? { text: text } : null);
     }
 
-    function talkStart() {
+    // `last`: the recording "Send + next" just ended, whose open microphone
+    // and audio this one takes over.
+    function talkStart(last) {
       if (talk || talkPending || !LARRY || !TALK_OK) return Promise.resolve();
       followPage();
       talk = { starting: true };
       talkRender("sending", "Mic…");
-      var ctx = null;
+      var ctx = last ? last.ctx : null;
       try {
         // in the tap itself, or an iPhone leaves it suspended
-        ctx = new (window.AudioContext || window.webkitAudioContext)();
-        if (ctx.state === "suspended") ctx.resume();
+        if (!last)
+          ctx = new (window.AudioContext || window.webkitAudioContext)();
+        if (ctx && ctx.state === "suspended") ctx.resume();
       } catch (e) {
         /* no Web Audio: no bar and no live words */
       }
       return Promise.all([
-        navigator.mediaDevices.getUserMedia({ audio: true }),
+        last ? last.stream : navigator.mediaDevices.getUserMedia({ audio: true }),
         talkWords(ctx),
       ]).then(
         function (got) {
@@ -5131,6 +5151,7 @@
             live: false, // words are going, or went, into the box
             whole: false, // and all of them did
             send: false, // Send was pressed: no look at the words first
+            next: false, // "Send + next" was: this one goes, another starts
             page: CHAT_PAGE, // where it began, should the page change
           };
           var mine = talk;
@@ -5177,6 +5198,16 @@
       );
     }
 
+    function talkNext() {
+      if (talk) {
+        talk.next = true;
+        return talkStop();
+      }
+      if (!talkPending) return;
+      talkHandOver();
+      talkStart();
+    }
+
     // `send`: true sends without a look at the words.
     function talkStop(send) {
       if (!talk) return;
@@ -5210,6 +5241,7 @@
       }
       talkPending = null;
       talkRender();
+      talkComeBack();
     }
 
     function talkFinish(mine) {
@@ -5220,9 +5252,12 @@
       clearInterval(talkTick);
       clearInterval(mine.meter);
       if (mine.stopWords) mine.stopWords();
-      mine.stream.getTracks().forEach(function (tr) {
-        tr.stop();
-      });
+      function micOff() {
+        mine.stream.getTracks().forEach(function (tr) {
+          tr.stop();
+        });
+      }
+      if (!mine.next) micOff();
       var length = Math.round(mine.started ? Date.now() - mine.started : 0);
       if (!mine.dropped && mine.chunks.length) {
         talkSending = true; // the box holds still for its last words
@@ -5233,10 +5268,18 @@
         blobBase64(new Blob(mine.chunks, { type: mine.mime })),
         mine.wordsDone,
       ]).then(function (got) {
-        if (mine.ctx) mine.ctx.close();
+        // Comments off or Discard may have come after the tap
+        var next = mine.next && !mine.cancelled && !mine.dropped && mine.chunks.length;
+        if (!next) {
+          if (mine.next) micOff();
+          if (mine.ctx) mine.ctx.close();
+        }
         talkSending = false;
         talk = null;
-        if (mine.dropped || !mine.chunks.length) return talkRender();
+        if (mine.dropped || !mine.chunks.length) {
+          talkRender();
+          return talkComeBack();
+        }
         mine.trace.samples.forEach(function (s) {
           s.t = Math.max(0, Math.round(s.t - mine.t0));
         });
@@ -5264,6 +5307,10 @@
           whole: mine.whole,
           heard: mine.heard,
         };
+        if (next) {
+          talkHandOver();
+          return talkStart(mine);
+        }
         // no words to look over: Stop sends, as Send does
         if (!mine.cancelled && (mine.send || !mine.live)) return talkSend();
         talkSay(
@@ -5292,19 +5339,14 @@
       });
     }
 
-    function talkSend() {
-      var it = talkPending;
+    function talkPost(it, text) {
       var body = it.body;
-      var text = it.live ? talkTa.value.trim() : "";
       delete body.text;
       delete body.text_whole;
       if (text) {
         body.text = text;
         if (!it.whole) body.text_whole = false;
       }
-      talkSending = true;
-      talkSay("Sending…");
-      talkRender("sending");
       var init = {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -5312,18 +5354,69 @@
       };
       if (window.AbortSignal && AbortSignal.timeout)
         init.signal = AbortSignal.timeout(TALK_TIMEOUT_MS);
-      return fetch(LARRY + "/point-review", init)
-        .then(function (res) {
-          return res.json().then(
-            function (j) {
-              if (!res.ok) throw new Error((j && j.error) || res.status);
-              return j;
-            },
-            function () {
-              throw new Error("Cockpit returned " + res.status);
-            }
-          );
-        })
+      return fetch(LARRY + "/point-review", init).then(function (res) {
+        return res.json().then(
+          function (j) {
+            if (!res.ok) throw new Error((j && j.error) || res.status);
+            return j;
+          },
+          function () {
+            throw new Error("Cockpit returned " + res.status);
+          }
+        );
+      });
+    }
+    function talkWhy(err) {
+      return "Not sent (" + ((err && err.message) || err) + ").";
+    }
+
+    // The recording in the box goes on its own, and the box is free.
+    function talkHandOver() {
+      var it = talkPending;
+      it.words = it.live ? talkTa.value.trim() : "";
+      it.failed = false;
+      talkPending = null;
+      talkOut.push(it);
+      keep(talkKey(it), null); // its words are in `it` until it has gone
+      talkPost(it, it.words).then(
+        function () {
+          talkOut.splice(talkOut.indexOf(it), 1);
+          if (!chatPanel.hidden) chatPoll();
+        },
+        function (err) {
+          it.failed = true; // a retry keeps the id: a duplicate wakes nobody
+          it.why = talkWhy(err);
+          talkComeBack();
+          if (talk && talk.rec && !talk.stopping) {
+            talk.said = TALK_KEPT;
+            if (!talk.quiet) talkSay(TALK_KEPT);
+          }
+          offerConnect(true);
+        }
+      );
+    }
+    // One that failed on its own is back in the box, once the box is empty.
+    function talkComeBack() {
+      if (talk || talkPending) return;
+      var it = talkOut.filter(function (o) {
+        return o.failed;
+      })[0];
+      if (!it) return;
+      talkOut.splice(talkOut.indexOf(it), 1);
+      talkPending = it;
+      talkTa.value = it.words;
+      talkRemember();
+      talkSay(it.why + " It is kept here: press Send to try again.");
+      talkRender("retry");
+    }
+
+    function talkSend() {
+      var it = talkPending;
+      var text = it.live ? talkTa.value.trim() : "";
+      talkSending = true;
+      talkSay("Sending…");
+      talkRender("sending");
+      return talkPost(it, text)
         .then(function (j) {
           talkSending = false;
           talkPending = null;
@@ -5332,6 +5425,7 @@
           var old = text && !j.text_used;
           talkBtn.title = old ? "Larry got the recording, not your edits" : "";
           talkRender("idle", old ? "✓ Sent, without edits" : "✓ Sent");
+          talkComeBack();
           setTimeout(
             function () {
               if (!talk && !talkPending) talkRender();
@@ -5343,7 +5437,7 @@
         .catch(function (err) {
           talkSending = false;
           it.failed = true; // a retry keeps the id: a duplicate wakes nobody
-          var why = "Not sent (" + ((err && err.message) || err) + ").";
+          var why = talkWhy(err);
           talkBtn.title = why + " Click to retry.";
           talkSay(why + " It is kept here: press Send to try again.");
           talkRender("retry");
@@ -5364,6 +5458,7 @@
         if (talk) return talkStop(true);
         if (talkPending) return talkSend();
       };
+      talkPart("next").onclick = talkNext;
       talkPart("discard").onclick = talkDiscard;
       talkTa.addEventListener("input", function () {
         if (!talk || !talk.dropped) talkRemember();
@@ -5380,7 +5475,9 @@
       talkCancel();
     };
     window.blogAnnotate.talk = {
-      start: talkStart,
+      start: function () {
+        return talkStart();
+      },
       stop: talkStop,
       render: talkRender,
       state: function () {

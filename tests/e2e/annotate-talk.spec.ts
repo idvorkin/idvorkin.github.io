@@ -129,3 +129,39 @@ test("no dictation client: it records, the bar still moves, and Stop sends", asy
   expect(sent[0].text).toBeUndefined();
   expect(sent[0].audio.length).toBeGreaterThan(500);
 });
+
+test("Send + next sends, and the next one hears words on the same microphone", async ({ page }, info) => {
+  const sent = await cockpit(page, "up");
+  await expect(text(page)).toHaveValue("make this");
+  // Its four buttons fit a small phone, asking about Discard too.
+  await page.setViewportSize({ width: 320, height: 700 });
+  await button(page, "discard").click();
+  await expect(button(page, "discard")).toHaveText("Really discard?");
+  await page.screenshot({ path: info.outputPath("small.png") });
+  const out = await page.locator("#blog-annot-talkbox .bat-row").evaluate((row) => {
+    const r = row.getBoundingClientRect();
+    return [...row.querySelectorAll("button")].filter((b) => {
+      const q = b.getBoundingClientRect();
+      return (
+        q.width && (q.left < r.left - 1 || q.right > r.right + 1 || q.height < 44 || b.scrollWidth > b.clientWidth)
+      );
+    }).length;
+  });
+  expect(out).toBe(0);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.locator("#content-holder p").first().hover();
+  await page.waitForTimeout(600); // something to hear
+  await button(page, "next").click();
+  await expect.poll(() => sent.length).toBe(1);
+  // The box stays open, is empty, and fills with the next words.
+  await expect(text(page)).toHaveValue("make this");
+  await expect(page.locator("#blog-annot-talkbox .bat-bar")).toBeVisible();
+  const bar = page.locator("#blog-annot-talkbox .bat-level i");
+  await expect.poll(() => bar.evaluate((e) => Number.parseFloat((e as HTMLElement).style.width))).toBeGreaterThan(3);
+  await page.waitForTimeout(600);
+  await page.screenshot({ path: info.outputPath("next.png") });
+  await button(page, "send").click();
+  await expect(page.locator("#blog-annot-talkbox")).toBeHidden();
+  expect(sent.map((s) => s.text)).toEqual(["Make this shorter.", "Make this shorter."]);
+  for (const s of sent) expect(s.audio.length).toBeGreaterThan(500);
+});
