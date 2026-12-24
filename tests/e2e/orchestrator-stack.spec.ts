@@ -145,9 +145,10 @@ test.describe("Orchestrator stack", () => {
     );
     expect(overflow).toBeLessThanOrEqual(1);
 
-    // The drawing reflows; the comparison table still scrolls in its own box.
+    // The drawing reflows; the comparison table scrolls in its own box
+    // (style.css makes a wide table that box at phone width).
     const scrolls = await page.evaluate(() =>
-      [".orcv-canvas", ".orc-table-wrap"].map((sel) => {
+      [".orcv-canvas", ".orc-table"].map((sel) => {
         const el = document.querySelector(`#orc-stack ${sel}`) as HTMLElement | null;
         return !!el && el.scrollWidth > el.clientWidth;
       }),

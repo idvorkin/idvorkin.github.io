@@ -23,7 +23,7 @@ test.describe("Auto-generated Sunburst", () => {
     expect(sunburstText.length).toBe(3);
   });
 
-  test("Click on text div with no prompts keeps same message", async ({ page }) => {
+  test("Click on the text box shows a prompt from the page", async ({ page }) => {
     // Wait for sunburst to load
     await page.waitForSelector("#sunburst svg", { timeout: 5000 });
 
@@ -34,9 +34,8 @@ test.describe("Auto-generated Sunburst", () => {
     // Click on the text div itself (which has a click handler)
     await page.locator("#sunburst_text").click();
 
-    // Since there are no prompts defined (no UL after H3), text should remain the same
-    const updatedText = await page.locator("#sunburst_text").textContent();
-    expect(updatedText).toBe("Click in any box or circle");
+    // A prompt names a category and one of the items listed under it.
+    await expect(page.locator("#sunburst_text")).toHaveText(/^\s*Subcategory [AB][12]: Item \d+\s*$/);
   });
 
   test("Random prompts are generated for categories", async ({ page }) => {
