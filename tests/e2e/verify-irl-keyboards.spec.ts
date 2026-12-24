@@ -3,27 +3,6 @@ import { expect, test } from "./base-test";
 // The keyboards and their Amazon links moved from /irl to the /keyboard post
 // (2ce9f165d), one amazon include per keyboard.
 test.describe("IRL Page Keyboards Section", () => {
-  test("should take screenshot of keyboard products", async ({ page }) => {
-    await page.goto("/keyboard#my-keyboards");
-    await page.waitForLoadState("networkidle");
-
-    // Wait for images to load
-    await page.waitForTimeout(3000);
-
-    // Find the amazon-products container with the keyboards
-    // Look for container with B07ZWK2TQT
-    const keyboardContainer = page.locator('.amazon-products:has([data-asin="B07ZWK2TQT"])');
-    await keyboardContainer.scrollIntoViewIfNeeded();
-    await page.waitForTimeout(1000);
-
-    // Screenshot just the keyboard products
-    await keyboardContainer.screenshot({
-      path: "test-results/irl-keyboards-products.png",
-    });
-
-    console.log("✓ IRL keyboard products screenshot saved");
-  });
-
   test("should verify all 3 keyboard images load", async ({ page }) => {
     await page.goto("/keyboard#my-keyboards");
     await page.waitForLoadState("networkidle");

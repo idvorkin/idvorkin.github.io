@@ -33,6 +33,12 @@ class SlugifyTest(unittest.TestCase):
             "partial--through-thu-2026-04-16",
         )
 
+    def test_typed_dashes_match_the_built_page(self):
+        # kramdown turns -- and --- into a dash, which is not in the id
+        self.assertEqual(slugify("Ch 1 -- On Waking Up"), "ch-1--on-waking-up")
+        self.assertEqual(slugify("a---b"), "ab")
+        self.assertEqual(slugify("Set your - goals"), "set-your---goals")
+
     def test_parentheses_stripped(self):
         self.assertEqual(
             slugify("A Private Language of One (Cryptophasia)"),

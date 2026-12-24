@@ -66,13 +66,6 @@ repos:
         pass_filenames: false
         always_run: true
 
-      - id: vitest-related
-        name: Run Vitest on changed TypeScript files
-        entry: .pre-commit-hooks/vitest-ts-files.sh
-        language: script
-        types: [ts]
-        pass_filenames: false
-
       - id: check-internal-links
         name: Check internal links with lychee
         entry: .pre-commit-hooks/check-links.py

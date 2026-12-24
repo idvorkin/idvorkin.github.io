@@ -5,26 +5,16 @@ test.describe("Keyboard shortcuts", () => {
 
   test.beforeEach(async ({ page }) => {
     await page.goto(startPage);
-    // Wait a bit for keyboard bindings to load
-    await page.waitForTimeout(500);
+    await page.locator("body[data-shortcuts=ready]").waitFor();
   });
 
   test("Help dialog loads with ? key", async ({ page }) => {
-    // Set up a dialog handler to capture the alert text
-    let alertText = "";
-    page.on("dialog", async (dialog) => {
-      alertText = dialog.message();
-      await dialog.accept();
-    });
-
-    // Press the ? key
-    await page.keyboard.press("?");
-
-    // Wait a bit for the alert to appear and be handled
-    await page.waitForTimeout(500);
-
-    // Check that the alert text contains the expected content
-    expect(alertText).toContain("Try these shortcuts");
+    const dialogShown = page.waitForEvent("dialog");
+    // Not awaited: the press does not return while the alert is open.
+    void page.keyboard.press("?");
+    const dialog = await dialogShown;
+    expect(dialog.message()).toContain("Try these shortcuts");
+    await dialog.accept();
   });
 
   test("Navigate to ig66 with 6 key", async ({ page }) => {

@@ -66,45 +66,6 @@ js-test-verbose-txt:
 js-test-github:
     npx vitest run --reporter=github-actions --reporter=verbose
 
-# Run Vitest tests with HTML output (with colors)
-js-test-verbose-html:
-    #!/usr/bin/env sh
-    # Create the output directory
-    mkdir -p test-results/vitest
-
-    # If in GitHub Actions, use GitHub reporter
-    if [ -n "$GITHUB_ACTIONS" ]; then
-        npx vitest run --reporter=github-actions --reporter=verbose
-        exit 0
-    fi
-
-    # For local development with colorized HTML report
-    echo "Running in local mode with HTML output"
-
-    # Generate HTML header
-    echo '<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Vitest Test Results</title><style>body{font-family:monospace;line-height:1.5;padding:20px;background:#f5f5f5;color:#333;}pre{background:#1e1e1e;padding:15px;border-radius:5px;overflow:auto;color:#f8f8f8;}</style></head><body><h1>Vitest Test Results</h1>' > test-results/vitest/test-verbose-output.html
-
-    # Run tests with forced color output
-    node run-vitest-with-colors.js test-results/vitest/temp_output.txt
-
-    # Convert to HTML
-    echo '<pre>' >> test-results/vitest/test-verbose-output.html
-    node ansi-to-html-converter.js test-results/vitest/temp_output.txt test-results/vitest/test-verbose-output.html
-    echo '</pre></body></html>' >> test-results/vitest/test-verbose-output.html
-
-    # Create raw output copy for debugging
-    echo '<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Raw Test Output</title><style>body{font-family:monospace;white-space:pre;}</style></head><body><pre>' > test-results/vitest/raw-output.html
-    cat test-results/vitest/temp_output.txt >> test-results/vitest/raw-output.html
-    echo '</pre></body></html>' >> test-results/vitest/raw-output.html
-
-    # Clean up
-    rm -f test-results/vitest/temp_output.txt
-
-    # Open the report
-    if [ -f "test-results/vitest/test-verbose-output.html" ]; then
-        open test-results/vitest/test-verbose-output.html
-    fi
-
 # Convert existing test output to HTML (for CI use)
 js-test-output-to-html:
     #!/usr/bin/env sh
@@ -465,12 +426,6 @@ docker-build:
 docker-run2:
     docker run -v ~/blog:/root/blog -p 35729:35729 -p 4000:4000 -it devdocker
 
-# ponytail: calls `npm run jekyll:container`, which package.json no longer defines (broken before Zola)
-docker-run:
-    docker run -v ~/blog:/root/blog -it -p 35729:35729 -p 4000:4000 devdocker npm run jekyll:container
-
-prepare:
-    husky install
 # ===== Playwright Tests =====
 # For Playwright E2E testing, use these commands:
 # - pw-test: Run all Playwright E2E tests
@@ -522,14 +477,12 @@ js-test-github-actions:
     # Create the output directory
     mkdir -p test-results/vitest
 
-    # Run with both GitHub Actions reporter and verbose reporter
-    GITHUB_ACTIONS=true npx vitest run --reporter=github-actions --reporter=verbose
+    # One run writes the annotations, the log and the JSON the badges read
+    GITHUB_ACTIONS=true npx vitest run --reporter=github-actions --reporter=verbose \
+        --reporter=json --outputFile.json=test-results/vitest/test-output.json
 
     # Save the exit code
     TEST_EXIT_CODE=$?
-
-    # Generate a JSON summary of test results for badges
-    npx vitest run --reporter=json --outputFile=test-results/vitest/test-output.json || true
 
     # Generate badges from test results
     just js-test-generate-badges test-results/vitest/test-output.json

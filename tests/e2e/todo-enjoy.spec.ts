@@ -12,6 +12,12 @@ async function showChart(page: Page): Promise<void> {
 test.describe("Things I enjoy page", () => {
   test.beforeEach(async ({ page }) => {
     await page.goto("/todo_enjoy");
+    // Plotly draws the chart before the page listens to it; a click in between is lost.
+    await page.waitForFunction(
+      () =>
+        (document.getElementById("sunburst") as unknown as { _ev?: { _events?: Record<string, unknown> } })?._ev
+          ?._events?.plotly_click,
+    );
   });
 
   test("Has entertaining in donut chart", async ({ page }) => {
@@ -42,14 +48,7 @@ test.describe("Things I enjoy page", () => {
     // Click the donut center with force: true
     await donutCenter.click({ force: true });
 
-    // Wait for potential update
-    await page.waitForTimeout(500);
-
-    // Get the new text
-    const newText = await promptElement.textContent();
-
-    // Verify the text changed
-    expect(newText).not.toEqual(originalText);
+    await expect(promptElement).not.toHaveText(originalText ?? "");
   });
 
   test("Click into Entertaining zooms Entertaining, click again zooms out", async ({ page }) => {
@@ -97,50 +96,14 @@ test.describe("Things I enjoy page", () => {
     await expect(donutCenter).toContainText(defaultCenterText);
   });
 
-  test("Click prompt randomizes", async ({ page }) => {
-    const promptElement = page.locator("#sunburst_text");
+  test("Clicking the prompt box shows a prompt", async ({ page }) => {
+    const prompt = page.locator("#sunburst_text");
+    await expect(prompt).toContainText("Click in any box or circle");
+    await expect(page.locator('#sunburst text:has-text("Entertaining")')).toBeVisible();
 
-    // Get the original text
-    const originalText = await promptElement.textContent();
-    expect(originalText).toContain("Click in any box or circle");
+    await prompt.click();
 
-    // Try clicking on different path elements to trigger prompt changes
-    const pathElements = page.locator("#sunburst path");
-    const pathCount = await pathElements.count();
-
-    let textChanged = false;
-    let lastText = originalText;
-
-    // Try clicking different paths to find one that has prompts
-    for (let i = 1; i < Math.min(pathCount, 10); i++) {
-      await showChart(page);
-      await pathElements.nth(i).click({ force: true });
-      await page.waitForTimeout(500);
-
-      const newText = await promptElement.textContent();
-      if (newText?.trim() !== lastText?.trim() && newText?.trim() !== "Click in any box or circle") {
-        textChanged = true;
-        lastText = newText;
-        break;
-      }
-    }
-
-    // If we found a path with prompts, try to verify randomization
-    if (textChanged) {
-      // Click the same path again to see if it randomizes
-      await promptElement.click();
-      await page.waitForTimeout(500);
-
-      const secondText = await promptElement.textContent();
-      // It might give the same prompt sometimes, so we just verify it's still a valid prompt
-      expect(secondText).toBeTruthy();
-      expect(secondText?.length).toBeGreaterThan(0);
-    } else {
-      // No prompts available is also a valid state
-      console.log("Note: No prompts available for clicked elements - this is acceptable");
-    }
-
-    // Test passes either way - with or without prompt changes
-    expect(true).toBe(true);
+    // A prompt reads "<section>: <what to do>".
+    await expect(prompt).toHaveText(/^.+: .+/);
   });
 });

@@ -3,7 +3,7 @@ import { expect, test } from "./base-test";
 test.describe("Vapi Widget on Tesla Page", () => {
   test("should load Vapi widget script and render widget element", async ({ page }) => {
     // Go to the tesla page
-    await page.goto("http://localhost:4000/tesla");
+    await page.goto("/tesla");
 
     // Wait for page to fully load
     await page.waitForLoadState("networkidle");
@@ -53,7 +53,7 @@ test.describe("Vapi Widget on Tesla Page", () => {
   });
 
   test("verify widget has correct styling attributes", async ({ page }) => {
-    await page.goto("http://localhost:4000/tesla");
+    await page.goto("/tesla");
     await page.waitForLoadState("networkidle");
     await page.waitForTimeout(1000);
 
@@ -72,7 +72,7 @@ test.describe("Vapi Widget on Tesla Page", () => {
   });
 
   test("verify widget appears in Talk to Tony section", async ({ page }) => {
-    await page.goto("http://localhost:4000/tesla");
+    await page.goto("/tesla");
     await page.waitForLoadState("networkidle");
 
     // Check that the section header exists

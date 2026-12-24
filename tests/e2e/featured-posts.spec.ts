@@ -102,22 +102,6 @@ test.describe("Featured Posts functionality", () => {
     expect(page.url()).toContain(firstLink);
   });
 
-  test.skip("Featured page shows tags for posts", async ({ page }) => {
-    // Skipping this test as tags are not currently available in backlinks.json
-    // This would require parsing the actual markdown files to extract tags
-    await page.goto("/featured/");
-
-    // Check that tags are displayed
-    const tags = page.locator(".tag");
-    const tagCount = await tags.count();
-    expect(tagCount).toBeGreaterThan(0);
-
-    // Check for specific tags
-    const tagTexts = await tags.allTextContents();
-    expect(tagTexts.some((tag) => tag.includes("how igor ticks"))).toBeTruthy();
-    expect(tagTexts.some((tag) => tag.includes("management") || tag.includes("book-notes"))).toBeTruthy();
-  });
-
   test("Featured posts descriptions are truncated appropriately", async ({ page }) => {
     await page.goto("/");
 
