@@ -28,10 +28,10 @@
 <meta property="og:type" content="article" />
 <meta
   property="og:title"
-  content="{% if page.ogtitle %}{{ page.ogtitle }}{% elsif page.title %}{{ page.title }}{% else %}{{ site.title }}{% endif %}"
+  content="{% if page.ogtitle %}{{ page.ogtitle | replace: '"', '&quot;' }}{% elsif page.title %}{{ page.title | replace: '"', '&quot;' }}{% else %}{{ site.title }}{% endif %}"
 />
 {% if page.excerpt %}
-<meta property="og:description" content="{{ page.excerpt | strip_html }}" /> {%
+<meta property="og:description" content="{{ page.excerpt | strip_html | replace: '"', '&quot;' }}" /> {%
 else %}
 <!-- Open Graph
     Post Excerpt - {{post.excerpt}}
@@ -72,7 +72,9 @@ else %}
 
 {% endif %}
 
-<meta property="og:image" content="{{image_url}}" />
+<!-- Link previews fetch the picture from their own server, so it needs the whole address. -->
+{% assign image_start = image_url | slice: 0 %}
+<meta property="og:image" content="{% if image_start == '/' %}{{ site.url }}{% endif %}{{image_url}}" />
 
 {% if site.google_verify %}
 <meta name="google-site-verification" content="{{ site.google_verify }}" />{%
