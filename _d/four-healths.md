@@ -324,11 +324,11 @@ My [daily affirmations](/affirmations) map naturally to these four health dimens
       <td style="padding: 12px; border: 1px solid #ddd; background-color: #e1bee7;"><small>Same approach at tactical level: what's essential for this work problem? Writing to provide context</small></td>
     </tr>
     <tr>
-      <td style="padding: 12px; border: 1px solid #ddd;"><strong>3. A Class Act</strong><br><em>First Understand. Appreciate. Isn't that Curious</em></td>
+      <td style="padding: 12px; border: 1px solid #ddd;"><strong>3. A Class Act</strong><br><em>First Understand. Appreciate. Nurture the Sublime</em></td>
       <td style="padding: 12px; text-align: center; border: 1px solid #ddd;">—</td>
-      <td style="padding: 12px; border: 1px solid #ddd; background-color: #ffcc80;"><strong>Seek first to understand, appreciation practice, emotional intelligence</strong></td>
+      <td style="padding: 12px; border: 1px solid #ddd; background-color: #ffcc80;"><strong>Seek first to understand, appreciation practice, the sublime states</strong></td>
       <td style="padding: 12px; text-align: center; border: 1px solid #ddd;">—</td>
-      <td style="padding: 12px; border: 1px solid #ddd; background-color: #e1bee7;"><small>"Isn't that curious" - cognitive reframing to override triggers</small></td>
+      <td style="padding: 12px; text-align: center; border: 1px solid #ddd;">—</td>
     </tr>
     <tr>
       <td style="padding: 12px; border: 1px solid #ddd;"><strong>4. Calm Like Water</strong><br><em>Be Present. This too shall pass. Work the problem</em></td>

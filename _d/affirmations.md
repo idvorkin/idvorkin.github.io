@@ -17,7 +17,7 @@ Every day I write out four affirmations. They're short reminders of who I want t
 - [My four affirmations](#my-four-affirmations)
   - [Do It Anyways: Deliberate. Disciplined. Daily](#do-it-anyways-deliberate-disciplined-daily)
   - [An essentialist: Know Essential. Provide Context. Prioritize Ruthlessly.](#an-essentialist-know-essential-provide-context-prioritize-ruthlessly)
-  - [A class act: First Understand. Appreciate. Isn't that Curious](#a-class-act-first-understand-appreciate-isnt-that-curious)
+  - [A class act: First Understand. Appreciate. Nurture the Sublime](#a-class-act-first-understand-appreciate-nurture-the-sublime)
   - [Calm like water: Be Present. This too shall pass. Work the problem](#calm-like-water-be-present-this-too-shall-pass-work-the-problem)
 - [How to use them](#how-to-use-them)
 - [My video affirmations](#my-video-affirmations)
@@ -37,9 +37,9 @@ Discipline is being proactive, and when I lose it, I don't feel bad, I just rest
 
 There are so many choices that I need to find the essential, tell the story that makes it clear to others, and cut the rest. ([Essentialism](/essentialism))
 
-### A class act: First Understand. Appreciate. Isn't that Curious
+### A class act: First Understand. Appreciate. Nurture the Sublime
 
-People want to do their best, so I seek first to understand, appreciate generously, and meet my own triggers with curiosity instead of judgment. ([Class act](/class-act))
+People want to do their best, so I seek first to understand, appreciate generously, and nurture the [sublime states](/sublime): loving-kindness, compassion, joy in other people's joy, and equanimity. ([Class act](/class-act))
 
 ### Calm like water: Be Present. This too shall pass. Work the problem
 
