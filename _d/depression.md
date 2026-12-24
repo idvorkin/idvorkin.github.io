@@ -64,7 +64,7 @@ I've tried lots of things, being consistent is hard, especially when you get dep
 - [Meditation](/siy)
 - More ideas from my [eulogy](/eulogy)
 - [7 Habits](/7-habits)
-- [Getting to yes with yourself](/getting-to-yes-with-yourself)
+- [Getting to yes with yourself](/get-to-yes-with-yourself)
 - Talking to the [voices in my head](/voices)
 - Crafting spells to banish [psychic shadows](/psychic-shadows)
 - Getting things done ([GTD](/gtd))

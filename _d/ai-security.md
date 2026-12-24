@@ -148,7 +148,7 @@ Researchers have developed a method to make language models generate objectionab
 
 ### Bijection Learning
 
-<https://blog.haizelabs.com/posts/bijection/>
+<https://arxiv.org/abs/2410.01294>
 
 Thinking about it: <https://gist.github.com/idvorkin/b3f22c4d89e20d5841cc8e0a43e7df2a/>
 

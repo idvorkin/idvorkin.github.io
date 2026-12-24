@@ -377,7 +377,7 @@ Tensor is a name for a multi-dimensional array.
 
 ## The steps in running an ML model at scale
 
-From: <https://blog.fennel.ai/p/real-world-recommendation-system>
+From: <https://web.archive.org/web/20221007153605/https://blog.fennel.ai/p/real-world-recommendation-system>
 
 _Training a collaborative filtering based recommendation system on a toy dataset is a sophomore year project in colleges these days. But where the rubber meets the road is building such a system at scale, deploying in production, and serving live requests within a few hundred milliseconds while the user is waiting for the page to load. To build a system like this, engineers have to make decisions spanning multiple moving layers like:_
 
