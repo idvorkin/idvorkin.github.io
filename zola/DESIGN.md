@@ -81,18 +81,18 @@ mirror and `verify.sh` call it with different environment; it runs `build.py` (s
 static files, data, convert, Zola, finish) and then `backlinks.sh` and
 Pagefind when asked:
 
-| Variable       | Meaning                                                               |
-| -------------- | --------------------------------------------------------------------- |
-| `SRC`          | checkout to build (default: the one `zola/` sits in)                  |
-| `OUT`          | output dir, shaped like `_site`                                       |
-| `WORK`         | scratch Zola site; one per source, so builds run in parallel          |
-| `BASE_URL`     | becomes `site.url`, as `jekyll serve` does                            |
-| `BACKLINKS=1`  | run `tools/backlinks` over the output (`BACKLINKS_PY=1`: the Python)  |
-| `PAGEFIND=1`   | build the search index                                                |
-| `STRICT=1`     | fail on an unknown Liquid filter or a page `tools/convert` gave up on |
-| `WORKERS`      | processes converting pages (default 4, at most the CPUs)              |
-| `CONVERT_PY=1` | the Markdown fixes in Python, not `tools/convert`                     |
-| `SITE_TIME`    | pin the build clock (ISO 8601), so two builds compare byte for byte   |
+| Variable       | Meaning                                                              |
+| -------------- | -------------------------------------------------------------------- |
+| `SRC`          | checkout to build (default: the one `zola/` sits in)                 |
+| `OUT`          | output dir, shaped like `_site`                                      |
+| `WORK`         | scratch Zola site; one per source, so builds run in parallel         |
+| `BASE_URL`     | becomes `site.url`, as `jekyll serve` does                           |
+| `BACKLINKS=1`  | run `tools/backlinks` over the output (`BACKLINKS_PY=1`: the Python) |
+| `PAGEFIND=1`   | build the search index                                               |
+| `STRICT=1`     | fail on an unknown Liquid filter, convert fallback or shared address |
+| `WORKERS`      | processes converting pages (default 4, at most the CPUs)             |
+| `CONVERT_PY=1` | the Markdown fixes in Python, not `tools/convert`                    |
+| `SITE_TIME`    | pin the build clock (ISO 8601), so two builds compare byte for byte  |
 
 **The preview** (`preview.sh`, which execs `watch.py`) is one long-lived
 process that imports `build.py` and calls the same `build()` on every change,

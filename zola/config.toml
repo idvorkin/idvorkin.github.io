@@ -9,7 +9,7 @@ description = "Imagination Executed Sustainably"
 compile_sass = false
 build_search_index = false
 generate_robots_txt = false
-# sitemap.xml is Jekyll's own (convert.py write_sitemap), not Zola's /x/ list.
+# sitemap.xml is Jekyll's own (sitemap.xml, rendered by convert.render_feeds), not Zola's /x/ list.
 generate_sitemap = false
 
 # Root-level non-HTML outputs. Each name renders the template of the same name
