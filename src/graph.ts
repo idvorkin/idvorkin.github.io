@@ -222,7 +222,7 @@ export function update_detail(page) {
 /**
  * Opens the current node in a new tab
  */
-export function open_goto_control() {
+export function open_active_page() {
   if (g_last_detail_node) {
     if (g_last_detail_node.url) {
       window.open(g_last_detail_node.url, "_blank");
@@ -269,7 +269,7 @@ export async function initializeGraph() {
 
   const first_expanded = window.location.hash.substr(1);
 
-  // Uncollapse any page wtih the url == eulogy
+  // Uncollapse any page with the url == eulogy
   function is_initial_expanded(node) {
     if (node.url === first_expanded) {
       return true;
@@ -310,9 +310,9 @@ export async function initializeGraph() {
       });
     }
 
-    const gotoControl = document.getElementById("goto_control");
-    if (gotoControl) {
-      gotoControl.addEventListener("click", () => {
+    const openControl = document.getElementById("open_control");
+    if (openControl) {
+      openControl.addEventListener("click", () => {
         if (g_last_detail_node?.url) {
           window.open(g_last_detail_node.url, "_blank");
         }
@@ -376,10 +376,10 @@ export async function initializeGraph() {
     console.log("Center control element not found");
   }
 
-  // set click handler for goto control
-  const gotoControl = document.getElementById("goto_control");
-  if (gotoControl) {
-    gotoControl.addEventListener("click", open_goto_control);
+  // set click handler for open control
+  const openControl = document.getElementById("open_control");
+  if (openControl) {
+    openControl.addEventListener("click", open_active_page);
   }
 
   // set click handler for collapse control

@@ -110,7 +110,11 @@ export interface IURLInfo {
   topics?: string[];
 }
 
-let cached_link_info: IURLInfoMap = null;
+/** back-links.json: every page's title, description and links, plus the old addresses that redirect. */
+export interface IBacklinks {
+  redirects: { [key: string]: string };
+  url_info: IURLInfoMap;
+}
 
 /**
  * Creates a modal.run redirect URL that will redirect to the proper blog page
@@ -136,31 +140,32 @@ export function makeRedirectUrl(path: string, anchor?: string): string {
   return url;
 }
 
+let loading_back_links: Promise<IBacklinks> | null = null;
+
 /**
- * Gets link information from the back-links.json file
- *
- * Always fetched same-origin. The Pages deploy workflow builds back-links.json
- * after the Jekyll build and ships it in the artifact, so production reads the
- * freshly-built index instead of the committed copy off raw.githubusercontent.
- *
- * @param _url Ignored. Retained so existing callers keep compiling.
+ * back-links.json, fetched and parsed once per page however many callers ask,
+ * including callers that ask while it is still on its way (it is half a
+ * megabyte). Same-origin: every deploy builds the file and ships it with the
+ * site. A failed fetch gives an empty index, and the next caller tries again.
  */
-export async function get_link_info(_url?: string): Promise<IURLInfoMap> {
-  if (cached_link_info != null) {
-    return cached_link_info;
+export function get_back_links(): Promise<IBacklinks> {
+  if (!loading_back_links) {
+    loading_back_links = (async () => {
+      const response = await fetch("/back-links.json");
+      const data = await response.json();
+      return { redirects: data.redirects ?? {}, url_info: data.url_info ?? {} };
+    })().catch((error) => {
+      console.error("Error fetching back-links.json", error);
+      loading_back_links = null;
+      return { redirects: {}, url_info: {} };
+    });
   }
+  return loading_back_links;
+}
 
-  const backlinks_url = "/back-links.json";
-
-  try {
-    const response = await fetch(backlinks_url);
-    const data = await response.json();
-    cached_link_info = data.url_info;
-    return cached_link_info;
-  } catch (e) {
-    console.error("Error fetching link info", e);
-    return {};
-  }
+/** Every page's title, description and links, by its address. */
+export async function get_link_info(): Promise<IURLInfoMap> {
+  return (await get_back_links()).url_info;
 }
 
 /**

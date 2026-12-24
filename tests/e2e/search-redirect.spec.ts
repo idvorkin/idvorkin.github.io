@@ -31,6 +31,14 @@ test.describe("Search Redirect", () => {
     await expect(searchInput).toBeVisible();
   });
 
+  test("the logo works from the keyboard", async ({ page }) => {
+    await page.goto("/about");
+    await page.keyboard.press("Tab");
+    await expect(page.locator(".navbar-brand a")).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(page).toHaveURL("/");
+  });
+
   test("search functionality on main page works", async ({ page }) => {
     // Go to the main page
     await page.goto("/");
