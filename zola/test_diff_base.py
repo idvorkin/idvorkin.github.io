@@ -48,6 +48,12 @@ def repo(tmp_path: Path) -> Path:
     return r
 
 
+@pytest.mark.parametrize("written", ["/new", '"/new"', "'/new'", "new", "/new # why"])
+def test_every_way_to_write_a_permalink(repo: Path, written: str):
+    post(repo, "_d/new.md", written)
+    assert diff_base.changed(repo, "feature")[1] == [("_d/new.md", "/new")]
+
+
 def test_main_lists_nothing(repo: Path):
     post(repo, "_d/edit.md", "/edit", "changed")
     assert diff_base.changed(repo, "main") == (None, [])
