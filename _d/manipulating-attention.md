@@ -12,7 +12,7 @@ TikTok sucks up your attention, and something about that feels good, like it hac
 
 _Manipulating attention in the AI age._
 
-{% include ai-slop.html percent="60" %}
+{% include ai-slop.html percent="75" %}
 {% include alert.html content="Early draft. I'm still working out what I think here." style="info" %}
 
 <!-- prettier-ignore-start -->
@@ -21,6 +21,7 @@ _Manipulating attention in the AI age._
 - [Why TikTok works](#why-tiktok-works)
 - [Vibing got there by accident](#vibing-got-there-by-accident)
 - [Can we do it on purpose?](#can-we-do-it-on-purpose)
+- [One model: fit the task to your energy](#one-model-fit-the-task-to-your-energy)
 - [Where I'd use it](#where-id-use-it)
 - [How it goes wrong](#how-it-goes-wrong)
 
@@ -62,6 +63,47 @@ I want to cross two things: being in flow, and getting a really good ROI on that
     q4_traits="A stream of TikToks"
     q4_color="rgba(255,238,238,0.7)"
 %}
+
+## One model: fit the task to your energy
+
+{% include alert.html content="**Written by AI:** this section is Claude's first version, for Igor to correct. Only the words in quotation marks are Igor's." style="info" %}
+
+"When you're low energy, there's stuff you can get done, which is different from when you need high energy." So cross the energy you have with the load of the task, meaning how much you have to hold in your head to do it.
+
+{% include quadrant-matrix.html
+    title="Your energy against the task"
+    subtitle="Aim for the top right, or the bottom left"
+    x_label="Load of the task →"
+    y_label="Your energy →"
+    q1_name="FLOW"
+    q1_subtitle="Fresh + heavy"
+    q1_traits="If it stretches you<br>and nobody interrupts"
+    q1_color="rgba(238,247,238,0.7)"
+    q2_name="WASTED MORNING"
+    q2_subtitle="Fresh + light"
+    q2_traits="Busy, and nothing<br>big moved"
+    q2_color="rgba(255,249,230,0.7)"
+    q3_name="GOOD USE"
+    q3_subtitle="Tired + light"
+    q3_traits="Quick yes or no<br>Tidying"
+    q3_color="rgba(238,247,238,0.7)"
+    q4_name="AVOIDANCE"
+    q4_subtitle="Tired + heavy"
+    q4_traits="Then TikTok"
+    q4_color="rgba(255,238,238,0.7)"
+%}
+
+There's also "how difficulty and cognitive load impacts flow", and fatigue on top:
+
+- **Difficulty.** Csikszentmihalyi puts flow [between anxiety and boredom](https://creativetech.mat.ucsb.edu/readings/Csikszentmihalyi-Flow-Ch4.pdf): too hard and you worry, too easy and you're bored. Across 28 studies the match between challenge and skill had [a moderate link to flow](https://instituteofcoaching.org/resources/challenge%E2%80%93skill-balance-and-antecedents-flow-meta-analytic-investigation), so it helps but promises nothing.
+- **Clutter.** Cognitive load theory, built for teaching, separates [the load of the material from the load of how it's presented](https://en.wikipedia.org/wiki/Cognitive_load). Stretched to work, the second kind is hunting for context, switching, and vague questions. My guess is that the first kind can feed flow and the second only breaks it.
+- **Fatigue.** Igor's [willpower is strong in the morning and drops](/activation#will-power). That's experience, not settled science: the lab version, where willpower runs down like a tank, [came out close to zero across 23 labs](https://doi.org/10.1177/1745691616652873). A whole day of hard mental work has a better case: in [one small study](https://doi.org/10.1016/j.cub.2022.07.010) it pushed people toward quick, low-effort rewards, which is a fair description of TikTok.
+
+How to drive it:
+
+1. **Give the fresh hours to one heavy thing.** Agents hold their questions until a natural stop, unless it's urgent. A new question keeps a run of light work going, but it breaks a heavy one.
+2. **Keep a list for tired hours.** [GTD](/gtd) says to pick the next action by [context, time, energy and priority](https://gettingthingsdone.com/2023/01/choosing-what-to-do/). Energy is the one that's easy to skip.
+3. **Turn TikTok's levers around.** It takes nothing to [start](/activation#starting-energy) and it's always hard to [stop](/activation#stopping-energy). What matters should be easy to start and easy to leave: one voice line, a page with three things on it, a question that arrives with its context and a pick, [sized to what it's worth](/building-at-the-speed-of-thought#right-size-the-attention). An endless inbox has it backwards, hard to start and no end.
 
 ## Where I'd use it
 
