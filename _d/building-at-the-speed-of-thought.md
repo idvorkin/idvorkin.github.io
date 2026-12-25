@@ -321,6 +321,10 @@ There are five channels, from least attention to most.
 
 The picture above makes me pick one channel. It turns out I can have two. When I'm on a voice call with my agent, a big page sits on the screen beside it. The voice says one sentence. The page holds the rest: what needs me in big type, and beside it what's running and what's done, each marked with the machine it's on. Along the top it counts the minutes since it last updated, since the call began, and since my last break.
 
+{% include blob_image.html src="blog/call-page-christmas-2026.webp" alt="Screenshot of a call page in two parts. The large yellow side, headed Needs you, has three numbered items in big type: which magnet for a nose key holder, with four renders of the nose; read both attention drafts; and should the inbox ask how tired you are. The narrow dark side has a row of timers, then five running items and a short list of done ones in small type." %}
+
+_My call page on Christmas Day. Only the yellow side needs me._
+
 The two together get more out of my attention than either one alone:
 
 - **Voice is for the back and forth.** It's quick, but it's gone once it's said, and it can't show me anything.
