@@ -25,6 +25,7 @@ I want to go from a thought to a built thing with as little of me in between as 
   - [Review surfaces for input](#review-surfaces-for-input)
 - [Processing (next)](#processing-next)
 - [Output (next)](#output-next)
+  - [Two channels at once](#two-channels-at-once)
 
 <!-- vim-markdown-toc-end -->
 <!-- prettier-ignore-end -->
@@ -309,6 +310,22 @@ There are five channels, from least attention to most. The same answer should be
 <text x="180" y="208" font-size="11" fill="#6b6a65" text-anchor="middle">least attention → most attention</text>
 </svg>
 </figure>
+
+### Two channels at once
+
+The picture above makes me pick one channel. It turns out I can have two. When I'm on a voice call with my agent, a big page sits on the screen beside it. The voice says one sentence. The page holds the rest: what needs me, what's running, what's done.
+
+That gets more out of my attention than either one alone:
+
+- **Voice is for the back and forth.** It's quick, but it's gone once it's said, and it can't show me anything.
+- **The page is the memory.** I can look away, come back, and see where things are. When I had to pick an icon, the three choices were right there and I said "B".
+- **Numbers tie them together.** Things that need me are numbered, so I can answer out loud without explaining which one I mean.
+
+What I had to fix on the first real call:
+
+- **Say less.** The voice kept repeating what I'd asked for. If it's on the page, don't say it.
+- **Show less.** The first page listed everything. Now it's three things that need me, a few words each, and old finished work folds away.
+- **Say how fresh it is.** The page shows when it was last updated, so I know if I can trust it.
 
 Next for this section:
 
