@@ -370,5 +370,5 @@ Stakes aren't the only size. A five-minute decision that needs the whole history
 
 Next for this section:
 
-- **Pick the channel from my attention.** It should follow where I am, without me asking.
+- **Pick the channel from my attention.** It should follow where I am, and [which room I'm in](/manipulating-attention#three-rooms), without me asking.
 - **Send only the delta.** "Done, the second one too" beats a status report, because I already know the rest.
