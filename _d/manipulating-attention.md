@@ -105,6 +105,12 @@ How to drive it:
 2. **Keep a list for tired hours.** [GTD](/gtd) says to pick the next action by [context, time, energy and priority](https://gettingthingsdone.com/2023/01/choosing-what-to-do/). Energy is the one that's easy to skip.
 3. **Turn TikTok's levers around.** It takes nothing to [start](/activation#starting-energy) and it's always hard to [stop](/activation#stopping-energy). What matters should be easy to start and easy to leave: one voice line, a page with three things on it, a question that arrives with its context and a pick, [sized to what it's worth](/building-at-the-speed-of-thought#right-size-the-attention). An endless inbox has it backwards, hard to start and no end.
 
+Igor's call page tries this. The three things that need Igor are large, running and done are small, and the cup lights up when a break is due.
+
+{% include blob_image.html src="blog/call-page-christmas-2026.webp" alt="Screenshot of a call page in two parts. The large yellow side, headed Needs you, has three numbered items in big type: which magnet for a nose key holder, with four renders of the nose; read both attention drafts; and should the inbox ask how tired you are. The narrow dark side has a row of timers, then five running items and a short list of done ones in small type." %}
+
+_My call page on Christmas Day. Only the yellow side needs me._
+
 ## Where I'd use it
 
 - **Learning.** If we can hack flow, we can make learning really efficient, so we're continuously learning and maximizing the ROI on our attention.
