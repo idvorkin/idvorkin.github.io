@@ -441,7 +441,7 @@ Annualized — how fast the CST assets must grow, by years between the two death
 
 **Read:** at the plain federal cap-gains rate, a CST asset would have to grow **~6×** (≈ 10–20% / yr) between the deaths before the lost step-up outweighs the estate-tax saving — very unlikely for a balanced estate. Only with the **WA cap-gains excise** stacked on **and** a long gap between deaths (e.g. 20 yrs at >5% / yr) does it get close. Two levers keep you on the winning side: **fund the CST with low-growth, high-basis assets** (cash, bonds — pushes _g_ down), and remember heirs can **defer or avoid** the cap gains entirely (hold to their own death, donate) while the estate tax is mandatory.
 
-_(The 30.8% row is a conservative worst case — WA's capital-gains excise has a ~$270K annual standard deduction and exempts real estate and retirement accounts.)_
+_(The 30.8% row is a conservative worst case — WA's capital-gains excise has a ~$290K annual standard deduction and exempts real estate and retirement accounts.)_
 
 ## DIY (Self-Serve Tools) vs. an Attorney
 

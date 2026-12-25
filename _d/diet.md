@@ -79,7 +79,7 @@ Maintaining a healthy weight has always been a challenge for me. I was obese as 
 
 ## A tale of mindless Eating
 
-Great book - mindless eating:
+Great book - mindless eating (though Cornell later found the author guilty of [research misconduct](https://statements.cornell.edu/2018/20180920-statement-provost-michael-kotlikoff.cfm), so take the studies with salt):
 
 {%include amazon.html asin="0553384481" %}
 
