@@ -12,7 +12,7 @@ TikTok sucks up your attention, and something about that feels good, like it hac
 
 _Manipulating attention in the AI age._
 
-{% include ai-slop.html percent="75" %}
+{% include ai-slop.html percent="80" %}
 {% include alert.html content="Early draft. I'm still working out what I think here." style="info" %}
 
 <!-- prettier-ignore-start -->
@@ -22,6 +22,8 @@ _Manipulating attention in the AI age._
 - [Vibing got there by accident](#vibing-got-there-by-accident)
 - [Can we do it on purpose?](#can-we-do-it-on-purpose)
 - [One model: fit the task to your energy](#one-model-fit-the-task-to-your-energy)
+- [Three rooms](#three-rooms)
+- [The won't-touch list](#the-wont-touch-list)
 - [Where I'd use it](#where-id-use-it)
 - [How it goes wrong](#how-it-goes-wrong)
 
@@ -104,6 +106,28 @@ How to drive it:
 1. **Give the fresh hours to one heavy thing.** Agents hold their questions until a natural stop, unless it's urgent. A new question keeps a run of light work going, but it breaks a heavy one.
 2. **Keep a list for tired hours.** [GTD](/gtd) says to pick the next action by [context, time, energy and priority](https://gettingthingsdone.com/2023/01/choosing-what-to-do/). Energy is the one that's easy to skip.
 3. **Turn TikTok's levers around.** It takes nothing to [start](/activation#starting-energy) and it's always hard to [stop](/activation#stopping-energy). What matters should be easy to start and easy to leave: one voice line, a page with three things on it, a question that arrives with its context and a pick, [sized to what it's worth](/building-at-the-speed-of-thought#right-size-the-attention). An endless inbox has it backwards, hard to start and no end.
+
+## Three rooms
+
+{% include alert.html content="**Written by AI:** Igor named the rooms. The rest is Claude's first version, for Igor to correct. Only the words in quotation marks are Igor's." style="info" %}
+
+"I don't know if it makes sense to have separate tasks, but this is something about managing attention." So don't sort the tasks. Set up each room for one kind of attention, then pick the room.
+
+- **[Cockpit](/ai-cockpit): run what's under way.** Decide, unblock, watch. Short attention, often. Nothing new starts here.
+- **Workshop: make something from an idea.** Long attention, one thing. "It's less about new knowledge. It's more about solving the question." No inbox, no status.
+- **Study: "where I try to learn new stuff".** Open attention, nothing due. This is where "I'm accreting knowledge", and the [explainers](/explainers) are what piles up.
+
+Things move between them. Something learned in the study becomes an idea for the workshop, and what the workshop starts goes to the cockpit to be run. A question too big for the cockpit goes back to the workshop.
+
+## The won't-touch list
+
+{% include alert.html content="**Written by AI:** the list is Igor's idea, and Claude wrote it up. Only the words in quotation marks are Igor's." style="info" %}
+
+The cheapest distraction is the one already turned down. Igor calls it a "won't touch list", "like a reverse bucket list to remind myself", and [the list itself](/bucket-list#my-reverse-bucket-list) is already on this blog. The choice gets made once. Without the list it's made again each time the idea comes back, and [every choice gives resistance another chance](/activation#choices-excuses-and-energy-leaks).
+
+An entry can carry "an expiration", or "a ripcord as to why": the reason it's there, and what would take it off again. Then no doesn't have to mean never.
+
+Claude's suggestion, not built: the agent knows the list too, and says so when a new idea matches it.
 
 ## Where I'd use it
 
