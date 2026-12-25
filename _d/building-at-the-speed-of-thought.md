@@ -24,8 +24,9 @@ I want to go from a thought to a built thing with as little of me in between as 
   - [Picking up context](#picking-up-context)
   - [Review surfaces for input](#review-surfaces-for-input)
 - [Processing (next)](#processing-next)
-- [Output (next)](#output-next)
+- [Output](#output)
   - [Two channels at once](#two-channels-at-once)
+  - [Different screens, different output](#different-screens-different-output)
   - [Right-size the attention](#right-size-the-attention)
 
 <!-- vim-markdown-toc-end -->
@@ -269,11 +270,15 @@ Next for this section:
 - **Verification that earns trust.** I stop checking only when the loop has shown its work.
 - **Written facts that stay true.** They fail three ways: the same fact lives in five places, an old fact outranks a new one, or a restart drops whatever was only in the session.
 
-## Output (next)
+<a id="output-next"></a>
+
+## Output
+
+Output is about managing attention. How attention gets grabbed, and how to use that well, is in [Manipulating Attention for Fun and Profit](/manipulating-attention).
 
 Three questions: what comes back, how it reaches me, and how little it costs me to take in.
 
-There are five channels, from least attention to most. The same answer should be one spoken line when I'm driving and a full page when I'm at my desk.
+There are five channels, from least attention to most.
 
 <figure style="margin:1.5em auto;max-width:560px;">
 <svg viewBox="-10 -10 380 232" role="img" aria-labelledby="sot-chan-t sot-chan-d" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" style="display:block;width:100%;height:auto;">
@@ -314,9 +319,9 @@ There are five channels, from least attention to most. The same answer should be
 
 ### Two channels at once
 
-The picture above makes me pick one channel. It turns out I can have two. When I'm on a voice call with my agent, a big page sits on the screen beside it. The voice says one sentence. The page holds the rest: what needs me, what's running, what's done.
+The picture above makes me pick one channel. It turns out I can have two. When I'm on a voice call with my agent, a big page sits on the screen beside it. The voice says one sentence. The page holds the rest: what needs me in big type, and beside it what's running and what's done, each marked with the machine it's on. Along the top it counts the minutes since it last updated, since the call began, and since my last break.
 
-That gets more out of my attention than either one alone:
+The two together get more out of my attention than either one alone:
 
 - **Voice is for the back and forth.** It's quick, but it's gone once it's said, and it can't show me anything.
 - **The page is the memory.** I can look away, come back, and see where things are. When I had to pick an icon, the three choices were right there and I said "B".
@@ -326,7 +331,22 @@ What I had to fix on the first real call:
 
 - **Say less.** The voice kept repeating what I'd asked for. If it's on the page, don't say it.
 - **Show less.** The first page listed everything. Now it's three things that need me, a few words each, and old finished work folds away.
-- **Say how fresh it is.** The page shows when it was last updated, so I know if I can trust it.
+- **Say how fresh it is.** If I can't tell when the page last updated, I can't trust it.
+
+### Different screens, different output
+
+{% include alert.html content="**Written by AI:** Igor named the screens. What each one is for is Claude's first version, and the watch and iPad jobs are only suggestions, for Igor to correct." style="info" %}
+
+The same answer takes a different shape depending on where it lands, smallest to largest:
+
+- **Voice:** one sentence, gone once it's said.
+- **Watch:** one line and a tap: yes, no, later.
+- **Phone:** one decision, with a recommendation and buttons.
+- **iPad:** one thing to read or mark up.
+- **Laptop beside a call:** three things in large type.
+- **Big monitor, or several:** many things at once, side by side.
+
+More screen isn't only bigger, it's more things at the same time. The catch is that seeing more also asks for more attention. So the extra room is for comparing and glancing, not for more things that need me.
 
 ### Right-size the attention
 
@@ -342,7 +362,7 @@ Two questions size a decision: what does a wrong answer cost, and how hard is it
 
 It's the [GTD](/gtd) triage, drop, do, delegate, defer, except now the agent runs it before I see the list. And no answer from me never counts as a yes.
 
-Stakes aren't the only size. A five-minute decision that needs the whole history in my head is still a heavy one, so it should bring its context along, and wait until [I have the energy for it](/manipulating-attention#one-model-fit-the-task-to-your-energy).
+Stakes aren't the only size. A five-minute decision that needs the whole history in my head is still a heavy one, and heavy ones wait until [I have the energy for it](/manipulating-attention#one-model-fit-the-task-to-your-energy).
 
 Next for this section:
 
