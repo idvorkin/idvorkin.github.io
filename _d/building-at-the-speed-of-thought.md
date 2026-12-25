@@ -26,6 +26,7 @@ I want to go from a thought to a built thing with as little of me in between as 
 - [Processing (next)](#processing-next)
 - [Output (next)](#output-next)
   - [Two channels at once](#two-channels-at-once)
+  - [Right-size the attention](#right-size-the-attention)
 
 <!-- vim-markdown-toc-end -->
 <!-- prettier-ignore-end -->
@@ -326,6 +327,20 @@ What I had to fix on the first real call:
 - **Say less.** The voice kept repeating what I'd asked for. If it's on the page, don't say it.
 - **Show less.** The first page listed everything. Now it's three things that need me, a few words each, and old finished work folds away.
 - **Say how fresh it is.** The page shows when it was last updated, so I know if I can trust it.
+
+### Right-size the attention
+
+The channels are about how an answer gets to me. The bigger win is asking me less. Every decision should get the least attention that still gets it right.
+
+Today my agent had 78 things waiting for me. That's [psychic weight](/psychic-weight), even when I'm not looking at the list. So I asked it to go through them. 22 could just close: already done, already answered, or never a decision. 16 it could decide itself. 40 really needed me.
+
+Two questions size a decision: what does a wrong answer cost, and how hard is it to undo?
+
+- **Cheap and easy to undo:** the agent decides, and tells me after.
+- **One of them is high:** one line and a recommendation. I say yes or no.
+- **Both are high:** a page with the options, when I'm at my desk.
+
+It's the [GTD](/gtd) triage, drop, do, delegate, defer, except now the agent runs it before I see the list. And no answer from me never counts as a yes.
 
 Next for this section:
 
