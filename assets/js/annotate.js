@@ -165,8 +165,8 @@
   route looks the same as one out of reach (its 404 has no CORS header):
   the panel says "can't reach the Cockpit, or it has no page chat yet"
   and keeps the text; a resend of the same text reuses its id. The inline
-  comments are unchanged by it. URLs in messages render as links (built as
-  nodes, never innerHTML). After the first send on a brand-new thread the
+  comments are unchanged by it. Larry's messages render their Markdown and
+  URLs in Igor's render as links (built as nodes, never innerHTML). After the first send on a brand-new thread the
   panel re-reads it from the start, so the Cockpit's page-details opener
   sits above that message. Copy puts the message and the page URL on the
   clipboard, for a reader without Larry (Send needs a Cockpit; a reader is
@@ -1870,6 +1870,16 @@
       "#blog-annot-chat .bac-row button:disabled{opacity:.5;cursor:default}",
       "#blog-annot-chat #blog-annot-chat-copy{background:#495057}",
       "#blog-annot-chat .bac-msg a{color:inherit;text-decoration:underline}",
+      // The page's own styles for these must not leak in.
+      "#blog-annot-chat .bac-msg :is(p,ul,ol,li,blockquote,pre){margin:0;font-size:inherit;line-height:inherit;color:inherit;max-width:none}",
+      "#blog-annot-chat .bac-msg>:is(p,ul,ol,blockquote,pre)+*{margin-top:8px}",
+      "#blog-annot-chat .bac-msg :is(ul,ol){padding:0 0 0 20px;white-space:normal}",
+      "#blog-annot-chat .bac-msg ul{list-style:disc}#blog-annot-chat .bac-msg ol{list-style:decimal}",
+      "#blog-annot-chat .bac-msg li{white-space:pre-wrap}#blog-annot-chat .bac-msg li+li{margin-top:4px}",
+      "#blog-annot-chat .bac-msg blockquote{border:0;border-left:3px solid currentColor;padding:0 0 0 10px;background:none}",
+      "#blog-annot-chat .bac-msg :is(code,pre){font:0.92em ui-monospace,Menlo,monospace;background:rgba(127,127,127,.18);color:inherit;border:0;border-radius:4px}",
+      "#blog-annot-chat .bac-msg code{padding:1px 4px}",
+      "#blog-annot-chat .bac-msg pre{padding:8px;overflow-x:auto;white-space:pre}",
       "@media (prefers-color-scheme:dark){#blog-annot-chat{background:#1e1f22;",
       "color:#e9ecef;border-color:#3a3d42}",
       "#blog-annot-chat .bac-head,#blog-annot-chat .bac-row{border-color:#3a3d42}",
@@ -4271,32 +4281,118 @@
       );
     }
 
-    // A message's text with its http(s) URLs as links, built as nodes:
-    // message text never goes through innerHTML.
-    var URL_RE = /https?:\/\/[^\s<>"']+/g;
-    function chatSetText(el, text) {
-      el.textContent = "";
+    // A message's text as nodes: message text never goes through innerHTML.
+    // Igor's own words stay as typed, with http(s) URLs as links. Larry writes
+    // Markdown: paragraphs, headings, lists, quotes, code, bold, italics and
+    // links. Anything else (tables, HTML) shows as typed.
+    var URL_RE = /https?:\/\/[^\s<>"']+/;
+    var INLINE_RE = new RegExp(
+      "`([^`\\n]+)`" + // 1: code
+        "|(!?)\\[([^\\]\\n]*)\\]\\(<?(https?:\\/\\/[^\\s<>\"']+?)>?\\)" + // 2-4: picture or link
+        "|\\*\\*(?=\\S)([^\\n]*?\\S)\\*\\*" + // 5: bold
+        "|\\*(?=[^\\s*])([^*\\n]*[^\\s*])\\*(?![\\w*])" + // 6: italics
+        "|" +
+        URL_RE.source,
+      "g"
+    );
+    function chatNode(tag, into) {
+      return into.appendChild(document.createElement(tag));
+    }
+    function chatText(into, text) {
+      if (text) into.appendChild(document.createTextNode(text));
+    }
+    // A link when it is a real http(s) address, else false.
+    function chatLink(into, url) {
+      try {
+        if (!/^https?:$/.test(new URL(url).protocol)) return false;
+      } catch (e) {
+        return false;
+      }
+      var a = chatNode("a", into);
+      a.href = url;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      return a;
+    }
+    function chatInline(into, text, plain) {
+      var re = new RegExp(plain ? URL_RE.source : INLINE_RE.source, "g");
       var at = 0;
-      text.replace(URL_RE, function (raw, i) {
-        var url = raw.replace(/[.,;:!?)\]]+$/, "");
-        var ok = false;
-        try {
-          ok = /^https?:$/.test(new URL(url).protocol);
-        } catch (e) {
-          ok = false;
+      for (var m; (m = re.exec(text)); ) {
+        var end = m.index + m[0].length;
+        chatText(into, text.slice(at, m.index));
+        at = m.index;
+        if (!plain && m[1]) {
+          chatText(chatNode("code", into), m[1]);
+        } else if (!plain && m[4]) {
+          var named = chatLink(into, m[4]);
+          if (!named) continue;
+          // A picture is a link too: the panel is small.
+          if (m[2]) chatText(named, "Picture: " + (m[3] || "open"));
+          else if (m[3]) chatInlineNoLinks(named, m[3]);
+          else chatText(named, m[4]);
+        } else if (!plain && m[5]) {
+          chatInline(chatNode("strong", into), m[5]);
+        } else if (!plain && m[6]) {
+          chatInline(chatNode("em", into), m[6]);
+        } else {
+          var url = m[0].replace(/[.,;:!?)\]*]+$/, "");
+          var a = chatLink(into, url);
+          if (!a) continue;
+          chatText(a, url);
+          end = m.index + url.length;
         }
-        if (!ok) return raw;
-        el.appendChild(document.createTextNode(text.slice(at, i)));
-        var a = document.createElement("a");
-        a.href = url;
-        a.target = "_blank";
-        a.rel = "noopener noreferrer";
-        a.textContent = url;
-        el.appendChild(a);
-        at = i + url.length;
-        return raw;
+        at = re.lastIndex = end;
+      }
+      chatText(into, text.slice(at));
+    }
+    // A link's own words: bold, italics and code, but no link inside a link.
+    function chatInlineNoLinks(a, text) {
+      var box = document.createElement("span");
+      chatInline(box, text);
+      [].slice.call(box.querySelectorAll("a")).forEach(function (x) {
+        x.replaceWith(document.createTextNode(x.textContent));
       });
-      el.appendChild(document.createTextNode(text.slice(at)));
+      while (box.firstChild) a.appendChild(box.firstChild);
+    }
+    function chatSetText(el, text, markdown) {
+      el.textContent = "";
+      if (!markdown) return chatInline(el, text, true);
+      var list = null; // the open <ul>/<ol>
+      var para = null; // the open paragraph, quote or list item
+      var code = null; // the open code block
+      text.split("\n").forEach(function (line) {
+        if (/^\s*```/.test(line)) {
+          code = code ? null : chatNode("pre", el);
+          list = para = null;
+          return;
+        }
+        if (code) return chatText(code, (code.firstChild ? "\n" : "") + line);
+        if (!line.trim()) return void (para = null); // a list goes on past a blank line
+        var item = /^\s*(?:[-*+]|(\d{1,3})[.)])\s+(.*)$/.exec(line);
+        var head = /^#{1,6}\s+(.*?)\s*#*$/.exec(line);
+        var quote = /^\s*>\s?(.*)$/.exec(line);
+        if (item) {
+          var tag = item[1] ? "OL" : "UL";
+          if (!list || list.tagName !== tag) {
+            list = chatNode(tag, el);
+            if (+item[1] > 1) list.start = +item[1];
+          }
+          para = chatNode("li", list);
+          chatInline(para, item[2]);
+        } else if (head) {
+          list = para = null;
+          chatInline(chatNode("strong", chatNode("p", el)), head[1]);
+        } else {
+          var kind = quote ? "BLOCKQUOTE" : "P";
+          var goesOn = para && (para.tagName === kind || para.tagName === "LI");
+          if (goesOn) chatText(para, "\n");
+          else {
+            list = null;
+            para = chatNode(kind, el);
+          }
+          chatInline(para, quote ? quote[1] : line.trim());
+        }
+      });
     }
 
     // "1 day ago" / "3 days ago" for a ts on an earlier local calendar day,
@@ -4314,7 +4410,7 @@
       return days === 1 ? "1 day ago" : days + " days ago";
     }
 
-    // One bubble per message id, text only (never HTML). The first message of
+    // One bubble per message id, built as nodes (never HTML). The first message of
     // each earlier day gets a line above it saying how long ago that was.
     function chatAdd(m, state) {
       var el = m.id ? chatSeen[m.id] : null;
@@ -4334,7 +4430,7 @@
         if (m.id) chatSeen[m.id] = el;
       }
       el.setAttribute("data-who", m.who === "larry" ? "larry" : "igor");
-      chatSetText(el, String(m.text || ""));
+      chatSetText(el, String(m.text || ""), m.who === "larry");
       if (state) el.setAttribute("data-state", state);
       else el.removeAttribute("data-state");
       chatMark(el, m.receipt);
