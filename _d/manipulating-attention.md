@@ -1,0 +1,115 @@
+---
+layout: post
+title: "Manipulating Attention for Fun and Profit"
+permalink: /manipulating-attention
+tags:
+  - emotional-health
+  - how igor ticks
+  - ai
+---
+
+TikTok sucks up your attention, and something about that feels good, like it hacks flow. It turns out Claude Code with a bunch of terminals hacks flow the same way. Can we do it on purpose, and get something good for the time?
+
+_Manipulating attention in the AI age._
+
+{% include ai-slop.html percent="75" %}
+{% include alert.html content="Early draft. I'm still working out what I think here." style="info" %}
+
+<!-- prettier-ignore-start -->
+<!-- vim-markdown-toc-start -->
+
+- [Why TikTok works](#why-tiktok-works)
+- [Vibing got there by accident](#vibing-got-there-by-accident)
+- [Can we do it on purpose?](#can-we-do-it-on-purpose)
+- [One model: fit the task to your energy](#one-model-fit-the-task-to-your-energy)
+- [Where I'd use it](#where-id-use-it)
+- [How it goes wrong](#how-it-goes-wrong)
+
+<!-- vim-markdown-toc-end -->
+<!-- prettier-ignore-end -->
+
+## Why TikTok works
+
+In the old days, reading a book took some attention. Watching TV took less. TikTok takes the least, so we went to TikTok, and it was great.
+
+I think TikTok is so effective because it puts us in flow. Flow is one of the states that makes us really happy, and you don't realize you've lost time. It's what [a great hobby](/hobby) does too.
+
+## Vibing got there by accident
+
+You can get the same thing from [vibing](/vibing). With a bunch of terminals, when one agent stalls, another one needs you, so [you never drop out of flow](/vibing#why-multi-agent-covering-for-stalls). It happened almost accidentally, and I wonder if TikTok was an accident as well.
+
+## Can we do it on purpose?
+
+I want to cross two things: being in flow, and getting a really good ROI on that time.
+
+{% include quadrant-matrix.html
+    title="Flow and what you get for it"
+    subtitle="TikTok has the flow. I want the top right."
+    x_label="In flow →"
+    y_label="ROI →"
+    q1_name="THE TARGET"
+    q1_subtitle="Flow + good return"
+    q1_traits="Learning you can't put down"
+    q1_color="rgba(238,247,238,0.7)"
+    q2_name="WORTH IT, BUT A SLOG"
+    q2_subtitle="No flow + good return"
+    q2_traits="Annotating traces<br>Learning something hard"
+    q2_color="rgba(255,249,230,0.7)"
+    q3_name="SKIP IT"
+    q3_subtitle="No flow + poor return"
+    q3_color="rgba(245,245,245,0.7)"
+    q4_name="THE DRIP"
+    q4_subtitle="Flow + poor return"
+    q4_traits="A stream of TikToks"
+    q4_color="rgba(255,238,238,0.7)"
+%}
+
+## One model: fit the task to your energy
+
+{% include alert.html content="**Written by AI:** this section is Claude's first version, for Igor to correct. Only the words in quotation marks are Igor's." style="info" %}
+
+"When you're low energy, there's stuff you can get done, which is different from when you need high energy." So cross the energy you have with the load of the task, meaning how much you have to hold in your head to do it.
+
+{% include quadrant-matrix.html
+    title="Your energy against the task"
+    subtitle="Aim for the top right, or the bottom left"
+    x_label="Load of the task →"
+    y_label="Your energy →"
+    q1_name="FLOW"
+    q1_subtitle="Fresh + heavy"
+    q1_traits="If it stretches you<br>and nobody interrupts"
+    q1_color="rgba(238,247,238,0.7)"
+    q2_name="WASTED MORNING"
+    q2_subtitle="Fresh + light"
+    q2_traits="Busy, and nothing<br>big moved"
+    q2_color="rgba(255,249,230,0.7)"
+    q3_name="GOOD USE"
+    q3_subtitle="Tired + light"
+    q3_traits="Quick yes or no<br>Tidying"
+    q3_color="rgba(238,247,238,0.7)"
+    q4_name="AVOIDANCE"
+    q4_subtitle="Tired + heavy"
+    q4_traits="Then TikTok"
+    q4_color="rgba(255,238,238,0.7)"
+%}
+
+There's also "how difficulty and cognitive load impacts flow", and fatigue on top:
+
+- **Difficulty.** Csikszentmihalyi puts flow [between anxiety and boredom](https://creativetech.mat.ucsb.edu/readings/Csikszentmihalyi-Flow-Ch4.pdf): too hard and you worry, too easy and you're bored. Across 28 studies the match between challenge and skill had [a moderate link to flow](https://instituteofcoaching.org/resources/challenge%E2%80%93skill-balance-and-antecedents-flow-meta-analytic-investigation), so it helps but promises nothing.
+- **Clutter.** Cognitive load theory, built for teaching, separates [the load of the material from the load of how it's presented](https://en.wikipedia.org/wiki/Cognitive_load). Stretched to work, the second kind is hunting for context, switching, and vague questions. My guess is that the first kind can feed flow and the second only breaks it.
+- **Fatigue.** Igor's [willpower is strong in the morning and drops](/activation#will-power). That's experience, not settled science: the lab version, where willpower runs down like a tank, [came out close to zero across 23 labs](https://doi.org/10.1177/1745691616652873). A whole day of hard mental work has a better case: in [one small study](https://doi.org/10.1016/j.cub.2022.07.010) it pushed people toward quick, low-effort rewards, which is a fair description of TikTok.
+
+How to drive it:
+
+1. **Give the fresh hours to one heavy thing.** Agents hold their questions until a natural stop, unless it's urgent. A new question keeps a run of light work going, but it breaks a heavy one.
+2. **Keep a list for tired hours.** [GTD](/gtd) says to pick the next action by [context, time, energy and priority](https://gettingthingsdone.com/2023/01/choosing-what-to-do/). Energy is the one that's easy to skip.
+3. **Turn TikTok's levers around.** It takes nothing to [start](/activation#starting-energy) and it's always hard to [stop](/activation#stopping-energy). What matters should be easy to start and easy to leave: one voice line, a page with three things on it, a question that arrives with its context and a pick, [sized to what it's worth](/building-at-the-speed-of-thought#right-size-the-attention). An endless inbox has it backwards, hard to start and no end.
+
+## Where I'd use it
+
+- **Learning.** If we can hack flow, we can make learning really efficient, so we're continuously learning and maximizing the ROI on our attention.
+- **Work that's less fun but cognitively demanding.** Annotating traces, say, or learning something hard. With flow, maybe we get better throughput on that too.
+
+## How it goes wrong
+
+Aim it badly and you get just a stream of TikToks, which is like a dopamine drip. Its [stopping energy](/activation#stopping-energy) never drops. For me the pull is less the dopamine than [escaping my thoughts](/addiction#tiktok-thought-escape), and a stream with no gaps is good at that too.
