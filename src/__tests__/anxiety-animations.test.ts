@@ -1,68 +1,51 @@
 // @vitest-environment happy-dom
-// ABOUTME: Unit tests for the two animations on /anxiety: the gap, and the view of a life.
-// ABOUTME: Pins what each one shows when, how it plays and scrubs, and the still frames written into the includes.
+// ABOUTME: Unit tests for the animation on /anxiety: a problem as it feels and as it is, then zoomed out in time.
+// ABOUTME: Pins what it shows when, how it plays and scrubs, and the drawings written into the includes.
 
 import { readFileSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { gapFrame, gapLevels, setupAnxietyAnimations, timeLabel, viewFrame, windowHours } from "../anxiety-animations";
+import { setupAnxietyAnimation, stillParts, timeLabel, viewFrame, viewWidth } from "../anxiety-animations";
 
 function figure(name: string): string {
   const html = readFileSync(`_includes/anxiety-${name}.html`, "utf8");
   return html.slice(html.indexOf("<figure"), html.indexOf("</figure>") + 9);
 }
 
-/** The path's highest point, in the picture's units (smaller is higher). */
-function top(path: string): number {
-  return Math.min(...[...path.matchAll(/[ML]\S+ (\S+?)(?=[LZ]|$)/g)].map((m) => Number(m[1])));
+/** How far the path's highest point stands above its lowest, in the picture's units. */
+function rise(path: string): number {
+  const ys = [...path.matchAll(/[ML]\S+ ([\d.]+)/g)].map((m) => Number(m[1]));
+  return Math.max(...ys) - Math.min(...ys);
 }
 
-describe("the gap", () => {
-  const gap = (at: number): number => gapLevels(at).reality - gapLevels(at).expected;
+describe("the animation", () => {
+  const shown = (at: number, part: string): number => Number(viewFrame(at).parts[part].opacity);
+  const tall = (at: number, part: string): number => rise(viewFrame(at).parts[part].d);
 
-  it("starts closed, opens and closes again", () => {
-    expect(gap(0.1)).toBe(0);
-    expect(gap(0.5)).toBeGreaterThan(80);
-    expect(gap(1)).toBeCloseTo(0);
-  });
-
-  it("closes mostly from the expectation's side", () => {
-    expect(gapLevels(1).expected - gapLevels(0.5).expected).toBeGreaterThan(
-      gapLevels(0.5).reality - gapLevels(1).reality,
-    );
-  });
-
-  it("keeps the two names a line apart, even when the lines meet", () => {
-    for (let i = 0; i <= 100; i++) {
-      const { parts } = gapFrame(i / 100);
-      expect(Number(parts["reality-name"].y) - Number(parts["expected-name"].y)).toBeGreaterThanOrEqual(21.9);
+  it("first shows, up close, the problem as it feels and as it is, both named", () => {
+    for (const at of [0.25, 0.4]) {
+      expect(viewFrame(at).parts.time.text).toBe("an hour");
+      expect([shown(at, "feels-name"), shown(at, "is-name"), shown(at, "both-name")]).toEqual([1, 1, 0]);
+      expect(tall(at, "feels")).toBeGreaterThan(150);
+      expect(tall(at, "is")).toBeLessThan(tall(at, "feels") / 2);
+      expect(tall(at, "is")).toBeGreaterThan(50);
     }
   });
-});
 
-describe("the view", () => {
-  it("goes from 20 years to an hour and back", () => {
-    const edges = [0, 0.5, 1].map((at) => viewFrame(at).parts.after.text);
-    expect(edges).toEqual(["in 10 years", "in 30 minutes", "in 10 years"]);
-    expect(windowHours(0)).toBe(1);
-    expect(windowHours(1)).toBeCloseTo(175200);
+  it("then zooms out through a day and a year to 20 years, and never back in", () => {
+    expect([0.4, 0.53, 0.74, 1].map((at) => viewFrame(at).parts.time.text)).toEqual([
+      "an hour",
+      "a day",
+      "a year",
+      "20 years",
+    ]);
+    for (let i = 1; i <= 100; i++) expect(viewWidth(i / 100)).toBeGreaterThanOrEqual(viewWidth((i - 1) / 100));
   });
 
-  it("shows every topic when wide and only home when narrow", () => {
-    const shown = (at: number): number =>
-      Object.entries(viewFrame(at).parts).filter(([name, a]) => name.startsWith("name-") && Number(a.opacity) === 1)
-        .length;
-    expect([0, 0.5, 1].map(shown)).toEqual([7, 1, 7]);
-  });
-
-  it("makes the problem fill the narrow view, and a bump lower than other peaks in the wide one", () => {
-    const tall = (at: number, part = "problem", row = 252): number =>
-      row - top(viewFrame(at).parts[part].d) - 0.14 * row;
-    expect(tall(0.5)).toBeGreaterThan(180);
-    const wide = 252 / 7;
-    const bump = tall(1, "problem", 4 * wide) - 0.14 * -3 * wide;
-    const others = [0, 1, 2, 4, 5, 6].map((i) => tall(1, `line-${i}`, (i + 1) * wide) + 0.14 * i * wide);
-    expect(bump).toBeLessThan(12);
-    expect(Math.max(...others)).toBeGreaterThan(bump);
+  it("ends with both as a small bump under taller peaks", () => {
+    expect(tall(1, "feels")).toBeLessThan(25);
+    expect(tall(1, "is")).toBeGreaterThan(5);
+    expect(tall(1, "line")).toBeGreaterThan(3 * tall(1, "feels"));
+    expect([shown(1, "feels-name"), shown(1, "is-name"), shown(1, "both-name")]).toEqual([0, 0, 1]);
   });
 
   it("draws real numbers at every step", () => {
@@ -70,11 +53,11 @@ describe("the view", () => {
   });
 
   it.each([
-    [0.5, "30 minutes"],
     [1, "an hour"],
+    [5, "5 hours"],
     [24, "a day"],
     [40, "2 days"],
-    [87600, "10 years"],
+    [175200, "20 years"],
   ])("calls %d hours %s", (hours, label) => {
     expect(timeLabel(hours)).toBe(label);
   });
@@ -99,7 +82,7 @@ describe("the page", () => {
     calm = false;
     frames = [];
     clock = 0;
-    document.body.innerHTML = figure("gap");
+    document.body.innerHTML = figure("view");
     vi.stubGlobal("matchMedia", () => ({ matches: calm, addEventListener: () => {} }));
     vi.stubGlobal("requestAnimationFrame", (f: FrameRequestCallback) => frames.push(f));
     vi.stubGlobal("cancelAnimationFrame", () => frames.splice(0));
@@ -116,12 +99,10 @@ describe("the page", () => {
   afterEach(() => vi.unstubAllGlobals());
 
   it.each([
-    ["gap", gapFrame],
-    ["view", viewFrame],
-  ] as const)("has a %s still that is the last frame drawn", (name, frameAt) => {
+    ["still", stillParts()],
+    ["view", viewFrame(1).parts],
+  ])("has in anxiety-%s.html what the code draws", (name, parts) => {
     document.body.innerHTML = figure(name);
-    const { say, parts } = frameAt(1);
-    expect(document.querySelector(".anx-say")?.textContent?.trim().replace(/\s+/g, " ")).toBe(say);
     expect(document.querySelectorAll("[data-part]")).toHaveLength(Object.keys(parts).length);
     for (const [part, attributes] of Object.entries(parts)) {
       const el = document.querySelector(`[data-part="${part}"]`);
@@ -131,8 +112,12 @@ describe("the page", () => {
     }
   });
 
+  it("says in the include what the last frame says", () => {
+    expect(document.querySelector(".anx-say")?.textContent?.trim().replace(/\s+/g, " ")).toBe(viewFrame(1).say);
+  });
+
   it("plays once when it scrolls into view, waits while off screen, then offers to play again", () => {
-    setupAnxietyAnimations();
+    setupAnxietyAnimation();
     run(2);
     expect(slider().value).toBe("0");
     scroll(true);
@@ -157,18 +142,18 @@ describe("the page", () => {
   });
 
   it("stops where the slider is put, and says what is there", () => {
-    setupAnxietyAnimations();
+    setupAnxietyAnimation();
     scroll(true);
     slider().value = "50";
     slider().dispatchEvent(new Event("input"));
     run(2);
     expect(slider().value).toBe("50");
-    expect(slider().getAttribute("aria-valuetext")).toBe(gapFrame(0.5).say);
+    expect(slider().getAttribute("aria-valuetext")).toBe(viewFrame(0.5).say);
     expect(button().textContent).toBe("Play");
   });
 
   it("carries on when a touch on the slider turns into a page scroll", () => {
-    setupAnxietyAnimations();
+    setupAnxietyAnimation();
     scroll(true);
     run(1);
     const reached = Number(slider().value);
@@ -182,18 +167,18 @@ describe("the page", () => {
 
   it("stands on the last frame under reduced motion, and still scrubs", () => {
     calm = true;
-    setupAnxietyAnimations();
+    setupAnxietyAnimation();
     scroll(true);
     run(2);
     expect(slider().value).toBe("100");
     expect(button().hidden).toBe(true);
     slider().value = "50";
     slider().dispatchEvent(new Event("input"));
-    expect(document.querySelector(".anx-say")?.textContent).toBe(gapFrame(0.5).say);
+    expect(document.querySelector(".anx-say")?.textContent).toBe(viewFrame(0.5).say);
   });
 
-  it("does nothing on a page without the figures", () => {
+  it("does nothing on a page without the figure", () => {
     document.body.innerHTML = "<p>no figure</p>";
-    expect(() => setupAnxietyAnimations()).not.toThrow();
+    expect(() => setupAnxietyAnimation()).not.toThrow();
   });
 });

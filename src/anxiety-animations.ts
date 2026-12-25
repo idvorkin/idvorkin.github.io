@@ -1,10 +1,12 @@
-// ABOUTME: Plays the two animations on /anxiety: the gap opening and closing now, and the view of a life narrowing and widening.
-// ABOUTME: Illustrations, not data. The stills in _includes/anxiety-gap.html and anxiety-view.html are the last frames drawn here.
+// ABOUTME: Plays the animation on /anxiety: a problem as it feels and as it is, then the same problem as the view widens from an hour to 20 years.
+// ABOUTME: Also draws the still beside it. Illustrations, not data. The includes _includes/anxiety-still.html and anxiety-view.html hold what is drawn here.
+
+type Parts = Record<string, Record<string, string>>;
 
 /** One frame: the sentence for this moment, and the attributes of each `data-part` in the picture ("text" is its text). */
 export interface Frame {
   say: string;
-  parts: Record<string, Record<string, string>>;
+  parts: Parts;
 }
 
 const clamp = (x: number): number => Math.min(1, Math.max(0, x));
@@ -14,104 +16,38 @@ const ramp = (x: number, from: number, to: number): number => {
   return t * t * (3 - 2 * t);
 };
 const path = (points: [number, number][]): string =>
-  points.length ? `M${points.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join("L")}` : "";
+  `M${points.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join("L")}`;
 const between = (from: number, to: number, n: number): number[] =>
   Array.from({ length: n + 1 }, (_, i) => from + ((to - from) * i) / n);
 
-// ---- The gap, now ----
+// ---- How much time is in view ----
 
-const GAP_WIDTH = 278;
-const DROP = 0.24;
-const RELEASE = 0.6;
-const CLOSED = 0.84;
-const TOGETHER_AT = 22;
+const DAY = 24;
+const YEAR = 8760;
+const WIDEST = 20 * YEAR;
 
-/** How far down the picture each line is at a moment of the story, in the picture's units. */
-export function gapLevels(at: number): { expected: number; reality: number } {
-  const closing = ramp(at, RELEASE, CLOSED);
-  const meet = 80;
-  const reality = TOGETHER_AT + 96 * ramp(at, DROP, 0.4);
-  return {
-    expected: TOGETHER_AT + (meet - TOGETHER_AT) * closing,
-    reality: reality + (meet - reality) * closing,
-  };
-}
+/** How wide a view of some hours is: 0 is an hour, 1 is 20 years, and each step between multiplies the time. */
+const widthOf = (hours: number): number => Math.log(hours) / Math.log(WIDEST);
 
-/** The gap at a moment from 0 to 1: both lines drawn up to now, and the distance between them filled in. */
-export function gapFrame(at: number): Frame {
-  const moments = between(0, at, Math.max(1, Math.round(at * 100)));
-  const line = (which: "expected" | "reality"): [number, number][] =>
-    moments.map((m) => [m * GAP_WIDTH, gapLevels(m)[which]]);
-  const now = gapLevels(at);
-  const x = (at * GAP_WIDTH).toFixed(1);
-  // The names follow the line ends, and stand apart when the lines meet.
-  const middle = (now.expected + now.reality) / 2;
-  const apart = Math.max(11, (now.reality - now.expected) / 2);
-  const name = (y: number): Record<string, string> => ({
-    x: (at * GAP_WIDTH + 9).toFixed(1),
-    y: (y + 5).toFixed(1),
-  });
-  return {
-    say:
-      at < DROP
-        ? "What you expect and what happens match."
-        : at < RELEASE
-          ? "Reality drops, your expectation doesn’t. The gap hurts."
-          : "Expect only what you can influence, and the gap closes.",
-    parts: {
-      gap: { d: `${path([...line("expected"), ...line("reality").reverse()])}Z` },
-      expected: { d: path(line("expected")) },
-      reality: { d: path(line("reality")) },
-      now: { d: `M${x} ${now.expected.toFixed(1)}V${now.reality.toFixed(1)}` },
-      "expected-end": { cx: x, cy: now.expected.toFixed(1) },
-      "reality-end": { cx: x, cy: now.reality.toFixed(1) },
-      "expected-name": name(middle - apart),
-      "reality-name": name(middle + apart),
-      opens: { opacity: ramp(at, DROP, DROP + 0.06).toFixed(2) },
-      closes: { opacity: ramp(at, RELEASE, RELEASE + 0.06).toFixed(2) },
-    },
-  };
-}
-
-// ---- The view: how much time, and how many topics ----
-
-/** Hours in view at each whole step from the narrowest view to the widest. */
-const STOPS = [1, 24, 168, 730, 8760, 175200];
-const TOPICS = ["Health", "Family", "Friends", "Home", "Work", "Money", "Play"];
-const HOME = 3;
-const VIEW_LEFT = 60;
-const VIEW_WIDTH = 300;
-const VIEW_HEIGHT = 252;
-const NARROWS = 0.16;
-const NARROW = 0.42;
-const WIDENS = 0.62;
-const WIDE = 0.9;
-
-/** Hours in view, from 1 at `wide` 0 to 20 years at `wide` 1, evenly paced through hours, days, weeks, months and years. */
-export function windowHours(wide: number): number {
-  const at = clamp(wide) * (STOPS.length - 1);
-  const i = Math.min(Math.floor(at), STOPS.length - 2);
-  return STOPS[i] * (STOPS[i + 1] / STOPS[i]) ** (at - i);
-}
-
-/** A stretch of time in plain words: "30 minutes", "a day", "10 years". */
+/** A stretch of time in plain words: "an hour", "3 days", "20 years". */
 export function timeLabel(hours: number): string {
   const units: [string, number][] = [
-    ["year", 8760],
+    ["year", YEAR],
     ["month", 730],
     ["week", 168],
-    ["day", 24],
-    ["hour", 1],
+    ["day", DAY],
   ];
   for (const [name, size] of units) {
     const count = hours / size;
-    if (Math.abs(count - 1) < 0.01) return `${name === "hour" ? "an" : "a"} ${name}`;
+    if (Math.abs(count - 1) < 0.01) return `a ${name}`;
     if (count >= 1.5) return `${Math.round(count)} ${name}s`;
   }
-  return `${Math.round(hours * 6) * 10} minutes`;
+  return hours < 1.5 ? "an hour" : `${Math.round(hours)} hours`;
 }
 
-// A fixed pseudo-random value in -1..1 for each lattice point, so every visit draws the same lines.
+// ---- The line ----
+
+// A fixed pseudo-random value in -1..1 for each lattice point, so every visit draws the same line.
 function lattice(n: number): number {
   const s = Math.sin(n * 127.1 + 3.7) * 43758.5453;
   return (s - Math.floor(s)) * 2 - 1;
@@ -124,118 +60,173 @@ function wave(x: number): number {
 }
 
 // The ordinary ups and downs: waves of every length from an hour up. The ones that suit the window show; the rest fade.
-function everythingElse(t: number, hours: number, topic: number): number {
+function everythingElse(t: number, hours: number): number {
   let sum = 0;
   for (let k = 0; k < 13; k++) {
     const period = 3 ** (k - 1);
     const fit = Math.log(period / hours) + 2.2;
-    sum += Math.exp(-fit * fit * 0.5) * wave(t / period + k * 17.5 + topic * 391);
+    sum += Math.exp(-fit * fit * 0.5) * wave(t / period + k * 17.5);
   }
   return sum;
 }
 
+/** How far from its middle a peak still stands off the ground, in reaches. */
+const FOOT = 2.6;
+
 function peakShape(distance: number, reach: number): number {
-  return Math.exp(-((Math.abs(distance) / reach) ** 1.2));
+  const at = (x: number): number => Math.exp(-(x ** 1.2));
+  return Math.max(0, (at(Math.abs(distance) / reach) - at(FOOT)) / (1 - at(FOOT)));
 }
 
-// A topic's other problems, each at its own fixed time and lasting from three hours to years: the tallest one at `t`, as
-// a share of the row. They come in as the view widens.
-function otherPeaks(t: number, hours: number, topic: number): number {
+/** Picks where the other problems fall: this one leaves room for the name over the bump, with taller peaks near it. */
+const SEED = 2728;
+
+// The other problems, each at its own fixed time and lasting from three hours to years: the tallest one at `t`, as a
+// share of the picture. They come in as the view widens.
+function otherPeaks(t: number, hours: number): number {
   const seen = Math.min(1, Math.log(hours) / Math.log(2190)) ** 2;
   let tallest = 0;
   for (let k = 1; k < 11; k++) {
     const lasts = 3 ** k;
     const size = lasts / hours;
     // Too thin to draw on one side, wider than the view on the other.
-    const fits = clamp(size * 20 - 1) * clamp(2 - size * 4);
+    const fits = clamp(size * 40 - 1) * clamp(2 - size * 4);
     if (!fits) continue;
     const every = lasts * 5;
     const cell = Math.round(t / every);
     for (let i = cell - 1; i <= cell + 1; i++) {
-      const seed = topic * 977;
-      const at = (i + 0.35 * lattice(i * 3 + k * 101 + seed)) * every;
+      const at = (i + 0.35 * lattice(i * 3 + k * 101 + SEED)) * every;
       // Some stretches have none.
-      if (lattice(i * 7 + k * 53 + seed) < -0.3) continue;
-      const height = 0.85 + 0.3 * lattice(i * 5 + k * 31 + seed);
+      if (lattice(i * 7 + k * 53 + SEED) < -0.3) continue;
+      const height = 0.85 + 0.3 * lattice(i * 5 + k * 31 + SEED);
       tallest = Math.max(tallest, fits * height * size ** 0.3 * peakShape(t - at, 0.17 * lasts));
     }
   }
   return seen * tallest;
 }
 
-/** How wide the view is at a moment of the story: 1 is 20 years and every topic, 0 is an hour of one. */
-export function viewWidth(at: number): number {
-  return 1 - ramp(at, NARROWS, NARROW) + ramp(at, WIDENS, WIDE);
+/** How tall the problem is up close, as a share of how tall it feels. */
+const ACTUAL = 0.4;
+
+interface Drawing {
+  /** Everything but the problem. */
+  line: string;
+  /** The problem as it feels, and as it is. */
+  feels: string;
+  is: string;
+  /** The top of each, measured down the picture. */
+  feelsTop: number;
+  isTop: number;
 }
 
-/** The view at a moment from 0 to 1. The problem never changes; how much else is in view does. */
+/** The line across a `width` x `height` box, the problem at its middle. `happened` runs from 0 (not yet) to 1. */
+function draw(wide: number, width: number, height: number, happened = 1): Drawing {
+  const hours = WIDEST ** wide;
+  // An hour in 20 years is thinner than a hair, so the problem stops shrinking while it can still be seen.
+  const tall = 0.14 ** wide;
+  const reach = 0.17 * 0.14 ** wide;
+  const edge = reach * FOOT;
+  const down = (u: number, peak: number): number => {
+    // The ground stays flat and clear under the problem.
+    const clear = clamp(Math.abs(u) / edge - 1);
+    const others = otherPeaks(u * hours, hours);
+    const rest = (0.015 + 0.03 * wide) * everythingElse(u * hours, hours);
+    return height * (0.88 - 0.8 * peak - clear * (0.8 * others + rest));
+  };
+  const problem = (share: number, spread: number): string =>
+    path(
+      between(-edge * spread, edge * spread, 60).map((u) => [
+        (u + 0.5) * width,
+        down(u, share * peakShape(u, reach * spread)),
+      ]),
+    );
+  const actual = ACTUAL * tall * happened;
+  return {
+    line: path(between(-0.5, 0.5, 300).map((u) => [(u + 0.5) * width, down(u, 0)])),
+    feels: problem(tall, 1),
+    is: problem(actual, 0.7),
+    feelsTop: down(0, tall),
+    isTop: down(0, actual),
+  };
+}
+
+// ---- The still: how it feels beside how it is, zoomed out ----
+
+/** The two halves of the still: an hour filled by the problem as it feels, and 20 years with the problem as it is. */
+export function stillParts(): Parts {
+  const close = draw(0, 174, 150);
+  const far = draw(1, 174, 150);
+  return {
+    "close-line": { d: close.line },
+    "close-problem": { d: close.feels },
+    "far-line": { d: far.line },
+    "far-problem": { d: far.is },
+  };
+}
+
+// ---- The animation ----
+
+const SECONDS = 15;
+const HAPPENS = 0.12;
+const HAPPENED = 0.24;
+const TO_DAY = 0.4;
+const TO_YEAR = 0.56;
+const TO_WIDEST = 0.76;
+const WIDE = 0.92;
+
+/** How wide the view is at a moment of the story, from 0 (an hour) to 1 (20 years). It rests at a day and at a year. */
+export function viewWidth(at: number): number {
+  const day = widthOf(DAY);
+  const year = widthOf(YEAR);
+  return (
+    day * ramp(at, TO_DAY, TO_DAY + 0.11) +
+    (year - day) * ramp(at, TO_YEAR, TO_YEAR + 0.15) +
+    (1 - year) * ramp(at, TO_WIDEST, WIDE)
+  );
+}
+
+/** The picture at a moment from 0 to 1. Up close, the problem as it feels, then as it is; then only the view widens. */
 export function viewFrame(at: number): Frame {
   const wide = viewWidth(at);
-  const hours = windowHours(wide);
-  const row = VIEW_HEIGHT / TOPICS.length ** wide;
-  const top = (topic: number): number => VIEW_HEIGHT / 2 + (topic - HOME - 0.5) * row;
-  // An hour in 20 years is thinner than a hair, so the bump stops shrinking while it can still be seen.
-  const reach = 0.119 * 0.14 ** wide;
-  const tall = 0.3 ** wide;
-  const edge = Math.min(0.5, reach * 2.6);
-  const point = (u: number, topic: number, problem: boolean): [number, number] => {
-    const t = u * hours;
-    // The problem's own row stays clear around it.
-    const clear = topic === HOME ? clamp(Math.abs(u) / edge - 1) : 1;
-    const peak = Math.max(clear * otherPeaks(t, hours, topic), problem ? tall * peakShape(u, reach) : 0);
-    const rest = (0.015 + 0.04 * wide) * everythingElse(t, hours, topic);
-    return [(u + 0.5) * VIEW_WIDTH, top(topic) + row * (0.86 - 0.8 * peak - rest)];
-  };
-
-  const parts: Frame["parts"] = {};
-  TOPICS.forEach((_, topic) => {
-    const center = top(topic) + row / 2;
-    const inView = top(topic) < VIEW_HEIGHT && top(topic) + row > 0;
-    const us =
-      topic === HOME
-        ? [...between(-0.5, -edge, 80), ...between(-edge, edge, 60), ...between(edge, 0.5, 80)]
-        : between(-0.5, 0.5, 180);
-    parts[`line-${topic}`] = { d: inView ? path(us.map((u) => point(u, topic, topic === HOME))) : "" };
-    parts[`name-${topic}`] = {
-      y: (center + 5).toFixed(1),
-      opacity: clamp(Math.min(center, VIEW_HEIGHT - center) / 10 - 0.2).toFixed(2),
-    };
-  });
-  const problem = between(-edge, edge, 60).map((u) => point(u, HOME, true));
-  const ground = between(edge, -edge, 30).map((u) => point(u, HOME, false));
-  // At its narrowest the box is the frame, just inside its edge.
-  const widest = VIEW_WIDTH / 2 - 1.5;
-  const half = widest * (15 / widest) ** wide;
-  const boxTop = Math.max(1.5, top(HOME));
-  const each = timeLabel(hours / 2);
+  const happened = ramp(at, HAPPENS, HAPPENED);
+  const { line, feels, is, feelsTop, isTop } = draw(wide, 360, 200, happened);
+  // The two names stand while there is room for them, then one takes over.
+  const named = 1 - clamp(wide / 0.08);
   return {
     say:
-      at < NARROWS
-        ? "Most days you see years, and your whole life."
-        : at < NARROW
-          ? "Anxiety hits. The years drop out of view, and so do the other topics."
-          : at < WIDENS
-            ? "Now one bad hour at home is all you can see."
-            : "Zoom out. The same hour is one small bump.",
+      at < HAPPENS
+        ? "Up close, the problem feels huge."
+        : at < TO_DAY
+          ? "What actually happens is smaller."
+          : at < TO_YEAR
+            ? "Zoom out to a day, and both shrink."
+            : at < TO_WIDEST
+              ? "Zoom out to a year, and other things come into view."
+              : "Zoom out to 20 years, and both are one small bump.",
     parts: {
-      ...parts,
-      area: { d: `${path([...problem, ...ground])}Z` },
-      problem: { d: path(problem) },
-      box: {
-        x: (VIEW_WIDTH / 2 - half).toFixed(1),
-        y: boxTop.toFixed(1),
-        width: (2 * half).toFixed(1),
-        height: (VIEW_HEIGHT - 2 * boxTop).toFixed(1),
+      line: { d: line },
+      feels: { d: feels },
+      is: { d: is, opacity: happened.toFixed(2) },
+      "feels-name": {
+        y: (feelsTop + 16).toFixed(1),
+        opacity: named.toFixed(2),
       },
-      before: { text: `${each} ago` },
-      after: { text: `in ${each}` },
+      "is-name": {
+        y: (isTop - 8).toFixed(1),
+        opacity: (named * happened).toFixed(2),
+      },
+      "both-name": {
+        y: (feelsTop - 8).toFixed(1),
+        opacity: clamp(wide / 0.08 - 1.5).toFixed(2),
+      },
+      time: { text: timeLabel(WIDEST ** wide) },
     },
   };
 }
 
-// ---- Playing them ----
+// ---- Playing it ----
 
-function animate(figure: HTMLElement, seconds: number, frameAt: (at: number) => Frame): void {
+function animate(figure: HTMLElement): void {
   const picture = figure.querySelector("svg");
   const words = figure.querySelector<HTMLElement>(".anx-say");
   const button = figure.querySelector("button");
@@ -253,7 +244,7 @@ function animate(figure: HTMLElement, seconds: number, frameAt: (at: number) => 
 
   const show = (moment: number): void => {
     at = clamp(moment);
-    const frame = frameAt(at);
+    const frame = viewFrame(at);
     for (const [name, attributes] of Object.entries(frame.parts)) {
       const el = named.get(name);
       for (const [key, value] of Object.entries(attributes)) {
@@ -268,7 +259,7 @@ function animate(figure: HTMLElement, seconds: number, frameAt: (at: number) => 
   };
   const tick = (now: number): void => {
     // A slow or hidden tab picks up where it was instead of jumping ahead.
-    show(at + Math.min(now - (last ?? now), 100) / 1000 / seconds);
+    show(at + Math.min(now - (last ?? now), 100) / 1000 / SECONDS);
     last = now;
     if (at >= 1) setPlaying(false);
     else request = requestAnimationFrame(tick);
@@ -336,9 +327,7 @@ function animate(figure: HTMLElement, seconds: number, frameAt: (at: number) => 
   ).observe(picture);
 }
 
-export function setupAnxietyAnimations(root: ParentNode = document): void {
-  for (const figure of Array.from(root.querySelectorAll<HTMLElement>("[data-anxiety]"))) {
-    if (figure.dataset.anxiety === "gap") animate(figure, 13, gapFrame);
-    else animate(figure, 17, viewFrame);
-  }
+export function setupAnxietyAnimation(root: ParentNode = document): void {
+  const figure = root.querySelector<HTMLElement>("[data-anxiety]");
+  if (figure) animate(figure);
 }

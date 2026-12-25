@@ -1,7 +1,8 @@
-{%- comment -%} Styles and script for the two animations on /anxiety. Each of
-their includes brings this in; it lands on the page once. No parameters. Used
-by: _includes/anxiety-gap.html, _includes/anxiety-view.html {%- endcomment -%}
-{%- unless anxiety_assets_done -%}{%- assign anxiety_assets_done = true -%}
+{%- comment -%} Styles and script for the still and the animation on /anxiety.
+Each of their includes brings this in; it lands on the page once. No parameters.
+Used by: _includes/anxiety-still.html, _includes/anxiety-view.html {%-
+endcomment -%} {%- unless anxiety_assets_done -%}{%- assign anxiety_assets_done
+= true -%}
 <style>
   .anx {
     --anx-ink: #1b1f24;
@@ -58,8 +59,16 @@ by: _includes/anxiety-gap.html, _includes/anxiety-view.html {%- endcomment -%}
   .anx svg .anx-soft {
     fill: var(--anx-soft);
   }
+  /* The edge in the panel's color keeps the words clear of the lines behind them. */
   .anx svg .anx-hot-text {
     fill: var(--anx-hot);
+    font-weight: 700;
+    stroke: var(--anx-panel);
+    stroke-width: 4;
+    stroke-linejoin: round;
+    paint-order: stroke;
+  }
+  .anx svg .anx-name {
     font-weight: 700;
   }
   .anx path,
@@ -70,13 +79,6 @@ by: _includes/anxiety-gap.html, _includes/anxiety-view.html {%- endcomment -%}
     stroke-linejoin: round;
     vector-effect: non-scaling-stroke;
   }
-  .anx circle {
-    fill: var(--anx-ink);
-    stroke: none;
-  }
-  .anx .anx-dashed {
-    stroke-dasharray: 6 5;
-  }
   .anx .anx-thin {
     stroke-width: 1.5;
   }
@@ -84,18 +86,22 @@ by: _includes/anxiety-gap.html, _includes/anxiety-view.html {%- endcomment -%}
     stroke: var(--anx-rule);
     stroke-width: 1;
   }
-  .anx .anx-area {
+  /* The problem as it feels, and as it is. */
+  .anx .anx-feels {
     fill: var(--anx-hot);
-    fill-opacity: 0.25;
-    stroke: none;
+    fill-opacity: 0.12;
+    stroke: var(--anx-hot);
+    stroke-dasharray: 6 4;
   }
-  .anx .anx-hot {
+  .anx .anx-is {
+    fill: var(--anx-hot);
+    fill-opacity: 0.35;
     stroke: var(--anx-hot);
     stroke-width: 3;
   }
-  .anx .anx-box {
+  .anx .anx-pointer {
     stroke: var(--anx-hot);
-    stroke-width: 1.5;
+    stroke-width: 1;
   }
   .anx figcaption {
     margin-top: 6px;
@@ -145,7 +151,7 @@ by: _includes/anxiety-gap.html, _includes/anxiety-view.html {%- endcomment -%}
   }
 </style>
 <script type="module">
-  import { setupAnxietyAnimations } from "/assets/js/anxiety-animations.js";
-  setupAnxietyAnimations();
+  import { setupAnxietyAnimation } from "/assets/js/anxiety-animations.js";
+  setupAnxietyAnimation();
 </script>
 {%- endunless -%}

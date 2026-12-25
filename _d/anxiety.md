@@ -39,8 +39,6 @@ That gap hurts, and the hurt has a job. Like any pain, it drags your attention t
 
 My psychiatrist puts the gap this way: on one side is what you want to control, and on the other is the fact that you can't.
 
-{% include anxiety-gap.html %}
-
 #### Expectations
 
 Your expectation is what you want to achieve (aka control). You assumed you had control over this, but being in control is a simplification (though a very useful one). In an extreme example, regardless of what you want to control, you may be hit by a bolt of lightning, and you'll lose the ability to control it.
@@ -67,6 +65,8 @@ So increasing your perspective. When it comes to the remodel stress, expand. Sur
 A way to automatically increase perspective is humor, it breaks us out of our reverie, and lets us laugh (TBD, positive vs negative stress). A flip side of this is, if you notice you're not laughing, nor enjoying other parts of life, you need to expand your perspective.
 
 Interesting, I picked up a mantra, "This too shall pass", with the idea of smoothing out the highs and the lows, the Psychiatrist observed this is the Buddhist impermanence idea, which BTW is not apathy. So this is helpful as it reduces suffering, which is attachment, to cut attachment, the good isn't as valuable, and the bad isn't as concerning. Yup, I wonder if switching my mantra from this too shall pass to more, how does this look in a larger time frame?
+
+{% include anxiety-still.html %}
 
 {% include anxiety-view.html %}
 
