@@ -300,7 +300,7 @@ These are real tools I've built as part of the Time.ltd vision:
 
 - **[Larry the Life Coach](/larry)** - My AI life coach who helps me reflect, set goals, and stay aligned with my eulogy. He's someone I talk to, not just a dashboard.
 - **[Tony the Tesla](/tesla)** - An AI coach with a Tony Soprano personality. Great for identity conflicts, rationalization detection, and accountability.
-- **[Humane Tracker](https://humane-tracker.surge.sh/)** - Habit tracking across 5 wellness categories with weekly views.
+- **[Humane Tracker](https://humane-tracker.surge.sh/)** - Habit tracking across 5 wellness categories with weekly views. Retired in December 2026; the page still works.
 - **[OmniFocus CLI](https://github.com/idvorkin/omnifocus_cli)** - Command-line interface for task management. Larry can see what's on my plate.
 
 ## Appendix: Product Market Fit
