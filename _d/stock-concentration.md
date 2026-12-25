@@ -153,24 +153,25 @@ The raw numbers - total taxes paid
 
 **Tax impact on capital gains at different income levels (selling $200K in Washington State):**
 
-| Your Income Level      | Cap Gain Sales | Average Tax Rate | Tax Breakdown                                        |
-| ---------------------- | -------------- | ---------------- | ---------------------------------------------------- |
-| **Under $270K income** | $200,000       | 15.0%            | 15% federal only                                     |
-| **$270K-$553K income** | $200,000       | 18.8%            | 15% fed + 3.8% NIIT (no WA tax on first $270K gains) |
-| **$553K-$600K income** | $200,000       | 18.8%            | 15% fed + 3.8% NIIT (no WA tax on first $270K gains) |
-| **Over $600K income**  | $200,000       | 23.8%            | 20% fed + 3.8% NIIT (no WA tax on first $270K gains) |
+| Your Income Level      | Cap Gain Sales | Average Tax Rate | Tax Breakdown                                           |
+| ---------------------- | -------------- | ---------------- | ------------------------------------------------------- |
+| **$50K income**        | $200,000       | 8.9%             | First $81K at 0%, the rest at 15% federal               |
+| **$130K income**       | $200,000       | 16.4%            | 15% fed + 3.8% NIIT on the $80K over $250K total income |
+| **$250K-$445K income** | $200,000       | 18.8%            | 15% fed + 3.8% NIIT (no WA tax on first $290K gains)    |
+| **$445K-$645K income** | $200,000       | 18.8% to 23.8%   | 15% fed rising to 20% + 3.8% NIIT                       |
+| **Over $645K income**  | $200,000       | 23.8%            | 20% fed + 3.8% NIIT (no WA tax on first $290K gains)    |
 
 **Tax impact when selling different amounts (assuming $50K ordinary income in Washington State):**
 
 | Capital Gains Sold | Average Tax Rate | Tax Breakdown                                                                             |
 | ------------------ | ---------------- | ----------------------------------------------------------------------------------------- |
-| **$100K**          | 6.5%             | First $70K at 0%, next $30K at 15% federal                                                |
-| **$200K**          | 10.8%            | First $70K at 0%, next $130K at 15% federal                                               |
-| **$300K**          | 13.5%            | 15% fed on most + 3.8% NIIT on portion over $270K total income + 7% WA on $30K over $270K |
-| **$400K**          | 15.9%            | 15% fed + 3.8% NIIT + 7% WA on $130K over $270K                                           |
-| **$500K**          | 17.3%            | 15% fed + 3.8% NIIT + 7% WA on $230K over $270K                                           |
+| **$100K**          | 2.8%             | First $81K at 0%, next $19K at 15% federal                                                |
+| **$200K**          | 8.9%             | First $81K at 0%, next $119K at 15% federal                                               |
+| **$300K**          | 12.4%            | 15% fed on most + 3.8% NIIT on portion over $250K total income + 7% WA on $10K over $290K |
+| **$400K**          | 15.8%            | 15% fed + 3.8% NIIT + 7% WA on $110K over $290K                                           |
+| **$500K**          | 17.8%            | 15% fed + 3.8% NIIT + 7% WA on $210K over $290K                                           |
 
-_Key thresholds: NIIT starts at $270K total income (married filing jointly). WA state tax applies to capital gains over $270K. Federal LTCG rate jumps from 15% to 20% at $553K taxable income._
+_Key thresholds for 2026: NIIT starts at $250K total income, gains included (married filing jointly). WA state tax applies to capital gains over $290K. Federal LTCG rate jumps from 15% to 20% at $613,700 taxable income._
 
 ## Risk Management Strategies
 
@@ -261,31 +262,31 @@ _NOTE: Exercising the options will still be a taxable event, but you'll feel bet
 
 Exchange funds charge management fees on your entire position, while taxes are only on gains. Here's how they compare:
 
-**Assumptions:** Married filing jointly, NIIT starts at $270K total income (simplified), 2024 tax rates
+**Assumptions:** Married filing jointly, NIIT starts at $250K total income, 2026 tax rates
 
 **Example 1: $100K position with $10K cost basis ($90K unrealized gain) - assumes varying income levels**
 
-| Your Income Level      | Management Fees (7yr) | Capital Gains Tax | Tax Breakdown       |
-| ---------------------- | --------------------- | ----------------- | ------------------- |
-| **Under $270K income** | $7,000                | $13,500           | 15% federal only    |
-| **$270K-$553K income** | $7,000                | $16,920           | 15% fed + 3.8% NIIT |
-| **$553K-$600K income** | $7,000                | $16,920           | 15% fed + 3.8% NIIT |
-| **Over $600K income**  | $7,000                | $21,420           | 20% fed + 3.8% NIIT |
+| Your Income Level      | Management Fees (7yr) | Capital Gains Tax  | Tax Breakdown                     |
+| ---------------------- | --------------------- | ------------------ | --------------------------------- |
+| **$131K-$160K income** | $7,000                | $13,500            | 15% federal only                  |
+| **$250K-$555K income** | $7,000                | $16,920            | 15% fed + 3.8% NIIT               |
+| **$555K-$645K income** | $7,000                | $16,920 to $21,420 | 15% fed rising to 20% + 3.8% NIIT |
+| **Over $645K income**  | $7,000                | $21,420            | 20% fed + 3.8% NIIT               |
 
 **Example 2: $1M position with $100K cost basis ($900K unrealized gain) - assumes married filing jointly with no other income**
 
-| Capital Gains Amount | Management Fees (7yr) | Capital Gains Tax | Tax Breakdown                                   |
-| -------------------- | --------------------- | ----------------- | ----------------------------------------------- |
-| **First $270K**      | $70,000               | $22,050           | 0% on first $123K, 15% on next $147K            |
-| **$270K - $553K**    | $70,000               | $75,254           | 15% fed + 3.8% NIIT                             |
-| **$553K - $900K**    | $70,000               | $182,130          | 20% fed + 3.8% NIIT + 7% WA on gains over $270K |
+| Capital Gains Amount | Management Fees (7yr) | Capital Gains Tax | Tax Breakdown                                                    |
+| -------------------- | --------------------- | ----------------- | ---------------------------------------------------------------- |
+| **First $270K**      | $70,000               | $21,595           | 0% on first $131K, 15% on next $139K, 3.8% NIIT on the last $20K |
+| **$270K - $553K**    | $70,000               | $93,209           | 15% fed + 3.8% NIIT + 7% WA on gains over $290K                  |
+| **$553K - $900K**    | $70,000               | $195,440          | 15%, then 20% fed + 3.8% NIIT + 7% WA on gains over $290K        |
 
 **Key insights:**
 
 - At $100K position: Cache allows entry at $100K (most others require $1M), making exchange funds accessible for smaller positions
 - Your income dramatically affects tax on gains: $90K gain costs $13.5K to $21.4K depending on income
-- High earners (>$600K) pay 58% more tax than low earners (<$270K) on the same gains
-- At $1M position with $900K gains: Exchange funds save ~$112K ($70K fees vs $182K tax)
+- High earners (>$645K) pay 59% more tax than low earners (<$160K) on the same gains
+- At $1M position with $900K gains: $70K of exchange fund fees puts off ~$195K of tax
 - Remember: You still owe capital gains tax eventually when exiting the exchange fund
 
 **Key differences:**

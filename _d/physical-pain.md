@@ -118,11 +118,11 @@ The classic mistakes that destroy tendons:
    - Wrong. Tendons decondition faster than cardiovascular fitness
    - Your lungs might be ready, but your tendons aren't
 2. **The 10% rule for running** - Increase weekly mileage by no more than 10% per week
-   - This isn't conservative, it's the MAXIMUM safe rate
+   - It's a rule of thumb, not science, but it keeps me from being dumb
    - After time off, start even slower
 3. **Ignoring early warning signs** - "It's just a little stiff, I'll run through it"
-   - That stiffness IS the warning — you've already damaged the tendon
-   - Stop immediately, rest, and restart more gradually
+   - That stiffness IS the warning
+   - Back off to what doesn't flare it up, then build again gradually. Total rest isn't the fix, tendons need load
 
 **Reminder to self on rebuilding running:** Even if my ticker feels good, take it easy. My cardiovascular system recovers faster than my tendons.
 

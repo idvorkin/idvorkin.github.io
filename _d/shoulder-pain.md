@@ -128,7 +128,7 @@ These four small muscles wrap around the humeral head and are the only thing kee
 - **Job:** Initiates abduction (first 0-15° of raising arm to side), pulls humeral head DOWN into socket
 - **Problem when weak:** Ball rides up, impingement starts immediately when raising arm
 - **Common issue:** First to get injured, prone to tears from overhead work
-- **Test:** Empty can test - arm straight out to side at 30° forward, thumb down (like emptying a can), raise 12-15 times with 2-5 lb weight. Pain or inability = weakness or injury.
+- **Test:** Full can test - arm straight out to side at 30° forward, thumb up (like holding a full can), raise 12-15 times with 2-5 lb weight. Pain or inability = weakness or injury.
 
 **Infraspinatus** (back of shoulder):
 
