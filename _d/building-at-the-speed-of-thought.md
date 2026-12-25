@@ -340,9 +340,9 @@ Two questions size a decision: what does a wrong answer cost, and how hard is it
 - **One of them is high:** one line and a recommendation. I say yes or no.
 - **Both are high:** a page with the options, when I'm at my desk.
 
-Stakes aren't the only size. A five-minute decision that needs the whole history in my head is still a heavy one, so it should bring its context along, and wait until [I have the energy for it](/manipulating-attention#one-model-fit-the-task-to-your-energy).
-
 It's the [GTD](/gtd) triage, drop, do, delegate, defer, except now the agent runs it before I see the list. And no answer from me never counts as a yes.
+
+Stakes aren't the only size. A five-minute decision that needs the whole history in my head is still a heavy one, so it should bring its context along, and wait until [I have the energy for it](/manipulating-attention#one-model-fit-the-task-to-your-energy).
 
 Next for this section:
 
