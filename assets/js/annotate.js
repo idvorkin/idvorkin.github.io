@@ -64,6 +64,9 @@
                    words stays in the page. With a shadow root, keys and clicks
                    in the tool stop there, so they are not the page's shortcuts
                    (a page that listens in the capture phase still sees them).
+                   Its text can't be selected: a selection is the page's to read
+                   even in a closed root. The text boxes can't be guarded so: a
+                   page set on it can read a box that has the focus.
   blogAnnotate.close()   takes everything away: parts, styles, listeners, timers.
                    What was typed is kept first and is there when this file runs
                    again. {ok: true}, or {error} and still open when the words
@@ -393,6 +396,14 @@
   var closed = false;
   if (ROOT) {
     home = document.createElement("div");
+    if (SHADOW) {
+      // A closed root does not hide a selection: getSelection().toString()
+      // hands the page its text, and the page can make one itself.
+      home.style.webkitUserSelect = home.style.userSelect = "none";
+      // A press between the controls keeps the focus, and so the keys, here.
+      home.tabIndex = -1;
+      home.style.outline = "none";
+    }
     ROOT.appendChild(home);
   }
   function put(el, where) {
@@ -407,6 +418,7 @@
     return home || document.documentElement;
   }
   function on(target, type, fn, capture) {
+    if (closed) return; // a late answer: nothing would take it away again
     target.addEventListener(type, fn, !!capture);
     undo.push(function () {
       target.removeEventListener(type, fn, !!capture);
@@ -431,7 +443,8 @@
       "keydown keypress keyup beforeinput input compositionstart " +
       "compositionupdate compositionend copy cut paste focusin focusout " +
       "pointerdown pointerup mousedown mouseup click dblclick touchstart " +
-      "touchend contextmenu"
+      "touchmove touchend touchcancel contextmenu auxclick wheel dragenter " +
+      "dragover dragleave drop"
     )
       .split(" ")
       .forEach(function (type) {
@@ -1450,7 +1463,7 @@
         });
         document.documentElement.classList.remove("blog-annot-off");
       }
-      if (window.blogAnnotate === api) window.blogAnnotate = undefined;
+      if (window.blogAnnotate === api) delete window.blogAnnotate;
       return { ok: true };
     },
     // The bubble for `target` ({kind, quote}) at page coordinates (x, y), for
@@ -1657,6 +1670,8 @@
     }
     function onPage(a) {
       var here = permalink();
+      // A transport's storage may hold several sites' notes.
+      if (TRANSPORT && a.origin && a.origin !== ORIGIN) return false;
       return (a.permalink || here) === here;
     }
     // Scheme + host + port of the server actually being read. `location.host`
@@ -1792,6 +1807,10 @@
     }
     keepWords = function () {
       rememberAll();
+      // there may be room by now for what was refused before
+      Object.keys(inMemory).forEach(function (key) {
+        keep(key, inMemory[key]);
+      });
       return !Object.keys(inMemory).length && !talk && !talkPending;
     };
     on(document, "visibilitychange", function () {
@@ -2699,8 +2718,9 @@
     }
     // A page that changes in place redraws its text under the marks. Not when
     // that is the whole body, where the tool's own parts would set it off; in a
-    // shadow root they can't, and any site may replace its article element.
-    var watched = SHADOW ? document.body : articleRoot();
+    // shadow root they can't, and any site may replace its article element, or
+    // its whole body.
+    var watched = SHADOW ? document.documentElement : articleRoot();
     var watchTimer = null;
     if (
       GIVEN.page &&
@@ -3047,6 +3067,7 @@
       key =
         key ||
         DRAFT_KEY +
+          (TRANSPORT ? ORIGIN : "") +
           on.permalink +
           "|" +
           (edit
@@ -3122,6 +3143,7 @@
         } else if (!draft || draft.text !== text || draft.intent !== intent) {
           draft = {
             permalink: on.permalink,
+            origin: TRANSPORT ? ORIGIN : undefined,
             sel: sel_info,
             edit: edit ? noteKey(edit) : "",
             text: text,
@@ -5139,6 +5161,9 @@
           : "pc-" +
             Date.now().toString(36) +
             Math.random().toString(36).slice(2, 10);
+      // a site that changes in place often sets its title after its address
+      if (TRANSPORT && ORIGIN + permalink() === CHAT_PAGE.page_url)
+        CHAT_PAGE.title = title();
       // the page it was typed on, should the page have changed under it
       var body = { id: id, text: text, page_url: CHAT_PAGE.page_url };
       if (CHAT_PAGE.permalink) body.permalink = CHAT_PAGE.permalink;

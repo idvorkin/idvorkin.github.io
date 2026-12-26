@@ -371,6 +371,53 @@ describe("annotateTransport", () => {
     expect(inTool("blog-annot-count").textContent).toBe("Review (1)");
   });
 
+  it("one storage for several sites keeps each site's comments and drafts apart", async () => {
+    const t = transport();
+    const goTo = (host: string) => {
+      api()?.close();
+      window.location.hostname = host;
+      (window.location as any).origin = `https://${host}`;
+      w.annotateTransport = t;
+      loadAnnotate();
+    };
+    goTo("news.example");
+    select("jumps");
+    type("saved on news");
+    inTool("blog-annot-save").click();
+    select();
+    type("half typed on news");
+    goTo("other.example");
+    expect(inTool("blog-annot-count").textContent).toBe("Review (0)");
+    select();
+    expect(note().value).toBe("");
+    inTool("blog-annot-cancel").click();
+    inTool("blog-annot-send").click();
+    await settle();
+    expect(sent).toEqual([]);
+    goTo("news.example");
+    expect(inTool("blog-annot-count").textContent).toBe("Review (1) · Unfinished (1)");
+    select();
+    expect(note().value).toBe("half typed on news");
+  });
+
+  it("follows a site that replaces its whole body, and sets its title last", async () => {
+    let path = "/one";
+    closedRoot();
+    w.annotateTransport = transport();
+    loadAnnotate({ page: () => ({ permalink: path, title: document.title }) });
+    await api().chat.open();
+    path = "/two";
+    const body = document.createElement("body");
+    body.innerHTML = PAGE;
+    document.body.replaceWith(body);
+    await vi.advanceTimersByTimeAsync(400);
+    document.title = "Two";
+    (inTool("blog-annot-chat-text") as HTMLTextAreaElement).value = "hello";
+    api().chat.send();
+    await settle();
+    expect(sent[0]).toMatchObject({ page_url: "https://news.example/two", title: "Two" });
+  });
+
   it("a very long quote gives way to the note", async () => {
     document.body.innerHTML = `<main><p>${"word ".repeat(2000)}</p></main>`;
     w.annotateTransport = transport();
@@ -550,6 +597,33 @@ describe("close()", () => {
     expect(note().value).toBe("only here");
     type("");
     expect(tool.close()).toEqual({ ok: true });
+  });
+
+  it("closes once there is room again for what was refused before", () => {
+    let full = true;
+    const held = new Map<string, string>();
+    const storage = {
+      getItem: (k: string) => held.get(k) ?? null,
+      setItem: (k: string, v: string) => {
+        if (full) throw new Error("full");
+        held.set(k, v);
+      },
+      removeItem: (k: string) => void held.delete(k),
+      key: (i: number) => [...held.keys()][i] ?? null,
+      get length() {
+        return held.size;
+      },
+    };
+    w.annotateTransport = transport({ storage });
+    loadAnnotate();
+    select();
+    type("refused at first");
+    inTool("blog-annot-cancel").click();
+    expect(api().close().error).toContain("Not closed");
+    full = false;
+    expect(api().close()).toEqual({ ok: true });
+    expect("blogAnnotate" in window).toBe(false);
+    expect([...held.values()].join()).toContain("refused at first");
   });
 
   it("a send still on its way when it closes ends well, and is not sent twice", async () => {
