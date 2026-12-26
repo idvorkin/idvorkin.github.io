@@ -235,6 +235,39 @@ describe("annotateTransport", () => {
     expect(fetched).toEqual([]);
   });
 
+  it("in Chat, line breaks never send, however they come; Enter and the button do", async () => {
+    w.annotateTransport = transport();
+    loadAnnotate();
+    await api().chat.open();
+    const box = inTool("blog-annot-chat-text") as HTMLTextAreaElement;
+    const put = (text: string, inputType: string) => {
+      box.value += text;
+      box.dispatchEvent(new InputEvent("input", { bubbles: true, inputType }));
+    };
+    const enter = () =>
+      box.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true }));
+    put("typed", "insertText");
+    put("\n", "insertLineBreak");
+    put("\n", "insertLineBreak");
+    put("inserted\n\n", "insertText");
+    put("dictated\n\n", "insertReplacementText");
+    put("composed\n\n", "insertCompositionText");
+    put("pasted\n\n", "insertFromPaste");
+    put("no type\n\n", "");
+    await settle();
+    expect(sent).toEqual([]);
+    expect(box.value).toContain("typed");
+
+    enter();
+    await settle();
+    expect(sent).toHaveLength(1);
+    expect(box.value).toBe("");
+    put("by the button\n\n", "insertText");
+    inTool("blog-annot-chat-send").click();
+    await settle();
+    expect(sent[1].text).toBe("by the button");
+  });
+
   it("shows a failed read's own words, with no address and no Details", async () => {
     const t = transport();
     t.read = vi.fn(() => Promise.reject(new Error("the helper stopped")));

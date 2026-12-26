@@ -51,7 +51,8 @@
                    address, pairing, token, gist, Check, Talk or open PRs.
                    Nothing goes to `send` before a press of Send, and `read` is
                    called only for a page something was sent from: the note box
-                   has Send beside Save, and no "straight to chat".
+                   has Send beside Save, and no "straight to chat". In the chat
+                   box Enter and Send send, and two trailing newlines do not.
                    Such a tool shares the site's localStorage with the page, so
                    notes and drafts never go there: they go to the transport's
                    `storage` (getItem, setItem, removeItem, key, length), or
@@ -5236,7 +5237,8 @@
       }
     });
     // Keyboards and dictation that send no usable Enter key insert newlines
-    // instead: two at the end send, as the note composer saves.
+    // instead: two at the end send, as the note composer saves. Not with a
+    // transport: dictation there often pastes, and pasted text must not send.
     chatTa.addEventListener("input", function () {
       var next = chatTa.value;
       var atEnd =
@@ -5246,7 +5248,7 @@
       chatPrev = next;
       chatEnterAt = step.lastAt;
       chatRemember();
-      if (step.save) chatSend();
+      if (step.save && !TRANSPORT) chatSend();
     });
 
     var stopCapture = stop;
