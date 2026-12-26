@@ -44,8 +44,8 @@
   a script space of its own). All optional and read once, as this file starts;
   a page that sets none is as it was. They are taken only when they are what
   they should be: an element with such an id is a window property too.
-    window.annotateTransport   {send({page_url, title, text, id}), read({page,
-                   after})}, both promises of what POST and GET /page-chat
+    window.annotateTransport   {send({page_url, title, text, id, reply_to?}),
+                   read({page, after})}, both promises of what POST and GET /page-chat
                    answer, or a rejection whose message can be shown. The tool
                    then never fetches. Comments are on, and there is no toggle,
                    address, pairing, token, gist, Check, Talk or open PRs.
@@ -190,6 +190,12 @@
   the same conversation is in the Cockpit; his replies there show in the
   panel, polled every CHAT_POLL_MS while it is open and the tab is visible.
   Each earlier day opens with a line saying how long ago it was.
+  CARDS (Cockpit story 501): a Cockpit that sends `cards` ([{id, title, state,
+  says, rows, answer?, more?, doing?}], ids being those of `messages`) has the
+  chat drawn as one card per question: its short answer, then what was asked
+  about it. The box starts a new question; "Ask about this" makes the next
+  message a follow-up, whose POST carries `reply_to`, the card's id. Without
+  `cards` the panel shows messages, as before.
   A renamed page also sends its earlier addresses (`redirect_from`, as
   `aliases`), so it keeps their thread (Cockpit story 425); a Cockpit that
   predates that ignores them. Same Cockpit address as SEND TO LARRY. A Cockpit that predates the
@@ -2087,21 +2093,50 @@
       "background:var(--annot-accent,#0b5ed7);color:var(--annot-accent-fg,#fff);font:600 13px/1.2 system-ui,sans-serif;cursor:pointer}",
       "#blog-annot-chat .bac-row button:disabled{opacity:.5;cursor:default}",
       "#blog-annot-chat #blog-annot-chat-copy{background:#495057}",
-      "#blog-annot-chat .bac-msg a{color:inherit;text-decoration:underline}",
+      "#blog-annot-chat :is(.bac-msg,.baq-answer) a{color:inherit;text-decoration:underline}",
       // The page's own styles for these must not leak in.
-      "#blog-annot-chat .bac-msg :is(p,ul,ol,li,blockquote,pre){margin:0;font-size:inherit;line-height:inherit;color:inherit;max-width:none}",
+      "#blog-annot-chat :is(.bac-msg,.baq-answer) :is(p,ul,ol,li,blockquote,pre){margin:0;font-size:inherit;line-height:inherit;color:inherit;max-width:none}",
       "#blog-annot-chat .bac-msg>:is(p,ul,ol,blockquote,pre)+*{margin-top:8px}",
-      "#blog-annot-chat .bac-msg :is(ul,ol){padding:0 0 0 20px;white-space:normal}",
+      "#blog-annot-chat :is(.bac-msg,.baq-answer) :is(ul,ol){padding:0 0 0 20px;white-space:normal}",
       "#blog-annot-chat .bac-msg ul{list-style:disc}#blog-annot-chat .bac-msg ol{list-style:decimal}",
       "#blog-annot-chat .bac-msg li{white-space:pre-wrap}#blog-annot-chat .bac-msg li+li{margin-top:4px}",
-      "#blog-annot-chat .bac-msg blockquote{border:0;border-left:3px solid currentColor;padding:0 0 0 10px;background:none}",
-      "#blog-annot-chat .bac-msg :is(code,pre){font:0.92em ui-monospace,Menlo,monospace;background:rgba(127,127,127,.18);color:inherit;border:0;border-radius:4px}",
-      "#blog-annot-chat .bac-msg code{padding:1px 4px}",
-      "#blog-annot-chat .bac-msg pre{padding:8px;overflow-x:auto;white-space:pre}",
+      "#blog-annot-chat :is(.bac-msg,.baq-answer) blockquote{border:0;border-left:3px solid currentColor;padding:0 0 0 10px;background:none}",
+      "#blog-annot-chat :is(.bac-msg,.baq-answer) :is(code,pre){font:0.92em ui-monospace,Menlo,monospace;background:rgba(127,127,127,.18);color:inherit;border:0;border-radius:4px}",
+      "#blog-annot-chat :is(.bac-msg,.baq-answer) code{padding:1px 4px}",
+      "#blog-annot-chat :is(.bac-msg,.baq-answer) pre{padding:8px;overflow-x:auto;white-space:pre}",
+      // The cards. Divs, so that no page's headings or paragraphs restyle them.
+      "#blog-annot-chat{--q-bg:#fff;--q-line:#ced4da;--q-dim:#495057;--q-link:#0b5ed7;--q-good:#237032;--q-warn:#8a5a00}",
+      "#blog-annot-chat[data-cards]{max-height:min(75vh,640px)}",
+      "#blog-annot-chat[data-cards] #blog-annot-chat-log{gap:12px;padding:12px;background:#f1f3f5}",
+      "#blog-annot-chat .baq{flex:none;box-sizing:border-box;padding:16px 16px 4px;border:1px solid var(--q-line);",
+      "border-radius:12px;background:var(--q-bg);overflow-wrap:anywhere;font-size:15px;line-height:20px}",
+      "#blog-annot-chat .baq[data-on]{border-color:var(--q-link)}",
+      "#blog-annot-chat .baq-title{font-weight:600;font-size:17px;line-height:22px}",
+      "#blog-annot-chat .baq-answer{margin-top:8px;font-size:17px;line-height:24px}",
+      "#blog-annot-chat .baq-clip{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}",
+      "#blog-annot-chat .baq-answer.baq-clip{-webkit-line-clamp:3}",
+      "#blog-annot-chat .baq-doing{margin-top:8px;color:var(--q-dim)}",
+      "#blog-annot-chat .baq-then{margin-top:8px;padding-left:12px;border-left:3px solid var(--q-line)}",
+      "#blog-annot-chat .baq-then>*+*{margin-top:4px}",
+      "#blog-annot-chat .baq-all{display:flex;flex-direction:column;gap:8px;margin-top:12px}",
+      "#blog-annot-chat .baq-foot,#blog-annot-chat .baq-about{display:flex;align-items:center;",
+      "justify-content:space-between;gap:12px;min-height:44px}",
+      "#blog-annot-chat .baq-foot span{font-weight:600;color:var(--q-warn)}",
+      "#blog-annot-chat .baq-foot [data-state='answered']{color:var(--q-good)}",
+      "#blog-annot-chat .baq-foot :is([data-state='sent'],[data-state='next'],[data-state='stopped']){color:var(--q-dim)}",
+      "#blog-annot-chat .baq-link{min-width:44px;min-height:44px;margin:0;padding:0;border:0;background:none;text-align:left;",
+      "color:var(--q-link);font:600 15px/20px system-ui,sans-serif;cursor:pointer;touch-action:manipulation}",
+      "#blog-annot-chat .baq-link:focus-visible{outline:2px solid var(--q-link);outline-offset:2px;border-radius:4px}",
+      "#blog-annot-chat .baq-more{display:block;margin:-4px 0}",
+      "#blog-annot-chat .baq-about{padding:0 12px;border-top:1px solid var(--q-line);font-size:15px;color:var(--q-dim)}",
+      "#blog-annot-chat .baq-about span{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}",
+      "#blog-annot-chat :is(.baq-more,.baq-about)[hidden]{display:none}",
       "@media (prefers-color-scheme:dark){#blog-annot-chat{background:#1e1f22;",
-      "color:#e9ecef;border-color:#3a3d42}",
+      "color:#e9ecef;border-color:#3a3d42;--q-bg:#2c2f33;--q-line:#495057;--q-dim:#adb5bd;--q-link:#8ab4f8;--q-good:#8ce99a;--q-warn:#ffc078}",
+      "#blog-annot-chat[data-cards] #blog-annot-chat-log{background:#1e1f22}",
       "#blog-annot-chat .bac-head,#blog-annot-chat .bac-row{border-color:#3a3d42}",
       "#blog-annot-chat .bac-msg[data-who='larry']{background:#2c2f33;color:#e9ecef}",
+      "#blog-annot-chat .baq .bac-msg[data-who='larry']{background:#1e1f22}",
       "#blog-annot-chat textarea{background:#2c2f33;color:#e9ecef;border-color:#495057}}",
       "#blog-annot-marks{position:absolute;top:0;left:0;width:0;height:0;",
       "z-index:9990;-webkit-user-select:none;user-select:none}",
@@ -4458,9 +4493,11 @@
       chatLog.textContent = "";
       chatStatus("");
       chatSeen = {};
+      chatRows = {};
       chatDayLast = "";
       chatLastId = null;
       chatFails = 0;
+      chatView(null);
       chatRestore();
       countNotes();
       if (!chatPanel.hidden) chatTick();
@@ -4501,6 +4538,11 @@
     var chatTimer = null;
     var chatLastId = null; // the newest message id the panel has from a poll
     var chatSeen = {}; // message id -> its bubble
+    var chatRows = {}; // message id -> the message, `local` until a poll has it
+    var chatCards = null; // the Cockpit's cards; null draws the messages
+    var chatDrawn = {}; // card id -> {el, sig}
+    var chatWhole = {}; // card id -> true once More was pressed
+    var chatAbout = null; // {id, title}: the card the box is about
     var chatDayLast = ""; // the last "N days ago" line drawn, so one per day
     var chatBusy = ""; // the id of the message on its way
 
@@ -4522,13 +4564,13 @@
     chatPanel.setAttribute("aria-label", "Chat with Larry about this page");
     chatPanel.hidden = true;
     chatPanel.innerHTML =
-      '<div class="bac-head"><b>Larry · this page</b>' +
+      '<div class="bac-head"><b></b>' +
       '<button type="button" id="blog-annot-chat-close" aria-label="Close chat">×</button></div>' +
       '<div id="blog-annot-chat-log" aria-live="polite"></div>' +
       '<div id="blog-annot-chat-status"></div>' +
       '<button type="button" id="blog-annot-chat-connect" hidden>Connect to Larry</button>' +
-      '<div class="bac-row"><textarea id="blog-annot-chat-text" rows="2" ' +
-      'placeholder="Talk to Larry about this page…"></textarea>' +
+      '<div class="baq-about" hidden><span></span><button type="button" class="baq-link">New question</button></div>' +
+      '<div class="bac-row"><textarea id="blog-annot-chat-text" rows="2"></textarea>' +
       '<button type="button" id="blog-annot-chat-copy">Copy</button>' +
       '<button type="button" id="blog-annot-chat-send">Send</button></div>';
     if (!THREAD) put(chatPanel);
@@ -4620,12 +4662,14 @@
           body: JSON.stringify(body),
         });
       keep(SENT_FROM_KEY + body.page_url, { at: Date.now() });
-      return carried("send", {
+      var what = {
         page_url: body.page_url,
         title: body.title || "",
         text: body.text,
         id: body.id,
-      });
+      };
+      if (body.reply_to) what.reply_to = body.reply_to;
+      return carried("send", what);
     }
     function sentFrom(page) {
       return !!kept(SENT_FROM_KEY + page);
@@ -4815,13 +4859,16 @@
         chatLog.appendChild(el);
         if (m.id) chatSeen[m.id] = el;
       }
+      chatFill(el, m, state);
+      chatLog.scrollTop = chatLog.scrollHeight;
+      return el;
+    }
+    function chatFill(el, m, state) {
       el.setAttribute("data-who", m.who === "larry" ? "larry" : "igor");
       chatSetText(el, String(m.text || ""), m.who === "larry");
       if (state) el.setAttribute("data-state", state);
       else el.removeAttribute("data-state");
       chatMark(el, m.receipt);
-      chatLog.scrollTop = chatLog.scrollHeight;
-      return el;
     }
 
     // An attribute, drawn by CSS: chatSetText empties the bubble's children.
@@ -4835,6 +4882,243 @@
       el.setAttribute("data-receipt", receipt);
       el.setAttribute("data-mark", mark[0]);
       el.title = mark[1];
+    }
+
+    // ---- the chat as cards, see CARDS
+    var CARD_LINES = 6; // of what came after the answer: three questions and answers
+
+    // Cards or messages from here on; `cards` as the Cockpit sent it.
+    function chatView(cards) {
+      var turned = !cards !== !chatCards;
+      chatCards = cards;
+      if (turned) {
+        chatLog.textContent = "";
+        chatSeen = {};
+        chatDrawn = {};
+        chatDayLast = "";
+        chatPanel.toggleAttribute("data-cards", !!cards);
+        if (!cards)
+          Object.keys(chatRows).forEach(function (id) {
+            chatAdd(chatRows[id]);
+          });
+      }
+      chatLabel();
+    }
+
+    // What the head and the box say they are for.
+    function chatLabel() {
+      var line = chatPanel.querySelector(".baq-about");
+      line.hidden = !chatAbout;
+      line.firstChild.textContent = chatAbout ? "About: " + chatAbout.title : "";
+      chatPanel.querySelector(".bac-head b").textContent = chatCards
+        ? "Questions on this page"
+        : "Larry · this page";
+      chatTa.placeholder = chatAbout
+        ? "Ask about this answer"
+        : chatCards
+          ? "Ask a new question"
+          : "Talk to Larry about this page…";
+    }
+    function chatSetAbout(about) {
+      chatAbout = about;
+      chatRemember(true);
+      chatLabel();
+      if (chatCards) chatDrawCards(about && about.id);
+      chatTa.focus({ preventScroll: true }); // in the tap, or an iPhone opens no keyboard
+    }
+
+    function chatDiv(into, cls, text) {
+      var el = chatNode("div", into);
+      el.className = cls;
+      chatText(el, text);
+      return el;
+    }
+    function chatButton(into, cls, text, run) {
+      var b = chatNode("button", into);
+      b.type = "button";
+      b.className = cls;
+      b.textContent = text;
+      b.onclick = run;
+      return b;
+    }
+
+    // The Cockpit's cards with what it has not filed yet: on its card, or a
+    // new one. `mine` is [{m, state}], a state being sending, unsent or "".
+    function chatCardsNow() {
+      var filed = {};
+      var cards = chatCards.map(function (c) {
+        c.rows.forEach(function (id) {
+          filed[id] = true;
+        });
+        return Object.assign({ mine: [] }, c);
+      });
+      function file(m, about, state) {
+        var card = cards.filter(function (c) {
+          return about && c.rows.indexOf(about) >= 0;
+        })[0];
+        if (!card) {
+          var title = m.text.replace(/\s+/g, " ").trim();
+          if (title.length > 140) title = title.slice(0, 139) + "…";
+          card = { id: m.id, title: title, rows: [], mine: [], isNew: true };
+          cards.push(card);
+        }
+        card.mine.push({ m: m, state: state });
+        card.state = "sent";
+        card.says = { sending: "Sending…", unsent: "" }[state];
+        if (card.says === undefined) card.says = "Sent";
+      }
+      Object.keys(chatRows).forEach(function (id) {
+        var m = chatRows[id];
+        if (m.local && !filed[id]) file(m, m.reply_to, "");
+      });
+      chatUnsent().forEach(function (u) {
+        var b = u.body;
+        file(
+          { id: b.id, who: "igor", text: b.text, unsent: u },
+          b.reply_to,
+          b.id === chatBusy ? "sending" : "unsent"
+        );
+      });
+      return cards.filter(function (c) {
+        // older than what a read brings: its words are not here
+        return (
+          c.mine.length ||
+          c.rows.some(function (id) {
+            return chatRows[id];
+          })
+        );
+      });
+    }
+
+    // Only a card that changed is made again: the rest keep their place, their
+    // focus and their selected text, and are not read out twice. `show` is the
+    // card to bring into sight.
+    function chatDrawCards(show) {
+      var fresh = !chatLog.firstChild;
+      var low =
+        chatLog.scrollHeight - chatLog.scrollTop - chatLog.clientHeight < 8;
+      var was = chatDrawn;
+      chatDrawn = {};
+      chatCardsNow().forEach(function (c, i) {
+        var on =
+          !!chatAbout &&
+          (c.id === chatAbout.id || c.rows.indexOf(chatAbout.id) >= 0);
+        var sig = JSON.stringify([
+          c,
+          on,
+          !!chatWhole[c.id],
+          c.rows.map(function (id) {
+            return chatRows[id] ? chatRows[id].receipt || 1 : 0;
+          }),
+        ]);
+        var had = was[c.id];
+        delete was[c.id];
+        var el = had && had.sig === sig ? had.el : chatCard(c, on);
+        if (had && had.el !== el) {
+          var focus = had.el.querySelector(":focus");
+          had.el.replaceWith(el);
+          focus = focus && el.querySelector("." + focus.className.split(" ")[1]);
+          if (focus) focus.focus({ preventScroll: true });
+        }
+        if (chatLog.children[i] !== el)
+          chatLog.insertBefore(el, chatLog.children[i] || null);
+        chatDrawn[c.id] = { el: el, sig: sig };
+        // More is there when something is cut off, which only the page knows
+        var more = el.querySelector(".baq-more");
+        [].forEach.call(el.querySelectorAll(".baq-clip"), function (x) {
+          if (x.scrollHeight > x.clientHeight + 1) more.hidden = false;
+        });
+      });
+      Object.keys(was).forEach(function (id) {
+        was[id].el.remove();
+      });
+      var card = show && chatDrawn[show];
+      if (card) {
+        var a = card.el.getBoundingClientRect();
+        var b = chatLog.getBoundingClientRect();
+        if (a.top < b.top || a.height > b.height)
+          chatLog.scrollTop += a.top - b.top - 12;
+        else if (a.bottom > b.bottom)
+          chatLog.scrollTop += a.bottom - b.bottom + 12;
+      } else if (fresh || low) chatLog.scrollTop = chatLog.scrollHeight;
+    }
+
+    function chatCard(c, on) {
+      var el = document.createElement("div");
+      var whole = !!chatWhole[c.id];
+      var answer = chatRows[c.answer];
+      var more = (c.more || []).filter(function (x) {
+        return chatRows[x.id];
+      });
+      var left = Math.max(0, more.length - CARD_LINES);
+      var first = answer ? answer.text.trim().split(/\n[ \t]*\n/)[0] : "";
+      el.className = "baq";
+      el.setAttribute("role", "article");
+      el.toggleAttribute("data-on", on);
+      var title = chatDiv(el, "baq-title", c.title);
+      title.setAttribute("role", "heading");
+      title.setAttribute("aria-level", "3");
+      if (whole) {
+        var all = chatDiv(el, "baq-all");
+        c.rows.forEach(function (id) {
+          var m = chatRows[id];
+          if (!m) return;
+          m = Object.assign({}, m, { who: m.who === "igor" ? "igor" : "larry" });
+          chatFill(chatDiv(all, "bac-msg"), m);
+        });
+      } else if (answer) {
+        chatSetText(chatDiv(el, "baq-answer baq-clip"), first, true);
+      } else if (!c.answer && c.state !== "sent") {
+        chatDiv(el, "baq-doing", c.doing || "Larry has it");
+      }
+      var toggle = chatButton(
+        el,
+        "baq-link baq-more",
+        whole ? "Less" : left ? "More, with " + left + " earlier" : "More",
+        function () {
+          if (whole) delete chatWhole[c.id];
+          else chatWhole[c.id] = true;
+          chatDrawCards(c.id);
+        }
+      );
+      toggle.setAttribute("aria-expanded", String(whole));
+      toggle.hidden = !(
+        whole ||
+        left ||
+        (answer && first !== answer.text.trim())
+      );
+      var mine = c.isNew ? [] : c.mine;
+      if ((!whole && more.length) || mine.length) {
+        var then = chatDiv(el, "baq-then");
+        var line = function (who, words) {
+          var p = chatDiv(then, "baq-clip");
+          chatText(
+            chatNode("b", p),
+            { igor: "You: ", larry: "Larry: " }[who] || "Agent: "
+          );
+          chatText(p, words);
+        };
+        if (!whole)
+          more.slice(left).forEach(function (x) {
+            line(chatRows[x.id].who, x.words);
+          });
+        mine.forEach(function (x) {
+          line("igor", x.m.text);
+        });
+      }
+      if (!whole && answer && c.doing) chatDiv(el, "baq-doing", c.doing);
+      c.mine.forEach(function (x) {
+        if (x.state === "unsent") chatUnsentRow(el, x.m.unsent);
+      });
+      var foot = chatDiv(el, "baq-foot");
+      var says = chatNode("span", foot);
+      says.setAttribute("data-state", c.state);
+      says.textContent = c.says;
+      if (!c.isNew)
+        chatButton(foot, "baq-link baq-ask", "Ask about this", function () {
+          chatSetAbout({ id: c.id, title: c.title });
+        });
+      return el;
     }
 
     // fromId re-reads the whole thread and, when it holds that message,
@@ -4864,19 +5148,23 @@
             if (!has) return true;
             chatLog.textContent = "";
             chatSeen = {};
+            chatRows = {};
             chatDayLast = "";
             chatLastId = null;
           }
+          chatView(Array.isArray(out.cards) ? out.cards : null);
           msgs.forEach(function (m) {
             if (m.id) keep(UNSENT_KEY + m.id, null); // it landed after all
-            chatAdd(m);
+            if (m.id) chatRows[m.id] = m;
+            if (!chatCards) chatAdd(m);
             if (m.id) chatLastId = m.id;
           });
-          chatDrawUnsent();
           var receipts = out.receipts || {};
           Object.keys(receipts).forEach(function (id) {
+            if (chatRows[id]) chatRows[id].receipt = receipts[id];
             if (chatSeen[id]) chatMark(chatSeen[id], receipts[id]);
           });
+          chatDrawUnsent();
           if (!chatBusy)
             chatStatus(
               TRANSPORT && !sentFrom(asked.page_url)
@@ -5057,11 +5345,13 @@
     function chatDraftKey(what) {
       return DRAFT_KEY + what + "|" + CHAT_PAGE.page_url;
     }
-    function chatRemember() {
+    function chatRemember(anyway) {
       var text = chatTa.value;
-      if (THREAD || text === chatDraft) return;
+      if (THREAD || (text === chatDraft && !anyway)) return;
       chatDraft = text;
-      var draft = text.trim() ? { text: text, was: chatWas } : null;
+      var draft = text.trim()
+        ? { text: text, was: chatWas, about: chatAbout || undefined }
+        : null;
       if (!keep(chatDraftKey("chat"), draft)) chatStatus(NO_ROOM);
     }
     // The page's own draft into the box, after any words of a Talk whose
@@ -5071,6 +5361,8 @@
       var draft = kept(chatDraftKey("chat")) || { text: "" };
       chatTa.value = chatPrev = chatDraft = draft.text;
       chatWas = draft.was || null;
+      chatAbout = draft.about || null;
+      chatLabel();
       var said = !talk && !talkPending && kept(chatDraftKey("talk"));
       if (said) {
         chatPutBack(said.text);
@@ -5097,31 +5389,18 @@
     function chatDrawUnsent() {
       if (THREAD) return;
       var list = chatUnsent();
-      list.forEach(function (m) {
-        var id = m.body.id;
-        var state = id === chatBusy ? "sending" : "unsent";
-        if (chatSeen[id] && chatSeen[id].getAttribute("data-state") === state)
-          return;
-        var el = chatAdd({ id: id, who: "igor", text: m.body.text }, state);
-        if (state === "sending") return;
-        var row = document.createElement("div");
-        row.className = "bac-unsent";
-        row.textContent = "Not sent";
-        [
-          ["Retry", chatPost],
-          ["Edit", chatEdit],
-        ].forEach(function (act) {
-          var b = document.createElement("button");
-          b.type = "button";
-          b.textContent = act[0];
-          b.onclick = function () {
-            act[1](m);
-          };
-          row.appendChild(b);
+      if (chatCards) chatDrawCards();
+      else
+        list.forEach(function (m) {
+          var id = m.body.id;
+          var state = id === chatBusy ? "sending" : "unsent";
+          if (chatSeen[id] && chatSeen[id].getAttribute("data-state") === state)
+            return;
+          var el = chatAdd({ id: id, who: "igor", text: m.body.text }, state);
+          if (state === "sending") return;
+          chatUnsentRow(el, m);
+          chatLog.scrollTop = chatLog.scrollHeight;
         });
-        el.appendChild(row);
-        chatLog.scrollTop = chatLog.scrollHeight;
-      });
       byId("blog-annot-chat-toggle").textContent =
         "Chat" +
         (!chatPanel.hidden
@@ -5132,12 +5411,24 @@
               ? " · draft"
               : "");
     }
+    function chatUnsentRow(into, m) {
+      var row = chatDiv(into, "bac-unsent", "Not sent");
+      chatButton(row, "", "Retry", function () {
+        chatPost(m);
+      });
+      chatButton(row, "", "Edit", function () {
+        chatEdit(m);
+      });
+    }
     // Back in the box, to change or copy. Sent as it was, it keeps its id.
     function chatEdit(m) {
       if (chatBusy === m.body.id) return;
       chatWas = { text: m.body.text, id: m.body.id };
+      chatAbout = m.about || null;
       chatPutBack(m.body.text);
+      chatLabel();
       keep(m.key, null);
+      if (chatCards) chatDrawCards();
       var el = chatSeen[m.body.id];
       delete chatSeen[m.body.id];
       if (el) el.remove();
@@ -5172,11 +5463,14 @@
       if (CHAT_PAGE.source_repo) body.source_repo = CHAT_PAGE.source_repo;
       if (CHAT_PAGE.source_repo && CHAT_PAGE.source_path)
         body.source_path = CHAT_PAGE.source_path;
+      if (chatAbout) body.reply_to = chatAbout.id;
       var m = { key: UNSENT_KEY + id, at: Date.now(), body: body };
+      if (chatAbout) m.about = chatAbout;
       keep(m.key, m); // before it leaves the box
-      chatWas = null;
+      chatWas = chatAbout = null;
       chatTa.value = chatPrev = "";
       chatRemember();
+      chatLabel();
       return chatPost(m);
     }
 
@@ -5190,6 +5484,7 @@
       chatBusy = id;
       chatSendBtn.disabled = true;
       chatDrawUnsent();
+      if (chatCards) chatDrawCards(m.body.reply_to || id);
       return postChat(m.body)
         .then(
           function (out) {
@@ -5199,12 +5494,17 @@
             // chatLastId stays put: a reply that landed before this message
             // still comes in on the next poll, and this one is not shown twice.
             var sent = (out && out.messages && out.messages[0]) || {};
-            chatAdd({
+            var row = {
               id: id,
               who: "igor",
               text: m.body.text,
               receipt: sent.receipt,
-            });
+              reply_to: m.body.reply_to,
+              local: true,
+            };
+            // a poll may have had it first
+            if (!chatRows[id]) chatRows[id] = row;
+            if (!chatCards) chatAdd(row);
             chatStatus("");
             if (fresh) return chatPoll(id);
           },
@@ -5232,6 +5532,9 @@
       };
     chatPanel.querySelector("#blog-annot-chat-close").onclick = chatClose;
     chatSendBtn.onclick = chatSend;
+    chatPanel.querySelector(".baq-about button").onclick = function () {
+      chatSetAbout(null);
+    };
     chatPanel.querySelector("#blog-annot-chat-connect").onclick = connectOpen;
     // Copy works with or without Larry: the message with the page link,
     // to paste to Igor anywhere.
