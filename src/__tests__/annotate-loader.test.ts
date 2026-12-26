@@ -306,6 +306,38 @@ describe("annotateTransport", () => {
     ]);
   });
 
+  it("counts, lists and sends this page's comments only", async () => {
+    let v = "one";
+    w.annotateTransport = transport();
+    loadAnnotate({ page: () => ({ permalink: `/watch?v=${v}`, title: v }) });
+    const save = (text: string) => {
+      select();
+      type(text);
+      inTool("blog-annot-save").click();
+      vi.advanceTimersByTime(5);
+    };
+    // as a video site does: a new address, and new content under it
+    const moveTo = async (next: string) => {
+      v = next;
+      document.querySelector("main")?.appendChild(document.createElement("p"));
+      await vi.advanceTimersByTimeAsync(400);
+    };
+    save("on one");
+    await moveTo("two");
+    expect(inTool("blog-annot-count").textContent).toBe("Review (0)");
+    save("on two");
+    expect(inTool("blog-annot-count").textContent).toBe("Review (1)");
+    inTool("blog-annot-open").click();
+    expect(inTool("blog-annot-list").textContent).toContain("on two");
+    expect(inTool("blog-annot-list").textContent).not.toContain("on one");
+    inTool("blog-annot-close").click();
+    inTool("blog-annot-send").click();
+    await settle();
+    expect(sent.map((m) => m.text)).toEqual(['"quick brown fox" — on two']);
+    await moveTo("one");
+    expect(inTool("blog-annot-count").textContent).toBe("Review (1)");
+  });
+
   it("a very long quote gives way to the note", async () => {
     document.body.innerHTML = `<main><p>${"word ".repeat(2000)}</p></main>`;
     w.annotateTransport = transport();

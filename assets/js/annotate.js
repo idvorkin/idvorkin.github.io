@@ -1683,6 +1683,11 @@
     function loadBuffer() {
       return loadNotes(BUF_KEY);
     }
+    // What Review shows and Send sends. A page's own script goes by the whole
+    // site; a transport is asked for the page in front, so by that alone.
+    function toSend() {
+      return TRANSPORT ? loadBuffer().filter(onPage) : loadBuffer();
+    }
     function loadNotes(key) {
       try {
         var raw = store().getItem(key);
@@ -2241,7 +2246,7 @@
         !!THREAD && !text && !loadBuffer().length && !drafts().length;
     }
     function countNotes() {
-      var n = loadBuffer().length;
+      var n = toSend().length;
       var half = drafts().length;
       var done = OWN_WAY ? 0 : loadNotes(HANDLED_KEY).filter(onPage).length;
       if (THREAD && (n || half)) pill.hidden = false;
@@ -3406,7 +3411,7 @@
     }
 
     function openReview() {
-      var list = loadBuffer();
+      var list = toSend();
       var half = drafts();
       var page = shownText();
       var sent = OWN_WAY ? [] : loadNotes(SENT_KEY).filter(onPage);
@@ -3637,7 +3642,7 @@
     function sendToLarry(quiet, again) {
       if (sending)
         return Promise.resolve({ error: "a send is already under way" });
-      var list = loadBuffer().filter(function (a) {
+      var list = toSend().filter(function (a) {
         return !again || a.batch;
       });
       if (!list.length) {
