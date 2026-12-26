@@ -4,7 +4,7 @@ title: "Anxiety, the gap between reality and expectations"
 tags:
 permalink: /anxiety
 aliases: ["/anxiety", "/anxious"]
-imagefeature: https://github.com/idvorkin/blob/raw/master/noun-depression.png
+imagefeature: https://github.com/idvorkin/blob/raw/master/blog/raccoon-anxiety-wrapped-in-cloud.webp
 redirect_from:
   - /anxious
 ---
