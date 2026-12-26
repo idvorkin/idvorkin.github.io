@@ -1,0 +1,71 @@
+---
+layout: post
+title: "Cool Ways to Use Jev, an AI That Only Judges"
+permalink: /jev
+tags:
+  - ai
+  - magic
+imagefeatureblob: blog/raccoon-jev-verdict.webp
+---
+
+<!--
+INSTRUCTIONS FOR CLAUDE — do not render
+- Never say how a trick is done, whose trick it is, or what the hidden object is. "The hidden card" is as far as it goes.
+- Every number here is from a small test and carries its date. Re-check before changing one.
+-->
+
+I practice a card change over and over, and the whole time one card has to stay hidden. Did it show? It's hard to tell while I'm busy doing the move. So I have a model go through the video a frame at a time and answer one question: can you see any of the hidden card? It gives me back a number between 0 and 1.
+
+{% include ai-slop.html percent="90" %}
+
+{% include blob_image_float_right.html src="blog/raccoon-jev-verdict.webp" alt="The felt raccoon in a DID IT SHOW? t-shirt holding up the king of hearts, next to a small felt owl in a judge's wig holding up a paddle that says 0.1" %}
+
+Magicians call that a flash. The model is [Jev](https://docs.typesafe.ai/introduction), from TypeSafe. It can't tell me why I flashed or what to practice next. All it does is judge, and for this that's all I need.
+
+<!-- prettier-ignore-start -->
+<!-- vim-markdown-toc-start -->
+
+- [Did the card flash?](#did-the-card-flash)
+- [Two kinds of intelligence](#two-kinds-of-intelligence)
+- [Where else is a judge enough?](#where-else-is-a-judge-enough)
+- [When not to use it](#when-not-to-use-it)
+
+<!-- vim-markdown-toc-end -->
+<!-- prettier-ignore-end -->
+
+## Did the card flash?
+
+I tried it on December 26, 2026, on 38 frames from four of my practice moves:
+
+- **Card changes: 20 of 20 frames right.** I fixed the question and the cut-off before seeing any of these scores.
+- **A different move: 15 of 16 right.** This is the weaker result, because I picked the question and the cut-off after trying them on those same frames. Two more frames were too unclear to count.
+- **Speed and cost:** about 0.3 seconds a frame, and about 1.4 cents for a minute of video at 4 frames a second. That's at [half price through December 31](https://docs.typesafe.ai/models), so double it after.
+
+It missed the frame where only an edge was showing. A flash shorter than a quarter of a second can fall between frames. It can also cry wolf: when I painted the hidden card out of four frames, one of them still came back as a flash. And this was saved frames, not live practice. TypeSafe itself says [images aren't ready for production](https://docs.typesafe.ai/images) yet.
+
+The same trick works at the front door. Todd Dailey asked it "is a person in this frame?" and [it found 23 of 23 people](https://x.com/twid/status/2110540947834769746) on their doorbell camera, where their old setup found 14 (their numbers, October 2026).
+
+## Two kinds of intelligence
+
+- **An LLM writes.** Ask it anything, and you get words back.
+- **Jev judges.** You ask a question with a fixed set of answers (yes or no, pick one, score it, draw a box around it), and you get numbers back.
+
+They're two different tools, but not two different species. Jev [starts from a pretrained language model](https://docs.typesafe.ai/introduction/machine-learning-primer) and reads plain English like one. The difference is what it was trained to give back: a decision and how likely it is to be right, instead of text. An LLM [can judge too](/ai-testing#llm-as-judge). It just has to write its verdict down.
+
+TypeSafe's CTO says ["Jev is just a classifier"](https://x.com/EGafni/status/2123880920142975355), and classifiers are old. What's new is how little work it takes to get one. For my [card detector](/side-quests#magic-monitor-card-detection) I had to train a model. For this I wrote a sentence. Jev isn't the only one either: OpenAI has [decision models](https://developers.openai.com/api/docs/guides/decisions) too.
+
+## Where else is a judge enough?
+
+- **Did I make all my points?** [Intelliprompter](https://docs.typesafe.ai/cookbooks/intelliprompter) is a teleprompter that listens and ticks off your points as you cover them. "Did they say this yet?" is a yes or no, asked again every half second.
+- **Does this comment need me?** Mine reads comments on public GitHub repos and drops the ones that are just "merged, thanks". In October and November 2026 it dropped 6 of 16 from other people. All 6 were right to drop, and it kept all 3 that needed an answer.
+- **Which helper should hear this?** I talk to AI on calls, and some sentences belong with a different helper. The list of helpers is fixed, so it's a pick. On one call (December 26, 2026) it caught 24 of the 32 that should have gone over, and sent 6 of 22 that shouldn't have.
+- **Was that answer a mistake?** Does what the AI just told me match what it looked up? This one is weak so far. On ten old calls it flagged 11 answers, and only 4 were real mistakes (December 26, 2026).
+- **Is this card right before I see it?** My agents send me little cards with a decision to make. A judge can check each one against the thing it's summing up. I haven't built this one. TypeSafe has [a recipe](https://docs.typesafe.ai/cookbooks/verify_llm_outputs).
+
+## When not to use it
+
+- **You need words.** A reply, a summary, or the reason why. It has none to give.
+- **Code can work it out.** Counting, math and dates are on TypeSafe's own list of [what it's bad at](https://docs.typesafe.ai/model-jaggedness).
+- **It takes several steps to figure out.** That's a job for an LLM that can think it through.
+- **You can't write the question down.** Jev answers the question you wrote, not the one you meant.
+- **You haven't tested it on your own examples.** 0.9 is not a promise. This is [software with intelligence inside it](/whats-left#when-agents-are-part-of-the-software), so it needs [evals](/subjective-evals) like the rest.
