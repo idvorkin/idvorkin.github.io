@@ -124,7 +124,7 @@ describe("Talk while pointing", () => {
     const calls = stubFetch(() => json({ state: "idle" }));
     boot();
     expect(talkBtn().hidden).toBe(false);
-    expect(talkBtn().textContent).toBe("🎙 Talk");
+    expect(talkBtn().textContent).toBe("Talk");
     point("fox");
     expect(getUserMedia).not.toHaveBeenCalled();
     expect(posts(calls)).toHaveLength(0);
@@ -301,7 +301,7 @@ describe("Talk while pointing", () => {
     const calls = stubFetch(() => json({ state: "idle" }));
     boot();
     await api().talk.start();
-    expect(talkBtn().textContent).toBe("🎙 No mic");
+    expect(talkBtn().textContent).toBe("No mic");
     expect(talkBtn().title).toContain("Permission denied");
     expect(api().talk.state()).toBeNull();
     expect(posts(calls)).toHaveLength(0);
@@ -363,6 +363,7 @@ describe("Talk with live words", () => {
   beforeEach(() => {
     localStorage.clear();
     FakeAudio.level = 0;
+    FakeRecorder.made = [];
     words = new FakeWords();
     stream = new FakeStream();
     answer = () => json({ ok: true, text_used: true });
@@ -421,6 +422,79 @@ describe("Talk with live words", () => {
     part("send").click();
     await flush();
     expect(bodies().map((b) => b.text)).toEqual(["Cut this table"]);
+  });
+
+  it("Send + next sends, and listens again on the same microphone", async () => {
+    await api().talk.start();
+    words.hear("One");
+    words.tail = "One done";
+    point("fox");
+    part("next").click();
+    await vi.waitFor(() => expect(FakeRecorder.made).toHaveLength(2));
+    expect(navigator.mediaDevices.getUserMedia).toHaveBeenCalledTimes(1);
+    expect(stream.stopped).toBe(0);
+    expect(box().hidden).toBe(false);
+    expect(text().value).toBe("");
+    expect(part("said").textContent).toContain("Listening");
+    words.tail = "Two done";
+    point("chart");
+    part("send").click();
+    await flush();
+    expect(stream.stopped).toBe(1);
+    expect(bodies()).toMatchObject([
+      { text: "One done", targets: [{ id: "fox" }] },
+      { text: "Two done", targets: [{ id: "chart" }] },
+    ]);
+    expect(bodies()[0].id).not.toBe(bodies()[1].id);
+    expect(box().hidden).toBe(true);
+  });
+
+  it("Send + next after a look at the words sends the edit and starts another", async () => {
+    await api().talk.start();
+    words.hear("Make this bigg");
+    part("stop").click();
+    await flush();
+    text().value = "Make this bigger";
+    part("next").click();
+    await vi.waitFor(() => expect(FakeRecorder.made).toHaveLength(2));
+    expect(bodies().map((b) => b.text)).toEqual(["Make this bigger"]);
+    expect(talkBtn().getAttribute("data-state")).toBe("rec");
+  });
+
+  it("one that fails behind the next comes back when the next has gone", async () => {
+    answer = () => json({ ok: false, error: "down" }, 502);
+    await api().talk.start();
+    words.hear("First");
+    part("next").click();
+    await vi.waitFor(() => expect(part("said").textContent).toContain("wasn't sent"));
+    expect(FakeRecorder.made).toHaveLength(2);
+    const leaving = new Event("beforeunload", { cancelable: true });
+    window.dispatchEvent(leaving);
+    expect(leaving.defaultPrevented).toBe(true);
+    answer = () => json({ ok: true, text_used: true });
+    words.hear("Second");
+    part("send").click();
+    await vi.waitFor(() => expect(text().value).toBe("First"));
+    expect(box().hidden).toBe(false);
+    expect(part("said").textContent).toContain("Not sent (down)");
+    part("send").click();
+    await flush();
+    expect(bodies().map((b) => b.text)).toEqual(["First", "Second", "First"]);
+    expect(bodies()[2].id).toBe(bodies()[0].id);
+    expect(box().hidden).toBe(true);
+  });
+
+  it("Comments off right after Send + next turns the mic off and keeps the words", async () => {
+    await api().talk.start();
+    words.hear("Wait");
+    part("next").click();
+    api().set(false);
+    await flush();
+    expect(stream.stopped).toBeGreaterThan(0);
+    expect(FakeRecorder.made).toHaveLength(1);
+    expect(posts(calls)).toHaveLength(0);
+    api().set(true);
+    expect(text().value).toBe("Wait");
   });
 
   it("the bar moves with the sound, and silence is said", async () => {
@@ -516,7 +590,7 @@ describe("Talk with live words", () => {
     expect(stream.stopped).toBe(1);
     expect(box().hidden).toBe(true);
     expect(posts(calls)).toHaveLength(0);
-    expect(talkBtn().textContent).toBe("🎙 Talk");
+    expect(talkBtn().textContent).toBe("Talk");
   });
 
   it("a box emptied by hand does not send the words deleted from it", async () => {

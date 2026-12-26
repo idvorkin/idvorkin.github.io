@@ -181,12 +181,12 @@ describe("Send to Larry on the collapsed pill", () => {
   const send = () => document.getElementById("blog-annot-send") as HTMLButtonElement;
   const preload = (list: unknown[]) => localStorage.setItem("blogAnnotateBuffer", JSON.stringify(list));
 
-  it("sits next to Open, greyed out with no notes", () => {
+  it("sits next to Read comments, greyed out with no notes", () => {
     stubFetch(githubPrs);
     boot("_d/foo.md");
     const pill = document.getElementById("blog-annot-pill") as HTMLElement;
-    expect(send().parentElement).toBe(pill);
-    expect(document.getElementById("blog-annot-open")?.nextElementSibling).toBe(send());
+    expect(pill.contains(send())).toBe(true);
+    expect(document.getElementById("blog-annot-open")?.previousElementSibling).toBe(send());
     expect(send().disabled).toBe(true);
   });
 
@@ -218,7 +218,7 @@ describe("Send to Larry on the collapsed pill", () => {
     boot("_d/foo.md");
     await api().sendToLarry();
     expect(send().disabled).toBe(false);
-    expect(send().textContent).toBe("Send to Larry");
+    expect(send().textContent).toBe("Send 1 comment");
   });
 });
 
