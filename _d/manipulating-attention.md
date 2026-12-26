@@ -8,6 +8,8 @@ tags:
   - ai
 ---
 
+Why can I watch 9 hours of TikTok without missing a beat, but I can't force myself to meditate for 2 minutes? TikTok takes nothing to [start](/activation#starting-energy), and it's really hard to [stop](/activation#stopping-energy). Meditation is the other way around. Can I swap them?
+
 TikTok sucks up your attention, and something about that feels good, like it hacks flow. It turns out Claude Code with a bunch of terminals hacks flow the same way. Can we do it on purpose, and get something good for the time?
 
 _Manipulating attention in the AI age._
