@@ -96,7 +96,7 @@ My dad didn't believe in God, and he walked to synagogue every Friday anyway. Wh
 
 That's what I missed when I was running religion through a test plan. Religions persist because they solve hard problems: passing values down generations, building trust between strangers, telling you what to do the day your father dies. You don't have to settle the metaphysics to get the benefit of weekly reflection, shared meals, service, making amends, and a day of rest. Practice shapes who you are through repetition. Belief often follows behavior, and when it doesn't, the practice still works.
 
-The data leans the same way, with a caveat. Among 74,534 women in the Nurses' Health Study, those who attended services more than once a week had 33% lower all-cause mortality over about 16 years than those who never went, and social support was one of the bigger mediators ([Li et al. 2016](https://pubmed.ncbi.nlm.nih.gov/27183175/)). It's observational, so it can't separate going from being the kind of person who goes. But look at what it measured: showing up, not believing.
+The data leans the same way, with a caveat: nurses who went to services more than once a week died less often than those who never went (the numbers are in [Spiritual Health](/spiritual-health#the-practices)). It's observational, so it can't separate going from being the kind of person who goes. But look at what it measured: showing up, not believing.
 
 So my question is which practices reliably open me to meaning while keeping me kind, and where someone like me finds the weekly gathering. The practices side of that lives in [Spiritual Health](/spiritual-health).
 
