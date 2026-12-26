@@ -50,7 +50,7 @@ The code was never the point. Somebody hires the app to do a job - that's the jo
 
 This part didn't go away. I still have to understand what people need, and what they'd use.
 
-Watch what people do, not what they say. [Desire paths](/product#desire-paths-a-methodology-for-discovering-revealed-preferences) - the worn trails that show up where people walk instead of where the planner drew the sidewalk - are the whole method. The app's feedback is the worn grass: the logs, the feature nobody touches, the workaround everyone uses. The speed of that loop is the thing to optimize now, and the loop is mostly not code.
+Watch what people do, not what they say. [Desire paths](/desire-paths) - the worn trails that show up where people walk instead of where the planner drew the sidewalk - are the whole method. The app's feedback is the worn grass: the logs, the feature nobody touches, the workaround everyone uses. The speed of that loop is the thing to optimize now, and the loop is mostly not code.
 
 <!-- TODO(igor): your story. One app where the JTBD/feedback loop was fast, or one where it wasn't and you shipped the wrong job for a month. Swing analyzer? Stack picker? -->
 

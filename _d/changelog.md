@@ -1727,7 +1727,7 @@ _41 commits this week_
 
 ### Product Management
 
-- **[Desire paths](/product#desire-paths-a-methodology-for-discovering-revealed-preferences)** - Discover revealed preferences by [paving where users already walk](https://github.com/idvorkin/idvorkin.github.io/commit/c7a04a612), from campus paths to hashtags to Yegge's hallucination squatting.
+- **[Desire paths](/desire-paths)** - Discover revealed preferences by [paving where users already walk](https://github.com/idvorkin/idvorkin.github.io/commit/c7a04a612), from campus paths to hashtags to Yegge's hallucination squatting.
 
 ### Physical Health Content
 
