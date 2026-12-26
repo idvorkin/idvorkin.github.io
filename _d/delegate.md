@@ -38,6 +38,8 @@ The **rewards and consequences** define how the delegatee will be rewarded for t
 
 By using these delegation guidelines you should be able to kick off stewardship delegation. Even though it takes more time upfront, the overall return on investment is excellent.
 
+The hard moment of stewardship is the moment the steward fails for the first time and I want to take the job back. The whole investment is on the line in that moment. Take it back and I just trained both of us that I won't actually let go. Hold the agreement, ask "what was the deal?", offer help in the role we agreed to, and the steward signs the agreement in their heart. That's the unlock.
+
 By the way, I'm trying to leverage the stewardship delegation method with myself, by taking a desire I wish to achieve and going through the five delegation concepts. I expect I'll find this method very effective.
 
 ### Gopher Delegation

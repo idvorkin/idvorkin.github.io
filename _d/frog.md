@@ -24,7 +24,6 @@ Procrastination is the success killer, a powerful manifestation of the resistanc
 
 - [A word from our sponsor, the resistance](#a-word-from-our-sponsor-the-resistance)
 - [The immutable laws of hard things](#the-immutable-laws-of-hard-things)
-- [Lies of procrastination](#lies-of-procrastination)
 - [Start with Why](#start-with-why)
 - [Goal Planning](#goal-planning)
 - [Execution](#execution)
@@ -40,15 +39,11 @@ Procrastination is the success killer, a powerful manifestation of the resistanc
 
 {%include summarize-page.html src="/resistance" %}
 
+Procrastination tells [the same three lies](/resistance#the-3-lies-of-laziness).
+
 ### The immutable laws of hard things
 
 {%include summarize-page.html src="/Immutable-Laws-Of-Hard" %}
-
-### Lies of procrastination
-
-- **Doing the unimportant is glorious** Finally I have time to watch TV, so glad, I've been so deprived.
-- **Doing the important is a burden** Man taking the 1 minute to get up and taking out the garbage, what a burden.
-- **The important isn't valuable** Is taking out the garbage, a sign of huge respect or my wife really unimportant?
 
 ### Start with Why
 
@@ -113,9 +108,6 @@ I need to process how to merge the important and not urgent matrix with the ABCD
 {%include summarize-page.html src="/7h-c1" %}
 
 "A" items are important and urgent **I/U**, something that you must do. This is a task that will have serious consequences (positive or negative), finishing a calibration packets for upcoming calibration or dealing with a root canal. If you have more than one A task, prioritize, and execute in order "A-1," "A-2," "A-3," Your A-1 task is your biggest, ugliest frog of all. Start there.
-
-**TBD: Where to work in Important and Not-Urgent**
-**TBD: Where to work in Positive Habits and Practices**
 
 "B" items are urgent and not important **U/NI** - something you should do. But it has only mild consequences. These are the tadpoles of your work life. This means that someone may be unhappy or inconvenienced if you don't do one of these tasks, but it is nowhere as important as an A task. Returning an unimportant telephone message or reviewing your e-mail would be a B task.
 
