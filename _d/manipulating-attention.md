@@ -21,6 +21,7 @@ _Manipulating attention in the AI age._
 <!-- vim-markdown-toc-start -->
 
 - [Why TikTok works](#why-tiktok-works)
+- [TikTok's levers, and which ones I can borrow](#tiktoks-levers-and-which-ones-i-can-borrow)
 - [Vibing got there by accident](#vibing-got-there-by-accident)
 - [Can we do it on purpose?](#can-we-do-it-on-purpose)
 - [One model: fit the task to your energy](#one-model-fit-the-task-to-your-energy)
@@ -37,6 +38,23 @@ _Manipulating attention in the AI age._
 In the old days, reading a book took some attention. Watching TV took less. TikTok takes the least, so we went to TikTok, and it was great.
 
 I think TikTok is so effective because it puts us in flow. Flow is one of the states that makes us really happy, and you don't realize you've lost time. It's what [a great hobby](/hobby) does too.
+
+## TikTok's levers, and which ones I can borrow
+
+{% include alert.html content="**Written by AI:** the question is Igor's. The list is Claude's first version, for Igor to correct." style="info" %}
+
+**Borrow these:**
+
+- **It starts by itself.** You open it and it's already playing. For meditation: one tap, or no tap at all. The voice starts when you sit down in the usual spot.
+- **One small piece at a time.** Nobody decides to watch 9 hours. You decide on 15 seconds, over and over. For meditation: one breath, then one more. For learning: one card, one question.
+- **The next one is already there.** No choosing, no gap where you could leave. In [a small experiment with 76 people](https://arxiv.org/html/2412.16040v1), turning off autoplay on Netflix made each sitting about 18 minutes shorter. For learning: finish one card and the next is up.
+- **You never know what's next.** Most clips are so-so, and then one is great. For learning: mix the topics, and hide a good one among them.
+- **It fits you.** It learns what you like without asking. For learning: an agent that knows what you know can pick something [just hard enough](#one-model-fit-the-task-to-your-energy).
+- **You can't do it wrong.** Swipe, and nothing is lost. For meditation: 20 seconds counts, and so does a wandering mind.
+
+**Leave this one:** it has no end. That's what makes it [so hard to stop](/activation#stopping-energy), and it's how 15 seconds becomes 9 hours. Keep the easy start, and build in a place to stop.
+
+**Meditation is the odd one out.** TikTok works by filling every gap, and the gap is the point of meditating. So borrow what gets you to sit down, and nothing that plays while you're sitting.
 
 ## Vibing got there by accident
 
