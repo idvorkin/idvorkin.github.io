@@ -8,7 +8,7 @@ tags:
   - ai
 ---
 
-Why can I watch 9 hours of TikTok without missing a beat, but I can't force myself to meditate for 2 minutes? TikTok takes nothing to [start](/activation#starting-energy), and it's really hard to [stop](/activation#stopping-energy). Meditation is the other way around. Can I swap them? If I can make this work for meditation, I can make it work for anything.
+Why can I watch 9 hours of TikTok without missing a beat? It takes nothing to [start](/activation#starting-energy), and it's really hard to [stop](/activation#stopping-energy). The work I care about is often the other way around. Can I swap them? This is about managing my attention while I'm [creating at the speed of thought](/building-at-the-speed-of-thought).
 
 TikTok sucks up your attention, and something about that feels good, like it hacks flow. It turns out Claude Code with a bunch of terminals hacks flow the same way. Can we do it on purpose, and get something good for the time?
 
@@ -45,16 +45,14 @@ I think TikTok is so effective because it puts us in flow. Flow is one of the st
 
 **Borrow these:**
 
-- **It starts by itself.** You open it and it's already playing. For meditation: one tap, or no tap at all. The voice starts when you sit down in the usual spot.
-- **One small piece at a time.** Nobody decides to watch 9 hours. You decide on 15 seconds, over and over. For meditation: one breath, then one more. For learning: one card, one question.
-- **The next one is already there.** No choosing, no gap where you could leave. In [a small experiment with 76 people](https://arxiv.org/html/2412.16040v1), turning off autoplay on Netflix made each sitting about 18 minutes shorter. For learning: finish one card and the next is up.
+- **It starts by itself.** You open it and it's already playing. For making things: say the idea out loud, and an agent starts on the first version.
+- **One small piece at a time.** Nobody decides to watch 9 hours. You decide on 15 seconds, over and over. For making things: one small change, look at it, then one more. For learning: one card, one question.
+- **The next one is already there.** No choosing, no gap where you could leave. In [a small experiment with 76 people](https://arxiv.org/html/2412.16040v1), turning off autoplay on Netflix made each sitting about 18 minutes shorter. For making things: while one agent works, another has something to show. For learning: finish one card and the next is up.
 - **You never know what's next.** Most clips are so-so, and then one is great. For learning: mix the topics, and hide a good one among them.
 - **It fits you.** It learns what you like without asking. For learning: an agent that knows what you know can pick something [just hard enough](#one-model-fit-the-task-to-your-energy).
-- **You can't do it wrong.** Swipe, and nothing is lost. For meditation: 20 seconds counts, and so does a wandering mind.
+- **You can't do it wrong.** Swipe, and nothing is lost. For making things: every try can be undone, so a bad one costs little.
 
 **Leave this one:** it has no end. That's what makes it [so hard to stop](/activation#stopping-energy), and it's how 15 seconds becomes 9 hours. Keep the easy start, and build in a place to stop.
-
-**Meditation is the odd one out.** TikTok works by filling every gap, and the gap is the point of meditating. So borrow what gets you to sit down, and nothing that plays while you're sitting.
 
 ## Vibing got there by accident
 
