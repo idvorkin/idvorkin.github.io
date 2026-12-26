@@ -1,21 +1,21 @@
 # Zola port: design
 
-Bead `blog-pzp`. Written 2026-11-24, when the port was refreshed onto main.
+Zola has built idvork.in since 2026-11-24 (#1146). Measurements below carry their date.
 
 ## What this is for
 
-Preview builds first, for memory and speed. A `jekyll serve` holds 227–357 MB
+Memory and speed, first in previews and then in the deploy. A `jekyll serve` holds 227–357 MB
 per worktree; a Zola preview holds about 100 MB (the watch process with its
 page cache, 82 MB, and the static server, 20 MB). The VM runs many previews
-at once, so that is the win to collect now.
+at once.
 
 A one-post edit is served 0.5–0.75 s after the save, against Jekyll's 1.1 s
 incremental rebuild (`blog-045`) and 3–4 s for this preview before it cached
 pages. A layout, include or data edit rebuilds every page in about 1.6 s
 with 4 workers (2.5 s in one process), against Jekyll's 8.8 s full rebuild. Numbers and method in (c).
 
-Replacing Jekyll on idvork.in is a later, separate decision. Nothing here
-touches upstream `main` or its Pages settings.
+Jekyll is kept for the parity gate (`just zola-parity`) and for the rollback
+workflow (`pages-jekyll.yml`).
 
 ## (a) The port never forks
 
@@ -28,16 +28,16 @@ include and layout into Tera. Seven weeks of main changed 16 includes, added
 8 and rewrote the annotate tool, and the build broke. The fix is to stop
 translating:
 
-| Layer                                        | October                      | Now                                                                                         |
-| -------------------------------------------- | ---------------------------- | ------------------------------------------------------------------------------------------- |
-| Liquid in posts                              | regex to Tera component call | rendered by python-liquid (`jekyll_liquid.py`)                                              |
-| `_includes/*` (59)                           | 44 Tera components           | rendered by Liquid, no port                                                                 |
-| `_layouts/*` + head, menu, scripts, annotate | hand-ported Tera             | rendered by Liquid around a marker; `finish.py` splices Zola's HTML in                      |
-| Markdown                                     | Zola (pulldown-cmark)        | same, after kramdown-to-CommonMark fixes (`convert.py`, run by `tools/convert` in Rust)     |
-| Typography                                   | Zola smart punctuation       | off; kramdown's quote and symbol rules (`typography.py`, likewise) on the Markdown          |
-| Listing pages (5)                            | hand-ported Tera             | Jekyll's own Liquid over the `site.posts` / `site.collections` / `site.pages` model         |
-| feed.xml, search JSON, links.jsonp, sitemap  | hand-ported Tera / Zola's    | Jekyll's own Liquid over a `site.posts` model, after Zola (`render_feeds`, `write_sitemap`) |
-| Output layout                                | `/x/index.html`              | `/x.html`, Jekyll's own, plus its redirect stubs byte for byte                              |
+| Layer                                        | October                      | Now                                                                                     |
+| -------------------------------------------- | ---------------------------- | --------------------------------------------------------------------------------------- |
+| Liquid in posts                              | regex to Tera component call | rendered by python-liquid (`jekyll_liquid.py`)                                          |
+| `_includes/*` (59)                           | 44 Tera components           | rendered by Liquid, no port                                                             |
+| `_layouts/*` + head, menu, scripts, annotate | hand-ported Tera             | rendered by Liquid around a marker; `finish.py` splices Zola's HTML in                  |
+| Markdown                                     | Zola (pulldown-cmark)        | same, after kramdown-to-CommonMark fixes (`convert.py`, run by `tools/convert` in Rust) |
+| Typography                                   | Zola smart punctuation       | off; kramdown's quote and symbol rules (`typography.py`, likewise) on the Markdown      |
+| Listing pages (5)                            | hand-ported Tera             | Jekyll's own Liquid over the `site.posts` / `site.collections` / `site.pages` model     |
+| feed.xml, search JSON, links.jsonp, sitemap  | hand-ported Tera / Zola's    | Jekyll's own Liquid over a `site.posts` model, after Zola (`render_feeds`)              |
+| Output layout                                | `/x/index.html`              | `/x.html`, Jekyll's own, plus its redirect stubs byte for byte                          |
 
 So Zola does two jobs: Markdown to HTML, and the five listing pages. A new or
 edited include, layout or data file needs no port work.
@@ -56,39 +56,28 @@ What can still drift, and what catches it:
 
 Because the output has Jekyll's shape, `build_back_links.py`, Pagefind,
 `verify-search-index.sh`, the JS bundle and the e2e tests run on it unchanged.
-The only files the branch touches outside `zola/` are lint ignores and
-Jekyll's `exclude:` list.
 
 ## (b) Mirror, and previews for any branch
 
-**Previews (working today).** `zola/preview.sh <checkout> <port>` builds that
-checkout, serves it, rebuilds when a source file changes and reloads open
-pages. The checkout needs no `zola/` directory, so any branch or PR worktree
+**Previews.** `zola/preview.sh <checkout> <port>` builds that checkout, serves
+it, rebuilds when a source file changes and reloads open pages; `just serve`
+wraps it. The checkout needs no `zola/` directory, so any branch or PR worktree
 previews with the current toolchain. `TS_PORT=<n>` makes links use the
 tailnet URL. A PR is `git worktree add` of `refs/pull/N/head`, then the same
 command.
 
-**Mirror (designed, not created).** A new repo `idvorkin-ai-tools/blog-zola`
-whose only content is `zola/mirror/pages.yml`. On a 30-minute cron and on
-manual dispatch (with a `ref` input for a branch or PR) it checks out the blog
-and the toolchain, runs `build.sh` with back-links and Pagefind, and deploys
-to that repo's Pages. It never writes to the blog repo.
-
-One thing blocks it: the site's links are root-absolute (`/assets/...`,
-`/magic`, `fetch("/back-links.json")`), and a project Pages site lives at
-`/blog-zola/`. `idvorkin-ai-tools.github.io` itself is taken by the explainer
-index. So the mirror needs its own hostname: a `zola.idvork.in` CNAME to
-`idvorkin-ai-tools.github.io`. That is one DNS record only Igor can add.
-Rewriting every root link for a subpath would break the JS that fetches by
-absolute path, so that is not planned.
-
-Until the CNAME exists, the tailnet preview of the main checkout is the
-mirror: `https://<vm>.<tailnet>.ts.net:8448` (the exact URL is on the bead).
+**Mirror.** `idvorkin-ai-tools/blog-zola` runs `zola/mirror/pages.yml` (its
+own copy is a little older). On a cron and on manual dispatch (with a `ref` input
+for a branch or PR) it builds the blog with this toolchain and deploys to
+`idvorkin-ai-tools.github.io/blog-zola`, out of search engines. It never writes
+to the blog repo. The site's links are root-absolute (`/assets/...`,
+`fetch("/back-links.json")`) and that address has a path, so `build.sh` ends
+with `prefix_paths.py`, which puts `/blog-zola` in front of them.
 
 ## (c) Shared build, incremental preview
 
-`zola/build.sh` is the one entry point for a build. The mirror workflow and
-`verify.sh` call it with different environment; it runs `build.py` (stage
+`zola/build.sh` is the one entry point for a build. The Pages workflow, the
+mirror and `verify.sh` call it with different environment; it runs `build.py` (stage
 static files, data, convert, Zola, finish) and then `backlinks.sh` and
 Pagefind when asked:
 
@@ -100,14 +89,10 @@ Pagefind when asked:
 | `BASE_URL`     | becomes `site.url`, as `jekyll serve` does                           |
 | `BACKLINKS=1`  | run `tools/backlinks` over the output (`BACKLINKS_PY=1`: the Python) |
 | `PAGEFIND=1`   | build the search index                                               |
-| `STRICT=1`     | fail on a stale hand port or an unknown Liquid filter                |
+| `STRICT=1`     | fail on an unknown Liquid filter, convert fallback or shared address |
 | `WORKERS`      | processes converting pages (default 4, at most the CPUs)             |
 | `CONVERT_PY=1` | the Markdown fixes in Python, not `tools/convert`                    |
 | `SITE_TIME`    | pin the build clock (ISO 8601), so two builds compare byte for byte  |
-
-The toolchain lives on `zola-port` in the fork until Igor decides to merge
-`zola/` into main. That merge is safe for Jekyll (`zola` is in `exclude:`)
-and would put the toolchain in every checkout.
 
 **The preview** (`preview.sh`, which execs `watch.py`) is one long-lived
 process that imports `build.py` and calls the same `build()` on every change,
@@ -331,61 +316,15 @@ would help there is caching, not a port: skip the listing and feed renders
 when no listing-visible field changed, and have finish rewrite only changed
 pages. An include edit went from 2.35 s to 1.6 s.
 
-## (e) Work split by model tier
-
-The split changed with the design. "Port each include" was the bulk job in
-October's plan; it no longer exists.
-
-**Opus (design calls, engine work)**
-
-1. A `site.posts` / `site.d` / `site.pages` / `site.tags` model in
-   `convert.py`, so the five listing pages, `feed.xml` and the search JSON
-   render through Liquid too. Then nothing is hand-ported and `ported.lock`
-   goes away.
-2. Each _class_ of kramdown-versus-CommonMark difference, as a rule in
-   `convert.py`: attribute lists (`{: ...}`), footnote ids, list looseness,
-   smart-quote direction, rouge token spans.
-3. ~~Incremental preview~~: done (`blog-pzp.3`), see (c).
-4. The cutover plan, when Igor wants one.
-
-**Sonnet (bounded fixes against the report)**
-
-Brief: "Read `zola/DESIGN.md`. Open the verify report and take the worst
-10 pages nobody has claimed. For each, open its image and its worst section,
-find the cause in the Jekyll source and in `zola/.work/content/<page>.md`,
-and name the class. If an Opus rule for that class exists, extend it; if the
-page is a one-off, fix the rule that misread it. Re-run
-`ONLY='<urls>' zola/verify/verify.sh`, then the full run. The baseline may
-only go down. Commit on `zola-port`; comment on `blog-pzp` with before and
-after percentages."
-
-Also Sonnet: create the mirror repo from `mirror/pages.yml` once the CNAME
-exists; a `just zola-serve` recipe and the `/serve` skill update.
-
-**Haiku (bulk reading)**
-
-Triage the report so Sonnet starts from causes, not pixels. One call per
-page above 0.1%: the difference image, the text sample and the worst
-section's source go in; a label from a fixed list comes out (list spacing,
-quotes, footnote, attribute list, code block, include output, table, image
-size, other). Direct `client.beta.messages.create` calls with the advisor
-tool, per igor2 `AGENTS.md`: executor `claude-haiku-5-5`, advisor
-`claude-opus-5-5`, beta `advisor-tool-2026-03-01`. No agent SDK. The output
-is a count per label, which orders the Opus rule work.
-
-Haiku also drafts Jekyll-safe source fixes where a post's Markdown is
-ambiguous and both renderers agree once it is not (a missing blank line after
-an HTML block). Those are ordinary content PRs for Igor to merge.
-
-## (f) Cutover audit, 2026-11-24
+## (e) Cutover audit, 2026-11-24
 
 `~/tmp/agent/notes/2026-11-24-zola-cutover-audit.md` (bead `blog-pzp.4`)
 diffs every file of a CI-shaped Jekyll build (`_config.yml,_config_ci.yml`,
 `TZ=UTC`) against this toolchain from the same commit. Builds for that
 comparison need `JEKYLL_CONFIG=_config.yml,_config_ci.yml TZ=UTC`, as the
-cutover workflow will.
+Pages workflow sets.
 
-After the second shim pass (`zola-port` `133e79e7f`), 1,622 of 1,647 files
+After the second shim pass, 1,622 of 1,647 files
 are identical or equivalent, and 477 of 500 pages. The kramdown block rules
 now carried by `lists.py` and `convert.py`:
 

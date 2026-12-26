@@ -207,7 +207,7 @@ no-render-title: true
 </div>
 
 <script type="module">
-    import { get_recent_posts, get_random_post, get_random_posts_batch, get_link_info, searchBlog, setupFeaturedCollapse } from "/assets/js/index.js";
+    import { get_recent_posts, get_random_post, get_random_posts_batch, get_link_info, searchBlog, setupFeaturedCollapse, latestOnly, rowClickUrl, shorten } from "/assets/js/index.js";
     
     // Search runs locally: Pagefind for full text + MiniSearch for typo-tolerant
     // titles. No client to initialize, no keys — see docs/search.md.
@@ -270,10 +270,7 @@ no-render-title: true
         if (item.source === 'pagefind') {
             description = item.excerpt || '';
         } else {
-            description = escapeHtml(item.excerpt || '');
-            if (description.length > 150) {
-                description = description.substring(0, 147) + '...';
-            }
+            description = escapeHtml(shorten(item.excerpt || ''));
         }
 
         const safeUrl = escapeAttr(item.url);
@@ -294,13 +291,8 @@ no-render-title: true
         
         const safeUrl = escapeAttr(item.url);
         const safeTitle = escapeHtml(item.title || '');
-        let safeDescription = escapeHtml(item.description || '');
-        
-        // Truncate description to ~150 characters
-        if (safeDescription.length > 150) {
-            safeDescription = safeDescription.substring(0, 147) + '...';
-        }
-        
+        const safeDescription = escapeHtml(shorten(item.description || ''));
+
         return `
             <div class="result-item" data-url="${safeUrl}" style="cursor: pointer;">
                 <div><a href="${safeUrl}">${safeTitle}</a> <span class="description">${safeDescription}</span></div>
@@ -325,8 +317,12 @@ no-render-title: true
     const BACKLINKS_MISSING_HTML =
         '<div class="result-item">Couldn\'t load <code>/back-links.json</code> — run <code>just update-backlinks</code> for local preview, or check the CI backlinks step.</div>';
 
+    // Featured posts and search results share one list: whichever was asked for last may draw.
+    const startInMainList = latestOnly();
+
     // Load featured posts (with lazy loading)
     async function loadFeaturedPosts() {
+        const isCurrent = startInMainList();
         const startTime = performance.now();
         console.log('⏱️ [Featured] Starting load...');
         showLoading('featured-results');
@@ -340,6 +336,7 @@ no-render-title: true
             
             // Fetch all link info from backlinks.json
             const allLinkInfo = await get_link_info();
+            if (!isCurrent()) return;
 
             // Empty map => the fetch failed. Without this, every featured card
             // renders its slug with the description stuck on "Loading..." forever.
@@ -426,14 +423,8 @@ no-render-title: true
     
     // Add global click handler for data-url elements (safer than onclick)
     document.addEventListener('click', function(e) {
-        const target = e.target.closest('[data-url]');
-        if (target && target.dataset.url) {
-            const url = target.dataset.url;
-            // Additional URL validation before navigation
-            if (url && (url.startsWith('/') || url.startsWith('http'))) {
-                window.location = url;
-            }
-        }
+        const url = rowClickUrl(e);
+        if (url) window.location = url;
     });
     
     // Load initial content with lazy loading
@@ -451,6 +442,7 @@ no-render-title: true
     
     // Search function with proper state management
     async function performSearch(query) {
+        const isCurrent = startInMainList();
         if (!query || query.trim() === '') {
             // Restore original header text
             document.querySelector('#featured-section .section-header h3').textContent = 'Featured';
@@ -497,6 +489,7 @@ no-render-title: true
             // Local search. The family journal is excluded at index time, so
             // there is no query-time filter to apply here any more.
             const hits = await searchBlog(query, 20);
+            if (!isCurrent()) return;
             
             if (hits.length === 0) {
                 cachedElements.featuredResults.innerHTML = 
@@ -507,6 +500,7 @@ no-render-title: true
             }
         } catch (error) {
             console.error('Search error:', error);
+            if (!isCurrent()) return;
             // No inline onclick: performSearch is module-scoped (not a global),
             // and interpolating the query into an attribute invites injection.
             cachedElements.featuredResults.innerHTML = 

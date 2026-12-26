@@ -40,6 +40,37 @@
                    with no toggle, address, pairing, token, gist, Check, Chat
                    panel or Talk, none of their storage keys is read, and the
                    pill shows only while notes wait or a send is reported.
+  FOR A LOADER THAT IS NOT A PAGE (a browser extension, which runs this file in
+  a script space of its own). All optional and read once, as this file starts;
+  a page that sets none is as it was. They are taken only when they are what
+  they should be: an element with such an id is a window property too.
+    window.annotateTransport   {send({page_url, title, text, id}), read({page,
+                   after})}, both promises of what POST and GET /page-chat
+                   answer, or a rejection whose message can be shown. The tool
+                   then never fetches. Comments are on, and there is no toggle,
+                   address, pairing, token, gist, Check, Talk or open PRs.
+                   Nothing goes to `send` before a press of Send, and `read` is
+                   called only for a page something was sent from: the note box
+                   has Send beside Save, and no "straight to chat". In the chat
+                   box Enter and Send send, and two trailing newlines do not.
+                   Such a tool shares the site's localStorage with the page, so
+                   notes and drafts never go there: they go to the transport's
+                   `storage` (getItem, setItem, removeItem, key, length), or
+                   without one stay in memory, on the transport object.
+                   #blog-annot-meta is not read: it would be the page's word.
+                   A page whose query names it needs the `page` setting.
+    window.annotateRoot   an element or a shadow root, which may be closed: every
+                   part and style goes in it. Only the highlight on the quoted
+                   words stays in the page. With a shadow root, keys and clicks
+                   in the tool stop there, so they are not the page's shortcuts
+                   (a page that listens in the capture phase still sees them).
+                   Its text can't be selected: a selection is the page's to read
+                   even in a closed root. The text boxes can't be guarded so: a
+                   page set on it can read a box that has the focus.
+  blogAnnotate.close()   takes everything away: parts, styles, listeners, timers.
+                   What was typed is kept first and is there when this file runs
+                   again. {ok: true}, or {error} and still open when the words
+                   (or a recording) could not be kept.
   Colors: --annot-bg, --annot-fg, --annot-soft, --annot-accent and
   --annot-accent-fg on the page restyle the note box and the bubble.
   Raise SETTINGS_VERSION when a setting changes meaning or goes away.
@@ -175,8 +206,8 @@
   route looks the same as one out of reach (its 404 has no CORS header):
   the panel says "can't reach the Cockpit, or it has no page chat yet"
   and keeps the text; a resend of the same text reuses its id. The inline
-  comments are unchanged by it. URLs in messages render as links (built as
-  nodes, never innerHTML). After the first send on a brand-new thread the
+  comments are unchanged by it. Larry's messages render their Markdown and
+  URLs in Igor's render as links (built as nodes, never innerHTML). After the first send on a brand-new thread the
   panel re-reads it from the start, so the Cockpit's page-details opener
   sits above that message. Copy puts the message and the page URL on the
   clipboard, for a reader without Larry (Send needs a Cockpit; a reader is
@@ -267,10 +298,10 @@
       Private-Network preflight). The address is saved once, either by the
       prompt on the first Send or by opening any page with the fragment
       `#larry-cockpit=<origin>` (a fragment, never a query, so it stays out
-      of server logs; it strips itself, and asks before replacing a
-      different saved address). The fragment is saved only in the owner's
+      of server logs; it strips itself, and asks before saving, naming the
+      address, with No as the default). The fragment is saved only in the owner's
       browser (see OWNER vs READER); on a new device use Connect (below)
-      or open `?annotate=1#larry-cockpit=<origin>`. Only an https origin on a tailnet name or
+      or open `?annotate=1#larry-cockpit=<origin>` and tap Yes. Only an https origin on a tailnet name or
       localhost is accepted, origin only, re-checked on every read. A POST
       that fails, errors or hangs past COCKPIT_TIMEOUT_MS sends that batch
       and the rest of the Send to gists below (token asked for only then).
@@ -350,11 +381,145 @@
   // meaning or goes away, never when one is added.
   var SETTINGS_VERSION = 1;
   var GIVEN = window.blogAnnotateSettings || {};
-  var THREAD = GIVEN.thread || null;
-  var GISTS = !THREAD && GIVEN.gist !== false;
+  // See FOR A LOADER THAT IS NOT A PAGE.
+  var TRANSPORT = (function (t) {
+    return t && typeof t.send === "function" && typeof t.read === "function"
+      ? t
+      : null;
+  })(window.annotateTransport);
+  var ROOT = (function (r) {
+    var node = r && (r.nodeType === 1 || r.nodeType === 11);
+    return node && r.id !== "annotateRoot" ? r : null;
+  })(window.annotateRoot);
+  var SHADOW = ROOT && ROOT.host ? ROOT : null;
+  var THREAD = TRANSPORT ? null : GIVEN.thread || null;
+  // Larry is reached by other means than a saved address.
+  var OWN_WAY = !!(THREAD || TRANSPORT);
+  var GISTS = !OWN_WAY && GIVEN.gist !== false;
+  var TRANSPORT_TIMEOUT_MS = 20000;
+  var SENT_FROM_KEY = "blogAnnotateSentFrom:"; // + page: something was sent
   var ENTER_SAVE_MS = 400; // two trailing Enters this close together save the note
   var DOUBLE_PRESS_MS = 500; // two presses this close in time and space are a double-click
   var DOUBLE_PRESS_PX = 24;
+
+  // ------------------------------------------------ parts, listeners, storage
+  // Everything the tool puts in the page goes through these, so close() can
+  // take it away.
+  var home = null; // holds the parts: in ROOT, or off the page once closed
+  var parts = [];
+  var undo = [];
+  var closed = false;
+  if (ROOT) {
+    home = document.createElement("div");
+    if (SHADOW) {
+      // A closed root does not hide a selection: getSelection().toString()
+      // hands the page its text, and the page can make one itself.
+      home.style.webkitUserSelect = home.style.userSelect = "none";
+      // A press between the controls keeps the focus, and so the keys, here.
+      home.tabIndex = -1;
+      home.style.outline = "none";
+    }
+    ROOT.appendChild(home);
+  }
+  function put(el, where) {
+    parts.push(el);
+    return (where || home || document.body).appendChild(el);
+  }
+  function byId(id) {
+    return home ? home.querySelector("#" + id) : document.getElementById(id);
+  }
+  // What carries .blog-annot-off for the parts.
+  function cover() {
+    return home || document.documentElement;
+  }
+  function on(target, type, fn, capture) {
+    if (closed) return; // a late answer: nothing would take it away again
+    target.addEventListener(type, fn, !!capture);
+    undo.push(function () {
+      target.removeEventListener(type, fn, !!capture);
+    });
+  }
+  // On the whole document. It sees a shadow root's events as its host's, so
+  // those are heard inside the root, where they have their real target.
+  function listen(type, fn, capture) {
+    if (!SHADOW) return on(document, type, fn, capture);
+    on(
+      document,
+      type,
+      function (e) {
+        if (e.target !== SHADOW.host) fn(e);
+      },
+      capture
+    );
+    on(SHADOW, type, fn, capture);
+  }
+  if (SHADOW)
+    (
+      "keydown keypress keyup beforeinput input compositionstart " +
+      "compositionupdate compositionend copy cut paste focusin focusout " +
+      "pointerdown pointerup mousedown mouseup click dblclick touchstart " +
+      "touchmove touchend touchcancel contextmenu auxclick wheel dragenter " +
+      "dragover dragleave drop"
+    )
+      .split(" ")
+      .forEach(function (type) {
+        on(SHADOW, type, function (e) {
+          e.stopPropagation();
+        });
+      });
+  // A constructed sheet in a shadow root: a page's policy can refuse a <style>.
+  function addStyle(text, scope) {
+    if (SHADOW && window.CSSStyleSheet && "adoptedStyleSheets" in scope) {
+      try {
+        var sheet = new CSSStyleSheet();
+        sheet.replaceSync(text);
+        scope.adoptedStyleSheets = [].slice
+          .call(scope.adoptedStyleSheets)
+          .concat([sheet]);
+        undo.push(function () {
+          scope.adoptedStyleSheets = [].filter.call(
+            scope.adoptedStyleSheets,
+            function (s) {
+              return s !== sheet;
+            }
+          );
+        });
+        return;
+      } catch (e) {
+        /* a <style> then */
+      }
+    }
+    var el = document.createElement("style");
+    el.textContent = text;
+    put(el, scope === document ? document.head : home);
+  }
+
+  function memoryStore() {
+    var held = {};
+    return {
+      getItem: function (k) {
+        return Object.prototype.hasOwnProperty.call(held, k) ? held[k] : null;
+      },
+      setItem: function (k, v) {
+        held[k] = String(v);
+      },
+      removeItem: function (k) {
+        delete held[k];
+      },
+      key: function (i) {
+        return Object.keys(held)[i] || null;
+      },
+      get length() {
+        return Object.keys(held).length;
+      },
+    };
+  }
+  // On the transport, so it outlives a close().
+  if (TRANSPORT && !TRANSPORT.storage) TRANSPORT.storage = memoryStore();
+  // Asked each time: where it is blocked, naming localStorage throws.
+  function store() {
+    return TRANSPORT ? TRANSPORT.storage : localStorage;
+  }
 
   // Is `press` ({t, x, y}) the second half of a double-click or double-tap
   // begun by `prev` (the previous press, or null)? Decided by hand rather
@@ -460,6 +625,7 @@
   // The blog's settings, on #blog-annot-meta. Read when asked: the script may
   // run before the body is there.
   function meta() {
+    if (TRANSPORT) return {};
     var el = document.getElementById("blog-annot-meta");
     return (el && el.dataset) || {};
   }
@@ -510,10 +676,13 @@
     var what =
       f.kind === "http"
         ? "HTTP " + f.status + (f.status === 404 ? " (no page chat)" : "")
-        : f.kind === "timeout"
-          ? "timeout"
-          : "network refused";
-    return what + (f.error && f.kind !== "http" ? " (" + f.error + ")" : "");
+        : f.kind === "transport"
+          ? f.error
+          : f.kind === "timeout"
+            ? "timeout"
+            : "network refused";
+    var told = f.kind === "http" || f.kind === "transport"; // already says it
+    return what + (f.error && !told ? " (" + f.error + ")" : "");
   }
 
   // The chat's one-line error (see CHAT PANEL): the failure, the last
@@ -537,7 +706,7 @@
           f.fails +
           (f.nextMs ? " in " + Math.round(f.nextMs / 1000) + " s" : "")
       );
-    parts.push(host);
+    if (f.kind !== "transport") parts.push(host);
     if (f.hidden) parts.push("tab was hidden");
     return parts.join(" · ");
   }
@@ -1034,19 +1203,19 @@
   }
 
   function enabled() {
-    if (THREAD) return true;
+    if (OWN_WAY) return true;
     try {
-      return localStorage.getItem(FLAG_KEY) === "1";
+      return store().getItem(FLAG_KEY) === "1";
     } catch (e) {
       return false;
     }
   }
 
   function setEnabled(on) {
-    if (THREAD) return;
+    if (OWN_WAY) return;
     try {
-      if (on) localStorage.setItem(FLAG_KEY, "1");
-      else localStorage.removeItem(FLAG_KEY);
+      if (on) store().setItem(FLAG_KEY, "1");
+      else store().removeItem(FLAG_KEY);
     } catch (e) {
       /* private mode: nothing we can do */
     }
@@ -1054,14 +1223,14 @@
 
   function lsGet(k) {
     try {
-      return localStorage.getItem(k);
+      return store().getItem(k);
     } catch (e) {
       return null;
     }
   }
   function lsSet(k, v) {
     try {
-      localStorage.setItem(k, v);
+      store().setItem(k, v);
     } catch (e) {
       /* private mode */
     }
@@ -1073,7 +1242,7 @@
   var OWNER_KEY = "blogAnnotateOwner";
   var TOGGLE_SEEN_KEY = "blogAnnotateToggleSeen";
   function owner() {
-    if (THREAD) return true;
+    if (OWN_WAY) return true;
     var h = String(window.location.hostname || "").toLowerCase();
     return (
       lsGet(OWNER_KEY) === "1" ||
@@ -1085,7 +1254,7 @@
     );
   }
 
-  var q = THREAD ? null : readQueryFlag();
+  var q = OWN_WAY ? null : readQueryFlag();
   if (q === true) lsSet(OWNER_KEY, "1");
   if (q !== null) setEnabled(q);
 
@@ -1110,7 +1279,7 @@
 
   function savedCockpit() {
     try {
-      return cockpitOrigin(localStorage.getItem(COCKPIT_KEY));
+      return cockpitOrigin(store().getItem(COCKPIT_KEY));
     } catch (e) {
       return "";
     }
@@ -1118,20 +1287,69 @@
 
   function saveCockpit(origin) {
     try {
-      localStorage.setItem(COCKPIT_KEY, origin);
+      store().setItem(COCKPIT_KEY, origin);
     } catch (e) {
       /* private mode: used for this page load only */
     }
   }
 
-  // #larry-cockpit=<origin> saves the address and strips itself. A fragment
-  // never reaches a server log. Replacing a DIFFERENT saved address asks
-  // first: anyone can own a tailnet name, so a crafted link must not
-  // silently redirect the notes.
+  // Ask before saving an address that came from a link. A <dialog> and not
+  // window.confirm, whose default button is OK: here No has the focus, and
+  // Escape is No. Yes saves and reloads, so everything built since the page
+  // opened starts again with the address, as after pairing.
+  function askCockpit(origin, prev) {
+    var dlg = document.createElement("dialog");
+    dlg.id = "blog-annot-ask";
+    dlg.setAttribute("aria-labelledby", "blog-annot-ask-title");
+    dlg.style.cssText =
+      "box-sizing:border-box;width:calc(100vw - 32px);max-width:440px;padding:16px;" +
+      "border:0;border-radius:12px;text-align:left;font:15px/1.45 system-ui,sans-serif;" +
+      "background:var(--annot-bg,#fff);color:var(--annot-fg,#111)";
+    var button =
+      "min-height:44px;padding:8px 16px;border:0;border-radius:8px;cursor:pointer;" +
+      "font:600 14px/1.2 system-ui,sans-serif;";
+    dlg.innerHTML =
+      '<strong id="blog-annot-ask-title">Connect this browser to this address?</strong>' +
+      '<p id="blog-annot-ask-origin" style="margin:10px 0;font-weight:600;overflow-wrap:anywhere"></p>' +
+      '<p id="blog-annot-ask-why" style="margin:0 0 14px;overflow-wrap:anywhere"></p>' +
+      '<div style="display:flex;gap:8px;justify-content:flex-end">' +
+      '<button type="button" id="blog-annot-ask-yes" style="' +
+      button +
+      'background:var(--annot-soft,#e9ecef);color:var(--annot-fg,#212529)">Yes, connect</button>' +
+      '<button type="button" id="blog-annot-ask-no" autofocus style="' +
+      button +
+      'background:var(--annot-accent,#0b5ed7);color:var(--annot-accent-fg,#fff)">No</button></div>';
+    put(dlg);
+    var by = function (id) {
+      return dlg.querySelector("#blog-annot-ask-" + id);
+    };
+    by("origin").textContent = origin;
+    by("why").textContent =
+      "Your comments, chat and Talk recordings on this site would go there" +
+      (prev ? " instead of " + prev : "") +
+      ". The link you opened asked for this: say yes only if it is your own Cockpit.";
+    var no = function () {
+      dlg.remove();
+    };
+    dlg.addEventListener("cancel", no);
+    by("no").addEventListener("click", no);
+    by("yes").addEventListener("click", function () {
+      dlg.remove();
+      saveCockpit(origin);
+      window.location.reload();
+    });
+    if (dlg.showModal) dlg.showModal();
+    else dlg.setAttribute("open", "");
+    by("no").focus();
+  }
+
+  // #larry-cockpit=<origin> offers the address and strips itself. A fragment
+  // never reaches a server log. It always asks first: anyone can own a
+  // tailnet name, so a link alone must never decide where the notes go.
   (function readCockpitFragment() {
     var hash = String(window.location.hash || "");
     var prefix = "#larry-cockpit=";
-    if (THREAD || hash.indexOf(prefix) !== 0) return;
+    if (OWN_WAY || hash.indexOf(prefix) !== 0) return;
     var raw = hash.slice(prefix.length);
     try {
       raw = decodeURIComponent(raw);
@@ -1147,8 +1365,7 @@
     } catch (e) {
       /* the address is still read; the hash just stays visible */
     }
-    // A reader's browser never takes an address from a link: anyone can
-    // own a tailnet name, and a crafted link must not route their notes.
+    // A reader's browser is not even asked.
     if (!owner()) return;
     var origin = cockpitOrigin(raw);
     if (!origin) {
@@ -1158,22 +1375,17 @@
       return;
     }
     var prev = savedCockpit();
-    if (
-      prev &&
-      prev !== origin &&
-      !window.confirm(
-        "Send to Larry now posts to " + prev + ". Switch to " + origin + "?"
-      )
-    )
-      return;
-    saveCockpit(origin);
+    if (prev === origin) return;
+    whenBody(function () {
+      askCockpit(origin, prev);
+    });
   })();
 
   // The keyboard toggle is the only listener a normal reader ever pays for.
   // It is a single keydown handler; cost is indistinguishable from zero.
-  document.addEventListener("keydown", function (e) {
+  listen("keydown", function (e) {
     var key = e.key || "";
-    if (THREAD) return;
+    if (OWN_WAY) return;
     if ((e.metaKey || e.ctrlKey) && e.shiftKey && key.toLowerCase() === "a") {
       e.preventDefault();
       lsSet(OWNER_KEY, "1");
@@ -1192,18 +1404,19 @@
   var drawMarks = null; // set by start(): see ON THE PAGE
   var tools = null; // set by start(): see FOR TOOLS
   var offerAt = null; // set by start(): the bubble for a whole element
+  var keepWords = null; // set by start(): false when some could not be kept
   // Builds the notes' code on first use, without turning Comments on.
   function withTools(name) {
     return function (a, b) {
       if (!started) {
         started = true;
-        document.documentElement.classList.toggle("blog-annot-off", !live);
+        cover().classList.toggle("blog-annot-off", !live);
         start();
       }
       return tools[name](a, b);
     };
   }
-  window.blogAnnotate = {
+  var api = {
     settingsVersion: SETTINGS_VERSION,
     chatFollowsPage: true, // the chat and Talk go by page() (see SETTINGS)
     enabled: function () {
@@ -1230,16 +1443,43 @@
     set: function (on) {
       live = !!on;
       setEnabled(live);
-      document.documentElement.classList.toggle("blog-annot-off", !live);
+      cover().classList.toggle("blog-annot-off", !live);
       renderBar();
       if (live && !started) {
         started = true;
         whenBody(start);
-      } else if (live && window.blogAnnotate.refreshLarry) {
-        window.blogAnnotate.refreshLarry();
+      } else if (live && api.refreshLarry) {
+        api.refreshLarry();
       }
       if (!live && stop) stop();
       if (drawMarks) drawMarks();
+    },
+    // See FOR A LOADER THAT IS NOT A PAGE. Leaves the saved on/off alone.
+    close: function () {
+      if (closed) return { ok: true };
+      if (keepWords && !keepWords())
+        return {
+          error:
+            "Not closed: something here is not saved or sent yet, and this " +
+            "browser can't store it. Send it, copy it or discard it first.",
+        };
+      live = false;
+      if (stop) stop();
+      closed = true;
+      undo.forEach(function (fn) {
+        fn();
+      });
+      // Off the page but not gone: an answer still on its way finds them.
+      if (ROOT) home.remove();
+      else {
+        home = document.createElement("div");
+        parts.forEach(function (el) {
+          home.appendChild(el);
+        });
+        document.documentElement.classList.remove("blog-annot-off");
+      }
+      if (window.blogAnnotate === api) delete window.blogAnnotate;
+      return { ok: true };
     },
     // The bubble for `target` ({kind, quote}) at page coordinates (x, y), for
     // what no tap or selection reaches: a map's long press.
@@ -1257,10 +1497,14 @@
       chat: withTools("chat"),
     },
   };
+  window.blogAnnotate = api;
 
   function whenBody(fn) {
     if (document.body) fn();
-    else document.addEventListener("DOMContentLoaded", fn);
+    else
+      on(document, "DOMContentLoaded", function () {
+        fn();
+      });
   }
 
   // ----------------------------------------------- toggle + source link
@@ -1287,7 +1531,7 @@
 
   function renderBar() {
     if (!bar) return;
-    var t = document.getElementById("blog-annot-toggle");
+    var t = byId("blog-annot-toggle");
     t.setAttribute("aria-pressed", String(live));
     t.title =
       (live
@@ -1343,8 +1587,7 @@
 
   function mountBar() {
     if (bar || !document.body) return;
-    var css = document.createElement("style");
-    css.textContent = [
+    var css = [
       "#blog-annot-bar{position:fixed;z-index:99998;display:flex;gap:6px;",
       "top:calc(8px + env(safe-area-inset-top,0px));",
       "right:calc(8px + env(safe-area-inset-right,0px));opacity:.7}",
@@ -1363,13 +1606,15 @@
       ".navbar .blog-annot-navtoggle[aria-pressed='true']{background:#0b5ed7;",
       "box-shadow:0 0 0 3px #0b5ed7}",
     ].join("");
-    document.head.appendChild(css);
+    addStyle(css, ROOT || document);
     // The blog's navbar already links this post's source on GitHub, so the
     // toggle joins the header right after that link. The floating bar is
     // only the fallback for a layout without it.
-    var ghNav = document.querySelector(
-      '.navbar a[href*="github.com/idvorkin/idvorkin.github.io/blob/"]'
-    );
+    var ghNav =
+      !ROOT &&
+      document.querySelector(
+        '.navbar a[href*="github.com/idvorkin/idvorkin.github.io/blob/"]'
+      );
     if (ghNav) {
       bar = document.createElement("button");
       bar.type = "button";
@@ -1378,6 +1623,7 @@
       bar.setAttribute("aria-label", "Comments");
       bar.textContent = "💬";
       ghNav.parentNode.insertBefore(bar, ghNav.nextSibling);
+      parts.push(bar);
       bar.onclick = toggleClick;
       renderBar();
       return;
@@ -1404,14 +1650,14 @@
       el.onclick = b.run;
       bar.insertBefore(el, bar.querySelector("a,#blog-annot-toggle"));
     });
-    document.body.appendChild(bar);
+    put(bar);
     placeBar();
-    window.addEventListener("resize", placeBar);
+    on(window, "resize", placeBar);
     // A page's own scripts may add its header after this one runs.
     if (document.readyState !== "complete")
-      window.addEventListener("load", placeBar);
+      on(window, "load", placeBar);
     setTimeout(placeBar, 1500);
-    document.getElementById("blog-annot-toggle").onclick = toggleClick;
+    byId("blog-annot-toggle").onclick = toggleClick;
     renderBar();
   }
 
@@ -1420,7 +1666,7 @@
     lsSet(TOGGLE_SEEN_KEY, "1");
     window.blogAnnotate.set(!live);
   }
-  if (!THREAD) whenBody(mountBar);
+  if (!OWN_WAY) whenBody(mountBar);
 
   if (enabled()) window.blogAnnotate.set(true); // <-- readers stop here
   return;
@@ -1439,6 +1685,8 @@
     }
     function onPage(a) {
       var here = permalink();
+      // A transport's storage may hold several sites' notes.
+      if (TRANSPORT && a.origin && a.origin !== ORIGIN) return false;
       return (a.permalink || here) === here;
     }
     // Scheme + host + port of the server actually being read. `location.host`
@@ -1448,15 +1696,16 @@
       window.location.origin ||
       window.location.protocol + "//" + window.location.host;
     var SITE_URL = (meta().siteUrl || "").replace(/\/$/, "");
-    var SRC = pageFile();
+    // A transport is told only the page's address and title.
+    var SRC = TRANSPORT ? { repo: "", path: "", branch: "" } : pageFile();
     var ON_BLOG = SRC.repo === BLOG_REPO;
     var ALIASES = aliasPaths(meta().aliases);
     // The Cockpit (see SEND TO LARRY): on this same host for a tailnet or
     // localhost page, else the saved address, else "" until a Send asks.
     var HOST = String(window.location.hostname || "").toLowerCase();
-    var SAME_HOST = !!THREAD || HOST === "localhost" || /\.ts\.net$/.test(HOST);
-    var LARRY = THREAD
-      ? ORIGIN
+    var SAME_HOST = OWN_WAY || HOST === "localhost" || /\.ts\.net$/.test(HOST);
+    var LARRY = OWN_WAY
+      ? ORIGIN // only says there is one: neither way fetches from it
       : SAME_HOST
         ? "https://" + HOST
         : savedCockpit();
@@ -1465,9 +1714,14 @@
     function loadBuffer() {
       return loadNotes(BUF_KEY);
     }
+    // What Review shows and Send sends. A page's own script goes by the whole
+    // site; a transport is asked for the page in front, so by that alone.
+    function toSend() {
+      return TRANSPORT ? loadBuffer().filter(onPage) : loadBuffer();
+    }
     function loadNotes(key) {
       try {
-        var raw = localStorage.getItem(key);
+        var raw = store().getItem(key);
         if (!raw) return [];
         var parsed = JSON.parse(raw);
         return Array.isArray(parsed) ? parsed : [];
@@ -1478,7 +1732,7 @@
 
     function saveNotes(key, list) {
       try {
-        localStorage.setItem(key, JSON.stringify(list));
+        store().setItem(key, JSON.stringify(list));
         return true;
       } catch (e) {
         return false;
@@ -1511,7 +1765,7 @@
     function kept(key) {
       if (inMemory[key]) return inMemory[key];
       try {
-        return JSON.parse(localStorage.getItem(key));
+        return JSON.parse(store().getItem(key));
       } catch (e) {
         return null;
       }
@@ -1520,21 +1774,21 @@
     function keep(key, value) {
       delete inMemory[key];
       try {
-        if (value) localStorage.setItem(key, JSON.stringify(value));
-        else localStorage.removeItem(key);
+        if (value) store().setItem(key, JSON.stringify(value));
+        else store().removeItem(key);
         return true;
       } catch (e) {
         if (!value) return true;
         inMemory[key] = value;
-        window.addEventListener("beforeunload", askToStay);
+        on(window, "beforeunload", askToStay);
         return false;
       }
     }
     function keptUnder(prefix) {
       var keys = Object.keys(inMemory);
       try {
-        for (var i = 0; i < localStorage.length; i++)
-          if (!inMemory[localStorage.key(i)]) keys.push(localStorage.key(i));
+        for (var i = 0; i < store().length; i++)
+          if (!inMemory[store().key(i)]) keys.push(store().key(i));
       } catch (e) {
         /* blocked: only what is in memory */
       }
@@ -1567,10 +1821,18 @@
       chatRemember();
       talkRemember();
     }
-    document.addEventListener("visibilitychange", function () {
+    keepWords = function () {
+      rememberAll();
+      // there may be room by now for what was refused before
+      Object.keys(inMemory).forEach(function (key) {
+        keep(key, inMemory[key]);
+      });
+      return !Object.keys(inMemory).length && !talk && !talkPending && !talkOut.length;
+    };
+    on(document, "visibilitychange", function () {
       if (document.hidden) rememberAll();
     });
-    window.addEventListener("pagehide", rememberAll);
+    on(window, "pagehide", rememberAll);
     // The Cockpit's text box, where a page runs it: true when `go` will be
     // called once the last words are in `field`.
     function waitsForWords(field, go) {
@@ -1669,7 +1931,7 @@
     // The tool's own UI is hidden for it too: on a page with no article
     // element the root is the whole body.
     function articleText(root) {
-      var html = document.documentElement.classList;
+      var html = cover().classList;
       var hidden = root.style && root.style.display === "none";
       var off = html.contains("blog-annot-off");
       if (hidden) root.style.display = "";
@@ -1737,8 +1999,7 @@
       ["", "#blog-annot-talkbox .ba-ico"],
     ];
 
-    var style = document.createElement("style");
-    style.textContent = [
+    var css = [
       "#blog-annot-btn{position:absolute;z-index:99999;display:none;",
       "padding:6px 12px;min-height:0;font:600 14px/1.2 system-ui,sans-serif;",
       "color:var(--annot-accent-fg,#fff);",
@@ -1960,23 +2221,21 @@
       "#blog-annot-chat .bac-row button:disabled{opacity:.5;cursor:default}",
       "#blog-annot-chat #blog-annot-chat-copy{background:#495057}",
       "#blog-annot-chat .bac-msg a{color:inherit;text-decoration:underline}",
-      "#blog-annot-chat .bac-msg :is(p,ul,ol,blockquote,pre){margin:0 0 8px;font:inherit;color:inherit}",
-      "#blog-annot-chat .bac-msg > :last-child{margin-bottom:0}",
+      // The page's own styles for these must not leak in.
+      "#blog-annot-chat .bac-msg :is(p,ul,ol,li,blockquote,pre){margin:0;font-size:inherit;line-height:inherit;color:inherit;max-width:none}",
+      "#blog-annot-chat .bac-msg>:is(p,ul,ol,blockquote,pre)+*{margin-top:8px}",
       "#blog-annot-chat .bac-msg :is(ul,ol){padding:0 0 0 20px;white-space:normal}",
-      "#blog-annot-chat .bac-msg li{margin:0 0 4px;font:inherit}",
-      "#blog-annot-chat .bac-msg blockquote{padding:0 0 0 10px;border:0;border-left:3px solid currentColor}",
-      "#blog-annot-chat .bac-msg :is(code,pre){font:0.92em/1.4 ui-monospace,Menlo,monospace;color:inherit;",
-      "background:rgba(128,128,128,.18);border-radius:4px;padding:1px 4px}",
-      "#blog-annot-chat .bac-msg pre{padding:8px;white-space:pre-wrap}",
-      "#blog-annot-chat .bac-msg img{display:block;max-width:100%;height:auto;border-radius:8px;margin:4px 0}",
+      "#blog-annot-chat .bac-msg ul{list-style:disc}#blog-annot-chat .bac-msg ol{list-style:decimal}",
+      "#blog-annot-chat .bac-msg li{white-space:pre-wrap}#blog-annot-chat .bac-msg li+li{margin-top:4px}",
+      "#blog-annot-chat .bac-msg blockquote{border:0;border-left:3px solid currentColor;padding:0 0 0 10px;background:none}",
+      "#blog-annot-chat .bac-msg :is(code,pre){font:0.92em ui-monospace,Menlo,monospace;background:rgba(127,127,127,.18);color:inherit;border:0;border-radius:4px}",
+      "#blog-annot-chat .bac-msg code{padding:1px 4px}",
+      "#blog-annot-chat .bac-msg pre{padding:8px;overflow-x:auto;white-space:pre}",
       "@media (prefers-color-scheme:dark){#blog-annot-chat{background:#1e1f22;",
       "color:#e9ecef;border-color:#3a3d42}",
       "#blog-annot-chat .bac-head,#blog-annot-chat .bac-row{border-color:#3a3d42}",
       "#blog-annot-chat .bac-msg[data-who='larry']{background:#2c2f33;color:#e9ecef}",
       "#blog-annot-chat textarea{background:#2c2f33;color:#e9ecef;border-color:#495057}}",
-      "::highlight(blog-annot){background-color:rgba(255,212,59,.45)}",
-      "::highlight(blog-annot-sent){background-color:rgba(134,142,150,.22)}",
-      "::highlight(blog-annot-open){background-color:rgba(255,169,40,.75);color:#212529}",
       "#blog-annot-marks{position:absolute;top:0;left:0;width:0;height:0;",
       "z-index:9990;-webkit-user-select:none;user-select:none}",
       "#blog-annot-marks .bam{position:absolute;width:24px;height:24px;min-height:0;padding:0;",
@@ -2010,13 +2269,20 @@
       ".blog-annot-off #blog-annot-talkbox{display:none!important}",
       GIVEN.targets ? GIVEN.targets + "{cursor:pointer}" : "", // iOS sends a tap only to what looks clickable
     ].join("");
-    document.head.appendChild(style);
+    // The marks are on the page's own text, so their style is the page's too.
+    var markCss = [
+      "::highlight(blog-annot){background-color:rgba(255,212,59,.45)}",
+      "::highlight(blog-annot-sent){background-color:rgba(134,142,150,.22)}",
+      "::highlight(blog-annot-open){background-color:rgba(255,169,40,.75);color:#212529}",
+    ].join("");
+    if (ROOT) addStyle(css, ROOT);
+    addStyle(ROOT ? markCss : markCss + css, document);
 
     var btn = document.createElement("button");
     btn.id = "blog-annot-btn";
     btn.type = "button";
     btn.textContent = "💬 Comment";
-    document.body.appendChild(btn);
+    put(btn);
 
     var TALK_TITLE =
       "Talk while pointing: what you say goes to Larry with what you point at";
@@ -2034,7 +2300,7 @@
       '<button type="button" id="blog-annot-open">' +
       icon("list") +
       '<span>Read comments<small id="blog-annot-more-count"></small></span></button>' +
-      (THREAD
+      (OWN_WAY
         ? ""
         : '<button type="button" id="blog-annot-check" title="See if this page can reach Larry">' +
           icon("check") +
@@ -2064,16 +2330,18 @@
             'id="blog-annot-chat-toggle" class="ba-ico" title="Chat with Larry about this page"',
             "chat",
             "Chat"
-          ) +
-          iconButton(
+          )) +
+      (OWN_WAY
+        ? ""
+        : iconButton(
             'id="blog-annot-talk" class="ba-ico" hidden title="' + TALK_TITLE + '"',
             "mic",
             "Talk"
           ));
-    document.body.appendChild(pill);
+    put(pill);
 
     // More opens the rest above the bar; anything else tapped closes it.
-    var moreBtn = document.getElementById("blog-annot-more");
+    var moreBtn = byId("blog-annot-more");
     function setMore(open) {
       if (moreBtn) moreBtn.setAttribute("aria-expanded", open ? "true" : "false");
     }
@@ -2089,10 +2357,10 @@
       pill.addEventListener("click", function (e) {
         setMore(moreBtn.contains(e.target) && !moreOpen());
       });
-      document.addEventListener("pointerdown", function (e) {
+      listen("pointerdown", function (e) {
         if (!pill.contains(e.target)) setMore(false);
       });
-      document.addEventListener("keydown", function (e) {
+      listen("keydown", function (e) {
         if (e.key !== "Escape" || !moreOpen()) return;
         setMore(false);
         moreBtn.focus();
@@ -2103,7 +2371,7 @@
     var larryDown = false;
     function paintMore() {
       if (!moreBtn) return;
-      var n = loadBuffer().length;
+      var n = toSend().length;
       badge.textContent = larryDown ? "!" : n;
       badge.hidden = !larryDown && !n;
       if (larryDown) badge.setAttribute("data-bad", "");
@@ -2158,7 +2426,7 @@
     var modal = document.createElement("div");
     modal.id = "blog-annot-modal";
     modal.innerHTML = '<div id="blog-annot-card"></div>';
-    document.body.appendChild(modal);
+    put(modal);
     var card = modal.firstChild;
 
     // The note box is going: its words are kept, and its mic goes off. The
@@ -2168,7 +2436,7 @@
       if (!rememberNote) return;
       rememberNote();
       rememberNote = null;
-      var ta = document.getElementById("blog-annot-text");
+      var ta = byId("blog-annot-text");
       var box = window.TextBox;
       if (box && box.dictating && box.dictating(ta)) box.stop();
     }
@@ -2204,7 +2472,7 @@
     // this is inert the rest of the time.
     var composerKeys = null;
     var IS_MAC = /Mac|iPhone|iPad|iPod/.test(navigator.platform || "");
-    document.addEventListener("keydown", function (e) {
+    listen("keydown", function (e) {
       if (!composerKeys) return;
       if (e.key === "Escape" || e.key === "Esc") {
         e.preventDefault();
@@ -2221,7 +2489,7 @@
     });
 
     // Enter with the Comment bubble up opens the composer, as a tap would.
-    document.addEventListener("keydown", function (e) {
+    listen("keydown", function (e) {
       var shown = btn.style.display === "block";
       if (!enterOpensComposer(e, live, !!composerKeys, shown)) return;
       e.preventDefault();
@@ -2232,7 +2500,7 @@
     // On a page with its own thread the pill shows only while it has something
     // to say: notes waiting, or how a send went.
     var sending = false;
-    var sendBtn = document.getElementById("blog-annot-send");
+    var sendBtn = byId("blog-annot-send");
     var labelTimer = null;
     var report = ""; // how a send went, for a moment
     function sendLabel(text, ms) {
@@ -2248,24 +2516,24 @@
     }
     // On a phone Send is in the menu, so the report shows above the bar too.
     function paintSend() {
-      var n = loadBuffer().length;
+      var n = toSend().length;
       sendBtn.querySelector(".ba-w").textContent =
         report ||
         (n ? "Send " + n + (n === 1 ? " comment" : " comments") : "Send to Larry");
-      document.getElementById("blog-annot-report").textContent = report;
+      byId("blog-annot-report").textContent = report;
     }
     function countNotes() {
-      var n = loadBuffer().length;
+      var n = toSend().length;
       var half = drafts().length;
-      var done = THREAD ? 0 : loadNotes(HANDLED_KEY).filter(onPage).length;
+      var done = OWN_WAY ? 0 : loadNotes(HANDLED_KEY).filter(onPage).length;
       if (THREAD && (n || half)) pill.hidden = false;
-      document.getElementById("blog-annot-count").textContent =
+      byId("blog-annot-count").textContent =
         "Review (" +
         n +
         ")" +
         (half ? " · Unfinished (" + half + ")" : "") +
         (done ? " · Handled (" + done + ")" : "");
-      document.getElementById("blog-annot-more-count").textContent = [
+      byId("blog-annot-more-count").textContent = [
         half ? half + " unfinished" : "",
         done ? done + " handled" : "",
       ]
@@ -2284,14 +2552,14 @@
     // --------------------------------------- notes on the page (ON THE PAGE)
     var marks = document.createElement("div");
     marks.id = "blog-annot-marks";
-    document.body.appendChild(marks);
+    put(marks);
     var pop = null;
     var popKey = "";
     // Marked as sent: since this page loaded, or with `keepSent` every stored one.
     var sentHere = GIVEN.keepSent ? loadNotes(SENT_KEY) : [];
     function addSent(a) {
       sentHere = without(sentHere, a).concat([a]);
-      if (!THREAD || GIVEN.keepSent) putNote(a, SENT_KEY);
+      if (!OWN_WAY || GIVEN.keepSent) putNote(a, SENT_KEY);
     }
 
     // ----------------------------------------- see WHAT BECAME OF A NOTE
@@ -2310,7 +2578,7 @@
     // he opened again. True when a note moved. Not during a send, which holds
     // the notes it sends; the send ends with a refreshPill.
     function foldHandled() {
-      if (THREAD || sending) return false;
+      if (OWN_WAY || sending) return false;
       var moved = false;
       [BUF_KEY, SENT_KEY].forEach(function (from) {
         loadNotes(from).forEach(function (a) {
@@ -2376,7 +2644,7 @@
 
     // A Cockpit out of reach, or one without the route, changes nothing.
     function askStates() {
-      if (THREAD || !LARRY || !live) return asking;
+      if (OWN_WAY || !LARRY || !live) return asking;
       var kept = [BUF_KEY, SENT_KEY, HANDLED_KEY].some(function (key) {
         return loadNotes(key).some(onPage);
       });
@@ -2399,17 +2667,17 @@
           });
           var moved = foldHandled();
           refreshPill();
-          if (moved && document.getElementById("blog-annot-list")) openReview();
+          if (moved && byId("blog-annot-list")) openReview();
         },
         function () {}
       );
       return asking;
     }
-    document.addEventListener("visibilitychange", function () {
+    on(document, "visibilitychange", function () {
       if (!document.hidden) askStates();
     });
-    window.addEventListener("focus", askStates);
-    window.addEventListener("pageshow", function (e) {
+    on(window, "focus", askStates);
+    on(window, "pageshow", function (e) {
       if (e.persisted) askStates();
     });
 
@@ -2565,19 +2833,20 @@
       pop.focus({ preventScroll: true });
     }
 
-    document.addEventListener("keydown", function (e) {
+    listen("keydown", function (e) {
       if (pop && e.key === "Escape") {
         e.preventDefault();
         closePop(true);
       }
     });
-    document.addEventListener("click", function (e) {
+    listen("click", function (e) {
       if (pop && !marks.contains(e.target)) closePop();
     });
 
     // Bubbles are kept by note, so a redraw never drops focus or the popup.
     var bubbles = {};
     drawMarks = function () {
+      if (closed) return; // a late answer must not undo the next one's marks
       var shown = {
         "blog-annot": [],
         "blog-annot-sent": [],
@@ -2693,27 +2962,60 @@
         drawMarks();
       });
     }
+    undo.push(function () {
+      if (window.CSS && CSS.highlights)
+        ["blog-annot", "blog-annot-sent", "blog-annot-open"].forEach(
+          function (name) {
+            CSS.highlights.delete(name);
+          }
+        );
+    });
+    function stopWatching(observer) {
+      undo.push(function () {
+        observer.disconnect();
+      });
+    }
     if (window.ResizeObserver) {
       var sizes = new ResizeObserver(drawSoon);
+      stopWatching(sizes);
       sizes.observe(document.body);
       sizes.observe(articleRoot());
     }
-    // A page that changes in place redraws its text under the marks.
+    // A page that changes in place redraws its text under the marks. Not when
+    // that is the whole body, where the tool's own parts would set it off; in a
+    // shadow root they can't, and any site may replace its article element, or
+    // its whole body.
+    var watched = SHADOW ? document.documentElement : articleRoot();
+    var watchTimer = null;
     if (
       GIVEN.page &&
       window.MutationObserver &&
-      articleRoot() !== document.body
-    )
-      new MutationObserver(function () {
-        drawSoon();
-        followPage();
-      }).observe(articleRoot(), {
+      (SHADOW || watched !== document.body)
+    ) {
+      var changes = new MutationObserver(function () {
+        if (!SHADOW) {
+          drawSoon();
+          followPage();
+          return;
+        }
+        // Any site at all: some change without a pause.
+        if (watchTimer) return;
+        watchTimer = setTimeout(function () {
+          watchTimer = null;
+          if (closed) return;
+          drawSoon();
+          followPage();
+        }, 300);
+      });
+      changes.observe(watched, {
         childList: true,
         subtree: true,
         characterData: true,
       });
-    window.addEventListener("resize", drawSoon);
-    window.addEventListener("storage", function (e) {
+      stopWatching(changes);
+    }
+    on(window, "resize", drawSoon);
+    on(window, "storage", function (e) {
       if (e.key === SENT_KEY && GIVEN.keepSent) sentHere = loadNotes(SENT_KEY);
       if ([BUF_KEY, SENT_KEY, HANDLED_KEY].indexOf(e.key) >= 0) refreshPill();
     });
@@ -2742,9 +3044,15 @@
     // Keep the bubble on-screen on narrow phones.
     function showBtn(x, y) {
       var maxLeft = window.scrollX + document.documentElement.clientWidth - 130;
+      x = Math.max(window.scrollX + 8, Math.min(x, maxLeft));
+      if (ROOT) {
+        // from the root's own corner, wherever the loader put it
+        var origin = marks.getBoundingClientRect();
+        x -= origin.left + window.scrollX;
+        y -= origin.top + window.scrollY;
+      }
       btn.style.top = y + 8 + "px";
-      btn.style.left =
-        Math.max(window.scrollX + 8, Math.min(x, maxLeft)) + "px";
+      btn.style.left = x + "px";
       btn.style.display = "block";
     }
 
@@ -2784,7 +3092,7 @@
       };
     }
     if (GIVEN.targets)
-      document.addEventListener("click", function (e) {
+      listen("click", function (e) {
         // the click a long press or a tap ends with is not a tap elsewhere
         if (!live || modalOpen() || Date.now() - offeredAt < 600) return;
         if (!e.target.closest || e.target.closest(OWN_UI)) return;
@@ -2860,12 +3168,12 @@
     // mouseup covers desktop; selectionchange (debounced) covers iOS Safari
     // touch selection, where mouseup fires unreliably and the handles keep
     // moving after the initial gesture.
-    document.addEventListener("mouseup", function () {
+    listen("mouseup", function () {
       setTimeout(onSelectionSettled, 10);
     });
 
     var selTimer = null;
-    document.addEventListener("selectionchange", function () {
+    on(document, "selectionchange", function () {
       if (selTimer) clearTimeout(selTimer);
       selTimer = setTimeout(onSelectionSettled, 350);
     });
@@ -2936,7 +3244,7 @@
     }
 
     var lastPress = null;
-    document.addEventListener(
+    listen(
       "pointerdown",
       function (e) {
         if (!live || modalOpen() || ownUi(e.target) || e.button > 0) {
@@ -2968,7 +3276,7 @@
     );
     // The second press's mousedown would select a word behind the composer
     // and pull focus off the note box.
-    document.addEventListener(
+    listen(
       "mousedown",
       function (e) {
         if (live && modalOpen() && !card.contains(e.target)) e.preventDefault();
@@ -3001,6 +3309,20 @@
       return entry;
     }
 
+    // What the note box just saved: saved first, so a failed send leaves it on
+    // the Review list. `notes`, or every note waiting for the chat.
+    function sendSaved(notes) {
+      (notes ? sendToChat(notes) : flushToCockpit()).then(function (ok) {
+        if (ok) return;
+        sendLabel(
+          (OWN_WAY
+            ? "Not sent (" + (sendBtn.title || "another send is under way") + ")"
+            : "Chat unreachable") + ": saved in your comments",
+          4000
+        );
+      });
+    }
+
     // `edit` is a waiting note to change instead of adding one; `key` is the
     // unfinished note it goes on with, else the one kept for this spot.
     function openComposer(sel_info, edit, key) {
@@ -3010,6 +3332,7 @@
       key =
         key ||
         DRAFT_KEY +
+          (TRANSPORT ? ORIGIN : "") +
           on.permalink +
           "|" +
           (edit
@@ -3047,7 +3370,7 @@
           '<div id="blog-annot-intents">' +
           chips +
           "</div>" +
-          (LARRY && !edit
+          (LARRY && !edit && !TRANSPORT
             ? '<label id="blog-annot-tochat-row" class="blog-annot-hint">' +
               '<input type="checkbox" id="blog-annot-tochat"' +
               (lsGet(TO_CHAT_KEY) === "0" ? "" : " checked") +
@@ -3059,12 +3382,17 @@
           (IS_MAC ? "⌘" : "Ctrl") +
           "+Enter or Enter twice saves · Esc closes, words kept</span>" +
           '<button type="button" class="blog-annot-ghost" id="blog-annot-cancel">Close</button>' +
-          '<button type="button" class="blog-annot-primary" id="blog-annot-save">Save</button>' +
+          '<button type="button" class="blog-annot-' +
+          (TRANSPORT ? "ghost" : "primary") +
+          '" id="blog-annot-save">Save</button>' +
+          (TRANSPORT
+            ? '<button type="button" class="blog-annot-primary" id="blog-annot-send-one">Send</button>'
+            : "") +
           "</div>"
       );
 
-      var ta = document.getElementById("blog-annot-text");
-      var said = document.getElementById("blog-annot-said");
+      var ta = byId("blog-annot-text");
+      var said = byId("blog-annot-said");
       ta.value = draft ? draft.text : (edit && edit.comment) || "";
       if (draft) said.textContent = "Unfinished from before, not saved yet.";
       var saved = false;
@@ -3080,6 +3408,7 @@
         } else if (!draft || draft.text !== text || draft.intent !== intent) {
           draft = {
             permalink: on.permalink,
+            origin: TRANSPORT ? ORIGIN : undefined,
             sel: sel_info,
             edit: edit ? noteKey(edit) : "",
             text: text,
@@ -3094,14 +3423,14 @@
       });
       if (GIVEN.onBox) GIVEN.onBox(card); // before the focus: a wrap would blur it
       ta.focus();
-      var toChatBox = document.getElementById("blog-annot-tochat");
+      var toChatBox = byId("blog-annot-tochat");
       if (toChatBox)
         toChatBox.onchange = function () {
           lsSet(TO_CHAT_KEY, toChatBox.checked ? "1" : "0");
         };
       ta.setSelectionRange(ta.value.length, ta.value.length);
 
-      var chipBox = document.getElementById("blog-annot-intents");
+      var chipBox = byId("blog-annot-intents");
       chipBox.addEventListener("click", function (e) {
         var hit = e.target.closest
           ? e.target.closest("button[data-intent]")
@@ -3129,16 +3458,18 @@
       }
       // The words are only here: the box stays until they are somewhere else.
       function notSaved() {
+        sendNow = false;
         said.textContent =
           "Not saved: this browser's storage is full or blocked. Your words " +
           "are still here. Copy them, or make room and press Save again.";
       }
 
+      var sendNow = false; // the box's own Send, only with a transport
       function save() {
         if (saved || waitsForWords(ta, save)) return;
         var closed =
           edit &&
-          !THREAD &&
+          !OWN_WAY &&
           loadNotes(HANDLED_KEY).filter(function (a) {
             return noteKey(a) === noteKey(edit);
           })[0];
@@ -3159,7 +3490,10 @@
           old.intent = intent;
           old.edited = new Date().toISOString();
           delete old.batch;
-          return saveBuffer(list, true) ? finish() : notSaved();
+          if (!saveBuffer(list, true)) return notSaved();
+          finish();
+          if (sendNow) sendSaved([old]);
+          return;
         }
         // An edited note that was sent meanwhile goes on as a new one.
         var entry = noteFrom(sel_info, ta.value, intent, on);
@@ -3167,23 +3501,24 @@
         list.push(entry);
         if (!saveBuffer(list, true)) return notSaved();
         finish();
-        // Saved first, so a failed send leaves it on the Review list.
-        if (entry.toChat)
-          flushToCockpit().then(function (ok) {
-            if (ok) return;
-            sendLabel(
-              (THREAD
-                ? "Not sent (" + sendBtn.title + ")"
-                : "Chat unreachable") + ": saved in your comments",
-              4000
-            );
-          });
+        if (sendNow) sendSaved([entry]);
+        else if (entry.toChat) sendSaved();
         var s = window.getSelection();
         if (s && s.removeAllRanges) s.removeAllRanges();
       }
 
-      document.getElementById("blog-annot-cancel").onclick = hideModal;
-      document.getElementById("blog-annot-save").onclick = save;
+      byId("blog-annot-cancel").onclick = hideModal;
+      byId("blog-annot-save").onclick = save;
+      var sendOne = byId("blog-annot-send-one");
+      if (sendOne)
+        sendOne.onclick = function () {
+          if (!ta.value.trim()) {
+            said.textContent = "Nothing to send yet: write a comment first.";
+            return ta.focus();
+          }
+          sendNow = true;
+          save();
+        };
       composerKeys = { save: save, cancel: hideModal };
 
       var prevText = ta.value;
@@ -3233,7 +3568,7 @@
         ta.value = text;
         ta.style.position = "fixed";
         ta.style.opacity = "0";
-        document.body.appendChild(ta);
+        put(ta);
         ta.select();
         var ok = false;
         try {
@@ -3241,7 +3576,7 @@
         } catch (e) {
           ok = false;
         }
-        document.body.removeChild(ta);
+        ta.remove();
         return ok
           ? Promise.resolve()
           : Promise.reject(new Error("copy failed"));
@@ -3277,7 +3612,7 @@
         .join("\n\n");
     }
 
-    document.getElementById("blog-annot-open").onclick = openReview;
+    byId("blog-annot-open").onclick = openReview;
 
     // A closed list on the Review card: the page's sent notes, or its handled
     // ones with Larry's line and the way back.
@@ -3365,11 +3700,11 @@
     }
 
     function openReview() {
-      var list = loadBuffer();
+      var list = toSend();
       var half = drafts();
       var page = shownText();
-      var sent = THREAD ? [] : loadNotes(SENT_KEY).filter(onPage);
-      var done = THREAD ? [] : loadNotes(HANDLED_KEY).filter(onPage);
+      var sent = OWN_WAY ? [] : loadNotes(SENT_KEY).filter(onPage);
+      var done = OWN_WAY ? [] : loadNotes(HANDLED_KEY).filter(onPage);
       var items = list.length
         ? list
             .map(function (a, i) {
@@ -3419,8 +3754,8 @@
           '<div id="blog-annot-note"></div>'
       );
 
-      var note = document.getElementById("blog-annot-note");
-      document.getElementById("blog-annot-close").onclick = hideModal;
+      var note = byId("blog-annot-note");
+      byId("blog-annot-close").onclick = hideModal;
       wireDrafts(half);
       card.querySelectorAll("[data-retry]").forEach(function (b) {
         b.onclick = function () {
@@ -3440,14 +3775,14 @@
           };
       });
 
-      document.getElementById("blog-annot-clear").onclick = function () {
+      byId("blog-annot-clear").onclick = function () {
         if (!confirm("Discard all " + list.length + " annotations?")) return;
         dropNotes(list);
         refreshPill();
         hideModal();
       };
 
-      document.getElementById("blog-annot-copy").onclick = function () {
+      byId("blog-annot-copy").onclick = function () {
         copyText(OWNER ? payloadJson(list) : readableNotes(list)).then(
           function () {
             note.textContent = OWNER
@@ -3462,7 +3797,7 @@
         );
       };
 
-      var gistBtn = document.getElementById("blog-annot-gist");
+      var gistBtn = byId("blog-annot-gist");
       if (gistBtn)
         gistBtn.onclick = function () {
           if (!list.length) {
@@ -3482,7 +3817,7 @@
     };
 
     function setDot(state, status) {
-      var dot = document.getElementById("blog-annot-larry-dot");
+      var dot = byId("blog-annot-larry-dot");
       if (!dot) return;
       dot.setAttribute("data-state", state === "unreachable" ? "down" : state);
       var t = LARRY_TITLES[state] || "Larry: " + state;
@@ -3491,13 +3826,14 @@
       if (state === "down" && status && status.why)
         t += " (" + status.why + ")";
       dot.title = t;
-      document.getElementById("blog-annot-larry-says").textContent = t;
+      byId("blog-annot-larry-says").textContent = t;
       larryDown = dot.getAttribute("data-state") === "down";
       paintMore();
     }
 
     function refreshLarry() {
       if (!LARRY || !live) return Promise.resolve();
+      if (TRANSPORT) return Promise.resolve(); // nothing before a Send
       if (THREAD) return flushToCockpit();
       askStates();
       return fetch(LARRY + "/larry/status", { cache: "no-store" })
@@ -3528,8 +3864,8 @@
       list.forEach(function (a) {
         var key = (a.origin || ORIGIN) + "|" + (a.permalink || permalink());
         if (a.batch) key += "|" + a.batch;
-        // a page's own thread takes its notes one at a time
-        if (THREAD) key += "|" + noteKey(a);
+        // a page's own thread, and a transport, take their notes one at a time
+        if (OWN_WAY) key += "|" + noteKey(a);
         if (!groups[key]) {
           groups[key] = [];
           order.push(key);
@@ -3598,7 +3934,7 @@
     function sendToLarry(quiet, again) {
       if (sending)
         return Promise.resolve({ error: "a send is already under way" });
-      var list = loadBuffer().filter(function (a) {
+      var list = toSend().filter(function (a) {
         return !again || a.batch;
       });
       if (!list.length) {
@@ -3615,7 +3951,7 @@
             error: "Larry isn't connected in this browser",
           });
         openReview();
-        document.getElementById("blog-annot-note").textContent =
+        byId("blog-annot-note").textContent =
           "Larry isn't connected in this browser. Copy your notes and send them to Igor.";
         return Promise.resolve();
       }
@@ -3630,7 +3966,7 @@
           var origin = cockpitOrigin(typed);
           if (!origin) {
             openReview();
-            document.getElementById("blog-annot-note").textContent =
+            byId("blog-annot-note").textContent =
               "Not a Cockpit address, so nothing was sent. Your notes are kept.";
             return Promise.resolve();
           }
@@ -3722,7 +4058,7 @@
             return;
           }
           openReview();
-          document.getElementById("blog-annot-note").textContent =
+          byId("blog-annot-note").textContent =
             "Send to Larry failed (" +
             errors.join("; ") +
             "). Your notes are kept: " +
@@ -3750,6 +4086,11 @@
         return a.toChat;
       });
       if (!list.length) return Promise.resolve(true);
+      return sendToChat(list);
+    }
+    // These saved notes, to the page's thread. False when one did not go.
+    function sendToChat(list) {
+      if (sending) return Promise.resolve(false);
       sending = true;
       refreshPill();
       sendLabel("Sending…");
@@ -3789,7 +4130,7 @@
           return true;
         });
     }
-    window.blogAnnotate.flushToCockpit = flushToCockpit;
+    api.flushToCockpit = flushToCockpit;
 
     function deliverToCockpit(batch) {
       if (THREAD) {
@@ -3805,6 +4146,15 @@
           })
         );
       }
+      if (TRANSPORT) {
+        var note = batch.items[0];
+        return postChat({
+          id: batch.body.id,
+          text: noteText(note),
+          page_url: batch.body.page_url,
+          title: note.title,
+        });
+      }
       var init = {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -3817,6 +4167,21 @@
       return fetch(LARRY + "/blog-review", init).then(function (res) {
         if (!res.ok) throw new Error("Cockpit returned " + res.status);
       });
+    }
+
+    // A note as a chat message, in the words of docs/page-comments.md. The
+    // Cockpit takes 4000 characters, so a long quote gives way to the note.
+    function noteText(a) {
+      var intent = a.intent || DEFAULT_INTENT;
+      var quote = String(a.quote || "").replace(/\s+/g, " ").trim();
+      if (quote.length > 1500) quote = quote.slice(0, 1500) + "…";
+      return (
+        (intent === DEFAULT_INTENT ? "" : "[" + intent + "] ") +
+        '"' +
+        quote +
+        '"' +
+        (a.comment ? " — " + a.comment.trim() : "")
+      );
     }
 
     // One page's batch as the review.json a Send writes to its own gist:
@@ -3851,7 +4216,7 @@
     sendBtn.onclick = function () {
       sendToLarry();
     };
-    window.blogAnnotate.sendToLarry = sendToLarry;
+    api.sendToLarry = sendToLarry;
 
     // ------------------------------------------------ tools (FOR TOOLS)
     function noteId(a) {
@@ -3892,7 +4257,7 @@
             "an earlier comment is waiting to go to the chat, and turning " +
             "Comments on would send it: turn them on by hand first",
         };
-      window.blogAnnotate.set(true);
+      api.set(true);
       return null;
     }
 
@@ -3987,14 +4352,7 @@
         return (
           THREAD
             ? Promise.resolve(THREAD.read())
-            : chatFetch(
-                "/page-chat?page=" +
-                  encodeURIComponent(
-                    CHAT_PAGE.permalink || CHAT_PAGE.page_url
-                  ) +
-                  aliasQuery(ALIASES),
-                { cache: "no-store" }
-              )
+            : readChat()
         ).then(
           function (out) {
             return {
@@ -4015,8 +4373,11 @@
     };
     if (LARRY) {
       refreshLarry();
-      setInterval(refreshLarry, 60000);
-      window.blogAnnotate.refreshLarry = refreshLarry;
+      var again = setInterval(refreshLarry, 60000);
+      undo.push(function () {
+        clearInterval(again);
+      });
+      api.refreshLarry = refreshLarry;
     }
 
     // ------------------------------------------------------------- connect
@@ -4057,7 +4418,7 @@
     }
 
     function connectNote(text) {
-      var n = document.getElementById("blog-annot-note");
+      var n = byId("blog-annot-note");
       if (n) n.textContent = text;
     }
 
@@ -4100,12 +4461,12 @@
       var base = "";
       var challenge = "";
       var busy = false;
-      var go = document.getElementById("blog-annot-pair-go");
-      var addr = document.getElementById("blog-annot-pair-origin");
-      var codeIn = document.getElementById("blog-annot-pair-code");
-      document.getElementById("blog-annot-pair-cancel").onclick = hideModal;
-      document.getElementById("blog-annot-pair-copy").onclick = function () {
-        var b = document.getElementById("blog-annot-pair-copy");
+      var go = byId("blog-annot-pair-go");
+      var addr = byId("blog-annot-pair-origin");
+      var codeIn = byId("blog-annot-pair-code");
+      byId("blog-annot-pair-cancel").onclick = hideModal;
+      byId("blog-annot-pair-copy").onclick = function () {
+        var b = byId("blog-annot-pair-copy");
         copyText(pairInstructions(location.hostname, challenge)).then(
           function () {
             b.textContent = "Copied";
@@ -4124,9 +4485,9 @@
             if (r.status !== 200 || !r.body.challenge) throw new Error();
             base = origin;
             challenge = String(r.body.challenge);
-            document.getElementById("blog-annot-pair-addr").hidden = true;
-            document.getElementById("blog-annot-pair-step").hidden = false;
-            document.getElementById("blog-annot-pair-ch").textContent =
+            byId("blog-annot-pair-addr").hidden = true;
+            byId("blog-annot-pair-step").hidden = false;
+            byId("blog-annot-pair-ch").textContent =
               challenge;
             go.textContent = "Pair";
             connectNote("");
@@ -4207,14 +4568,14 @@
     function offerConnect(on) {
       if (SAME_HOST) return;
       ["blog-annot-connect", "blog-annot-chat-connect"].forEach(function (id) {
-        var el = document.getElementById(id);
+        var el = byId(id);
         if (el) el.hidden = !(on || !LARRY);
       });
     }
 
-    var connectBtn = document.getElementById("blog-annot-connect");
+    var connectBtn = byId("blog-annot-connect");
     if (connectBtn) connectBtn.onclick = connectOpen;
-    window.blogAnnotate.connect = connectOpen;
+    if (!TRANSPORT) api.connect = connectOpen;
 
     // ---------------------------------------------------- connection check
     // See CONNECTION CHECK. Each step lands as a line as it finishes; the
@@ -4233,11 +4594,11 @@
           "</div>" +
           '<div id="blog-annot-note" aria-live="polite">Checking…</div>'
       );
-      var list = document.getElementById("blog-annot-check-list");
-      var copyBtn = document.getElementById("blog-annot-check-copy");
-      var sendBtn = document.getElementById("blog-annot-check-send");
-      var note = document.getElementById("blog-annot-note");
-      document.getElementById("blog-annot-check-close").onclick = hideModal;
+      var list = byId("blog-annot-check-list");
+      var copyBtn = byId("blog-annot-check-copy");
+      var sendBtn = byId("blog-annot-check-send");
+      var note = byId("blog-annot-note");
+      byId("blog-annot-check-close").onclick = hideModal;
       var report = "";
       return connectionCheck({
         stored: lsGet(COCKPIT_KEY),
@@ -4336,9 +4697,8 @@
         return result;
       });
     }
-    if (!THREAD)
-      document.getElementById("blog-annot-check").onclick = checkOpen;
-    window.blogAnnotate.check = checkOpen;
+    if (!OWN_WAY) byId("blog-annot-check").onclick = checkOpen;
+    if (!TRANSPORT) api.check = checkOpen;
 
     // The page as the chat names it (see CHAT PANEL): the permalink
     // (site.url + page.url, as Send to Larry sends it) is the thread's
@@ -4440,7 +4800,7 @@
       'placeholder="Talk to Larry about this page…"></textarea>' +
       '<button type="button" id="blog-annot-chat-copy">Copy</button>' +
       '<button type="button" id="blog-annot-chat-send">Send</button></div>';
-    if (!THREAD) document.body.appendChild(chatPanel);
+    if (!THREAD) put(chatPanel);
     var chatLog = chatPanel.querySelector("#blog-annot-chat-log");
     var chatTa = chatPanel.querySelector("#blog-annot-chat-text");
     var chatSendBtn = chatPanel.querySelector("#blog-annot-chat-send");
@@ -4466,7 +4826,7 @@
         chatStatus("Trying again…");
         chatTick();
       });
-      link("blog-annot-chat-details", "Details", checkOpen);
+      if (!TRANSPORT) link("blog-annot-chat-details", "Details", checkOpen);
     }
 
     function chatFetch(path, init) {
@@ -4506,148 +4866,188 @@
       );
     }
 
-    // A message's text with its http(s) URLs as links, built as nodes:
-    // message text never goes through innerHTML.
-    var URL_RE = /https?:\/\/[^\s<>"']+/g;
-    function chatSetText(el, text) {
-      el.textContent = "";
-      var at = 0;
-      text.replace(URL_RE, function (raw, i) {
-        var url = raw.replace(/[.,;:!?)\]]+$/, "");
-        var ok = false;
-        try {
-          ok = /^https?:$/.test(new URL(url).protocol);
-        } catch (e) {
-          ok = false;
-        }
-        if (!ok) return raw;
-        el.appendChild(document.createTextNode(text.slice(at, i)));
-        var a = document.createElement("a");
-        a.href = url;
-        a.target = "_blank";
-        a.rel = "noopener noreferrer";
-        a.textContent = url;
-        el.appendChild(a);
-        at = i + url.length;
-        return raw;
-      });
-      el.appendChild(document.createTextNode(text.slice(at)));
-    }
-
-    // Larry writes light Markdown. It is drawn as nodes, never through
-    // innerHTML, so markup inside a message stays text. Only http(s) links and
-    // pictures; anything it doesn't know is shown as written.
-    var MD_INLINE =
-      /`([^`\n]+)`|(!?)\[([^\]\n]*)\]\((https?:\/\/[^\s()<>"']*(?:\([^\s()<>"']*\)[^\s()<>"']*)*)\)|\*\*(\S(?:[^\n]*?\S)?)\*\*|(^|[^\w*])\*([^\s*](?:[^*\n]*[^\s*])?)\*(?![\w*])|https?:\/\/[^\s<>"'`]+/;
-    function chatInline(el, text) {
-      var m;
-      while ((m = MD_INLINE.exec(text))) {
-        var lead = m[6] || "";
-        var used = m[0].length;
-        var node;
-        el.appendChild(
-          document.createTextNode(text.slice(0, m.index) + lead)
+    // The page's thread, or what came after the message `after`.
+    function readChat(after) {
+      if (!TRANSPORT)
+        return chatFetch(
+          "/page-chat?page=" +
+            encodeURIComponent(CHAT_PAGE.permalink || CHAT_PAGE.page_url) +
+            aliasQuery(ALIASES) +
+            (after ? "&after=" + encodeURIComponent(after) : ""),
+          { cache: "no-store" }
         );
-        if (m[1] != null) {
-          node = document.createElement("code");
-          node.textContent = m[1];
-        } else if (m[4]) {
-          node = chatLink(m[4]);
-          if (m[2]) {
-            var img = document.createElement("img");
-            img.src = m[4];
-            img.alt = m[3];
-            img.referrerPolicy = "no-referrer";
-            img.addEventListener("load", chatKeepEnd);
-            node.appendChild(img);
-          } else chatInline(node, m[3] || m[4]);
-        } else if (m[5] != null) {
-          node = document.createElement("strong");
-          chatInline(node, m[5]);
-        } else if (m[7] != null) {
-          node = document.createElement("em");
-          chatInline(node, m[7]);
-        } else {
-          var url = m[0].replace(/[.,;:!?)\]*]+$/, "");
-          node = chatLink(url);
-          node.textContent = url;
-          used = url.length;
+      var page = CHAT_PAGE.page_url;
+      // Asking names the page, and that waits for a Send too.
+      if (!sentFrom(page)) return Promise.resolve({ ok: true, messages: [] });
+      return carried("read", after ? { page: page, after: after } : { page: page });
+    }
+    function postChat(body) {
+      if (!TRANSPORT)
+        return chatFetch("/page-chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body),
+        });
+      keep(SENT_FROM_KEY + body.page_url, { at: Date.now() });
+      return carried("send", {
+        page_url: body.page_url,
+        title: body.title || "",
+        text: body.text,
+        id: body.id,
+      });
+    }
+    function sentFrom(page) {
+      return !!kept(SENT_FROM_KEY + page);
+    }
+    // One call of the transport, failing as chatFetch does.
+    function carried(name, what) {
+      return new Promise(function (done, fail) {
+        function no(message) {
+          var e = new Error(message);
+          e.kind = "transport";
+          e.detail = message;
+          fail(e);
         }
-        el.appendChild(node);
-        text = text.slice(m.index + used);
-      }
-      if (text) el.appendChild(document.createTextNode(text));
+        var timer = setTimeout(function () {
+          no(
+            "no answer in " +
+              TRANSPORT_TIMEOUT_MS / 1000 +
+              " s" +
+              (name === "send"
+                ? ", so it may have gone. Sending it again is safe"
+                : "")
+          );
+        }, TRANSPORT_TIMEOUT_MS);
+        Promise.resolve()
+          .then(function () {
+            return TRANSPORT[name](what);
+          })
+          .then(
+            function (out) {
+              clearTimeout(timer);
+              if (out && out.ok !== false) return done(out);
+              no((out && out.error) || "there was no answer");
+            },
+            function (err) {
+              clearTimeout(timer);
+              no(String((err && err.message) || err || "it failed"));
+            }
+          );
+      });
     }
 
-    function chatLink(url) {
-      var a = document.createElement("a");
+    // A message's text as nodes: message text never goes through innerHTML.
+    // Igor's own words stay as typed, with http(s) URLs as links. Larry writes
+    // Markdown: paragraphs, headings, lists, quotes, code, bold, italics and
+    // links. Anything else (tables, HTML) shows as typed.
+    var URL_RE = /https?:\/\/[^\s<>"']+/;
+    var INLINE_RE = new RegExp(
+      "`([^`\\n]+)`" + // 1: code
+        "|(!?)\\[([^\\]\\n]*)\\]\\(<?(https?:\\/\\/(?:[^\\s<>\"'()]|\\([^\\s<>\"'()]*\\))+)>?\\)" + // 2-4: picture or link
+        "|\\*\\*(?=\\S)([^\\n]*?\\S)\\*\\*" + // 5: bold
+        "|\\*(?=[^\\s*])([^*\\n]*[^\\s*])\\*(?![\\w*])" + // 6: italics
+        "|" +
+        URL_RE.source,
+      "g"
+    );
+    function chatNode(tag, into) {
+      return into.appendChild(document.createElement(tag));
+    }
+    function chatText(into, text) {
+      if (text) into.appendChild(document.createTextNode(text));
+    }
+    // A link when it is a real http(s) address, else false.
+    function chatLink(into, url) {
+      try {
+        if (!/^https?:$/.test(new URL(url).protocol)) return false;
+      } catch (e) {
+        return false;
+      }
+      var a = chatNode("a", into);
       a.href = url;
       a.target = "_blank";
       a.rel = "noopener noreferrer";
       return a;
     }
-
-    // A picture arrives after its message is drawn: stay at the end if the
-    // reader was there.
-    function chatKeepEnd() {
-      var gap =
-        chatLog.scrollHeight - chatLog.scrollTop - chatLog.clientHeight;
-      if (gap < this.offsetHeight + 40) chatLog.scrollTop = chatLog.scrollHeight;
-    }
-
-    // Paragraphs, headings, quotes, lists (one level) and fenced code.
-    function chatBlocks(el, text) {
-      var lines = text.replace(/\r/g, "").split("\n");
-      var i = 0;
-      function add(tag, into) {
-        return (into || el).appendChild(document.createElement(tag));
-      }
-      function run(re) {
-        var out = [];
-        while (i < lines.length && re.test(lines[i])) out.push(lines[i++]);
-        return out;
-      }
-      var ITEM = /^\s*(?:[-*+]|\d+[.)])\s+/;
-      while (i < lines.length) {
-        var line = lines[i];
-        var m;
-        if (!line.trim()) i++;
-        else if (/^\s*```/.test(line)) {
-          i++;
-          add("pre").textContent = run(/^(?!\s*```)/).join("\n");
-          i++;
-        } else if ((m = /^#{1,6}\s+(.+)/.exec(line))) {
-          chatInline(add("strong", add("p")), m[1]);
-          i++;
-        } else if (/^>/.test(line)) {
-          chatBlocks(
-            add("blockquote"),
-            run(/^>/)
-              .map(function (l) {
-                return l.replace(/^>\s?/, "");
-              })
-              .join("\n")
-          );
-        } else if (ITEM.test(line)) {
-          m = /^\s*(\d+)/.exec(line);
-          var list = add(m ? "ol" : "ul");
-          if (m) list.start = +m[1];
-          var kind = m ? /^\s*\d+[.)]\s+/ : /^\s*[-*+]\s+/;
-          run(kind).forEach(function (l) {
-            chatInline(add("li", list), l.replace(ITEM, ""));
-          });
+    function chatInline(into, text, plain) {
+      var re = new RegExp(plain ? URL_RE.source : INLINE_RE.source, "g");
+      var at = 0;
+      for (var m; (m = re.exec(text)); ) {
+        var end = m.index + m[0].length;
+        chatText(into, text.slice(at, m.index));
+        at = m.index;
+        if (!plain && m[1]) {
+          chatText(chatNode("code", into), m[1]);
+        } else if (!plain && m[4]) {
+          var named = chatLink(into, m[4]);
+          if (!named) continue;
+          // A picture is a link too: the panel is small.
+          if (m[2]) chatText(named, "Picture: " + (m[3] || "open"));
+          else if (m[3]) chatInlineNoLinks(named, m[3]);
+          else chatText(named, m[4]);
+        } else if (!plain && m[5]) {
+          chatInline(chatNode("strong", into), m[5]);
+        } else if (!plain && m[6]) {
+          chatInline(chatNode("em", into), m[6]);
         } else {
-          var para = [lines[i++]];
-          while (
-            i < lines.length &&
-            lines[i].trim() &&
-            !/^(?:>|#{1,6}\s|\s*```)/.test(lines[i]) &&
-            !ITEM.test(lines[i])
-          )
-            para.push(lines[i++]);
-          chatInline(add("p"), para.join("\n"));
+          var url = m[0].replace(/[.,;:!?)\]*]+$/, "");
+          var a = chatLink(into, url);
+          if (!a) continue;
+          chatText(a, url);
+          end = m.index + url.length;
         }
+        at = re.lastIndex = end;
       }
+      chatText(into, text.slice(at));
+    }
+    // A link's own words: bold, italics and code, but no link inside a link.
+    function chatInlineNoLinks(a, text) {
+      var box = document.createElement("span");
+      chatInline(box, text);
+      [].slice.call(box.querySelectorAll("a")).forEach(function (x) {
+        x.replaceWith(document.createTextNode(x.textContent));
+      });
+      while (box.firstChild) a.appendChild(box.firstChild);
+    }
+    function chatSetText(el, text, markdown) {
+      el.textContent = "";
+      if (!markdown) return chatInline(el, text, true);
+      var list = null; // the open <ul>/<ol>
+      var para = null; // the open paragraph, quote or list item
+      var code = null; // the open code block
+      text.split("\n").forEach(function (line) {
+        if (/^\s*```/.test(line)) {
+          code = code ? null : chatNode("pre", el);
+          list = para = null;
+          return;
+        }
+        if (code) return chatText(code, (code.firstChild ? "\n" : "") + line);
+        if (!line.trim()) return void (para = null); // a list goes on past a blank line
+        var item = /^\s*(?:[-*+]|(\d{1,3})[.)])\s+(.*)$/.exec(line);
+        var head = /^#{1,6}\s+(.*?)\s*#*$/.exec(line);
+        var quote = /^\s*>\s?(.*)$/.exec(line);
+        if (item) {
+          var tag = item[1] ? "OL" : "UL";
+          if (!list || list.tagName !== tag) {
+            list = chatNode(tag, el);
+            if (+item[1] > 1) list.start = +item[1];
+          }
+          para = chatNode("li", list);
+          chatInline(para, item[2]);
+        } else if (head) {
+          list = para = null;
+          chatInline(chatNode("strong", chatNode("p", el)), head[1]);
+        } else {
+          var kind = quote ? "BLOCKQUOTE" : "P";
+          var goesOn = para && (para.tagName === kind || para.tagName === "LI");
+          if (goesOn) chatText(para, "\n");
+          else {
+            list = null;
+            para = chatNode(kind, el);
+          }
+          chatInline(para, quote ? quote[1] : line.trim());
+        }
+      });
     }
 
     // "1 day ago" / "3 days ago" for a ts on an earlier local calendar day,
@@ -4665,7 +5065,7 @@
       return days === 1 ? "1 day ago" : days + " days ago";
     }
 
-    // One bubble per message id: Larry's Markdown, the reader's words as typed. The first message of
+    // One bubble per message id, built as nodes (never HTML). The first message of
     // each earlier day gets a line above it saying how long ago that was.
     function chatAdd(m, state) {
       var el = m.id ? chatSeen[m.id] : null;
@@ -4685,10 +5085,7 @@
         if (m.id) chatSeen[m.id] = el;
       }
       el.setAttribute("data-who", m.who === "larry" ? "larry" : "igor");
-      if (m.who === "larry") {
-        el.textContent = "";
-        chatBlocks(el, String(m.text || ""));
-      } else chatSetText(el, String(m.text || ""));
+      chatSetText(el, String(m.text || ""), m.who === "larry");
       if (state) el.setAttribute("data-state", state);
       else el.removeAttribute("data-state");
       chatMark(el, m.receipt);
@@ -4714,17 +5111,10 @@
     // the Cockpit's opener goes above Igor's message, not below it.
     function chatPoll(fromId) {
       if (!LARRY || chatPanel.hidden || !live) return Promise.resolve();
-      var q =
-        "/page-chat?page=" +
-        encodeURIComponent(CHAT_PAGE.permalink || CHAT_PAGE.page_url) +
-        aliasQuery(ALIASES) +
-        (chatLastId && !fromId
-          ? "&after=" + encodeURIComponent(chatLastId)
-          : "");
       var t0 = Date.now();
       var hidden = !!document.hidden;
       var asked = CHAT_PAGE;
-      return chatFetch(q, { cache: "no-store" })
+      return readChat(fromId ? null : chatLastId)
         .then(function (out) {
           if (asked !== CHAT_PAGE) return true;
           chatRecord({
@@ -4756,7 +5146,12 @@
           Object.keys(receipts).forEach(function (id) {
             if (chatSeen[id]) chatMark(chatSeen[id], receipts[id]);
           });
-          if (!chatBusy) chatStatus("");
+          if (!chatBusy)
+            chatStatus(
+              TRANSPORT && !sentFrom(asked.page_url)
+                ? "Nothing has gone to Larry from this page yet. His answers show here after your first Send."
+                : ""
+            );
           offerConnect(false);
           flushToCockpit();
           return true;
@@ -4875,11 +5270,11 @@
       if (document.hidden) return;
       chatTick();
     }
-    document.addEventListener("visibilitychange", chatResume);
-    window.addEventListener("pageshow", function (e) {
+    on(document, "visibilitychange", chatResume);
+    on(window, "pageshow", function (e) {
       if (e.persisted) chatResume();
     });
-    window.addEventListener("online", chatResume);
+    on(window, "online", chatResume);
 
     function chatOpen() {
       if (!LARRY && !SAME_HOST && OWNER) {
@@ -5004,7 +5399,7 @@
             ? " · draft"
             : "";
       setWords(
-        document.getElementById("blog-annot-chat-toggle"),
+        byId("blog-annot-chat-toggle"),
         "Chat" + state,
         !!state
       );
@@ -5038,6 +5433,9 @@
           : "pc-" +
             Date.now().toString(36) +
             Math.random().toString(36).slice(2, 10);
+      // a site that changes in place often sets its title after its address
+      if (TRANSPORT && ORIGIN + permalink() === CHAT_PAGE.page_url)
+        CHAT_PAGE.title = title();
       // the page it was typed on, should the page have changed under it
       var body = { id: id, text: text, page_url: CHAT_PAGE.page_url };
       if (CHAT_PAGE.permalink) body.permalink = CHAT_PAGE.permalink;
@@ -5064,11 +5462,7 @@
       chatBusy = id;
       chatSendBtn.disabled = true;
       chatDrawUnsent();
-      return chatFetch("/page-chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(m.body),
-      })
+      return postChat(m.body)
         .then(
           function (out) {
             keep(m.key, null);
@@ -5104,7 +5498,7 @@
     }
 
     if (!THREAD)
-      document.getElementById("blog-annot-chat-toggle").onclick = function () {
+      byId("blog-annot-chat-toggle").onclick = function () {
         if (chatPanel.hidden) chatOpen();
         else chatClose();
       };
@@ -5140,7 +5534,8 @@
       }
     });
     // Keyboards and dictation that send no usable Enter key insert newlines
-    // instead: two at the end send, as the note composer saves.
+    // instead: two at the end send, as the note composer saves. Not with a
+    // transport: dictation there often pastes, and pasted text must not send.
     chatTa.addEventListener("input", function () {
       var next = chatTa.value;
       var atEnd =
@@ -5150,7 +5545,7 @@
       chatPrev = next;
       chatEnterAt = step.lastAt;
       chatRemember();
-      if (step.save) chatSend();
+      if (step.save && !TRANSPORT) chatSend();
     });
 
     var stopCapture = stop;
@@ -5158,7 +5553,7 @@
       stopCapture();
       chatClose();
     };
-    window.blogAnnotate.chat = {
+    api.chat = {
       open: chatOpen,
       close: chatClose,
       send: chatSend,
@@ -5170,7 +5565,7 @@
     // See TALK WHILE POINTING above. Nothing here runs until Talk is
     // pressed: no mic, no listener. One recording at a time; one not yet
     // sent keeps its body (and id) until it goes or is discarded.
-    var talkBtn = document.getElementById("blog-annot-talk");
+    var talkBtn = byId("blog-annot-talk");
     var talk = null; // the recording in progress
     // A finished recording not yet sent: {body, live, whole, failed}. `live`:
     // words were put in the box; `whole`: all of them.
@@ -5183,7 +5578,7 @@
     var talkSure = 0; // Discard was tapped once, until this time
     var talkTick = null;
     var TALK_OK = !!(
-      !THREAD &&
+      !OWN_WAY &&
       window.MediaRecorder &&
       navigator.mediaDevices &&
       navigator.mediaDevices.getUserMedia
@@ -5217,7 +5612,7 @@
     // send, then start over
     talkBox.querySelector(".bat-next .ba-svg").insertAdjacentHTML("afterend", icon("again"));
     nameOnHold(talkBox);
-    if (!THREAD) document.body.appendChild(talkBox);
+    if (!OWN_WAY) put(talkBox);
     var talkTa = talkBox.querySelector("textarea");
     function talkPart(name) {
       return talkBox.querySelector(".bat-" + name);
@@ -5565,7 +5960,7 @@
             page: CHAT_PAGE, // where it began, should the page change
           };
           var mine = talk;
-          window.addEventListener("beforeunload", askToStay);
+          on(window, "beforeunload", askToStay);
           rec.ondataavailable = function (e) {
             if (e.data && e.data.size) mine.chunks.push(e.data);
           };
@@ -5886,7 +6281,7 @@
       stopChat();
       talkCancel();
     };
-    window.blogAnnotate.talk = {
+    api.talk = {
       start: function () {
         return talkStart();
       },
@@ -5972,7 +6367,7 @@
     }
 
     function showOpenPrs(prs) {
-      var el = document.getElementById("blog-annot-prs");
+      var el = byId("blog-annot-prs");
       if (!el) return; // pill gone (page torn down) before GitHub answered
       var mine = prsTouchingPath(prs, SRC.path);
       if (!mine.length) {
@@ -6014,7 +6409,7 @@
         writePrCache([]); // don't retry on every page load while limited
       });
     }
-    window.blogAnnotate.refreshOpenPrs = refreshOpenPrs;
+    api.refreshOpenPrs = refreshOpenPrs;
     refreshOpenPrs();
 
     function payloadJson(list) {
@@ -6044,7 +6439,7 @@
     function getToken() {
       var t;
       try {
-        t = localStorage.getItem(TOKEN_KEY);
+        t = store().getItem(TOKEN_KEY);
       } catch (e) {
         t = null;
       }
@@ -6056,7 +6451,7 @@
       if (!t) return null;
       t = t.trim();
       try {
-        localStorage.setItem(TOKEN_KEY, t);
+        store().setItem(TOKEN_KEY, t);
       } catch (e) {
         /* still usable for this one upload */
       }
@@ -6086,7 +6481,7 @@
       }).then(function (res) {
         if (res.status === 401 || res.status === 403) {
           try {
-            localStorage.removeItem(TOKEN_KEY);
+            store().removeItem(TOKEN_KEY);
           } catch (e) {
             /* ignore */
           }

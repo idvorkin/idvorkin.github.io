@@ -212,8 +212,20 @@ Example usage:
 
 /* Mobile responsiveness */
 @media (max-width: 600px) {
+    /* Leave room at the sides for the y label and the x arrow */
     .quadrant-matrix {
         margin-top: 60px;
+        width: calc(100% - 44px);
+    }
+
+    .matrix-axis-label.x-axis {
+        white-space: nowrap;
+    }
+
+    .matrix-axis-label.y-axis {
+        left: -16px;
+        transform: translate(-50%, -50%) rotate(-90deg);
+        white-space: nowrap;
     }
 
     .matrix-type-name {

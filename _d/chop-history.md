@@ -34,7 +34,7 @@ Each era ends with what survived. The prose I wrote at the time is under the fol
 
 Cursor's tab completion was the hot thing: complete the code before and after the cursor, jump to the next edit, complete a comment into working code. I tried [Aider](https://github.com/paul-gauthier/aider) on the command line and [Avante](https://github.com/yetone/avante.nvim) in nvim the same month. Steve Yegge published [The Death of the Stubborn Developer](https://gist.github.com/idvorkin/694561bfe1fcc89a0e911255b5183e76) and gave the thing a name, and I started this page on 2024-08-26 with a three-stage story: AI as the shop hand, then the apprentice, then the master mechanic.
 
-The first real CHOP win was a bug in an nvim plugin I use for tables of contents. I filed [the issue](https://github.com/hedyhli/markdown-toc.nvim/issues/8), cloned the repo, asked Cursor to [fix it](https://gist.github.com/idvorkin/f8d67556fca16d776133a7a7c949f16c), had it build a test system the repo didn't have, and sent [the PR](https://github.com/hedyhli/markdown-toc.nvim/pull/9).
+The first real CHOP win came in February 2025: a bug in an nvim plugin I use for tables of contents. I filed [the issue](https://github.com/hedyhli/markdown-toc.nvim/issues/8), cloned the repo, asked Cursor to [fix it](https://gist.github.com/idvorkin/f8d67556fca16d776133a7a7c949f16c), had it build a test system the repo didn't have, and sent [the PR](https://github.com/hedyhli/markdown-toc.nvim/pull/9).
 
 **Survived:** the word CHOP, and the habit of sending the PR.
 
@@ -84,7 +84,7 @@ Think of your AI assistant as an eager junior developer who can learn and retain
 
 ## 2025 H1: Cursor as Agent, Chat Logs in the Repo
 
-Cursor grew a Composer-Agent mode and I turned on YOLO for tests: let it run `pytest` without asking. MCP servers arrived, and I used one to [manage GitHub issues from the chat](https://github.com/idvorkin/idvorkin.github.io/blob/583d3c07ea12c5f131d5e8e11aa561b56ee288c8/zz-chop-logs/2025-05-17_15-26-github-issues-inquiry.md). The habit I'm fondest of from this era: [SpecStory](https://docs.specstory.com/features) exported every chat, a shell function copied the latest one into `zz-chop-logs/`, and the log was committed with the change, so the commit carried the conversation that produced it. In June the conventions moved out of the blog into their own [chop-conventions](https://github.com/idvorkin/chop-conventions) repo, and the page got a section called "Congrats, you've been promoted: AI Squad Manager," which was a header and a hunch.
+Cursor grew a Composer-Agent mode and I turned on YOLO for tests: let it run `pytest` without asking. MCP servers arrived, and I used one to [manage GitHub issues from the chat](https://github.com/idvorkin/idvorkin.github.io/blob/583d3c07ea12c5f131d5e8e11aa561b56ee288c8/zz-chop-logs/2025-05-17_15-26-github-issues-inquiry.md). The habit I'm fondest of from this era: [SpecStory](https://docs.specstory.com/) exported every chat, a shell function copied the latest one into `zz-chop-logs/`, and the log was committed with the change, so the commit carried the conversation that produced it. In June the conventions moved out of the blog into their own [chop-conventions](https://github.com/idvorkin/chop-conventions) repo, and the page got a section called "Congrats, you've been promoted: AI Squad Manager," which was a header and a hunch.
 
 **Survived:** ship the transcript. The chat-log habit became [published session logs](/published-chop-logs/2025-10-09-religion-exploration.html) and, later, the receipts under every gag in [The Den](/the-den). YOLO became the default inside a disposable machine. Context7 for fresh docs became the `docs` skill and a standing rule: check the docs before guessing.
 
@@ -96,12 +96,12 @@ Cursor grew a Composer-Agent mode and I turned on YOLO for tests: let it run `py
 1. **YOLO Mode for Tests**: enable "run shell commands without confirmation," perfect for running tests frequently, only enable for safe commands like tests.
 2. **Composer-Agent Mode**: more structured, task-focused interactions, better for complex multi-step tasks, great for refactoring and architecture discussions.
 3. **Enable Large Context**: Settings -> Features -> "Large Context"; dramatically improves AI's ability to understand your entire codebase at once.
-4. **Using MCP Tools in Cursor**: MCP lets AI interact with external systems via the chat interface (browser control, file operations, API interactions). Careful, it affects the real system, no undos! My [tool list](https://github.com/idvorkin/Settings/blob/master/config/cursor/mcp.json).
+4. **Using MCP Tools in Cursor**: MCP lets AI interact with external systems via the chat interface (browser control, file operations, API interactions). Careful, it affects the real system, no undos! My [tool list](https://github.com/idvorkin/Settings/blob/454dce82e5d508126c4f772056f3c734ba62cadd/config/cursor/mcp.json).
 5. **Claude Code MCP Servers**: a GitHub server (`claude mcp add github …`) for issues and PRs, and [Context7](https://mcp.context7.com/mcp) so current docs land in the prompt instead of outdated APIs or hallucinated functions.
 
 **Maintain Chat History with your commits**
 
-1. Install [SpecStory](https://docs.specstory.com/features); it exports your chat history.
+1. Install [SpecStory](https://docs.specstory.com/); it exports your chat history.
 2. A zsh function, [chop-git-latest](https://github.com/idvorkin/settings/blob/7e9e90984dba2650b2cd4ee3a6c9511993ed73f4/shared/zsh_include.sh?plain=1#L708), copies the latest chat to `zz-chop-logs` and adds it to the commit.
 3. Have the AI write the commit message, but [skip commenting on the logs](https://github.com/idvorkin/nlp/blob/2d804345426c211f34fd6990b61d9d550cbc1cd7/commit.py?plain=1#L23).
 4. Because the log directory sorts last, it shows up after the real change, and because the chat is linked to the commit it's easy to track. Example: [a tig configuration, with its chat](https://github.com/idvorkin/Settings/commit/9b73588eb304addf6e1ae8257251d39c93f740c3?short_path=cac8bdd#diff-cac8bdd2c7d1bef00dddc15e01d81bbc2030f9ec8789d2307c7bde1ce0b2c58a).
@@ -114,7 +114,7 @@ Cursor grew a Composer-Agent mode and I turned on YOLO for tests: let it run `py
 
 ## 2025 H2: Claude Code Becomes the Present
 
-The worktree-and-draft-PR workflow went in on 2025-07-30, the first version of [the loop](/chop#the-loop): a worktree per feature, a draft PR as the shared context, commit often, convert to ready. Two weeks later I wrote the multi-agent stress section: don't run four agents, default to one strong agent with clear specs and tests. In October, smart versus fast. In November, the YOLO containers section: Docker containers on a desktop, each with its own Tailscale hostname and the agent's own GitHub identity, cattle not pets. And in the same month Gemini, the new Codex, and Opus 4.5 leapfrogged each other three days apart, which is when I stopped switching and standardized on Claude Code.
+The worktree-and-draft-PR workflow went in on 2025-07-30, the first version of [the loop](/chop#the-loop): a worktree per feature, a draft PR as the shared context, commit often, convert to ready. Two weeks later I wrote the multi-agent stress section: don't run four agents, default to one strong agent with clear specs and tests. In October, smart versus fast. In November, the YOLO containers section: Docker containers on a desktop, each with its own Tailscale hostname and the agent's own GitHub identity, cattle not pets. And in the same month Gemini, the new Codex, and Opus 4.5 leapfrogged each other inside a week, which is when I stopped switching and standardized on Claude Code.
 
 **Survived:** nearly all of it, with the shapes changed. Worktrees became a worktree per agent from a pre-warmed pool. The containers became [OrbStack VMs](/how-igor-chops#vm-setup-cattle-not-pets) with the same principles. "Don't run four agents" is the one that reversed; see [the scorecard](#the-2024-predictions-graded-in-2026).
 

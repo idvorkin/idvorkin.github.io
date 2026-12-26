@@ -512,13 +512,25 @@ describe("#larry-cockpit= fragment", () => {
     document.body.innerHTML = '<div id="blog-annot-meta" hidden></div>';
     loadAnnotate();
   }
+  const saved = () => localStorage.getItem("blogLarryCockpit");
+  const ask = () => document.getElementById("blog-annot-ask");
+  const tap = (id: "yes" | "no") => document.getElementById(`blog-annot-ask-${id}`)?.click();
 
-  it("saves the origin and strips itself in the owner's browser", () => {
+  beforeEach(() => {
+    vi.mocked(window.location.reload).mockClear();
+  });
+
+  it("asks first, naming the address, then saves on one tap and strips itself", () => {
     const calls = stubFetch(() => json({}));
     const strip = vi.spyOn(history, "replaceState");
     localStorage.setItem("blogAnnotateOwner", "1");
     visit(`#larry-cockpit=${encodeURIComponent(`${COCKPIT}/x`)}`);
-    expect(localStorage.getItem("blogLarryCockpit")).toBe(COCKPIT);
+    expect(saved()).toBeNull();
+    expect(ask()?.textContent).toContain(COCKPIT);
+    tap("yes");
+    expect(saved()).toBe(COCKPIT);
+    expect(ask()).toBeNull();
+    expect(window.location.reload).toHaveBeenCalledOnce();
     expect(strip).toHaveBeenCalledWith(null, "", "/foo");
     expect(document.getElementById("blog-annot-pill")).toBeNull();
     expect(calls).toHaveLength(0);
@@ -527,18 +539,43 @@ describe("#larry-cockpit= fragment", () => {
   it("strips itself but saves nothing in a reader's browser (a crafted link can't route their notes)", () => {
     const strip = vi.spyOn(history, "replaceState");
     visit(`#larry-cockpit=${COCKPIT}`);
-    expect(localStorage.getItem("blogLarryCockpit")).toBeNull();
+    expect(ask()).toBeNull();
+    expect(saved()).toBeNull();
     expect(strip).toHaveBeenCalledWith(null, "", "/foo");
   });
 
-  it("accepts the address unencoded too, with ?annotate=1 on a new device", () => {
+  it("sets up a new device with ?annotate=1 and one tap (the address unencoded)", () => {
     stubFetch(() => json({ state: "idle" }));
     vi.spyOn(history, "replaceState");
     window.location.search = "?annotate=1";
     visit(`#larry-cockpit=${COCKPIT}`);
     window.location.search = "";
-    expect(localStorage.getItem("blogLarryCockpit")).toBe(COCKPIT);
+    expect(saved()).toBeNull();
+    tap("yes");
+    expect(saved()).toBe(COCKPIT);
     expect(localStorage.getItem("blogAnnotateOwner")).toBe("1");
+  });
+
+  it("No is the default: it has the focus, and No or Escape saves nothing", () => {
+    vi.spyOn(history, "replaceState");
+    localStorage.setItem("blogAnnotateOwner", "1");
+    visit(`#larry-cockpit=${COCKPIT}`);
+    expect(document.activeElement?.id).toBe("blog-annot-ask-no");
+    tap("no");
+    expect(ask()).toBeNull();
+    visit(`#larry-cockpit=${COCKPIT}`);
+    ask()?.dispatchEvent(new Event("cancel")); // what Escape fires on a dialog
+    expect(ask()).toBeNull();
+    expect(saved()).toBeNull();
+    expect(window.location.reload).not.toHaveBeenCalled();
+  });
+
+  it("does not ask again for the address already saved", () => {
+    vi.spyOn(history, "replaceState");
+    localStorage.setItem("blogLarryCockpit", COCKPIT);
+    visit(`#larry-cockpit=${COCKPIT}`);
+    expect(ask()).toBeNull();
+    expect(saved()).toBe(COCKPIT);
   });
 
   it("rejects an invalid address but still strips it, silently for a reader", () => {
@@ -565,12 +602,13 @@ describe("#larry-cockpit= fragment", () => {
   it("asks before replacing a different saved address", () => {
     vi.spyOn(history, "replaceState");
     localStorage.setItem("blogLarryCockpit", "https://localhost");
-    vi.stubGlobal("confirm", () => false);
     visit(`#larry-cockpit=${COCKPIT}`);
-    expect(localStorage.getItem("blogLarryCockpit")).toBe("https://localhost");
-    vi.stubGlobal("confirm", () => true);
+    expect(ask()?.textContent).toContain("https://localhost");
+    tap("no");
+    expect(saved()).toBe("https://localhost");
     visit(`#larry-cockpit=${COCKPIT}`);
-    expect(localStorage.getItem("blogLarryCockpit")).toBe(COCKPIT);
+    tap("yes");
+    expect(saved()).toBe(COCKPIT);
   });
 
   it("leaves other fragments alone", () => {

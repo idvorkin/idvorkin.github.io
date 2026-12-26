@@ -853,7 +853,7 @@ Just jot down a few rough thoughts and grab some face-to-face time with me. We'l
 
 Often, when folks think of career development, they fixate on their job title and compensation. Those aspects are important, but I encourage folks I support that career is only [one aspect of life](https://bit.ly/igor-wlb-manifesto), and they should look at their life holistically
 
-{%include blob_image.html src="blog/career-convo.png" %}
+{%include blob_image.html src="blog/career-convo.svg" %}
 
 ### How do you have a difficult conversation
 
@@ -984,8 +984,6 @@ In the rare event you do want to die knowing you spent too much time at work, tr
 {%include blob_image.html src="blog/more-hours.svg" %}
 
 Equally important, when folks consider their career, I remind them there are more dimensions to their life, and they should think about their balance. There are some years and halves where they want to focus on their career, and others where the focus will be family and health.
-
-{%include blob_image.html src="blog/career-convo.svg" %}
 
 ### How do you deal with a team that disagrees with the leadership
 

@@ -217,7 +217,7 @@ So heirs of CST assets may inherit a **low basis** and owe **capital-gains tax**
 Once irrevocable, the CST is a **separate taxpayer**:
 
 - Files its own federal fiduciary return, **Form 1041**.
-- **Undistributed** income is taxed at the **compressed trust brackets** — 2026: 10% to $3,150, 24% to $11,450, 35% to $15,650, and **37% over $15,650** (+ 3.8% NIIT ≈ 40.8% at the top). A trust hits the top rate at ~$15.6K; an individual not until ~$640K. **Distributed** income is deducted by the trust and taxed to the beneficiary (usually lower rates) — so trustees often distribute.
+- **Undistributed** income is taxed at the **compressed trust brackets** — 2026: 10% to $3,300, 24% to $11,700, 35% to $16,000, and **37% over $16,000** (+ 3.8% NIIT ≈ 40.8% at the top). A trust hits the top rate at $16K; an individual not until ~$640K. **Distributed** income is deducted by the trust and taxed to the beneficiary (usually lower rates) — so trustees often distribute.
 - **WA has no state income tax** → no WA income tax on the trust. (Note: a separate WA **capital-gains excise tax** can apply to certain large gains — distinct from an income tax; a CPA should check.)
 
 ### When a CST makes sense — and when it doesn't
@@ -386,7 +386,7 @@ The three buckets are **not** interchangeable for funding the CST.
 
 **$5M taxable brokerage — the natural CST funding source.** Can be **retitled into the revocable living trust during life**; gets a **basis step-up at the first death** (in WA community property, often a _full_ step-up on the whole account). **Basis tradeoff:** assets in the CST get that first step-up but **forgo the SECOND step-up** at the survivor's death — if the CST's ~$3M appreciates ~$1M, heirs eventually owe cap-gains on that ~$1M (~$238K federal at 23.8% + ~7% WA). That's almost always **smaller than the ~$550K estate-tax saved**, and you can blunt it by funding the CST with **higher-basis** lots and leaving the most-appreciated stock in the survivor's estate to catch the second step-up.
 
-**$3M Traditional IRA — do NOT put this in the trust mechanically.** Passes by **beneficiary designation**, not the will/trust. **Never retitle a live IRA into a revocable trust** — it's a **full taxable distribution** (a $3M ordinary-income event). It's **IRD: no step-up ever**; heirs owe **ordinary income tax** as they withdraw. Naming a **trust** as IRA beneficiary needs a see-through conduit/accumulation trust, and post-**SECURE Act (2020)** most non-spouse beneficiaries must **empty it within 10 years**; an accumulation trust traps that income at **compressed trust rates (37% over ~$15,650 in 2026)** + NIIT. **Usual move:** name the **surviving spouse** (spousal rollover = best income-tax result) and fund the CST with the brokerage. The IRA's full **$3M still counts in the WA taxable estate** either way.
+**$3M Traditional IRA — do NOT put this in the trust mechanically.** Passes by **beneficiary designation**, not the will/trust. **Never retitle a live IRA into a revocable trust** — it's a **full taxable distribution** (a $3M ordinary-income event). It's **IRD: no step-up ever**; heirs owe **ordinary income tax** as they withdraw. Naming a **trust** as IRA beneficiary needs a see-through conduit/accumulation trust, and post-**SECURE Act (2020)** most non-spouse beneficiaries must **empty it within 10 years**; an accumulation trust traps that income at **compressed trust rates (37% over $16,000 in 2026)** + NIIT. **Usual move:** name the **surviving spouse** (spousal rollover = best income-tax result) and fund the CST with the brokerage. The IRA's full **$3M still counts in the WA taxable estate** either way.
 
 **$2M Roth IRA — leave this to the kids.** After-tax; **tax-free to heirs**. Also passes by beneficiary designation and is subject to the SECURE 10-year rule for non-spouse heirs — but the drain is painless (tax-free, no annual RMDs; let it grow and pull it in year 10). **Best asset to leave directly to the children.** Its $2M still counts in the WA taxable estate.
 
@@ -441,7 +441,7 @@ Annualized — how fast the CST assets must grow, by years between the two death
 
 **Read:** at the plain federal cap-gains rate, a CST asset would have to grow **~6×** (≈ 10–20% / yr) between the deaths before the lost step-up outweighs the estate-tax saving — very unlikely for a balanced estate. Only with the **WA cap-gains excise** stacked on **and** a long gap between deaths (e.g. 20 yrs at >5% / yr) does it get close. Two levers keep you on the winning side: **fund the CST with low-growth, high-basis assets** (cash, bonds — pushes _g_ down), and remember heirs can **defer or avoid** the cap gains entirely (hold to their own death, donate) while the estate tax is mandatory.
 
-_(The 30.8% row is a conservative worst case — WA's capital-gains excise has a ~$270K annual standard deduction and exempts real estate and retirement accounts.)_
+_(The 30.8% row is a conservative worst case — WA's capital-gains excise has a ~$290K annual standard deduction and exempts real estate and retirement accounts.)_
 
 ## DIY (Self-Serve Tools) vs. an Attorney
 

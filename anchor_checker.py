@@ -9,9 +9,11 @@
 """
 Anchor Link Checker for Jekyll Blog
 
-Detects two types of broken internal links:
+Detects three types of broken internal links:
 1. Broken page links: /nonexistent-page
 2. Broken anchor links: /existing-page#nonexistent-anchor
+3. Links within a page, such as its table of contents, that go nowhere. These
+   must match an id in the built page exactly, as the browser needs.
 
 Usage:
     ./anchor_checker.py                    # Check all markdown files
@@ -26,6 +28,7 @@ from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path
 from typing import Optional
+from urllib.parse import unquote
 
 import typer
 from rich.console import Console
@@ -43,10 +46,14 @@ SAME_PAGE_ANCHOR_RE = re.compile(r"\]\(#([^)\s]+)\)")
 INTERNAL_LINK_RE = re.compile(r"\]\((/[^)#\s]+)\)")
 # Fast regex to extract all id attributes from HTML
 HTML_ID_RE = re.compile(r'id="([^"]+)"')
+# What a browser can jump to, outside comments: an id, or <a name>
+HTML_COMMENT_RE = re.compile(r"<!--.*?-->", re.S)
+HTML_TARGET_RE = re.compile(r'(?:\sid=|<a\s[^>]*?\bname=)"([^"]+)"')
 ENTITY_HEX_RE = re.compile(r"-?x[0-9a-f]{3,6}")
 ENTITY_DECIMAL_IN_WORD_RE = re.compile(r"([a-z])([0-9]{4,5})([a-z])")
 ENTITY_DECIMAL_SUFFIX_RE = re.compile(r"-[0-9]{4,5}$")
 HEADING_RE = re.compile(r"^(#{1,6})\s+(.*)$")
+PERMALINK_RE = re.compile(r"^permalink:\s*[\"']?(/[^\s\"']*)", re.M)
 EXPLICIT_ID_RE = re.compile(r"\{#([^}]+)\}\s*$")
 
 
@@ -188,48 +195,19 @@ class AnchorChecker:
     def get_normalized_anchors_for_page(self, url: str) -> set[str]:
         return {normalize_anchor(anchor) for anchor in self.get_anchors_for_page(url)}
 
-    def get_anchors_for_markdown(self, md_path: Path) -> set[str]:
-        """
-        Get anchors for a markdown file by finding its corresponding HTML.
-        Used for same-page anchor validation.
-        """
-        # Convert absolute path to relative path matching backlinks format
-        try:
-            relative_path = md_path.relative_to(Path.cwd())
-        except ValueError:
-            relative_path = md_path
-
-        md_path_str = str(relative_path)
-
-        # Look up in cached url_info (load once)
-        if not hasattr(self, "_md_to_url"):
-            self._md_to_url: dict[str, str] = {}
-            with open(self.backlinks_path) as f:
-                data = json.load(f)
-            for url, info in data.get("url_info", {}).items():
-                if info.get("markdown_path"):
-                    self._md_to_url[info["markdown_path"]] = url
-
-        if md_path_str in self._md_to_url:
-            return self.get_anchors_for_page(self._md_to_url[md_path_str])
-
-        # Fallback: try to derive URL from path
-        # _d/foo.md -> /foo (common pattern)
-        if md_path.parent.name == "_d":
-            guessed_url = f"/d/{md_path.stem}"
-            if guessed_url in self._valid_urls:
-                return self.get_anchors_for_page(guessed_url)
-
-        # _td/foo.md -> /td/foo (redirects to /foo in this repo)
-        if md_path.parent.name == "_td":
-            if md_path.stem == "index":
-                guessed_url = "/td"
-            else:
-                guessed_url = f"/td/{md_path.stem}"
-            return self.get_anchors_for_page(guessed_url)
-
-        # Final fallback: read permalink from frontmatter and check HTML directly
-        return self._get_anchors_from_frontmatter(md_path)
+    def same_page_targets(self, md_path: Path) -> set[str] | None:
+        """Every #target the built page has, or None when the page is not built."""
+        if md_path.is_absolute() and md_path.is_relative_to(Path.cwd()):
+            md_path = md_path.relative_to(Path.cwd())
+        url = next((u for u, md in self._url_to_md.items() if md == str(md_path)), None)
+        if not url:
+            m = PERMALINK_RE.search(md_path.read_text(encoding="utf-8"))
+            url = m.group(1) if m else None
+        page = self.site_dir / f"{(url or '').strip('/') or 'index'}.html"
+        if not url or not page.exists():
+            return None
+        text = HTML_COMMENT_RE.sub("", page.read_text(encoding="utf-8"))
+        return {html.unescape(t) for t in HTML_TARGET_RE.findall(text)}
 
     @lru_cache(maxsize=512)
     def get_anchors_for_markdown_headings(self, md_path_str: str) -> set[str]:
@@ -285,41 +263,6 @@ class AnchorChecker:
 
         return anchors
 
-    @lru_cache(maxsize=512)
-    def get_normalized_anchors_for_markdown(self, md_path_str: str) -> set[str]:
-        return {
-            normalize_anchor(anchor)
-            for anchor in self.get_anchors_for_markdown(Path(md_path_str))
-        }
-
-    def _get_anchors_from_frontmatter(self, md_path: Path) -> set[str]:
-        """
-        Extract permalink from markdown frontmatter and get anchors from HTML.
-        Used as fallback for pages not in backlinks.
-        """
-        try:
-            content = md_path.read_text(encoding="utf-8")
-            # Simple frontmatter parsing - look for permalink
-            if not content.startswith("---"):
-                return set()
-
-            end = content.find("---", 3)
-            if end == -1:
-                return set()
-
-            frontmatter = content[3:end]
-            for line in frontmatter.splitlines():
-                if line.startswith("permalink:"):
-                    permalink = line.split(":", 1)[1].strip().strip('"').strip("'")
-                    # Direct HTML lookup (bypass backlinks cache)
-                    html_path = self.site_dir / f"{permalink.lstrip('/')}.html"
-                    if html_path.exists():
-                        html_content = html_path.read_text(encoding="utf-8")
-                        return set(HTML_ID_RE.findall(html_content))
-            return set()
-        except Exception:
-            return set()
-
     def check_file(
         self, md_path: Path, stats: CheckStats, verbose: bool = False
     ) -> None:
@@ -333,6 +276,7 @@ class AnchorChecker:
         lines = content.splitlines()
         stats.files_checked += 1
         in_fenced_code = False
+        targets = self.same_page_targets(md_path)
 
         for line_num, line in enumerate(lines, start=1):
             stripped = line.strip()
@@ -398,16 +342,9 @@ class AnchorChecker:
                 if verbose:
                     console.print(f"  [dim]{md_path}:{line_num}[/] -> #{anchor}")
 
-                valid_anchors = self.get_anchors_for_markdown_headings(str(md_path))
-                if not valid_anchors:
-                    valid_anchors = self.get_anchors_for_markdown(md_path)
-                if anchor not in valid_anchors:
-                    normalized_anchors = self.get_normalized_anchors_for_markdown(
-                        str(md_path)
-                    )
-                    normalized_anchor = normalize_anchor(anchor)
-                    if normalized_anchor in normalized_anchors:
-                        continue
+                # Exact, unlike the check above: a near miss leaves the reader
+                # where they are.
+                if targets is not None and unquote(anchor) not in targets:
                     stats.broken_anchors += 1
                     stats.broken_links.append(
                         BrokenLink(
@@ -527,6 +464,7 @@ def check(
     if stats.broken_pages or stats.broken_anchors:
         console.print(f"  [red]Broken pages: {stats.broken_pages}[/]")
         console.print(f"  [red]Broken anchors: {stats.broken_anchors}[/]")
+        console.print("  Just edited a heading? Run 'just build', then check again.")
         raise typer.Exit(1)
     else:
         console.print("  [green]All links valid![/]")

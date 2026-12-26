@@ -3,10 +3,12 @@
 import { initRecentAllPosts } from "./recent";
 import { initRecentPosts } from "./recent-posts";
 import {
+  type IBacklinks,
   type IURLInfo,
   type IURLInfoMap,
   MakeBackLinkHTML,
   append_randomizer_div,
+  get_back_links,
   get_link_info,
   random_from_list,
   shuffle,
@@ -134,6 +136,11 @@ function generateToc(id, showPinToc) {
 
 // MakeBackLinkHTML moved to shared.ts
 
+/** The graph centered on a page. Only the first slash goes: /td/ios is #td/ios. */
+export function graphUrl(page_path: string): string {
+  return `/graph#${page_path.replace(/^\//, "")}`;
+}
+
 async function AddLinksToPage(allUrls: IURLInfoMap) {
   // TODO handle redirects
   let page_path: string;
@@ -221,8 +228,7 @@ async function AddLinksToPage(allUrls: IURLInfoMap) {
     }
   }
   const graph_location = link_parent_location.find("#graph");
-  const stripped_page_path = page_path.replace(/\//g, "");
-  graph_location.append(`<a href='/graph#${stripped_page_path}'>${page_path} (${stripped_page_path}) </a>`);
+  graph_location.append(`<a href='${graphUrl(page_path)}'>${page_path}</a>`);
 }
 function make_html_summary_link(link, url_info: IURLInfo) {
   if (!url_info) {
@@ -264,19 +270,19 @@ function AddSummarysToPage(backLinks: IBacklinks) {
       try {
         if (!link || !link.attr) {
           console.log("Invalid link element");
-          return;
+          continue;
         }
 
         let ref = link.attr("href");
         if (!ref) {
           link.html(make_html_summary_link_error(link, "missing href"));
-          return;
+          continue;
         }
 
         // Check if backLinks has necessary properties
         if (!backLinks.redirects || !backLinks.url_info) {
           link.html(make_html_summary_link_error(link, "incomplete backLinks data"));
-          return;
+          continue;
         }
 
         // Resolve redirect
@@ -287,7 +293,7 @@ function AddSummarysToPage(backLinks: IBacklinks) {
         // Look up in url info
         if (backLinks.url_info[ref] === undefined) {
           link.html(make_html_summary_link_error(link, "not found in url info"));
-          return;
+          continue;
         }
 
         link.html(make_html_summary_link(link, backLinks.url_info[ref]));
@@ -316,44 +322,6 @@ async function add_link_loader() {
   AddSummarysToPage(await get_back_links());
 }
 
-export interface IBacklinks {
-  redirects: { [key: string]: string };
-  url_info: IURLInfoMap;
-}
-
-let cached_back_links: IBacklinks = null;
-async function get_back_links(): Promise<IBacklinks> {
-  try {
-    if (cached_back_links != null) {
-      return cached_back_links;
-    }
-
-    // Always same-origin: the Pages deploy workflow builds back-links.json
-    // after the Jekyll build and ships it in the artifact, so production reads
-    // the freshly-built index rather than the committed copy off
-    // raw.githubusercontent.
-    const backlinks_url = "/back-links.json";
-
-    // Use a try/catch here in case $.getJSON fails
-    try {
-      const backlinksJson = (await $.getJSON(backlinks_url)) as IBacklinks;
-
-      // Ensure we have the required properties
-      if (!backlinksJson.redirects) backlinksJson.redirects = {};
-      if (!backlinksJson.url_info) backlinksJson.url_info = {};
-
-      cached_back_links = backlinksJson;
-      return cached_back_links;
-    } catch (error) {
-      console.error("Error fetching backlinks JSON:", error);
-      return { redirects: {}, url_info: {} };
-    }
-  } catch (error) {
-    console.error("Error in get_back_links:", error);
-    return { redirects: {}, url_info: {} };
-  }
-}
-
 function search() {
   // Redirect to main page for search
   window.location.href = "/";
@@ -367,6 +335,9 @@ function keyboard_shortcut_loader() {
   mouseTrap.bind("a", (e) => {
     location.href = "/all";
   });
+  mouseTrap.bind("z", (e) => {
+    location.href = "/random";
+  });
   mouseTrap.bind("m", (e) => {
     location.href = "/toc";
   });
@@ -377,7 +348,6 @@ function keyboard_shortcut_loader() {
   const shortcutHelp = `
 Try these shortcuts:
   s - search
-  / - start chatting with others
   t - force sidebar
   p - swap prod and test
   z - surprise me
@@ -392,62 +362,18 @@ Try these shortcuts:
 }
 
 /**
- * Replaces placeholder links in the document with their corresponding list content.
- * @param listReplacements - An object mapping placeholder texts to list elements.
+ * Moves lists into tables, where Markdown cannot put one: a list whose first
+ * item is "l1" replaces the link [..](l1), minus that first item.
  */
-function replacePlaceholdersWithLists(listReplacements: Record<string, Element>) {
-  for (const [placeholderText, list] of Object.entries(listReplacements)) {
-    // Use native DOM methods if jQuery is not available
-    const placeholderLink =
-      typeof $ !== "undefined" && $.fn
-        ? $(`a[href=${placeholderText}]`).first()[0]
-        : document.querySelector(`a[href="${placeholderText}"]`);
-
-    if (!placeholderLink) return; // Placeholder not found, skip
-
-    const listClone = list.cloneNode(true) as Element;
-    if (listClone.children.length > 0) {
-      listClone.children[0].remove(); // Remove the 'lookup id' from the list
-    }
-    placeholderLink.replaceWith(listClone);
-
-    // remove the list from the document
-    list.remove();
+export function replaceListPlaceholdersInTables(doc: Document = document) {
+  for (const list of Array.from(doc.querySelectorAll("ul"))) {
+    const id = list.firstElementChild?.textContent.trim();
+    if (!id || !/^l\d+$/.test(id)) continue;
+    const link = doc.querySelector(`a[href="${id}"]`);
+    if (!link) continue;
+    list.firstElementChild.remove();
+    link.replaceWith(list);
   }
-}
-
-/**
- * Builds a map of list replacements by scanning the document for specially formatted lists.
- * @returns An object where keys are placeholder texts and values are the corresponding list elements.
- */
-function buildListReplacementMap(): Record<string, Element> {
-  const replacements: Record<string, Element> = {};
-
-  // Use native DOM methods if jQuery is not available
-  const lists = typeof $ !== "undefined" && $.fn ? $("ul").toArray() : Array.from(document.querySelectorAll("ul"));
-
-  for (const list of lists) {
-    const firstListItem = list.firstElementChild;
-    if (!firstListItem) continue;
-
-    const firstItemText = firstListItem.textContent;
-    if (!firstItemText || !firstItemText.startsWith("l")) continue;
-
-    const listId = Number.parseInt(firstItemText.substring(1));
-    if (Number.isNaN(listId)) continue;
-
-    replacements[firstItemText] = list;
-  }
-  return replacements;
-}
-
-/**
- * Replaces list placeholders in tables with actual list content.
- * This function orchestrates the process of finding and replacing placeholders.
- */
-function replaceListPlaceholdersInTables() {
-  const listReplacements = buildListReplacementMap();
-  replacePlaceholdersWithLists(listReplacements);
 }
 
 function load_globals() {
@@ -465,15 +391,7 @@ function load_globals() {
   $(keyboard_shortcut_loader);
 
   // Replace list placeholders in tables
-  if (typeof $ !== "undefined" && $.fn && $.fn.ready) {
-    $(document).ready(replaceListPlaceholdersInTables);
-  } else if (typeof document !== "undefined") {
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", replaceListPlaceholdersInTables);
-    } else {
-      replaceListPlaceholdersInTables();
-    }
-  }
+  $(() => replaceListPlaceholdersInTables());
 
   // Initialize recent posts if the container exists
   if (document.getElementById("recent-posts")) {

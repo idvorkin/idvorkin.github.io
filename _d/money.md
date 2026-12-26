@@ -96,7 +96,7 @@ You're in the same boat as Hannah. A normal software engineer at big companies w
 **Hannah** assumptions:
 
 - Has a 401k with her company which she maxes annually
-- Ineligible for Roth deductions
+- Ineligible for direct Roth contributions
 - Marginal tax rate of 35%
 - Long Term Capital Gains Rates of 15%
 
@@ -169,16 +169,7 @@ The ACA Marketplace ("Obamacare") is where you go if you need to buy your own he
 
 - Sticker price for a Silver plan: ~$28,000/year ($2,350/month)
 
-But most people pay much less, thanks to income-based subsidies:
-
-- **$150K income:** ~$8,500/year ($710/month)
-- **$250K income:** ~$17,000/year ($1,420/month)
-- **$350K income:** ~$25,000/year ($2,080/month)
-
-(These are estimates; actual costs vary by county and plan. Use the [KFF calculator](https://www.kff.org/interactive/subsidy-calculator/) for your situation.)
-
-- If your income is under 150% FPL, you may pay $0 for a Silver plan.
-- If your income is over $350K, you'll likely pay full price (no subsidy).
+The extra subsidies ended with 2025. For 2027, a family of 4 making over about [$132K](https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines) pays full price. Under that you pay 2% to 10% of your income, and the subsidy covers the rest of the benchmark Silver plan. (Use the [KFF calculator](https://www.kff.org/interactive/subsidy-calculator/) for your situation.)
 
 **But it's not just about the premium.** ACA plans also have:
 
@@ -194,7 +185,7 @@ If you have frequent care needs—like regular physiotherapy, psychiatry, or ong
 COBRA lets you keep your employer's health plan for up to 18 months after you leave your job. The catch? You pay the full cost—your part plus your employer's—plus a 2% admin fee. For many tech jobs, this means $2,000–$3,500/month for a family plan. It's expensive, but it's the easiest way to avoid a coverage gap if you're between jobs or waiting for a new plan to start.
 
 - COBRA is usually best for short transitions (e.g., between jobs, or if you're in the middle of treatment and want to keep your doctors).
-- For longer gaps, compare COBRA to ACA Marketplace plans—Marketplace is often much cheaper, especially if your income drops.
+- For longer gaps, compare COBRA to ACA Marketplace plans—Marketplace is cheaper if your income drops below that line.
 
 #### Medicare
 
@@ -238,7 +229,7 @@ NOTE: You don't need to own the stock to be able to make money in a put, in our 
 
 #### Uncovered vs Covered
 
-As with buying a put option, you don't need to own the stock to sell the option (this is an uncovered put), however this can cost you a lot of money. Imagine you sold a put option for 1$, but the stock drops 85$ to 15$, at this point you need to buy the stock for 15$, and then sell it for 100$, when this happens you'll lose 85, and gain 1$, giving a **net loss of 84\$**.
+As with buying a put option, you don't need to own the stock to sell the option (this is an uncovered put), however this can cost you a lot of money. Imagine you sold a put option for 1$, but the stock drops 85$ to 15$, at this point you need to buy the stock for 100$ when it's only worth 15$. When this happens you'll lose 85, and gain 1$, giving a **net loss of 84\$**.
 
 #### Selling your options early
 
@@ -252,9 +243,9 @@ Call is the inverse of puts, where you buy the right to "buy", and sell the righ
 
 Imagine you have a grant of 100 stock awards, vesting in a year, for which you had a 10$ strike price - you then have 1000$ in paper money. You'll need that money for your kids education, so you need to guarantee you don't lose money, in that case, buy a put.
 
-#### The company can't go up that high - sell a put
+#### The company can't go up that high - sell a call
 
-Imagine you have a grant of 100 stock awards, vesting in a year, for which you had a 10$ strike price - you then have 1000$ in paper money. You know the CEO and even though you think the stock will go up, you're sure it won't go up above 15$, in that case you can sell a put at 15$, and take some profit.
+Imagine you have a grant of 100 stock awards, vesting in a year, for which you had a 10$ strike price - you then have 1000$ in paper money. You know the CEO and even though you think the stock will go up, you're sure it won't go up above 15$, in that case you can sell a call at 15$, and take some profit.
 
 #### Summary
 
@@ -262,12 +253,12 @@ Imagine a 100$ stock, for which you buy/sell a put/call for 1$ with a strike pri
 
 | Type | Direction | You       | Price = 110 | Price = 90 |
 | ---- | --------- | --------- | ----------- | ---------- |
-| Sell | Put       | Must Sell | Gain 1\$    | Lose 9\$\* |
-| Buy  | Put       | Can Sell  | Lose 1\$    | Gain 9\$\* |
-| Sell | Call      | Must Buy  | Lose 9\$    | Gain 1\$   |
-| Buy  | Call      | Can Buy   | Gain 9\$    | Lose 1\$   |
+| Sell | Put       | Must Buy  | Gain 1\$    | Lose 9\$   |
+| Buy  | Put       | Can Sell  | Lose 1\$    | Gain 9\$   |
+| Sell | Call      | Must Sell | Lose 9\$\*  | Gain 1\$   |
+| Buy  | Call      | Can Buy   | Gain 9\$\*  | Lose 1\$   |
 
-(\*) Even though these are listed at 10$, the loss/gain is unbounded, so if the stock went up 99$ or down 99\$ that would be what you need to pay.
+(\*) A call's gain or loss keeps growing as the stock goes up. A put's stops at 99\$, when the stock hits zero.
 
 ## Metrics
 
@@ -408,7 +399,7 @@ A "cheap" P/E of 10 might be expensive if earnings are about to collapse. A "ric
 | 7   | Tesla        | Auto/EV      | $1,296B    | 200+ | +63%  | 0%       | Priced for perfection              |
 | 8   | Broadcom     | Semis        | $1,087B    | N/A  | +110% | 1.3%     | M&A machine, best tech yield       |
 | 9   | Berkshire    | Conglomerate | $977B      | 17   | +28%  | 0%       | Buffett's value fortress           |
-| 10  | Eli Lilly    | Pharma       | $733B      | 45   | +35%  | 1.0%     | Ozempic winner                     |
+| 10  | Eli Lilly    | Pharma       | $733B      | 45   | +35%  | 1.0%     | Zepbound winner                    |
 | 11  | Walmart      | Retail       | $726B      | 39   | +55%  | 1.0%     | Retail dominance, AI shopper       |
 | 12  | JPMorgan     | Banking      | $675B      | 12   | +40%  | 2.5%     | Best big bank, solid yield         |
 | 13  | Visa         | Payments     | $612B      | 32   | +25%  | 0.7%     | Toll booth on spending             |
@@ -586,15 +577,15 @@ Absolute
 
 Relative
 
-| Year | % Gain 1%      | % Gain 5%     | % Gain 20%    | % Gain 50%    |
-| ---- | -------------- | ------------- | ------------- | ------------- |
-| 2000 | —              | —             | —             | —             |
-| 2004 | 7.1% (7.1%)    | 12.0% (12.0%) | 10.8% (10.8%) | 7.1% (7.1%)   |
-| 2008 | 15.0% (23.2%)  | 10.7% (24.7%) | 8.3% (20.1%)  | 4.4% (11.8%)  |
-| 2012 | 14.2% (41.0%)  | 11.9% (39.3%) | 16.9% (40.0%) | 8.5% (21.3%)  |
-| 2016 | 14.2% (62.5%)  | 12.4% (55.6%) | 9.7% (52.7%)  | 12.9% (37.7%) |
-| 2020 | 18.0% (94.8%)  | 12.8% (74.0%) | 10.0% (67.9%) | 17.2% (61.7%) |
-| 2024 | 18.9% (134.3%) | 13.6% (98.5%) | 9.1% (82.2%)  | 19.4% (91.1%) |
+| Year | % Gain 1%      | % Gain 5%      | % Gain 20%    | % Gain 50%    |
+| ---- | -------------- | -------------- | ------------- | ------------- |
+| 2000 | —              | —              | —             | —             |
+| 2004 | 7.1% (7.1%)    | 12.0% (12.0%)  | 10.8% (10.8%) | 7.1% (7.1%)   |
+| 2008 | 15.0% (23.2%)  | 10.7% (24.0%)  | 8.3% (20.0%)  | 4.4% (11.9%)  |
+| 2012 | 14.2% (40.7%)  | 11.6% (38.4%)  | 16.7% (40.0%) | 8.5% (21.4%)  |
+| 2016 | 14.2% (60.7%)  | 12.7% (56.0%)  | 9.9% (53.8%)  | 13.7% (38.1%) |
+| 2020 | 18.0% (89.6%)  | 12.8% (76.0%)  | 10.0% (69.2%) | 17.2% (61.9%) |
+| 2024 | 19.0% (125.7%) | 13.6% (100.0%) | 9.1% (84.6%)  | 19.1% (92.9%) |
 
 ### Blast From the Past — My Budget as a College Student
 

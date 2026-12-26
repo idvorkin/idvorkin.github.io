@@ -2,7 +2,7 @@
 title: "The Reverse Bucket List: Cross Out What You Don't Actually Want"
 layout: post
 permalink: /bucket-list
-imagefeature: https://github.com/idvorkin/blob/raw/master/blog/bucket-list.webp
+imagefeature: https://github.com/idvorkin/blob/raw/master/blog/raccoon-bucket-list-want-less.webp
 tags:
   - how igor ticks
   - decision-making
@@ -23,7 +23,7 @@ I keep a bucket list. You probably do too. But here's what I learned from Arthur
 - [The Satisfaction Formula](#the-satisfaction-formula)
 - [The Reverse Bucket List Method](#the-reverse-bucket-list-method)
   - [How it works](#how-it-works)
-  - [The dragon's protest](#the-dragon-s-protest)
+  - [The dragon's protest](#the-dragons-protest)
 - [My Reverse Bucket List](#my-reverse-bucket-list)
   - [What I crossed out](#what-i-crossed-out)
   - [What was never on my list, but is common for others](#what-was-never-on-my-list-but-is-common-for-others)
@@ -39,7 +39,6 @@ I keep a bucket list. You probably do too. But here's what I learned from Arthur
 ## The Satisfaction Formula
 
 **Satisfaction = Haves ÷ Wants**
-
 
 You get two choices: increase the numerator (haves), or decrease the denominator (wants)
 
@@ -100,7 +99,6 @@ Here's Brooks' counterintuitive approach:
 - Have a big house: I like my small house. When I moved in, I said I want to die in this house, but hopefully not soon. Maybe that was a mistake, but one I'm going to live with.
 - Learn Rust: Honestly, I don't need to learn a system programming language, and I certainly don't need to do one in the world of large language models.
 
-
 ### What was never on my list, but is common for others
 
 - Run a marathon: (This was never on my list, but common for many). I like running 4 miles. Beyond that is just a lot of time.
@@ -122,7 +120,6 @@ Here's Brooks' counterintuitive approach:
 **Dance with my daughter at her wedding** - Not about the wedding. About being healthy and present for her milestones. Stays.
 
 **Have real conversations with old friends before it's too late** - Relational, urgent, actually matters to me. Stays.
-
 
 ## Intention Without Attachment
 
@@ -147,7 +144,6 @@ Once you see them clearly, they lose their power.
 
 ### Practicing detachment
 
-
 {% include alert.html content="Full disclosure: I haven't actually done this exercise yet, but it's a great idea from Arthur C. Brooks that I'm committing to try." style="info" %}
 
 This is ongoing work, not a one-time exercise. Brooks recommends making this a regular practice. Here's when I find it most useful:
@@ -159,6 +155,7 @@ This is ongoing work, not a one-time exercise. Brooks recommends making this a r
 **When I'm making a major life decision** - Is this choice driven by a desire that actually matters to me? Or am I chasing something I don't even want?
 
 **Quarterly reviews** - Along with my bucket list review. What's still serving me? What needs to be crossed out? I ask myself:
+
 - Which crossed-out desires am I still secretly harboring?
 - What new desires need to be crossed out?
 - Am I practicing detachment, or am I just pretending?
@@ -182,6 +179,7 @@ The ultimate bucket list is your eulogy. How do you want to be remembered?
 Most of what's on your bucket list won't be mentioned at your funeral. The marathon, the sports car, the seven continents—nobody will care.
 
 What they'll remember:
+
 - Were you present?
 - Did you love well?
 - Were you brave when it mattered?
@@ -192,4 +190,3 @@ Cross out everything else.
 Because you never know when it's over.
 
 {% include summarize-page.html src="/chasing-daylight" %}
-

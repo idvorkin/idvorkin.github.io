@@ -54,6 +54,8 @@ On the topic of anxieties
 - **Mo** - my anxiety about money (retired since the stock market went through the roof).
 - **Wilma** - my end of month anxiety around hitting my weight goals (Retired since I stopped this habit, but I should probably bring it back ;))
 
+<script type="module" src="https://js.withorbit.com/orbit-web-component.js" integrity="sha384-QZuPUMDncxt6GWRUmbp5iJj1B1BEl93AmGL9zsZ3OzUYMq4tomVEcyr5lE7pzpxr" crossorigin="anonymous"></script>
+
 <orbit-reviewarea color="cyan">
     <orbit-prompt
     question="Who is the voice of Habit?"

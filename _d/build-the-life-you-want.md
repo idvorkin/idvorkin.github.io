@@ -62,7 +62,7 @@ Brooks and Winfrey challenge our fundamental assumptions about happiness. Rather
 
 #### Pleasure vs Enjoyment
 
-Brooks draws a line I keep coming back to: **pleasure happens _to_ you; enjoyment is something you make.** Pleasure is the raw hit—ice cream, a beer, a scroll session. It runs on the dopamine reward circuit, it's usually solitary, and it fades the second it's over. Chase it on its own and you land on the hedonic treadmill, needing a bit more each time for the same buzz. Brooks' line on the Tim Ferriss show is blunt: if your goal is pleasure, you don't arrive at happiness—you wind up in rehab. Pleasure with nothing added slides toward compulsion.
+Brooks draws a line I keep coming back to: **pleasure happens _to_ you; enjoyment is something you make.** Pleasure is the raw hit—ice cream, a beer, a scroll session. It runs on the dopamine reward circuit, it's usually solitary, and it fades the second it's over. Chase it on its own and you land on the hedonic treadmill, needing a bit more each time for the same buzz. Brooks' line [on Rhonda Patrick's show](https://www.foundmyfitness.com/episodes/arthur-brooks) is blunt: if your goal is pleasure, you don't arrive at happiness—you wind up in rehab. Pleasure with nothing added slides toward compulsion.
 
 Enjoyment is what you get when you take that raw pleasure and add two things:
 
@@ -316,9 +316,9 @@ One of Brooks' most practical frameworks is his adaptation of the PANAS (Positiv
 
 - **Cheerleader** (High Positive & Low Negative): Natural optimist who spreads positivity wherever you go. Your challenge is acknowledging problems before they become crises and sitting with difficult emotions when necessary.
 
-- **Judge** (Low Positive & High Negative): Critical thinker who spots problems others miss. You excel at quality control but need to actively cultivate appreciation and positive experiences to balance your natural negativity bias.
+- **Judge** (Low Positive & Low Negative): Sober and unflappable, the surgeon type. Your calm is a strength, but you may need to actively seek experiences that spark joy and excitement.
 
-- **Poet** (Low Positive & Low Negative): Calm, steady observer with emotional equilibrium. Your zen-like presence is a strength, but you may need to actively seek experiences that spark joy and excitement.
+- **Poet** (Low Positive & High Negative): Feels the dark stuff deeply, and is often creative because of it. You need to actively cultivate appreciation and positive experiences to balance your natural negativity bias.
 
 **Why This Matters for Building Your Life:**
 
@@ -339,4 +339,4 @@ _This totally resonated, and I realized most of my good friends are judges, folk
 
 Mad Scientists, driven by their awesome or terrible moods, tend to make decisions rashly and spiral up or down. When things are good, they can be overconfident and blind to possible setbacks; when things are bad, they descend into unnecessary misery. They often overpromise on a wide range of issues—from attending a party that they haven’t the time for, to agreeing to an impossible work deadline. Additionally, their high energy (both good and bad) can exhaust friends, family, and work colleagues whose temperaments are more even-keeled.
 
-As a Mad Scientist, your complementary profile is a Judge—people with low positive and high negative affect. Judges can help you address the costs of your affect profile. They slow you down, help you make rational decisions, and are excellent at keeping you in check. Meanwhile, your affect profile can help Judges be a little more carefree and to embrace life's swings.
+As a Mad Scientist, your complementary profile is a Judge—people with low positive and low negative affect. Judges can help you address the costs of your affect profile. They slow you down, help you make rational decisions, and are excellent at keeping you in check. Meanwhile, your affect profile can help Judges be a little more carefree and to embrace life's swings.

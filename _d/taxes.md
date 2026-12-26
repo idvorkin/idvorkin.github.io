@@ -42,16 +42,16 @@ For RSUs, stock options, metrics, health insurance, and money philosophy, see th
 
 ## Hannah — assumptions
 
-Everything here assumes you're roughly in Hannah's shoes: a software engineer at a big company, maxing a 401k, earning too much to deduct a Roth, with a 35% federal marginal rate and 15% long-term capital gains rate. Retirement-account mechanics (IRAs, 401(k)s, Roth rules, 529s) are covered below — the RSU grants, stock-option strategy, and money philosophy live on the [money post](/money).
+Everything here assumes you're roughly in Hannah's shoes: a software engineer at a big company, maxing a 401k, earning too much to contribute to a Roth, with a 35% federal marginal rate and 15% long-term capital gains rate. Retirement-account mechanics (IRAs, 401(k)s, Roth rules, 529s) are covered below — the RSU grants, stock-option strategy, and money philosophy live on the [money post](/money).
 
 ## Taxable income, and capital gains
 
 Income is the money you make. That starts by being your wages, but as you get assets like stocks, bonds and houses, things get a bit more complex. Let's start with easy sources of income:
 
 Wages + Bonus: What you're paid at work; you pay the marginal tax rate.
-Interest on Savings and Bonds and Stock Dividends: What you're paid to hold an investment (to assume the risk); you pay the marginal tax rate.
+Interest on Savings and Bonds and Stock Dividends: What you're paid to hold an investment (to assume the risk); you pay the marginal tax rate (most stock dividends are "qualified" and get the lower capital-gains rate).
 
-Capital Gains: If you have assets (houses, shares of companies), you may not get interest, but the asset can appreciate. You need to pay tax on those gains. In general capital gains can be short (STCG) or long term (LTCG), with short term being at the marginal tax rate, and long term having tax benefits (Hannah: 15% LTCG, vs 34% marginal tax rate).
+Capital Gains: If you have assets (houses, shares of companies), you may not get interest, but the asset can appreciate. You need to pay tax on those gains. In general capital gains can be short (STCG) or long term (LTCG), with short term being at the marginal tax rate, and long term having tax benefits (Hannah: 15% LTCG, vs 35% marginal tax rate).
 
 When retired, you need to get money out of your savings, which you can do by taking interest/dividends or by selling assets. When selling assets, you pay capital gains. This raises a question: should you keep your capital gains inside or outside your IRAs (where they have tax-free growth)?
 
@@ -67,18 +67,19 @@ Taxes are like a step function. From 0 - K1 you pay rate t1, From K1 - K2 you pa
 
 Short-term capital gains are the same as income, but long-term capital gains (assets held longer than a year) are taxed at a lower rate:
 
-Below is tax rate by income in 2020.
+Below is tax rate by taxable income in 2026.
 
 | Tax Rate | Married Filing Jointly |
 | -------- | ---------------------- |
-| 15%      | Up to 488K             |
-| 20%      | Above 488K             |
+| 0%       | Up to $98,900          |
+| 15%      | $98,900 to $613,700    |
+| 20%      | Above $613,700         |
 
 ### Washington State Capital Gains Tax
 
-Washington has a state-level long-term capital gains tax, enacted by [ESSB 5096 (2021)](https://lawfilesext.leg.wa.gov/biennium/2021-22/Pdf/Bills/Session%20Laws/Senate/5096-S.SL.pdf) and upheld as an excise tax — not an income tax — by the WA Supreme Court in [Quinn v. State (2023)](https://www.courts.wa.gov/opinions/pdf/1004200.pdf). The 2.9% surcharge tier was added by [ESSB 5813 (2025)](https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bill%20Reports/Senate/5813-S.E%20SBR%20FBR%2025.pdf), retroactive to Jan 1, 2025. Schedule below is the **2025** one: DOR re-indexes the deduction each October and has not published 2026, so every WA figure in this post is a 2025 amount and runs a few thousand dollars conservative.
+Washington has a state-level long-term capital gains tax, enacted by [ESSB 5096 (2021)](https://lawfilesext.leg.wa.gov/biennium/2021-22/Pdf/Bills/Session%20Laws/Senate/5096-S.SL.pdf) and upheld as an excise tax — not an income tax — by the WA Supreme Court in [Quinn v. State (2023)](https://www.courts.wa.gov/opinions/pdf/1004200.pdf). The 2.9% surcharge tier was added by [ESSB 5813 (2025)](https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bill%20Reports/Senate/5813-S.E%20SBR%20FBR%2025.pdf), retroactive to Jan 1, 2025. Schedule below is the **2025** one. DOR has since set the 2026 deduction at [$290,000](https://dor.wa.gov/node/151401#Amount), so for a 2026 sale the WA figures here run up to about $1,200 high.
 
-| Annual LTCG (after exemption)            | WA rate                    |
+| Annual LTCG (before the deduction)       | WA rate                    |
 | ---------------------------------------- | -------------------------- |
 | $0 – $278,000 (standard deduction)       | 0%                         |
 | $278,001 – $1,278,000                    | 7%                         |
@@ -92,9 +93,9 @@ The tax applies to individuals, including those with ownership interests in pass
 - Retirement accounts (IRAs, 401(k)s) and assets held inside them
 - Some family-owned small business stock, timber, livestock, commercial fishing privileges
 
-Note: WA does **not** conform to the federal [§1202 QSBS exclusion](https://www.law.cornell.edu/uscode/text/26/1202) — qualifying small-business-stock gains are federally excluded but still fully WA-taxable.
+Note: WA follows the federal [§1202 QSBS exclusion](https://www.law.cornell.edu/uscode/text/26/1202): gain that's excluded federally [isn't taxed by WA either](https://dor.wa.gov/taxes-rates/other-taxes/capital-gains-tax/frequently-asked-questions-about-washingtons-capital-gains-tax).
 
-**Hypothetical worked example** — a married-filing-jointly household already above the [$250K NIIT threshold](https://www.irs.gov/individuals/net-investment-income-tax) on wages, so NIIT applies to the full gain. Federal LTCG at 20% (top bracket, MFJ > $613,700 taxable income — [Rev. Proc. 2025-32 §3.03](https://www.irs.gov/pub/irs-drop/rp-25-32.pdf)) + 3.8% NIIT = 23.8%. Realizations chosen to sit **at or just past the WA step-function kinks** so the marginal bite is visible:
+**Hypothetical worked example** — a married-filing-jointly household already above $613,700 of taxable income on wages, so the 20% rate and [NIIT](https://www.irs.gov/individuals/net-investment-income-tax) apply to the full gain. Federal LTCG at 20% (top bracket, MFJ > $613,700 taxable income — [Rev. Proc. 2025-32 §4.03](https://www.irs.gov/pub/irs-drop/rp-25-32.pdf)) + 3.8% NIIT = 23.8%. Realizations chosen to sit **at or just past the WA step-function kinks** so the marginal bite is visible:
 
 | LTCG realized | Where it sits                                       | Total    | **Effective** | **Marginal at this tier** |
 | ------------- | --------------------------------------------------- | -------- | ------------- | ------------------------- |
@@ -109,9 +110,9 @@ Two step-functions to notice:
 - **NIIT 3.8% at $250K MAGI (MFJ)** — unindexed since enactment, so it triggers for any meaningful LTCG once household MAGI is above the threshold. Baked into the 23.8% federal column above.
 - **WA goes 0 → 7% → 9.9%** at $278K and $1.278M. The jump from 23.8% to 30.8% total marginal at the first kink, then 30.8% to 33.7% at the second, is what makes realization-year planning matter.
 
-**Planning implication.** Splitting a $2M realization into two $1M tax years saves the 2.9% surcharge on the ~$722K above $1.278M — roughly $21K/yr. Every dollar above the surcharge kink pays nearly 10% more than the dollar just below it. See [installment sales under IRC §453](https://www.irs.gov/publications/p537) for the standard mechanism to spread across tax years.
+**Planning implication.** Splitting a $2M realization into two $1M tax years saves about $40K in total: $21K of surcharge, plus $19K from using the $278K deduction twice. Every dollar above the surcharge kink pays 2.9 points more than the dollar just below it. With public stock, just sell part each year; [installment sales](https://www.irs.gov/publications/p537) don't work for publicly traded shares.
 
-**Retirement scenario — living on LTCG with no wage income.** The picture flips dramatically when there's no salary in the mix. Gains stack _above_ ordinary income ([IRC §1(h)](https://www.law.cornell.edu/uscode/text/26/1)), so deleting the wages is exactly what frees up the bottom brackets: a retired MFJ household gets the **0% federal LTCG bracket** (taxable income ≤ $98,900) and the **15%** bracket (up to $613,700) instead of the 20% top rate — [Rev. Proc. 2025-32 §3.03](https://www.irs.gov/pub/irs-drop/rp-25-32.pdf). Example: living on $300K/yr, all from LTCG realizations, MFJ, using the 2026 standard deduction of **$32,200** ([Rev. Proc. 2025-32 §3.14](https://www.irs.gov/pub/irs-drop/rp-25-32.pdf), summarized in the [IRS 2026 inflation-adjustment release](https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill)):
+**Retirement scenario — living on LTCG with no wage income.** The picture flips dramatically when there's no salary in the mix. Gains stack _above_ ordinary income ([IRC §1(h)](https://www.law.cornell.edu/uscode/text/26/1)), so deleting the wages is exactly what frees up the bottom brackets: a retired MFJ household gets the **0% federal LTCG bracket** (taxable income ≤ $98,900) and the **15%** bracket (up to $613,700) instead of the 20% top rate — [Rev. Proc. 2025-32 §4.03](https://www.irs.gov/pub/irs-drop/rp-25-32.pdf). Example: living on $300K/yr, all from LTCG realizations, MFJ, using the 2026 standard deduction of **$32,200** ([Rev. Proc. 2025-32 §4.14](https://www.irs.gov/pub/irs-drop/rp-25-32.pdf), summarized in the [IRS 2026 inflation-adjustment release](https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill)):
 
 | Layer                                               | Math                                   | Tax         |
 | --------------------------------------------------- | -------------------------------------- | ----------- |
@@ -122,7 +123,7 @@ Two step-functions to notice:
 | WA state cap gains (LTCG realized minus $278K)      | ($300,000 − $278,000) × 7% = $22K × 7% | $1,540      |
 | **Total**                                           |                                        | **$28,775** |
 
-That's a **9.59% effective rate** on $300K of spending — one-third of the ~29% the same household pays on the same dollar amount during working years (from the table above). Two mechanics drive the swing:
+That's a **9.59% effective rate** on $300K of spending — about 40% of the ~24% the same household pays on the same dollar amount during working years (from the table above). Two mechanics drive the swing:
 
 1. **The 0% LTCG bracket is only accessible without wage income** (wages fill taxable income past $98,900 before any LTCG shows up). Lose your W-2 and the first **$131,100** of realized gains is federally tax-free — the $32,200 standard deduction plus the $98,900 zero-rate ceiling — assuming no other income.
 2. **NIIT's $250K threshold is unindexed** — it still bites, but only on the $50K above the threshold, not the full gain. The "always applies at high income" rule loosens to "applies on the margin."
@@ -142,11 +143,11 @@ This is the tax case for timing retirement realizations: every year you draw mos
 
 Between $300K and $500K, the marginal on the next dollar is flat at **25.8%** (15% federal LTCG + 3.8% NIIT + 7% WA). What drives the effective rate up is that a smaller share of each incremental dollar lives in the free 0% federal bracket. Below ~$250K MAGI you're in the 5% effective zone (no NIIT, no WA); cross $250K MAGI and NIIT kicks in; cross $278K LTCG and WA kicks in. After both kinks, the climb is linear.
 
-**Why this strategy — the RMD cliff at 73.** The low-effective-rate window isn't permanent. [Required Minimum Distributions](https://www.irs.gov/retirement-plans/retirement-plan-and-ira-required-minimum-distributions-faqs) force withdrawals from traditional IRAs and 401(k)s starting at age 73, and those withdrawals hit at **ordinary-income rates** — not LTCG rates. A $5M traditional balance at 73 forces ~$189K/yr out (divisor 26.5), and that $189K stacks on top of any LTCG realized the same year, pushing taxable income into higher brackets. So the decade-ish between retirement and 73 is the window to: (a) spend taxable-brokerage LTCG first at ~5–16% effective, (b) do Roth conversions in low years to drain traditional balances before RMDs, (c) land on 73 with a smaller traditional-IRA balance and manageable RMDs. Skip the window and RMD tax drag shows up forever. See the [RMDs section below](#rmds-required-minimum-distributions) for mechanics.
+**Why this strategy — the RMD cliff at 75 (73 if you were born before 1960).** The low-effective-rate window isn't permanent. [Required Minimum Distributions](https://www.irs.gov/retirement-plans/retirement-plan-and-ira-required-minimum-distributions-faqs) force withdrawals from traditional IRAs and 401(k)s starting at that age, and those withdrawals hit at **ordinary-income rates** — not LTCG rates. A $5M traditional balance at 75 forces ~$203K/yr out (divisor 24.6), and that $203K stacks on top of any LTCG realized the same year, pushing taxable income into higher brackets. So the decade-ish between retirement and 75 is the window to: (a) spend taxable-brokerage LTCG first at ~5–16% effective, (b) do Roth conversions in low years to drain traditional balances before RMDs, (c) land on 75 with a smaller traditional-IRA balance and manageable RMDs. Skip the window and RMD tax drag shows up forever. See the [RMDs section below](#rmds-required-minimum-distributions) for mechanics.
 
 **Coming in 2028 — millionaires' income tax.** [ESSB 6346](https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/Senate/6346-S.SL.pdf) (signed March 30, 2026) layers a 9.9% state income tax on household income above $1M/yr, effective Jan 1, 2028. MFJ couples share a single $1M deduction (not doubled). Credits against WA cap-gains tax and other states' income tax prevent stacking. A legal challenge is in progress; monitor before 2028 planning.
 
-Sources at the federal layer: [Rev. Proc. 2025-32](https://www.irs.gov/pub/irs-drop/rp-25-32.pdf) — §3.03 for the 2026 LTCG breakpoints ($98,900 / $613,700 MFJ), §3.14 for the $32,200 standard deduction · [IRC §1(h)](https://www.law.cornell.edu/uscode/text/26/1) for gains stacking above ordinary income · [IRS — Net Investment Income Tax](https://www.irs.gov/individuals/net-investment-income-tax) for the 3.8% and its unindexed $250K MFJ threshold. [IRS Topic 409](https://www.irs.gov/taxtopics/tc409) is the friendlier read but still shows 2025 amounts — take the numbers from the revenue procedure.
+Sources at the federal layer: [Rev. Proc. 2025-32](https://www.irs.gov/pub/irs-drop/rp-25-32.pdf) — §4.03 for the 2026 LTCG breakpoints ($98,900 / $613,700 MFJ), §4.14 for the $32,200 standard deduction · [IRC §1(h)](https://www.law.cornell.edu/uscode/text/26/1) for gains stacking above ordinary income · [IRS — Net Investment Income Tax](https://www.irs.gov/individuals/net-investment-income-tax) for the 3.8% and its unindexed $250K MFJ threshold. [IRS Topic 409](https://www.irs.gov/taxtopics/tc409) is the friendlier read but still shows 2025 amounts — take the numbers from the revenue procedure.
 
 ### Step-Up in Basis at Death - The Ultimate Tax Escape
 
@@ -229,7 +230,7 @@ A 401k is a special IRA that is set up by your employer that has matching (good 
 
 ### RMDs Required Minimum Distributions
 
-Once you turn 73, the IRS requires you to start taking Required Minimum Distributions (RMDs) each year from traditional retirement accounts like IRAs and 401(k)s. Your RMD is calculated by dividing your account balance at the end of the previous year by a life expectancy factor from IRS tables. For example, at age 73, the divisor is 26.5, so a $5 million balance would result in a required withdrawal of about $188,679 ($5,000,000 / 26.5). Failing to take your RMD on time can lead to steep penalties, so it's essential to plan ahead and integrate RMDs into your overall retirement income strategy.
+Once you turn 75 (73 if you were born before 1960), the IRS requires you to start taking Required Minimum Distributions (RMDs) each year from traditional retirement accounts like IRAs and 401(k)s. Your RMD is calculated by dividing your account balance at the end of the previous year by a life expectancy factor from IRS tables. For example, at age 73, the divisor is 26.5, so a $5 million balance would result in a required withdrawal of about $188,679 ($5,000,000 / 26.5). Failing to take your RMD on time can lead to steep penalties, so it's essential to plan ahead and integrate RMDs into your overall retirement income strategy.
 
 ### IRA vs Roth IRA
 
@@ -263,6 +264,6 @@ An education-only after-tax savings account. You put in money after tax, get tax
 
 ## Standard deduction + 0% LTCG
 
-If long-term capital gains are your only income, the standard deduction stacks on top of the 0% bracket. For 2026, married filing jointly gets a $32,200 standard deduction and pays 0% federal LTCG on the first $98,900 of taxable income ([Rev. Proc. 2025-32](https://www.irs.gov/pub/irs-drop/rp-25-32.pdf), §3.14 and §3.03). Stacked, that's **$131,100 of appreciated stock sold with zero federal tax** — and Washington adds nothing until $278,000 of gains.
+If long-term capital gains are your only income, the standard deduction stacks on top of the 0% bracket. For 2026, married filing jointly gets a $32,200 standard deduction and pays 0% federal LTCG on the first $98,900 of taxable income ([Rev. Proc. 2025-32](https://www.irs.gov/pub/irs-drop/rp-25-32.pdf), §4.14 and §4.03). Stacked, that's **$131,100 of appreciated stock sold with zero federal tax** — and Washington adds nothing until $278,000 of gains.
 
 However, in practice, most people will have at least some dividend or interest income from fixed income positions (like bonds, CDs, or high-yield savings). These count toward your taxable income and reduce the amount of capital gains that can be taxed at the 0% rate. Be sure to include all sources of income when planning your withdrawals and tax strategy.

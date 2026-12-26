@@ -135,9 +135,8 @@ describe("Chat panel", () => {
       "https://x.example/one",
       "https://x.example/p.png",
     ]);
-    expect(Array.from(larry.querySelectorAll("img")).map((i) => [i.getAttribute("src"), i.alt])).toEqual([
-      ["https://x.example/p.png", "Phone"],
-    ]);
+    expect(larry.querySelector("img")).toBeNull();
+    expect(texts('a[href$="p.png"]')).toEqual(["Picture: Phone"]);
     expect(larry.textContent).toContain("[bad](javascript:alert(1))");
     expect(mine.innerHTML).toBe("**mine**");
   });
@@ -410,6 +409,78 @@ describe("Chat panel: links, a new thread's opener, and a reader without Larry",
     expect(links[0]).toMatch(/^https?:\/\//);
     expect(links[1]).toBe("https://example.com/x"); // trailing "." left out
     expect(document.querySelector("#blog-annot-chat .bac-msg b")).toBeNull();
+  });
+
+  describe("draws Larry's Markdown", () => {
+    const draw = async (text: string, who = "larry") => {
+      stubFetch((url) =>
+        url.includes("/page-chat")
+          ? json({ ok: true, messages: [{ id: "m1", who, text }] })
+          : json({ ok: true, state: "idle" }),
+      );
+      boot(TAILNET);
+      await api().chat.open();
+      return document
+        .querySelector("#blog-annot-chat .bac-msg")
+        ?.innerHTML.replace(/ target="_blank" rel="[^"]*"/g, "");
+    };
+    it.each([
+      [
+        "bold, italics, code",
+        "**Yes:** *two* of `a*b*c`",
+        "<p><strong>Yes:</strong> <em>two</em> of <code>a*b*c</code></p>",
+      ],
+      [
+        "a named link",
+        "[Read it](https://x.example/a_b?c=1)",
+        '<p><a href="https://x.example/a_b?c=1">Read it</a></p>',
+      ],
+      ["a bold link", "**[Go](https://x.example/)**", '<p><strong><a href="https://x.example/">Go</a></strong></p>'],
+      [
+        "a bare address in bold",
+        "**https://x.example/a**",
+        '<p><strong><a href="https://x.example/a">https://x.example/a</a></strong></p>',
+      ],
+      [
+        "a link named by its address",
+        "[https://x.example/](https://x.example/)",
+        '<p><a href="https://x.example/">https://x.example/</a></p>',
+      ],
+      [
+        "a picture",
+        "![The map](https://x.example/p.png)",
+        '<p><a href="https://x.example/p.png">Picture: The map</a></p>',
+      ],
+      [
+        "paragraphs and a heading",
+        "## Now\n\nOne\ntwo\n\nThree",
+        "<p><strong>Now</strong></p><p>One\ntwo</p><p>Three</p>",
+      ],
+      [
+        "lists",
+        "So:\n- a\n- **b**\n\n1. c\n\n2. d\nmore",
+        "<p>So:</p><ul><li>a</li><li><strong>b</strong></li></ul><ol><li>c</li><li>d\nmore</li></ol>",
+      ],
+      ["a list that starts at 3", "3. c", '<ol start="3"><li>c</li></ol>'],
+      [
+        "a quote and a code block",
+        "> hi\n\n```\n**raw**\n- x\n```\nend",
+        "<blockquote>hi</blockquote><pre>**raw**\n- x</pre><p>end</p>",
+      ],
+      ["sums and names as typed", "2 * 3 * 4, a_b_c, 5*6*7", "<p>2 * 3 * 4, a_b_c, 5*6*7</p>"],
+      [
+        "HTML and other schemes as typed",
+        "<img src=x onerror=alert(1)> [x](javascript:alert(1))",
+        "<p>&lt;img src=x onerror=alert(1)&gt; [x](javascript:alert(1))</p>",
+      ],
+    ])("%s", async (_name, text, want) => {
+      expect(await draw(text)).toBe(want);
+    });
+    it("leaves Igor's words as typed", async () => {
+      expect(await draw("- **a**\nhttps://x.example/b.", "igor")).toBe(
+        '- **a**\n<a href="https://x.example/b">https://x.example/b</a>.',
+      );
+    });
   });
 
   it("gives a reader without Larry no prompt and no request, only Copy", async () => {

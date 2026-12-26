@@ -90,3 +90,19 @@ closed at `ts`. No request can mark one handled.
 
 `POST <Cockpit>/blog-review` carries `id` on each annotation, and `reopened`
 (the `ts` of the closing it undoes) on one Igor reopened.
+
+## Without the page: a loader of its own
+
+A browser extension can run the same `annotate.js` in a script space of its
+own, on any page. It sets `window.annotateTransport` (how a message goes and
+how answers come back) and `window.annotateRoot` (where the tool draws, a
+closed shadow root), and `blogAnnotate.close()` takes the tool away again. The
+file's header has the shapes, under FOR A LOADER THAT IS NOT A PAGE.
+
+Such a tool sends each comment as a chat message on the page's thread:
+
+```
+[fix] "the exact words" — what Igor said
+```
+
+It never asks for the states above, so Larry can't close its comments by id.

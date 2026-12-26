@@ -85,7 +85,7 @@ For me, it's long enough to work up a sweat, but short enough to not eat up my d
 
 TL;DR: All that matters is training at 90% of your max HR. 15 minutes a day 3x a week and you're set. But good luck doing 15 minutes at 90% max HR. Break it down as follows: 5 min on, 5 off, 4 on, 4 off, ... 1 on, 1 off.
 
-What's great about this protocol is it works at any fitness level. If all you can do is walk to get winded, walk till you hit the goal. If you can run, run. BUT, don't look at speed, look at heart rate. And remember the goal is cardio strength, not muscle strength - back down when you hit your max HR, regardless of how tired you are.
+What's great about this protocol is it works at any fitness level. If all you can do is walk to get winded, walk till you hit the goal. If you can run, run. BUT, don't look at speed, look at heart rate. And remember the goal is cardio strength, not muscle strength - back down when you hit that 90%, regardless of how tired you are.
 
 #### My body part really hurts, what should I do?
 

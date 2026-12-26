@@ -31,7 +31,8 @@ from pathlib import Path
 CANONICAL = "idvorkin/idvorkin.github.io"
 TREES = ("_d", "_posts", "_td")
 NO_DIFF = {"unknown", "main", "master", "HEAD"}
-PERMALINK = re.compile(r"^permalink:\s*(/\S*)", re.M)
+# Quoted or not, with or without the leading slash: convert.py takes them all.
+PERMALINK = re.compile(r"""^permalink:\s*["']?/?([^\s"'#]+)""", re.M)
 
 
 def git(src: Path, *args: str) -> str:
@@ -55,7 +56,7 @@ def permalink(path: Path) -> str | None:
     except OSError:
         return None
     m = PERMALINK.search(head)
-    return m.group(1) if m else None
+    return f"/{m.group(1)}" if m else None
 
 
 def changed(src: Path, branch: str) -> tuple[str | None, list[tuple[str, str]]]:

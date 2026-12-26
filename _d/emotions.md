@@ -61,13 +61,13 @@ The PANAS (Positive and Negative Affect Schedule) is a scientific tool that meas
     q1_subtitle="Creative Intensity"
     q1_traits="Feels deeply<br>Passionate<br>Ride the waves"
     q1_color="rgba(255, 224, 224, 0.5)"
-    q2_name="JUDGE"
-    q2_subtitle="Critical Thinker"
-    q2_traits="Spots problems<br>High standards<br>Practice gratitude"
+    q2_name="POET"
+    q2_subtitle="Creative Melancholy"
+    q2_traits="Feels the dark stuff<br>Creative<br>Practice gratitude"
     q2_color="rgba(230, 230, 250, 0.5)"
-    q3_name="POET"
-    q3_subtitle="Calm Observer"
-    q3_traits="Steady emotions<br>Zen-like presence<br>Cultivate excitement"
+    q3_name="JUDGE"
+    q3_subtitle="Sober and Steady"
+    q3_traits="Steady emotions<br>Unflappable<br>Cultivate excitement"
     q3_color="rgba(232, 244, 234, 0.5)"
     q4_name="CHEERLEADER"
     q4_subtitle="Natural Optimist"
@@ -79,8 +79,8 @@ The PANAS (Positive and Negative Affect Schedule) is a scientific tool that meas
 | ----------------- | --------------- | --------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Mad Scientist** | High            | High            | "I feel EVERYTHING intensely!" Creative genius meets emotional tornado. You're passionate, innovative, but need to manage those mood swings. |
 | **Cheerleader**   | High            | Low             | "Life is fucking awesome!" Natural optimist who spreads joy but might miss warning signs because everything looks rosy.                      |
-| **Judge**         | Low             | High            | "Something's wrong here..." Critical thinker who spots problems others miss but might need help finding the silver linings.                  |
-| **Poet**          | Low             | Low             | "Hmm, interesting..." Calm observer with steady emotions, great at staying zen but might need to actively cultivate excitement.              |
+| **Poet**          | Low             | High            | "Something's wrong here..." Feels the dark stuff deeply, often creative because of it, but might need help finding the silver linings.       |
+| **Judge**         | Low             | Low             | "Hmm, interesting..." Calm observer with steady emotions, great at staying sober but might need to actively cultivate excitement.            |
 
 ### What Your Type Means For You
 
@@ -88,9 +88,9 @@ The PANAS (Positive and Negative Affect Schedule) is a scientific tool that meas
 
 **Cheerleaders**: You're everyone's favorite person to have around. Your superpower is finding the bright side, but watch out - sometimes you need to acknowledge the storm clouds before they become hurricanes. Practice sitting with negative emotions instead of always pushing them away.
 
-**Judges**: You've got the gift of spotting what's wrong before it becomes a disaster. Your critical eye is valuable, but remember to actively look for what's going right too. Schedule regular "appreciation practices" to balance your natural negativity bias.
+**Poets**: You feel the dark stuff more than most, and it can make you creative. That depth is valuable, but remember to actively look for what's going right too. Schedule regular "appreciation practices" to balance your natural negativity bias.
 
-**Poets**: You're the zen masters who don't get rattled easily. Your emotional stability is a gift, but sometimes you need to actively pump up the volume on positive experiences. Seek out activities that spark joy and excitement - you might need to work harder at it than others.
+**Judges**: You're the sober ones who don't get rattled easily. Your emotional stability is a gift, but sometimes you need to actively pump up the volume on positive experiences. Seek out activities that spark joy and excitement - you might need to work harder at it than others.
 
 Take the [PANAS quiz](https://www.arthurbrooks.com/quiz/panas) to find your type - 20 questions rating emotions from 1-5.
 

@@ -97,7 +97,7 @@ This returns all posts that link to or are linked from the target. Filter the re
 After loading AI context, delegate to the `/content` skill for:
 
 - Feature branch setup
-- Jekyll server check
+- Preview server check
 - Content guidelines
 - Key conventions reminder
 

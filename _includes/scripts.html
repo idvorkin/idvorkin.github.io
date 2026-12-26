@@ -1,7 +1,7 @@
-<script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
 <script
-  type="module"
-  src="https://js.withorbit.com/orbit-web-component.js"
+  src="https://code.jquery.com/jquery-3.4.1.min.js"
+  integrity="sha384-vk5WoKIaW/vJyUAd9n/wmopsmNhiy+L2Z+SBxGYnUkunIxVxAv/UtMOhba/xskxh"
+  crossorigin="anonymous"
 ></script>
 
 <!-- Latest compiled and minified JavaScript for bootstrap-->
@@ -13,18 +13,36 @@
 
 <link
   rel="stylesheet"
-  href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css"
+  href="https://cdn.jsdelivr.net/npm/glightbox@3.3.1/dist/css/glightbox.min.css"
+  integrity="sha384-GPAzSuZc0kFvdIev6wm9zg8gnafE8tLso7rsAYQfc9hAdWCpOcpcNI5W9lWkYcsd"
+  crossorigin="anonymous"
 />
 
-<script src="https://cdn.jsdelivr.net/gh/mcstudios/glightbox/dist/js/glightbox.min.js"></script>
+<script
+  src="https://cdn.jsdelivr.net/npm/glightbox@3.3.1/dist/js/glightbox.min.js"
+  integrity="sha384-MZZbZ6RXJudK43v1qY1zOWKOU2yfeBPatuFoKyHAaAgHTUZhwblRTc9CphTt4IGQ"
+  crossorigin="anonymous"
+></script>
 
 <!--https://github.com/biati-digital/glightbox-->
 <!-- GLightbox initialization is now handled by image-zoom.ts after images are wrapped -->
 
 <!-- https://craig.is/killing/mice -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/mousetrap/1.6.3/mousetrap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/lodash.js/4.17.15/lodash.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/js-cookie@3.0.1/dist/js.cookie.min.js"></script>
+<script
+  src="https://cdnjs.cloudflare.com/ajax/libs/mousetrap/1.6.3/mousetrap.min.js"
+  integrity="sha384-dTuDFALUMJ+qoQkSZ+ejHRxUHXfusMRKVANx7BwL+JeOEnv9mlSlUrLJLEM/YkIE"
+  crossorigin="anonymous"
+></script>
+<script
+  src="https://cdnjs.cloudflare.com/ajax/libs/lodash.js/4.17.15/lodash.min.js"
+  integrity="sha384-9STIK/s/5av47VsUK9w+PMhEpgZTkKW+wvmRSjU+Lx9DSrl5RdjHeOLhyNhuoYtY"
+  crossorigin="anonymous"
+></script>
+<script
+  src="https://cdn.jsdelivr.net/npm/js-cookie@3.0.1/dist/js.cookie.min.js"
+  integrity="sha384-ETDm/j6COkRSUfVFsGNM5WYE4WjyRgfDhy4Pf4Fsc8eNw/eYEMqYZWuxTzMX6FBa"
+  crossorigin="anonymous"
+></script>
 
 <script src="/assets/js/vendor/md-toc.js"></script>
 
@@ -40,10 +58,16 @@
   autocomplete-js stays: it is only the UI shell and is source-agnostic, so it
   drives local results without talking to Algolia's service.
 -->
-<script src="https://cdn.jsdelivr.net/npm/@algolia/autocomplete-js"></script>
+<script
+  src="https://cdn.jsdelivr.net/npm/@algolia/autocomplete-js@1.19.15/dist/umd/index.production.js"
+  integrity="sha384-ZddbGQG7qqdIQcMtAWoQz4Zug5spmy1v+9Wc0EeJA4RWFGQ0NTeVmNgLJANBC/JH"
+  crossorigin="anonymous"
+></script>
 <link
   rel="stylesheet"
-  href="https://cdn.jsdelivr.net/npm/@algolia/autocomplete-theme-classic"
+  href="https://cdn.jsdelivr.net/npm/@algolia/autocomplete-theme-classic@1.19.15/dist/theme.min.css"
+  integrity="sha384-5mP6qwCNBkZPPEP3JPPdy925kaEIUITXj8ci3cJ5mF5QtJ0wJrs5Ta0vxyBBsGOt"
+  crossorigin="anonymous"
 />
 
 {% if site.google_analytics %}
@@ -135,11 +159,21 @@
 <link
   rel="stylesheet"
   href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/default.min.css"
+  integrity="sha384-4Y0nObtF3CbKnh+lpzmAVdAMtQXl+ganWiiv73RcGVdRdfVIya8Cao1C8ZsVRRDz"
+  crossorigin="anonymous"
 />
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script
+  src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"
+  integrity="sha384-F/bZzf7p3Joyp5psL90p/p89AZJsndkSoGwRpXcZhleCWhd8SnRuoYo4d0yirjJp"
+  crossorigin="anonymous"
+></script>
 
 <!-- and it's easy to individually load additional languages -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/go.min.js"></script>
+<script
+  src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/go.min.js"
+  integrity="sha384-WmGkHEmwSI19EhTfO1nrSk3RziUQKRWg3vO0Ur3VYZjWvJRdRnX4/scQg+S2w1fI"
+  crossorigin="anonymous"
+></script>
 
 <script>
   hljs.highlightAll();
@@ -148,8 +182,16 @@
 {% endif %}
 
 <!-- Firebase App (the core Firebase SDK) -->
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script
+  src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"
+  integrity="sha384-AQ3POAMqIhwS81FrUH95ekxqBZHeP5tG2JfEL3+7GuTtfRLWnrRh32UxwzM+//A9"
+  crossorigin="anonymous"
+></script>
+<script
+  src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"
+  integrity="sha384-TnlRYaR4JYz/lpaGuaiU61PjNberSA4vjLjtF+oRC/IkohkJqnWxw5EmDSOt1vA1"
+  crossorigin="anonymous"
+></script>
 <script>
   // TODO: Replace with your Firebase project config
   const firebaseConfig = {

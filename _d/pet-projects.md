@@ -72,7 +72,7 @@ GitHub orgs to check:
 | ------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [Breathing Shapes](https://igor-breathe.surge.sh/)                             | Visual breathing exercise guide with animated shapes. [<i class="fa fa-github"></i>](https://github.com/idvorkin/igor-breathe)                                                                             |
 | [Context Grabber](https://github.com/idvorkin/context-grabber)                 | iOS app that grabs HealthKit & location data as JSON for [Larry](/larry). Expo/React Native, 7-day charts, share sheet export. [<i class="fa fa-github"></i>](https://github.com/idvorkin/context-grabber) |
-| [Humane Tracker](https://humane-tracker.surge.sh/)                             | Habit tracking across 5 wellness categories. Firebase-based with weekly views. [<i class="fa fa-github"></i>](https://github.com/idvorkin/humane-tracker-1)                                                |
+| [Humane Tracker](https://humane-tracker.surge.sh/)                             | Retired in December 2026; the page still works. Habit tracking across 5 wellness categories. [<i class="fa fa-github"></i>](https://github.com/idvorkin/humane-tracker-1)                                  |
 | [Gym Timer](https://github.com/idvorkin/igor-timer)                            | Interval training timer PWA with presets, work/rest phases, and wake lock.                                                                                                                                 |
 | [Tax Calculator](https://github.com/idvorkin/tax-calculator)                   | Interactive tax bracket visualizer.                                                                                                                                                                        |
 | [Weight Analysis](https://weight-analysis.surge.sh/)                           | Jupyter notebook analyzing Apple Health weight data. Box plots, time series, interactive visualizations. [<i class="fa fa-github"></i>](https://github.com/idvorkin/jupyter)                               |
@@ -150,12 +150,7 @@ Apps I build from source and run on my own Mac and iPhone, with no App Store or 
 
 Interactive experiences that let you _do_ the thing, not just read about it — an antidote to [cognitive debt](/ai-native-vocab#cognitive-debt). See the [full explainers page](/explainers) for great examples, the AI workflow, and why this matters.
 
-| Explainer                                                                    | What It Does                                                                 | Instead Of                        |                                                                                         |
-| ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | --------------------------------- | --------------------------------------------------------------------------------------- |
-| [Monitor Explainer](https://monitor-explorer.surge.sh/)                      | Explains monitor dimensions, aspect ratios, and the "p" vs "K" confusion     | Reading spec sheets               | [<i class="fa fa-github"></i>](https://github.com/idvorkin/monitor-explainer)           |
-| [How Long Since AI](https://idvorkin-how-long-since-ai.surge.sh/)            | Track time since AI milestones — ChatGPT, GPT-4, Claude, Gemini              | Searching for release dates       | [<i class="fa fa-github"></i>](https://github.com/idvorkin/how-long-since-ai)           |
-| [Religion Evolution Explorer](https://religion-evolution-explorer.surge.sh/) | Interactive timeline of how religions evolved and influenced each other      | Reading history books             | [<i class="fa fa-github"></i>](https://github.com/idvorkin/religion-evolution-explorer) |
-| [Dolt Explainer](https://idvorkin-ai-tools.github.io/dolt-explainer/)        | How beads task state and git code share one GitHub repo via `refs/dolt/data` | Staring at `git ls-remote` output | [<i class="fa fa-github"></i>](https://github.com/idvorkin-ai-tools/dolt-explainer)     |
+[All my explainers, sorted by question](https://idvorkin-ai-tools.github.io/).
 
 ## Fun & Experiments
 

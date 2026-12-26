@@ -40,7 +40,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           persist-credentials: false
           # build_back_links.py derives each page's last_modified from
@@ -51,12 +51,12 @@ jobs:
           # stamped with the deploy commit's date.
           fetch-depth: 0
 
-      - uses: ruby/setup-ruby@v1
+      - uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
         with:
           ruby-version: '3.3'
           bundler-cache: true
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: '22'
           cache: npm
@@ -69,7 +69,7 @@ jobs:
       - name: Build Jekyll site
         run: bundle exec jekyll build --config _config.yml,_config_ci.yml
 
-      - uses: astral-sh/setup-uv@v7
+      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7.6.0
 
       - name: Build backlinks index
         # Reads the built HTML in _site/ and writes back-links.json at the repo
@@ -91,12 +91,12 @@ jobs:
           cp back-links.json _site/back-links.json
 
       - name: Build Pagefind search index
-        run: npx --yes pagefind --site _site
+        run: npx --yes pagefind@1.5.2 --site _site
 
       - name: Verify search index and exclusions
         run: ./scripts/verify-search-index.sh
 
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
         with:
           path: _site
 
@@ -111,4 +111,4 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5

@@ -53,7 +53,8 @@ def slugify(heading_text: str, seen: dict[str, int] | None = None) -> str:
       1. Strip inline `[text](url)` links → `text`. Emphasis markers
          (`*`, `` ` ``) are NOT special-cased — they get dropped by the
          char whitelist in step 4. Underscores are kept.
-      2. Lowercase.
+      2. Lowercase, and drop `--` and `---`. The nvim plugin keeps them, which
+         gives links that go nowhere (`#ch-1----on-waking-up`).
       3. Strip leading AND trailing `_+`.
       4. Char whitelist: `[a-z0-9 _-]` plus Latin-Ext, Cyrillic, CJK,
          Hiragana, Katakana, Hangul. Everything else is removed.
@@ -69,6 +70,8 @@ def slugify(heading_text: str, seen: dict[str, int] | None = None) -> str:
     """
     text = re.sub(r"\[(.+?)\]\(.+?\)", r"\1", heading_text)
     text = text.lower()
+    # kramdown makes these a dash, which is not in the id: "a -- b" is a--b.
+    text = re.sub(r"(?<!-)-{2,3}(?!-)", "", text)
     text = re.sub(r"^_+", "", text)
     text = re.sub(r"_+$", "", text)
     # Char whitelist — alnum + space + underscore + hyphen + common non-ASCII alpha

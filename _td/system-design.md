@@ -2,7 +2,7 @@
 layout: post
 title: System Design Questions
 permalink: /system-design
-redirect-from:
+redirect_from:
   - /systemdesign
 mermaid: True
 ---

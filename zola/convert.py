@@ -38,6 +38,7 @@ import hashlib
 import html
 import multiprocessing as mp
 import signal
+import subprocess
 import unicodedata
 import json
 import re
@@ -102,6 +103,8 @@ LABELS = {
     "_posts": "posts",
 }  # anything else -> empty
 
+# A collection file that names its fields near the top but has no opening ---.
+LOST_FM = re.compile(r"\A(?:.*\n){0,4}(?:title|layout|permalink):")
 FM = re.compile(r"\A---\s*\n(.*?)\n---[ \t]*\n?(.*)\Z", re.S)
 COMMENT = re.compile(r"\{%-?\s*comment\s*-?%\}.*?\{%-?\s*endcomment\s*-?%\}", re.S)
 POST_URL = re.compile(r"\{%-?\s*post_url\s+([\w./-]+)\s*-?%\}")
@@ -171,38 +174,6 @@ def page_url(src: str, fm: dict) -> str:
     if p.suffix in (".md", ".markdown", ".html"):
         return parent + "/" if p.stem == "index" else f"{parent}/{p.stem}"
     return f"{parent}/{p.name}"
-
-
-def write_sitemap(site: dict, parsed: dict, alias_pages: list) -> None:
-    """Jekyll's own sitemap.xml template: site.pages (root pages, feed-like
-    files with front matter, one redirect page per redirect_from, and
-    redirects.json), then site.posts. Order differs from Jekyll's (its page
-    order is the filesystem's); the URL set is the same."""
-    base = str(site.get("url") or "https://idvork.in").rstrip("/")
-    staged = json.loads((WORK / "static-report.json").read_text())["root_pages"]
-    locs = [base]
-    for src_ in sorted(staged):
-        if src_ in parsed:
-            fm_ = parsed[src_][0]
-        else:  # feed-like files (feed.xml, search.json, ...)
-            m = FM.match((REPO / src_).read_text())
-            fm_ = (yaml.safe_load(m.group(1)) or {}) if m else {}
-        locs.append(base + page_url(src_, fm_))
-    locs += [base + a for a in alias_pages]
-    locs.append(base + "/redirects.json")
-    posts = sorted(
-        (s_ for s_ in parsed if Path(s_).parts[0] == "_posts"),
-        key=lambda s_: doc_date(parsed[s_][0], s_),
-        reverse=True,
-    )
-    locs += [base + page_url(s_, parsed[s_][0]) for s_ in posts]
-    body = "".join(f"    <url>\n        <loc>{u}</loc>\n    </url>\n" for u in locs)
-    (WORK / "static" / "sitemap.xml").write_text(
-        '<?xml version="1.0" encoding="UTF-8"?>\n'
-        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        + body
-        + "</urlset>\n"
-    )
 
 
 def jekyll_base(src: str, fm: dict, url: str) -> str:
@@ -586,9 +557,16 @@ class Inc:
 
 
 # Feed-like root files rendered by Jekyll's own Liquid after Zola, from a
-# site.posts / site.<collection> model (render_feeds). sitemap.xml is
-# write_sitemap's; search-pins.json is still a Zola template.
-LIQUID_FEEDS = ("feed.xml", "search.json", "search-titles.json", "links.jsonp")
+# site.posts / site.<collection> model (render_feeds). search-pins.json is
+# still a Zola template.
+LIQUID_FEEDS = (
+    "feed.xml",
+    "sitemap.xml",
+    "search.json",
+    "search-titles.json",
+    "links.jsonp",
+)
+FEED_ITEMS = 20
 SITE_DOCS: dict = {}
 
 
@@ -670,8 +648,64 @@ def liquid_collections() -> dict:
     return out
 
 
+@functools.cache
+def first_commits(head: str) -> dict[str, str]:
+    """When each post's file was first committed, renames followed: {path: ISO
+    date}. Most of _d has no date in its front matter. Empty without the full
+    history: a shallow clone would date every file by its last commit. Keyed
+    by HEAD, so a preview reads the log once per commit."""
+
+    def git(*args: str) -> str:
+        return subprocess.run(
+            ["git", "-C", str(REPO), "-c", "core.quotePath=false", *args],
+            capture_output=True,
+            text=True,
+        ).stdout
+
+    if git("rev-parse", "--is-shallow-repository").strip() != "false":
+        return {}
+    out: dict[str, str] = {}
+    when = ""
+    for line in git(
+        *("log", "--reverse", "--topo-order", "--format=@%aI", "--name-status"),
+        *("--diff-filter=AR", "-M", head, "--", "_d", "_td", "_posts"),
+    ).splitlines():
+        if line.startswith("@"):
+            when = line[1:]
+        elif line:
+            _, *paths = line.split("\t")
+            out[paths[-1]] = out.get(paths[0], when) if len(paths) > 1 else when
+    return out
+
+
+def feed_items() -> list[dict]:
+    """The newest FEED_ITEMS posts for feed.xml, each with a date that stays
+    put: the front matter's or filename's, else the day its file was first
+    committed. A post with neither (never committed) is left out, not dated
+    by the build clock."""
+    fmt = "%Y-%m-%d %H:%M:%S %z"
+    head = subprocess.run(
+        ["git", "-C", str(REPO), "rev-parse", "HEAD"], capture_output=True, text=True
+    ).stdout.strip()
+    added = first_commits(head) if head else {}
+    items = []
+    for label in ("posts", "d", "td"):
+        for d in SITE_DOCS.get(label, []):
+            if d.get("redirect_to"):
+                continue
+            if d["date"] != SITE_TIME.strftime(fmt):  # jekyll_time's fallback
+                when = datetime.datetime.strptime(d["date"], fmt)
+            elif d["path"] in added:
+                when = datetime.datetime.fromisoformat(added[d["path"]])
+            else:
+                continue
+            items.append((when.astimezone(), d["path"], d))
+    items.sort(key=lambda x: x[:2], reverse=True)
+    return [{**d, "date": w.strftime(fmt)} for w, _, d in items[:FEED_ITEMS]]
+
+
 def render_feeds(out_dir: Path, contents: dict) -> None:
-    """Jekyll's feed.xml, search.json, search-titles.json and links.jsonp,
+    """feed.xml, sitemap.xml, search.json, search-titles.json and links.jsonp,
     rendered from their own Liquid. post.content is the page's HTML before
     its layout (finish.py hands it over); a redirect_to document's is a
     newline, as jekyll-redirect-from leaves it."""
@@ -684,6 +718,7 @@ def render_feeds(out_dir: Path, contents: dict) -> None:
                 else contents.get(jekyll_url(d["path"], d), "")
             )
         site[label] = docs
+    site["feed"] = feed_items()
     env = CACHE_SITE[1]
     for name in LIQUID_FEEDS:
         f = REPO / name
@@ -1141,7 +1176,8 @@ def sources() -> list[str]:
             if p.suffix in (".md", ".html", ".markdown") and not any(
                 x.startswith((".", "_")) for x in rel.parts[1:]
             ):
-                if p.read_bytes().startswith(b"---"):
+                text = p.read_text()
+                if text.startswith("---") or LOST_FM.match(text):
                     out.append(rel.as_posix())
     staged = json.loads((WORK / "static-report.json").read_text())["root_pages"]
     out += [p for p in staged if p not in FEED_FILES]
@@ -1154,6 +1190,53 @@ def digest(*parts) -> str:
         h.update(p if isinstance(p, bytes) else str(p).encode())
         h.update(b"\0")
     return h.hexdigest()
+
+
+def front_matter(text: str) -> dict:
+    """A page's front matter; ValueError when it is broken. A page is only
+    ever dropped on purpose (hidden_why), never for a typo."""
+    m = FM.match(text)
+    if not m:
+        raise ValueError("front matter has no opening or closing ---")
+    try:
+        fm = yaml.safe_load(m.group(1)) or {}
+    except yaml.YAMLError as e:
+        raise ValueError(f"front matter is not valid YAML: {e}") from e
+    if not isinstance(fm, dict):
+        raise ValueError("front matter is not a list of fields")
+    return fm
+
+
+def hidden_why(src: str, fm: dict) -> str | None:
+    """Why a page stays out of the site, as in Jekyll: `published: false`, or
+    a post dated after now. None when it is published."""
+    if fm.get("published") is False:
+        return "published: false"
+    date = jekyll_time(fm, src) if is_doc(src) else None
+    if date:
+        # A preview runs for days, so the clock is read now unless pinned.
+        now = SITE_TIME if os.environ.get("SITE_TIME") else datetime.datetime.now()
+        if datetime.datetime.strptime(date, "%Y-%m-%d %H:%M:%S %z") > now.astimezone():
+            return f"dated {date}"
+    return None
+
+
+def address_conflicts(parsed: dict, urls: dict) -> list[str]:
+    """Every address more than one page claims, by permalink or redirect_from.
+    A plain .html file (resume.html) claims its own."""
+    claims: dict[str, set[str]] = {}
+    for src, (fm, _) in parsed.items():
+        for a in [urls[src], *aliases_of(fm)]:
+            claims.setdefault(re.sub(r"\.html$", "", a), set()).add(src)
+    for a, srcs in claims.items():
+        file = f"{a.strip('/')}.html"
+        if (WORK / "static" / file).exists():
+            srcs.add(file)
+    return [
+        f"{a} is claimed by {' and '.join(sorted(srcs))}"
+        for a, srcs in sorted(claims.items())
+        if len(srcs) > 1
+    ]
 
 
 def global_key() -> str:
@@ -1494,32 +1577,48 @@ def convert(cache: Cache) -> dict:
         cache.key = gkey
     site, env = cache.site, cache.env
 
-    srcs = sources()
+    report = {
+        "pages": {},
+        "collisions": [],
+        "alias_dropped": [],
+        "errors": {},
+        "unpublished": {},
+    }
     parsed, hashes, fm_cache = {}, {}, {}
-    for src in srcs:
+    for src in sources():
         text = (REPO / src).read_text()
-        m = FM.match(text)
-        if not m:
-            continue
         h = digest(text)
         old = cache.fm.get(src)
-        fm = old[1] if old and old[0] == h else (yaml.safe_load(m.group(1)) or {})
+        try:
+            fm = old[1] if old and old[0] == h else front_matter(text)
+        except ValueError as e:
+            report["errors"][src] = str(e)
+            continue
         fm_cache[src] = (h, fm)
-        parsed[src], hashes[src] = (fm, m.group(2)), h
+        if why := hidden_why(src, fm):
+            report["unpublished"][src] = why
+            continue
+        parsed[src], hashes[src] = (fm, FM.match(text).group(2)), h
     cache.fm = fm_cache  # deleted sources drop out
+    for src, why in report["unpublished"].items():
+        print(f"not published: {src} ({why})", file=sys.stderr)
+    if report["errors"]:
+        raise ConvertError(report)
 
     urls = {src: jekyll_url(src, fm) for src, (fm, _) in parsed.items()}
     post_urls = {Path(s).stem: u for s, u in urls.items() if s.startswith("_posts/")}
-    report = {"pages": {}, "collisions": [], "alias_dropped": [], "errors": {}}
+    report["collisions"] = address_conflicts(parsed, urls)
+    if report["collisions"]:
+        msg = "one address, two pages:\n  " + "\n  ".join(report["collisions"])
+        if os.environ.get("STRICT"):
+            sys.exit(msg)
+        print("WARNING: " + msg, file=sys.stderr)
     tag_docs: dict[str, set] = {}
     stubs: dict[str, str] = {}  # alias path -> the page URL it redirects to
     wraps: dict[str, str] = {}  # page URL -> its rendered layout in WORK/wrap
     taken: dict[str, str] = {}
     for src, url in urls.items():
-        if url in taken:
-            report["collisions"].append(f"{url}: {taken[url]} wins over {src}")
-        else:
-            taken[url] = src
+        taken.setdefault(url, src)
 
     # jekyll-redirect-from writes its stubs after root pages and before
     # collection documents, in page-then-document order: the last write to a
@@ -1655,14 +1754,13 @@ def convert(cache: Cache) -> dict:
         return (rank, doc_date(parsed[src][0], src) if top else "", src)
 
     CACHE_SITE[:] = [site, env]
-    redirects, alias_pages = {}, []
+    redirects = {}
     for src_ in sorted(parsed, key=generator_order):
         fm_ = parsed[src_][0]
         rf = fm_.get("redirect_from") or []
         for x in [rf] if isinstance(rf, str) else rf:
             raw = "/" + str(x).strip().lstrip("/")
             a = "/" + str(x).strip().strip("/")
-            alias_pages.append(raw)
             if re.sub(r"\.html$", "", a) not in doc_urls:
                 redirects[raw] = "https://idvork.in" + page_url(src_, fm_)
         if fm_.get("redirect_to"):
@@ -1673,7 +1771,6 @@ def convert(cache: Cache) -> dict:
     (WORK / "static" / "redirects.json").write_text(
         json.dumps(redirects, separators=(",", ":"), ensure_ascii=False)
     )
-    write_sitemap(site, parsed, alias_pages)
     report["redirects"] = len(redirects)
     # /tags lists every tag a collection document uses, sorted like Liquid's
     # `sort` (case-sensitive), with its document count.
@@ -1705,8 +1802,10 @@ def convert(cache: Cache) -> dict:
 
 class ConvertError(Exception):
     def __init__(self, report: dict):
-        errs = report["errors"]
-        super().__init__(f"{len(errs)} pages failed to convert: {list(errs)[:5]}")
+        errs = [f"{src}: {e}" for src, e in report["errors"].items()]
+        super().__init__(
+            "\n  ".join([f"{len(errs)} pages failed to convert:", *errs[:5]])
+        )
         self.report = report
 
 

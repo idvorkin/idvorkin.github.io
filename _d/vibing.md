@@ -4,7 +4,7 @@ title: "The Psychology of Vibing"
 permalink: /vibing
 redirect_from:
   - /psychology-of-vibing
-imagefeature: https://github.com/idvorkin/blob/raw/master/blog/vibing-placeholder.webp
+imagefeature: https://github.com/idvorkin/blob/raw/master/blog/raccoon-vibing-one-more.webp
 tags:
   - emotional-health
   - how igor ticks
@@ -58,7 +58,7 @@ Covey says everything is created twice: first mentally, then physically. With ag
 
 ### Constantly in flow
 
-Agents keep you in flow. Whether that's good depends on what you're flowing toward. Flow used to be rare and earned; now it's a default mode you slip into without noticing. That changes its meaning.
+Agents keep you in flow. Whether that's good depends on what you're flowing toward. Flow used to be rare and earned; now it's a default mode you slip into without noticing. That changes its meaning. TikTok hacks flow the same way, and what to do with that is in [Manipulating Attention for Fun and Profit](/manipulating-attention).
 
 ### Why multi-agent: covering for stalls
 

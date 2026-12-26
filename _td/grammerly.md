@@ -4,7 +4,7 @@ permalink: /grammerly
 layout: post
 ---
 
-<script src="https://unpkg.com/@grammarly/editor-sdk?clientId=client_AMv8Ek2YNBrCaW2gfCXEa5"> </script>
+<script src="https://unpkg.com/@grammarly/editor-sdk@2.5.5/lib/index.iife.js?clientId=client_AMv8Ek2YNBrCaW2gfCXEa5" integrity="sha384-mpjoBc5JbkTNhWkUZIR5nfW9XdUNOlZYQADDlhXoZ3yrfUyEbTpAlzIJooVIuy1H" crossorigin="anonymous"> </script>
 
 <!--
     Need OAuth tokens to support autocomplete (as only a pro feature)

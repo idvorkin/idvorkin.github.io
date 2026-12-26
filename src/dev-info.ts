@@ -154,7 +154,11 @@ export function initDevInfo(): void {
             `<a href="${encodeURI(p)}" style="color: #58a6ff; text-decoration: none;">${p.replace(/[<>&"]/g, "")}</a>`,
         )
         .join(" ");
-      infoContent += ` | ${icon("fa-edit")} Changed: ${links}`;
+      // A long list would cover half a phone's screen: past a few pages, fold it behind its count.
+      infoContent +=
+        changed.length > 3
+          ? ` | <details id="dev-changed-pages" style="display: inline-block; max-width: 100%;"><summary style="cursor: pointer;">${icon("fa-edit")} Changed: ${changed.length} pages</summary><div style="max-height: 50vh; overflow-y: auto;">${links}</div></details>`
+          : ` | ${icon("fa-edit")} Changed: ${links}`;
     }
 
     devInfoElement.innerHTML = infoContent;

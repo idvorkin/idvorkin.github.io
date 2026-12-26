@@ -149,6 +149,10 @@ For content/visual PRs, include a rendered screenshot in the PR description.
 | Fetch web content         | `/web-browse`                     | Fallback chain: Lightpanda, Playwright CLI, WebFetch                 |
 | Process YouTube videos    | `youtube-content-processor` agent | Subtitle extraction, conversion, analysis                            |
 
+**Pictures and pages:** before touching a post's pictures read `.cursor/rules/100-blog-images.mdc` (blob repo, blob includes, never hand-written HTML), and before making or editing a page read `.cursor/rules/103-blog-content.mdc`.
+
+**Links to private repos stay in.** They get a small lock after them from one rule at the end of `assets/css/style.css`; add a newly private repo there instead of taking links out of posts.
+
 **Post restructures** (split, merge, reorder or modernize a post): build the outline page with the `outline-editor` skill (chop-conventions `skills/outline-editor/`) and let the reviewer drag sections into place, rather than listing proposed moves in chat.
 
 ## AI Slop Label
@@ -190,7 +194,7 @@ Run pre-commit to check: `prek run --files <your-files>`
 
 ## Working Notes for Blog Posts
 
-Drop scratch files (planning docs, content backups) in **`<repo-root>/tmp/`** — gitignored (`tmp/` rule in `.gitignore`) and `prek` honors gitignore, so the anchor-checker skips them. Avoid putting scratch files in `_d/`: a backup with a matching `permalink:` silently collides in the site build, and untracked markdown with broken anchors blocks commits.
+Drop scratch files (planning docs, content backups) in **`<repo-root>/tmp/`** — gitignored (`tmp/` rule in `.gitignore`) and `prek` honors gitignore, so the anchor-checker skips them. Avoid putting scratch files in `_d/`: a backup with a matching `permalink:` fails the build (one address, two pages), and untracked markdown with broken anchors blocks commits.
 
 ## Finding Related Blog Content
 
