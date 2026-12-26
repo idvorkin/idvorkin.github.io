@@ -65,8 +65,9 @@
                    in the tool stop there, so they are not the page's shortcuts
                    (a page that listens in the capture phase still sees them).
                    Its text can't be selected: a selection is the page's to read
-                   even in a closed root. The text boxes can't be guarded so: a
-                   page set on it can read a box that has the focus.
+                   even in a closed root; an answer in Chat has Copy instead.
+                   The text boxes can't be guarded so: a page set on it can read
+                   a box that has the focus.
   blogAnnotate.close()   takes everything away: parts, styles, listeners, timers.
                    What was typed is kept first and is there when this file runs
                    again. {ok: true}, or {error} and still open when the words
@@ -2088,6 +2089,7 @@
       "#blog-annot-chat .bac-row button:disabled{opacity:.5;cursor:default}",
       "#blog-annot-chat #blog-annot-chat-copy{background:#495057}",
       "#blog-annot-chat .bac-msg a{color:inherit;text-decoration:underline}",
+      "#blog-annot-chat .bac-copy{display:block;margin:6px 0 0;padding:4px 8px;border:1px solid currentColor;border-radius:6px;background:none;color:inherit;font:600 12px/1.2 system-ui,sans-serif;cursor:pointer;opacity:.75}",
       // The page's own styles for these must not leak in.
       "#blog-annot-chat .bac-msg :is(p,ul,ol,li,blockquote,pre){margin:0;font-size:inherit;line-height:inherit;color:inherit;max-width:none}",
       "#blog-annot-chat .bac-msg>:is(p,ul,ol,blockquote,pre)+*{margin-top:8px}",
@@ -4817,11 +4819,44 @@
       }
       el.setAttribute("data-who", m.who === "larry" ? "larry" : "igor");
       chatSetText(el, String(m.text || ""), m.who === "larry");
+      if (TRANSPORT && m.who === "larry") chatCopy(el, String(m.text || ""));
       if (state) el.setAttribute("data-state", state);
       else el.removeAttribute("data-state");
       chatMark(el, m.receipt);
       chatLog.scrollTop = chatLog.scrollHeight;
       return el;
+    }
+
+    // A loader's answers can't be selected, so each has Copy. Only by the
+    // clipboard call: copyText's fallback puts the words in a text box with the
+    // focus, which the page can read.
+    function chatCopy(el, text) {
+      var b = chatNode("button", el);
+      var back = null;
+      b.type = "button";
+      b.className = "bac-copy";
+      b.textContent = "Copy";
+      function say(what) {
+        clearTimeout(back);
+        b.textContent = what;
+        back = setTimeout(function () {
+          b.textContent = "Copy";
+        }, 2500);
+      }
+      b.addEventListener("click", function () {
+        Promise.resolve()
+          .then(function () {
+            return navigator.clipboard.writeText(text);
+          })
+          .then(
+            function () {
+              say("Copied");
+            },
+            function () {
+              say("This page allows no copying");
+            }
+          );
+      });
     }
 
     // An attribute, drawn by CSS: chatSetText empties the bubble's children.

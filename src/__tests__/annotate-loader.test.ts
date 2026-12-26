@@ -268,6 +268,63 @@ describe("annotateTransport", () => {
     expect(sent[1].text).toBe("by the button");
   });
 
+  describe("Copy on an answer", () => {
+    const TEXT = "Use **this**:\n\n- one\n- `two`";
+    const copies = () => Array.from(inTool("blog-annot-chat").querySelectorAll<HTMLElement>(".bac-copy"));
+    let written: string[];
+    let had: PropertyDescriptor | undefined;
+    const clipboard = (value: unknown) => Object.defineProperty(navigator, "clipboard", { value, configurable: true });
+    beforeEach(() => {
+      written = [];
+      had = Object.getOwnPropertyDescriptor(navigator, "clipboard");
+      clipboard({ writeText: (text: string) => Promise.resolve(void written.push(text)) });
+    });
+    afterEach(() => {
+      if (had) Object.defineProperty(navigator, "clipboard", had);
+      else Reflect.deleteProperty(navigator, "clipboard");
+    });
+    async function answered() {
+      await api().chat.open();
+      (inTool("blog-annot-chat-text") as HTMLTextAreaElement).value = "a question";
+      thread = [{ id: "answer-0001", who: "larry", text: TEXT }];
+      api().chat.send();
+      await vi.advanceTimersByTimeAsync(5000);
+    }
+
+    it("copies the answer as it was written, and only answers have it", async () => {
+      closedRoot();
+      w.annotateTransport = transport();
+      loadAnnotate();
+      await answered();
+      expect(inTool("blog-annot-chat").querySelectorAll(".bac-msg").length).toBeGreaterThan(1);
+      expect(copies()).toHaveLength(1);
+      expect(copies()[0].closest(".bac-msg")?.getAttribute("data-who")).toBe("larry");
+      copies()[0].click();
+      await settle();
+      expect(written).toEqual([TEXT]);
+      expect(copies()[0].textContent).toBe("Copied");
+      await vi.advanceTimersByTimeAsync(3000);
+      expect(copies()[0].textContent).toBe("Copy");
+    });
+
+    it("says so when the page allows no copying, and puts the words in no text box", async () => {
+      closedRoot();
+      w.annotateTransport = transport();
+      loadAnnotate();
+      await answered();
+      const exec = vi.fn();
+      (document as any).execCommand = exec;
+      for (const value of [undefined, { writeText: () => Promise.reject(new Error("no")) }]) {
+        clipboard(value);
+        copies()[0].click();
+        await settle();
+        expect(copies()[0].textContent).toBe("This page allows no copying");
+      }
+      expect(exec).not.toHaveBeenCalled();
+      Reflect.deleteProperty(document, "execCommand");
+    });
+  });
+
   it("shows a failed read's own words, with no address and no Details", async () => {
     const t = transport();
     t.read = vi.fn(() => Promise.reject(new Error("the helper stopped")));
