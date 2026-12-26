@@ -141,9 +141,7 @@ The core dilemma:
 - **Sell now** while you're working, earning a high salary, and in the top tax bracket (federal + WA state capital gains)?
 - **Wait until you retire** (or take a break), when your ordinary income drops and you can control how much capital gains you realize each year?
 
-If long-term capital gains are your only income, you can use the standard deduction to further reduce your taxable income. For 2024, the standard deduction for married filing jointly is $29,200. The 0% federal long-term capital gains rate applies up to $94,050 of taxable income (after the standard deduction). This means you could sell over $120,000 of appreciated stock and pay no federal tax on those gains if you have no other income.
-
-However, in practice, most people will have at least some dividend or interest income from fixed income positions (like bonds, CDs, or high-yield savings). These count toward your taxable income and reduce the amount of capital gains that can be taxed at the 0% rate. Be sure to include all sources of income when planning your withdrawals and tax strategy.
+If long-term capital gains are your only income, a good chunk of them is free of federal tax: see [Standard deduction + 0% LTCG](/taxes#standard-deduction--0-ltcg).
 
 The raw numbers - total taxes paid
 
@@ -171,7 +169,7 @@ The raw numbers - total taxes paid
 | **$400K**          | 15.8%            | 15% fed + 3.8% NIIT + 7% WA on $110K over $290K                                           |
 | **$500K**          | 17.8%            | 15% fed + 3.8% NIIT + 7% WA on $210K over $290K                                           |
 
-_Key thresholds for 2026: NIIT starts at $250K total income, gains included (married filing jointly). WA state tax applies to capital gains over $290K. Federal LTCG rate jumps from 15% to 20% at $613,700 taxable income._
+_2026 figures, married filing jointly. The thresholds behind them are in [Taxes](/taxes#rates-taxes-and-savings)._
 
 ## Risk Management Strategies
 
