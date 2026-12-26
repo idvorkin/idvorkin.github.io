@@ -54,7 +54,7 @@ I think TikTok is so effective because it puts us in flow. Flow is one of the st
 - **It learns from what you skip.** A quick swipe tells it as much as a like does. For making things: throwing a draft away should teach the agent something, without a form to fill in.
 - **Watching turns into making.** You can take the sound from a clip and make your own. For learning: let me change the example, right where I'm reading it.
 
-**Leave this one:** it has no end. That's what makes it [so hard to stop](/activation#stopping-energy), and it's how 15 seconds becomes 9 hours. Keep the easy start, and build in a place to stop.
+**Leave this one:** it has no end. That's what makes it [so hard to stop](/activation#stopping-energy), and it's how 15 seconds becomes 9 hours. Keep the easy start, and build in a place to stop. Wordle did: [one puzzle a day, the same one for everybody](https://techcrunch.com/2022/01/12/josh-wardle-interview-wordle/), and that shared word is what people talked about.
 
 ## Can we do it on purpose?
 
@@ -155,7 +155,7 @@ Not built yet: the agent knows the list too, and says so when a new idea matches
 - **It's only a drip.** Aim it badly and you get just a stream of TikToks, which is like a dopamine drip. For me the pull is less the dopamine than [escaping my thoughts](/addiction#tiktok-thought-escape), and a stream with no gaps is good at that too.
 - **You work on a part that could be removed.** There's nothing less efficient, and flow feels just as good while you do it. Elon Musk's version: "[The most common error of a smart engineer is to optimize a thing that should not exist](https://officechai.com/learn/elon-musk-describes-the-most-common-error-smart-engineers-make/)." So ask whether it should exist before you get into flow, because you won't ask after.
 - **You never stop.** There's always one more prompt. Several of the nearly dozen developers in [one article](https://leaddev.com/ai/the-just-one-more-prompt-era-is-here) said that coding with agents wrecked their sleep. The [stopping energy](/activation#stopping-energy) doesn't drop because the work is good. Pick the stopping point before you start.
-- **It gets too gamified, and you never reach the deeper attention.** Small wins keep coming, and you stay in the shallow end. Csikszentmihalyi, who named flow, called this [junk flow](https://fast.ai/posts/2026-01-28-dark-flow): it may be flow at the beginning, and then you're hooked on something that doesn't make you grow.
+- **It gets too gamified, and you never reach the deeper attention.** Small wins keep coming, and you stay in the shallow end. When GitHub took its streak counter away, [days with just one contribution got rarer](https://arxiv.org/abs/2006.02371), so some of those had been there for the counter. Csikszentmihalyi, who named flow, called this [junk flow](https://fast.ai/posts/2026-01-28-dark-flow): it may be flow at the beginning, and then you're hooked on something that doesn't make you grow.
 
 ## Appendix: vibing got there by accident
 
@@ -171,4 +171,4 @@ You can get the same thing from [vibing](/vibing). Look, it has the same propert
 | **You can't do it wrong**      | Swipe                              | Undo                                    |
 | **It has no end**              | There's always another clip        | There's always another agent            |
 
-So [you never drop out of flow](/vibing#why-multi-agent-covering-for-stalls). It happened almost accidentally, and I wonder if TikTok was an accident as well. The difference is what's left when you stop: with the agents, you made something.
+So [you never drop out of flow](/vibing#why-multi-agent-covering-for-stalls). It happened almost accidentally, and I wonder if TikTok was an accident as well. Boris Cherny, who leads Claude Code, sees it too: "[we accidentally designed this product experience where it feels like TikTok or something](https://lexfridman.com/boris-cherny-katelyn-lesse-transcript/)." He doesn't mean it as praise. Your attention is fragmented, he says, and "it honestly feels bad." The difference is what's left when you stop: with the agents, you made something.
