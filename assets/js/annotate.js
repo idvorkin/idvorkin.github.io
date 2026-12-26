@@ -46,7 +46,9 @@
   they should be: an element with such an id is a window property too.
     window.annotateTransport   {send({page_url, title, text, id}), read({page,
                    after})}, both promises of what POST and GET /page-chat
-                   answer, or a rejection whose message can be shown. The tool
+                   answer, or a rejection whose message can be shown. {ok: false,
+                   error} says nothing was taken; with `unknown: true`, as with
+                   a rejection, that it may have been. The tool
                    then never fetches. Comments are on, and there is no toggle,
                    address, pairing, token, gist, Check, Talk or open PRs.
                    Nothing goes to `send` before a press of Send, and `read` is
@@ -65,8 +67,9 @@
                    in the tool stop there, so they are not the page's shortcuts
                    (a page that listens in the capture phase still sees them).
                    Its text can't be selected: a selection is the page's to read
-                   even in a closed root. The text boxes can't be guarded so: a
-                   page set on it can read a box that has the focus.
+                   even in a closed root; an answer in Chat has Copy instead.
+                   The text boxes can't be guarded so: a page set on it can read
+                   a box that has the focus.
   blogAnnotate.close()   takes everything away: parts, styles, listeners, timers.
                    What was typed is kept first and is there when this file runs
                    again. {ok: true}, or {error} and still open when the words
@@ -1817,10 +1820,14 @@
       if (document.hidden) rememberAll();
     });
     on(window, "pagehide", rememberAll);
-    // The Cockpit's text box, where a page runs it: true when `go` will be
-    // called once the last words are in `field`.
+    // The Cockpit's text box, where a page runs it. A loader never has it: there
+    // the name can only be an element's id, and calling that would stop a Send.
+    function pageBox() {
+      return TRANSPORT ? null : window.TextBox;
+    }
+    // True when `go` will be called once the last words are in `field`.
     function waitsForWords(field, go) {
-      var box = window.TextBox;
+      var box = pageBox();
       return !!(box && box.holdSend && box.holdSend(field, go));
     }
 
@@ -2088,6 +2095,7 @@
       "#blog-annot-chat .bac-row button:disabled{opacity:.5;cursor:default}",
       "#blog-annot-chat #blog-annot-chat-copy{background:#495057}",
       "#blog-annot-chat .bac-msg a{color:inherit;text-decoration:underline}",
+      "#blog-annot-chat .bac-copy{display:block;margin:6px 0 0;padding:4px 8px;border:1px solid currentColor;border-radius:6px;background:none;color:inherit;font:600 12px/1.2 system-ui,sans-serif;cursor:pointer;opacity:.75}",
       // The page's own styles for these must not leak in.
       "#blog-annot-chat .bac-msg :is(p,ul,ol,li,blockquote,pre){margin:0;font-size:inherit;line-height:inherit;color:inherit;max-width:none}",
       "#blog-annot-chat .bac-msg>:is(p,ul,ol,blockquote,pre)+*{margin-top:8px}",
@@ -2190,7 +2198,7 @@
       rememberNote();
       rememberNote = null;
       var ta = byId("blog-annot-text");
-      var box = window.TextBox;
+      var box = pageBox();
       if (box && box.dictating && box.dictating(ta)) box.stop();
     }
     function showModal(html) {
@@ -4619,13 +4627,24 @@
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(body),
         });
-      keep(SENT_FROM_KEY + body.page_url, { at: Date.now() });
+      function sentIt() {
+        keep(SENT_FROM_KEY + body.page_url, { at: Date.now() });
+      }
       return carried("send", {
         page_url: body.page_url,
         title: body.title || "",
         text: body.text,
         id: body.id,
-      });
+      }).then(
+        function (out) {
+          sentIt();
+          return out;
+        },
+        function (e) {
+          if (!e.refused) sentIt(); // it may have gone
+          throw e;
+        }
+      );
     }
     function sentFrom(page) {
       return !!kept(SENT_FROM_KEY + page);
@@ -4633,9 +4652,10 @@
     // One call of the transport, failing as chatFetch does.
     function carried(name, what) {
       return new Promise(function (done, fail) {
-        function no(message) {
+        function no(message, refused) {
           var e = new Error(message);
           e.kind = "transport";
+          e.refused = !!refused;
           e.detail = message;
           fail(e);
         }
@@ -4657,7 +4677,10 @@
             function (out) {
               clearTimeout(timer);
               if (out && out.ok !== false) return done(out);
-              no((out && out.error) || "there was no answer");
+              no(
+                (out && out.error) || "there was no answer",
+                out && !out.unknown
+              );
             },
             function (err) {
               clearTimeout(timer);
@@ -4817,11 +4840,44 @@
       }
       el.setAttribute("data-who", m.who === "larry" ? "larry" : "igor");
       chatSetText(el, String(m.text || ""), m.who === "larry");
+      if (TRANSPORT && m.who === "larry") chatCopy(el, String(m.text || ""));
       if (state) el.setAttribute("data-state", state);
       else el.removeAttribute("data-state");
       chatMark(el, m.receipt);
       chatLog.scrollTop = chatLog.scrollHeight;
       return el;
+    }
+
+    // A loader's answers can't be selected, so each has Copy. Only by the
+    // clipboard call: copyText's fallback puts the words in a text box with the
+    // focus, which the page can read.
+    function chatCopy(el, text) {
+      var b = chatNode("button", el);
+      var back = null;
+      b.type = "button";
+      b.className = "bac-copy";
+      b.textContent = "Copy";
+      function say(what) {
+        clearTimeout(back);
+        b.textContent = what;
+        back = setTimeout(function () {
+          b.textContent = "Copy";
+        }, 2500);
+      }
+      b.addEventListener("click", function () {
+        Promise.resolve()
+          .then(function () {
+            return navigator.clipboard.writeText(text);
+          })
+          .then(
+            function () {
+              say("Copied");
+            },
+            function () {
+              say("This page allows no copying");
+            }
+          );
+      });
     }
 
     // An attribute, drawn by CSS: chatSetText empties the bubble's children.
