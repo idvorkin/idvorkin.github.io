@@ -81,7 +81,7 @@ Before diving into the fix, here's the vocabulary of shoulder movements. Underst
 **Abduction** (raising arm out to the side):
 
 - **What it looks like:** Arm moves from your side, out to the side, and up overhead (like making a snow angel)
-- **Muscles:** Supraspinatus (rotator cuff) initiates 0-15°, then middle deltoid takes over
+- **Muscles:** Supraspinatus (rotator cuff) and middle deltoid, [both working from the start](https://pubmed.ncbi.nlm.nih.gov/23265661/)
 - **Common exercises:** Lateral raises, overhead press
 - **Critical:** Your shoulder blade MUST rotate upward or you get impingement
 
@@ -125,7 +125,7 @@ These four small muscles wrap around the humeral head and are the only thing kee
 
 **Supraspinatus** (top of shoulder):
 
-- **Job:** Initiates abduction (first 0-15° of raising arm to side), pulls humeral head DOWN into socket
+- **Job:** Abduction (raising arm to side) together with the middle deltoid, pulls humeral head DOWN into socket
 - **Problem when weak:** Ball rides up, impingement starts immediately when raising arm
 - **Common issue:** First to get injured, prone to tears from overhead work
 - **Test:** Full can test - arm straight out to side at 30° forward, thumb up (like holding a full can), raise 12-15 times with 2-5 lb weight. Pain or inability = weakness or injury.
@@ -165,8 +165,8 @@ The three deltoid heads are the big muscles that actually move your arm. They're
 **Middle Deltoid** (side):
 
 - **Movements:** Abduction (raising arm to side)
-- **Critical coordination:** Works with supraspinatus - supraspinatus starts 0-15°, middle delt takes over
-- **Problem:** If supraspinatus is weak, middle delt takes over too early and yanks the ball upward
+- **Critical coordination:** Works with supraspinatus - both work from the start
+- **Problem:** If supraspinatus is weak, middle delt overpowers it and yanks the ball upward
 - **Test:** Lateral raises with 5-10 lb dumbbells for 12-15 reps. Watch for shoulder hiking up - if it does, middle delt is compensating for weak supraspinatus.
 
 **Posterior Deltoid** (rear):
