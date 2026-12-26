@@ -1,0 +1,522 @@
+// ABOUTME: The comment tool as a loader that is not a page uses it (FOR A LOADER THAT IS NOT A PAGE in
+// ABOUTME: assets/js/annotate.js): a transport instead of fetch, a root for its parts, and close().
+
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { loadAnnotate } from "./load-annotate";
+
+const w = window as any;
+const api = () => w.blogAnnotate;
+const PAGE = "<main><p>The quick brown fox jumps.</p><p>Another line here.</p></main>";
+const settle = () => vi.advanceTimersByTimeAsync(0);
+
+type Sent = { page_url: string; title: string; text: string; id: string };
+let sent: Sent[] = [];
+let reads: { page: string; after?: string }[] = [];
+let thread: { id: string; who: string; text: string }[] = [];
+let fetched: string[] = [];
+let sendWith: (m: Sent) => unknown;
+const ORIGIN = window.location.origin;
+
+function transport(extra: Record<string, unknown> = {}) {
+  return {
+    send: vi.fn((m: Sent) => {
+      sent.push(m);
+      return sendWith(m);
+    }),
+    read: vi.fn((q: { page: string; after?: string }) => {
+      reads.push(q);
+      const from = q.after ? thread.findIndex((m) => m.id === q.after) + 1 : 0;
+      return Promise.resolve({ ok: true, messages: thread.slice(from), receipts: {} });
+    }),
+    ...extra,
+  };
+}
+
+// A closed root, as the extension gives it. The test keeps the only reference.
+function closedRoot() {
+  const host = document.createElement("div");
+  document.documentElement.appendChild(host);
+  w.annotateRoot = host.attachShadow({ mode: "closed" });
+  return { host, root: w.annotateRoot as ShadowRoot };
+}
+
+const inTool = (id: string) => (w.annotateRoot || document).querySelector(`#${id}`) as HTMLElement;
+const note = () => inTool("blog-annot-text") as HTMLTextAreaElement;
+
+function select(text = "quick brown fox") {
+  const node = document.querySelector("main p")?.firstChild as Text;
+  const range = document.createRange();
+  range.setStart(node, node.data.indexOf(text));
+  range.setEnd(node, node.data.indexOf(text) + text.length);
+  const s = window.getSelection() as Selection;
+  s.removeAllRanges();
+  s.addRange(range);
+  document.dispatchEvent(new Event("mouseup"));
+  vi.advanceTimersByTime(20);
+  inTool("blog-annot-btn").click();
+}
+
+function type(text: string) {
+  note().value = text;
+  note().dispatchEvent(new Event("input", { bubbles: true }));
+}
+
+beforeEach(() => {
+  vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout", "setInterval", "clearInterval", "Date"] });
+  localStorage.clear();
+  document.documentElement.className = "";
+  sent = [];
+  reads = [];
+  thread = [];
+  fetched = [];
+  sendWith = (m) => {
+    thread.push({ id: m.id, who: "igor", text: m.text });
+    return Promise.resolve({ ok: true, messages: [{ id: m.id }] });
+  };
+  vi.stubGlobal(
+    "fetch",
+    vi.fn((url: string) => {
+      fetched.push(String(url));
+      return Promise.reject(new Error("no fetch here"));
+    }),
+  );
+  Range.prototype.getClientRects = () =>
+    [{ left: 10, right: 60, top: 100, bottom: 120, width: 50, height: 20 }] as unknown as DOMRectList;
+  // not localhost, not a tailnet: a site that knows nothing of the Cockpit
+  window.location.hostname = "news.example";
+  window.location.port = "";
+  (window.location as any).origin = "https://news.example";
+  window.location.pathname = "/story";
+  document.title = "A story";
+  document.body.innerHTML = PAGE;
+});
+
+afterEach(() => {
+  api()?.close();
+  w.annotateRoot?.host?.remove();
+  w.annotateTransport = undefined;
+  w.annotateRoot = undefined;
+  w.blogAnnotate = undefined;
+  w.blogAnnotateSettings = undefined;
+  vi.clearAllTimers();
+  vi.useRealTimers();
+  vi.unstubAllGlobals();
+  vi.restoreAllMocks();
+  localStorage.clear();
+  document.body.innerHTML = "";
+  window.location.hostname = "localhost";
+  (window.location as any).origin = ORIGIN;
+  window.location.pathname = "/";
+});
+
+describe("annotateTransport", () => {
+  it("turns Comments on with no toggle, pairing, Check or Talk, and asks nobody anything", async () => {
+    w.annotateTransport = transport();
+    loadAnnotate();
+    await vi.advanceTimersByTimeAsync(180_000);
+    expect(api().enabled()).toBe(true);
+    for (const id of ["toggle", "bar", "connect", "check", "talk", "talkbox", "larry-dot"])
+      expect(document.getElementById(`blog-annot-${id}`), id).toBeNull();
+    expect(document.getElementById("blog-annot-chat-toggle")).not.toBeNull();
+    expect([fetched, sent, reads]).toEqual([[], [], []]);
+  });
+
+  it("saves without sending, and Send sends the quote, the note, the title and the address only", async () => {
+    w.annotateTransport = transport();
+    loadAnnotate();
+    select();
+    expect(inTool("blog-annot-tochat")).toBeNull();
+    type("why this one?");
+    inTool("blog-annot-save").click();
+    await vi.advanceTimersByTimeAsync(120_000);
+    expect(sent).toEqual([]);
+
+    select("jumps");
+    type("too fast");
+    inTool("blog-annot-send-one").click();
+    await settle();
+    expect(sent).toEqual([
+      { page_url: "https://news.example/story", title: "A story", text: '"jumps" — too fast', id: expect.any(String) },
+    ]);
+    // the one saved before still waits for its own Send
+    expect(inTool("blog-annot-count").textContent).toBe("Review (1)");
+    inTool("blog-annot-send").click();
+    await vi.advanceTimersByTimeAsync(10);
+    expect(sent[1].text).toBe('"quick brown fox" — why this one?');
+    expect(fetched).toEqual([]);
+  });
+
+  it("Enter twice saves, and does not send", async () => {
+    w.annotateTransport = transport();
+    loadAnnotate();
+    select();
+    type("said aloud");
+    type("said aloud\n\n");
+    await settle();
+    expect(note()).toBeNull();
+    expect(inTool("blog-annot-count").textContent).toBe("Review (1)");
+    expect(sent).toEqual([]);
+  });
+
+  it("an empty note is not sent", () => {
+    w.annotateTransport = transport();
+    loadAnnotate();
+    select();
+    inTool("blog-annot-send-one").click();
+    expect(sent).toEqual([]);
+    expect(note()).not.toBeNull();
+  });
+
+  it("keeps a note that did not go, says why, and never sends it again by itself", async () => {
+    w.annotateTransport = transport();
+    sendWith = () => Promise.reject(new Error("the helper is not running"));
+    loadAnnotate();
+    select();
+    type("hello");
+    inTool("blog-annot-send-one").click();
+    await settle();
+    expect(inTool("blog-annot-send").textContent).toContain("the helper is not running");
+    api().chat.open();
+    await vi.advanceTimersByTimeAsync(120_000);
+    expect(sent).toHaveLength(1);
+
+    sendWith = () => Promise.resolve({ ok: true });
+    inTool("blog-annot-open").click();
+    (document.querySelector("[data-retry]") as HTMLElement).click();
+    await settle();
+    expect(sent).toHaveLength(2);
+    expect(sent[1].id).toBe(sent[0].id);
+  });
+
+  it("an answer that is no answer, a throw and silence are all failures", async () => {
+    w.annotateTransport = transport();
+    loadAnnotate();
+    const why = async (answer: () => unknown, wait = 0) => {
+      sendWith = answer;
+      select();
+      type("x");
+      inTool("blog-annot-send-one").click();
+      await vi.advanceTimersByTimeAsync(wait);
+      return inTool("blog-annot-send").textContent;
+    };
+    expect(await why(() => undefined)).toContain("there was no answer");
+    expect(await why(() => Promise.resolve({ ok: false, error: "not on this site" }))).toContain("not on this site");
+    expect(
+      await why(() => {
+        throw new Error("broken");
+      }),
+    ).toContain("broken");
+    expect(await why(() => new Promise(() => {}), 20_000)).toContain("Sending it again is safe");
+  });
+
+  it("reads nothing for a page nothing was sent from, then shows the answers", async () => {
+    w.annotateTransport = transport();
+    loadAnnotate();
+    await api().chat.open();
+    await vi.advanceTimersByTimeAsync(20_000);
+    expect(reads).toEqual([]);
+    expect(inTool("blog-annot-chat-status").textContent).toContain("Nothing has gone to Larry");
+
+    (inTool("blog-annot-chat-text") as HTMLTextAreaElement).value = "hello there";
+    api().chat.send();
+    await settle();
+    expect(sent[0]).toEqual({
+      page_url: "https://news.example/story",
+      title: "A story",
+      text: "hello there",
+      id: expect.any(String),
+    });
+    thread.push({ id: "l1", who: "larry", text: "hi" });
+    await vi.advanceTimersByTimeAsync(9000);
+    expect(reads[0]).toEqual({ page: "https://news.example/story" });
+    expect(reads.at(-1)?.after).toBeDefined();
+    expect(inTool("blog-annot-chat-log").textContent).toContain("hi");
+    expect(inTool("blog-annot-chat-status").textContent).toBe("");
+    expect(fetched).toEqual([]);
+  });
+
+  it("shows a failed read's own words, with no address and no Details", async () => {
+    const t = transport();
+    t.read = vi.fn(() => Promise.reject(new Error("the helper stopped")));
+    w.annotateTransport = t;
+    loadAnnotate();
+    await api().chat.open();
+    (inTool("blog-annot-chat-text") as HTMLTextAreaElement).value = "hello";
+    api().chat.send();
+    await vi.advanceTimersByTimeAsync(5000);
+    const line = inTool("blog-annot-chat-status").textContent || "";
+    expect(line).toContain("Can't reach Larry: the helper stopped");
+    expect(line).not.toContain("news.example");
+    expect(inTool("blog-annot-chat-details")).toBeNull();
+  });
+
+  it("leaves nothing in the site's own storage, and uses the transport's when it has one", () => {
+    const held = new Map<string, string>();
+    const storage = {
+      getItem: (k: string) => held.get(k) ?? null,
+      setItem: (k: string, v: string) => void held.set(k, v),
+      removeItem: (k: string) => void held.delete(k),
+      key: (i: number) => [...held.keys()][i] ?? null,
+      get length() {
+        return held.size;
+      },
+    };
+    w.annotateTransport = transport({ storage });
+    loadAnnotate();
+    select();
+    type("private words");
+    expect([...held.values()].join()).toContain("private words");
+    inTool("blog-annot-save").click();
+    expect(held.get("blogAnnotateBuffer")).toContain("private words");
+    expect(localStorage.length).toBe(0);
+  });
+
+  it("ignores what the page says about itself, its flags and its shortcut", () => {
+    document.body.innerHTML = `<div id="blog-annot-meta" data-permalink="/elsewhere" data-site-url="https://other.example" data-title="Fake"></div>${PAGE}`;
+    window.location.hash = "#larry-cockpit=https://evil.example-tail.ts.net";
+    w.annotateTransport = transport();
+    loadAnnotate();
+    select();
+    type("a");
+    inTool("blog-annot-send-one").click();
+    return settle().then(() => {
+      expect(sent[0].page_url).toBe("https://news.example/story");
+      expect(sent[0].title).toBe("A story");
+      expect(document.getElementById("blog-annot-ask")).toBeNull();
+      window.location.hash = "";
+    });
+  });
+
+  it("names a page by its query when the page setting does", async () => {
+    let v = "one";
+    w.annotateTransport = transport();
+    loadAnnotate({ page: () => ({ permalink: `/watch?v=${v}`, title: v }) });
+    select();
+    type("first");
+    inTool("blog-annot-send-one").click();
+    await settle();
+    v = "two";
+    select();
+    type("second");
+    inTool("blog-annot-send-one").click();
+    await settle();
+    expect(sent.map((m) => [m.page_url, m.title])).toEqual([
+      ["https://news.example/watch?v=one", "one"],
+      ["https://news.example/watch?v=two", "two"],
+    ]);
+  });
+
+  it("a very long quote gives way to the note", async () => {
+    document.body.innerHTML = `<main><p>${"word ".repeat(2000)}</p></main>`;
+    w.annotateTransport = transport();
+    loadAnnotate();
+    select((document.querySelector("main p") as HTMLElement).textContent as string);
+    type("too long");
+    inTool("blog-annot-send-one").click();
+    await settle();
+    expect(sent[0].text.length).toBeLessThan(1600);
+    expect(sent[0].text.endsWith('…" — too long')).toBe(true);
+  });
+
+  it("an element with that id, or half a transport, is not one", () => {
+    document.body.innerHTML = `<div id="annotateTransport"></div><div id="annotateRoot"></div>${PAGE}`;
+    w.annotateTransport = document.getElementById("annotateTransport");
+    w.annotateRoot = document.getElementById("annotateRoot");
+    loadAnnotate();
+    expect(api().enabled()).toBe(false);
+    expect(document.querySelector("#annotateRoot *")).toBeNull();
+    expect(document.getElementById("blog-annot-toggle")).not.toBeNull();
+  });
+});
+
+describe("annotateRoot", () => {
+  it("puts every part and style in a closed root, and none in the page", async () => {
+    const { root } = closedRoot();
+    w.annotateTransport = transport();
+    loadAnnotate();
+    select();
+    type("unseen by the page");
+    inTool("blog-annot-send-one").click();
+    await settle();
+    thread.push({ id: "l1", who: "larry", text: "the answer" });
+    await api().chat.open();
+    await settle();
+    expect(root.textContent).toContain("the answer");
+    expect(document.querySelectorAll('[id^="blog-annot"]')).toHaveLength(0);
+    const page = document.documentElement.outerHTML;
+    expect(page).not.toContain("the answer");
+    expect(page).not.toContain("unseen by the page");
+  });
+
+  it("Escape in the note box closes it, keeps the words, and is not the page's Escape", () => {
+    const { root } = closedRoot();
+    w.annotateTransport = transport();
+    const pageKeys: string[] = [];
+    const heard = (e: Event) => pageKeys.push((e as KeyboardEvent).key);
+    document.addEventListener("keydown", heard);
+    loadAnnotate();
+    select();
+    type("half a thou");
+    note().dispatchEvent(new KeyboardEvent("keydown", { key: "k", bubbles: true, composed: true }));
+    note().dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true, composed: true }));
+    expect(root.querySelector("#blog-annot-text")).toBeNull();
+    expect(pageKeys).toEqual([]);
+    document.removeEventListener("keydown", heard);
+    select();
+    expect(note().value).toBe("half a thou");
+  });
+
+  it("Escape closes the note box when the focus is on the page too", () => {
+    const { root } = closedRoot();
+    loadAnnotate();
+    api().set(true);
+    select();
+    document.body.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+    expect(root.querySelector("#blog-annot-text")).toBeNull();
+  });
+
+  it("a press inside the note box is left alone", () => {
+    closedRoot();
+    w.annotateTransport = transport();
+    loadAnnotate();
+    select();
+    const press = new MouseEvent("mousedown", { bubbles: true, composed: true, cancelable: true });
+    note().dispatchEvent(press);
+    expect(press.defaultPrevented).toBe(false);
+  });
+
+  it("works without a transport, turned off and on as before", () => {
+    const { root } = closedRoot();
+    loadAnnotate();
+    expect(root.querySelector("#blog-annot-toggle")).not.toBeNull();
+    api().set(true);
+    expect(root.querySelector(".blog-annot-off")).toBeNull();
+    api().set(false);
+    expect(root.querySelector(".blog-annot-off #blog-annot-pill")).not.toBeNull();
+    expect(document.documentElement.classList.contains("blog-annot-off")).toBe(false);
+  });
+});
+
+describe("close()", () => {
+  // Every listener on the document and the window, by the script's own calls.
+  function countListeners() {
+    let n = 0;
+    for (const target of [document, window] as EventTarget[]) {
+      const add = target.addEventListener.bind(target);
+      const remove = target.removeEventListener.bind(target);
+      vi.spyOn(target, "addEventListener").mockImplementation((...a: any) => {
+        n++;
+        (add as any)(...a);
+      });
+      vi.spyOn(target, "removeEventListener").mockImplementation((...a: any) => {
+        n--;
+        (remove as any)(...a);
+      });
+    }
+    return () => n;
+  }
+
+  it("takes everything away, three times over, on the page and in a root", async () => {
+    for (const rooted of [false, true]) {
+      const live = countListeners();
+      const before = document.documentElement.outerHTML;
+      for (let i = 0; i < 3; i++) {
+        const made = rooted ? closedRoot() : null;
+        w.annotateTransport = transport();
+        loadAnnotate();
+        select();
+        inTool("blog-annot-cancel").click();
+        api().chat.open();
+        await settle();
+        expect(live()).toBeGreaterThan(5);
+        const tool = api();
+        expect(tool.close()).toEqual({ ok: true });
+        expect(tool.close()).toEqual({ ok: true });
+        expect(made?.root.childNodes.length ?? 0).toBe(0);
+        made?.host.remove();
+        w.annotateRoot = undefined;
+        expect(live()).toBe(0);
+        expect(w.blogAnnotate).toBeUndefined();
+        expect(document.documentElement.outerHTML.replace(' class=""', "")).toBe(before.replace(' class=""', ""));
+      }
+      await vi.advanceTimersByTimeAsync(200_000);
+      expect([fetched, reads]).toEqual([[], []]);
+      vi.restoreAllMocks();
+    }
+  });
+
+  it("keeps a note being typed, a saved one and a chat draft for the next opening", async () => {
+    w.annotateTransport = transport();
+    loadAnnotate();
+    select("jumps");
+    type("saved");
+    inTool("blog-annot-save").click();
+    api().chat.open();
+    (inTool("blog-annot-chat-text") as HTMLTextAreaElement).value = "a chat draft";
+    select();
+    // dictation may put words in the box with no event at all
+    note().value = "not sent yet";
+    expect(api().close()).toEqual({ ok: true });
+
+    loadAnnotate();
+    expect(inTool("blog-annot-count").textContent).toBe("Review (1) · Unfinished (1)");
+    expect((inTool("blog-annot-chat-text") as HTMLTextAreaElement).value).toBe("a chat draft");
+    select();
+    expect(note().value).toBe("not sent yet");
+    expect(sent).toEqual([]);
+  });
+
+  it("stays open, and says so, when the words can't be kept", () => {
+    const full = {
+      getItem: () => null,
+      setItem: () => {
+        throw new Error("full");
+      },
+      removeItem: () => {},
+      key: () => null,
+      length: 0,
+    };
+    w.annotateTransport = transport({ storage: full });
+    loadAnnotate();
+    select();
+    type("only here");
+    const tool = api();
+    expect(tool.close().error).toContain("Not closed");
+    expect(note().value).toBe("only here");
+    type("");
+    expect(tool.close()).toEqual({ ok: true });
+  });
+
+  it("a send still on its way when it closes ends well, and is not sent twice", async () => {
+    let land: (v: unknown) => void = () => {};
+    sendWith = () =>
+      new Promise((done) => {
+        land = done;
+      });
+    w.annotateTransport = transport();
+    loadAnnotate();
+    select();
+    type("slow");
+    inTool("blog-annot-send-one").click();
+    await settle();
+    api().close();
+    land({ ok: true });
+    await settle();
+    loadAnnotate();
+    expect(inTool("blog-annot-count").textContent).toBe("Review (0)");
+    expect(sent).toHaveLength(1);
+  });
+
+  it("on a page that brought the tool itself, leaves its saved on and notes", () => {
+    localStorage.setItem("blogAnnotate", "1");
+    localStorage.setItem("blogAnnotateToggleSeen", "1");
+    loadAnnotate();
+    select();
+    type("mine");
+    inTool("blog-annot-save").click();
+    expect(api().close()).toEqual({ ok: true });
+    expect(localStorage.getItem("blogAnnotate")).toBe("1");
+    expect(localStorage.getItem("blogAnnotateBuffer")).toContain("mine");
+    expect(document.querySelectorAll('[id^="blog-annot"]')).toHaveLength(0);
+  });
+});
