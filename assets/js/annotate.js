@@ -46,7 +46,9 @@
   they should be: an element with such an id is a window property too.
     window.annotateTransport   {send({page_url, title, text, id}), read({page,
                    after})}, both promises of what POST and GET /page-chat
-                   answer, or a rejection whose message can be shown. The tool
+                   answer, or a rejection whose message can be shown. {ok: false,
+                   error} says nothing was taken; with `unknown: true`, as with
+                   a rejection, that it may have been. The tool
                    then never fetches. Comments are on, and there is no toggle,
                    address, pairing, token, gist, Check, Talk or open PRs.
                    Nothing goes to `send` before a press of Send, and `read` is
@@ -1818,10 +1820,14 @@
       if (document.hidden) rememberAll();
     });
     on(window, "pagehide", rememberAll);
-    // The Cockpit's text box, where a page runs it: true when `go` will be
-    // called once the last words are in `field`.
+    // The Cockpit's text box, where a page runs it. A loader never has it: there
+    // the name can only be an element's id, and calling that would stop a Send.
+    function pageBox() {
+      return TRANSPORT ? null : window.TextBox;
+    }
+    // True when `go` will be called once the last words are in `field`.
     function waitsForWords(field, go) {
-      var box = window.TextBox;
+      var box = pageBox();
       return !!(box && box.holdSend && box.holdSend(field, go));
     }
 
@@ -2192,7 +2198,7 @@
       rememberNote();
       rememberNote = null;
       var ta = byId("blog-annot-text");
-      var box = window.TextBox;
+      var box = pageBox();
       if (box && box.dictating && box.dictating(ta)) box.stop();
     }
     function showModal(html) {
@@ -4621,13 +4627,24 @@
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(body),
         });
-      keep(SENT_FROM_KEY + body.page_url, { at: Date.now() });
+      function sentIt() {
+        keep(SENT_FROM_KEY + body.page_url, { at: Date.now() });
+      }
       return carried("send", {
         page_url: body.page_url,
         title: body.title || "",
         text: body.text,
         id: body.id,
-      });
+      }).then(
+        function (out) {
+          sentIt();
+          return out;
+        },
+        function (e) {
+          if (!e.refused) sentIt(); // it may have gone
+          throw e;
+        }
+      );
     }
     function sentFrom(page) {
       return !!kept(SENT_FROM_KEY + page);
@@ -4635,9 +4652,10 @@
     // One call of the transport, failing as chatFetch does.
     function carried(name, what) {
       return new Promise(function (done, fail) {
-        function no(message) {
+        function no(message, refused) {
           var e = new Error(message);
           e.kind = "transport";
+          e.refused = !!refused;
           e.detail = message;
           fail(e);
         }
@@ -4659,7 +4677,10 @@
             function (out) {
               clearTimeout(timer);
               if (out && out.ok !== false) return done(out);
-              no((out && out.error) || "there was no answer");
+              no(
+                (out && out.error) || "there was no answer",
+                out && !out.unknown
+              );
             },
             function (err) {
               clearTimeout(timer);

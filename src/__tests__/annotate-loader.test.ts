@@ -268,6 +268,65 @@ describe("annotateTransport", () => {
     expect(sent[1].text).toBe("by the button");
   });
 
+  it("sends with an element of the page named TextBox about", async () => {
+    document.body.insertAdjacentHTML("beforeend", '<form id="TextBox"><input name="dictating"></form>');
+    w.TextBox = document.getElementById("TextBox"); // as a browser does for an id
+    try {
+      w.annotateTransport = transport();
+      loadAnnotate();
+      select();
+      type("my note");
+      inTool("blog-annot-send-one").click();
+      await settle();
+      expect(sent.map((m) => m.text)).toEqual(['"quick brown fox" — my note']);
+      expect(note()).toBeNull();
+    } finally {
+      Reflect.deleteProperty(w, "TextBox");
+    }
+  });
+
+  describe("reading after a Send", () => {
+    async function say(text: string) {
+      await api().chat.open();
+      (inTool("blog-annot-chat-text") as HTMLTextAreaElement).value = text;
+      api().chat.send();
+      await vi.advanceTimersByTimeAsync(30000);
+    }
+
+    it("a refused Send starts no reading", async () => {
+      sendWith = () => Promise.resolve({ ok: false, error: "this site is on the block list" });
+      w.annotateTransport = transport();
+      loadAnnotate();
+      await say("hello");
+      expect(sent).toHaveLength(1);
+      expect(reads).toEqual([]);
+    });
+
+    it.each([
+      ["taken", () => Promise.resolve({ ok: true, messages: [] })],
+      ["lost, as the loader says", () => Promise.resolve({ ok: false, error: "no answer", unknown: true })],
+      ["lost, by an error", () => Promise.reject(new Error("gone"))],
+      ["never answered", () => new Promise(() => {})],
+    ])("a Send that was %s does", async (_, answer) => {
+      sendWith = answer;
+      w.annotateTransport = transport();
+      loadAnnotate();
+      await say("hello");
+      expect(sent).toHaveLength(1);
+      expect(reads.length).toBeGreaterThan(0);
+    });
+
+    it("a refused Send does not end the reading an earlier one began", async () => {
+      w.annotateTransport = transport();
+      loadAnnotate();
+      await say("one");
+      sendWith = () => Promise.resolve({ ok: false, error: "no" });
+      const before = reads.length;
+      await say("two");
+      expect(reads.length).toBeGreaterThan(before);
+    });
+  });
+
   describe("Copy on an answer", () => {
     const TEXT = "Use **this**:\n\n- one\n- `two`";
     const copies = () => Array.from(inTool("blog-annot-chat").querySelectorAll<HTMLElement>(".bac-copy"));
