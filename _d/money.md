@@ -11,7 +11,9 @@ redirect_from:
   - /savings
 ---
 
-Most of the tax information on the web is a mess. It's confusing as it tries to apply to everyone, with varying situations, and is often written by non-engineers for non-engineers. I think my tax situation is common to people who have been in software engineering companies for most of their careers, and here are my notes.
+When seeing a financial planner, they asked me - what is the point of your savings? I said the point was making a big pile of money so I'd feel safe. Yeah that was a mistake. Money is a tool. Use it to make your life better. Great uses are experiences with your children, investments in your health, and things that avoid a fight.
+
+<span id="the-point-of-money"></span>
 
 {% include local_image_float_right.html src="raccoon-tax-desk-felt.webp" alt="Felt raccoon in rainbow glasses, a grey suit and a tie, signing a TAX form at a desk with two calculators and stacks of gold coins" %}
 
@@ -43,6 +45,20 @@ For the tax-only slice — capital gains, Washington State cap-gains mechanics, 
   if (hash && moved[hash]) {
     window.location.replace("/taxes#" + hash);
   }
+  // Puts and calls moved next to the protective puts and collars, 2026-12.
+  var options = {
+    "stock-options": 1,
+    "sell-a-put-option": 1,
+    "buy-a-put-option": 1,
+    "uncovered-vs-covered": 1,
+    "selling-your-options-early": 1,
+    "put-vs-call": 1,
+    "play-safe---guaranteed-minimum-value-of-unvested-stock-awards---buy-a-put": 1,
+    "the-company-cant-go-up-that-high---sell-a-call": 1
+  };
+  if (hash && options[hash]) {
+    window.location.replace("/stock-concentration#" + hash);
+  }
 })();
 </script>
 
@@ -50,23 +66,7 @@ For the tax-only slice — capital gains, Washington State cap-gains mechanics, 
 
 <!-- vim-markdown-toc-start -->
 
-- [Assumptions and Hannah](#assumptions-and-hannah)
-- [This one small trick can save half your net worth.](#this-one-small-trick-can-save-half-your-net-worth)
-- [Retirement accounts](#retirement-accounts)
-- [RSUs and Stock Concentration Risk](#rsus-and-stock-concentration-risk)
-- [Tracking](#tracking)
-  - [Daily Expenses](#daily-expenses)
-  - [Retirement Planning](#retirement-planning)
-- [Taxes](#taxes)
-- [Saving and Spending](#saving-and-spending)
-  - [Cash positions and high yield savings](#cash-positions-and-high-yield-savings)
-  - [Health Insurance](#health-insurance)
-  - [Stock options](#stock-options)
-- [Metrics](#metrics)
-  - [NPV (Net Present Value), ARR (Annualized Rate of Return), and IRR (Internal Rate of Return)](#npv-net-present-value-arr-annualized-rate-of-return-and-irr-internal-rate-of-return)
-  - [Stock Market Metrics - P/E Ratio and Market Cap](#stock-market-metrics---pe-ratio-and-market-cap)
 - [Philosophy](#philosophy)
-  - [The point of money](#the-point-of-money)
   - [Retirement Ideas](#retirement-ideas)
   - [What would you do for less money?](#what-would-you-do-for-less-money)
   - [Making more vs spending more](#making-more-vs-spending-more)
@@ -80,6 +80,20 @@ For the tax-only slice — capital gains, Washington State cap-gains mechanics, 
   - [The unquenchable thirst](#the-unquenchable-thirst)
   - [Financial Diabetes: Managing Financial Health](#financial-diabetes-managing-financial-health)
   - [Financial Diabetes Complications](#financial-diabetes-complications)
+- [Assumptions and Hannah](#assumptions-and-hannah)
+- [This one small trick can save half your net worth.](#this-one-small-trick-can-save-half-your-net-worth)
+- [Retirement accounts](#retirement-accounts)
+- [RSUs and Stock Concentration Risk](#rsus-and-stock-concentration-risk)
+- [Tracking](#tracking)
+  - [Daily Expenses](#daily-expenses)
+  - [Retirement Planning](#retirement-planning)
+- [Taxes](#taxes)
+- [Saving and Spending](#saving-and-spending)
+  - [Cash positions and high yield savings](#cash-positions-and-high-yield-savings)
+  - [Health Insurance](#health-insurance)
+- [Metrics](#metrics)
+  - [NPV (Net Present Value), ARR (Annualized Rate of Return), and IRR (Internal Rate of Return)](#npv-net-present-value-arr-annualized-rate-of-return-and-irr-internal-rate-of-return)
+  - [Stock Market Metrics - P/E Ratio and Market Cap](#stock-market-metrics---pe-ratio-and-market-cap)
 - [Appendix](#appendix)
   - [Q&A to develop](#qa-to-develop)
   - [How much is 1%](#how-much-is-1)
@@ -88,6 +102,113 @@ For the tax-only slice — capital gains, Washington State cap-gains mechanics, 
 
 <!-- vim-markdown-toc-end -->
 <!-- prettier-ignore-end -->
+
+## Philosophy
+
+### Retirement Ideas
+
+- [Why don't you retire already](https://medium.com/@docjamesw/why-dont-you-fucking-retire-already-3c47a039897c) - An interesting take that you should retire as a sign of goodwill to the future generation.
+- Don't focus on retirement, focus on financial independence (FI). FI gives you freedom and comfort regardless of your job.
+
+### What would you do for less money?
+
+If you wouldn't take a job for a pay cut, you probably shouldn't take the job.
+
+### Making more vs spending more
+
+See [Parkinson's law](/parkinson), which applies to both time and money. The task you have will expand to all the money (or time) available to it.
+
+### Does money make you happy?
+
+Famous study, saying after 75K (maybe 200K now), extra money doesn't make you happy. However, turns out that was flawed. The better model, which I buy, is that money is log-linear to happiness.
+
+E.g., every 10x increase in money doubles happiness. So going from 100K to 1M only doubles your happiness.
+
+Fascinating, the impact of log linear money depends on your happiness [paper](https://github.com/idvorkin/blob/blob/master/papers/money-vs-happiness.pdf)
+
+### Believing the market only goes up
+
+{%include blob_image.html src="gdp-delta-1960-2020.png" %}
+
+### Keeping a mortgage you can pay off since interest rates are low
+
+### Generational wealth and camels
+
+_My grandfather rode a camel, my father rode a camel, I drive a Mercedes, my son drives a Land Rover, his son will drive a Land Rover, but his son will ride a camel - Sheikh Rashid bin Saeed Al Maktoum_
+
+What a great line. Difficulty breeds strength, which translates to an easy time for the kids, which leads to weakness, which leads to the cycle. Not sure the best way to handle this.
+
+### Timing the markets
+
+Think you have a strategy or know something professional traders don't? I'm skeptical, and the base rates are against you. This is especially confusing when the markets are out performing.
+
+The correct strategy is buying no load broad spectrum index funds.
+
+Remember:
+
+> Time in market beats timing the market.
+
+### The 3 types of rich
+
+1. Rich enough you don't care the price of groceries
+1. Rich enough you don't care the price of vacation
+1. Rich enough you don't care the price of a car
+
+### How to trade money for happiness
+
+1. Money can lower unhappiness
+
+Above that. Buying crap won't make you happy
+
+5 things you can do
+
+1. Buy stuff - brings least happiness
+2. Buy time - time to spend with people you love
+3. Buy experiences - experiences with people you love.
+4. Give it away to others
+5. Save it - Makes you feel secure (limited)
+
+### The unquenchable thirst
+
+For the philosophically minded, from the [Prophet](https://poets.org/poem/giving-0):
+
+_For what are your possessions but things you keep and guard for fear you may need them tomorrow?_
+
+_And tomorrow, what shall tomorrow bring to the overprudent dog burying bones in the trackless sand?_
+
+_And what is fear of need by need itself? Is not dread of thirst when your well is full, the thirst that is unquenchable?_
+
+### Financial Diabetes: Managing Financial Health
+
+Diabetes is a huge problem in this country, but for kids who grow up privileged, there is another risky disease—**financial diabetes**. Imagine spending as your blood sugar: every extravagant purchase is a sugary spike. **Insulin** as your financial discipline—a built-in sense of the value of money. Those growing up with modest means develop this natural insulin early on, learning to budget and save, keeping their financial sugar levels in check.
+
+Unfortunately, children born into wealth often miss out on this early training, leaving them prone to wild spending binges that spike their financial sugar without the natural regulatory mechanism.
+
+Over time, these unchecked spikes can lead to serious complications—a credit score crash, dwindling savings, and even a legacy of money mismanagement passed on to the next generation. Yet, unlike actual insulin-dependent diabetes, this financial condition can remain hidden as long as external cash keeps flowing, masking the underlying imbalance. In other words, while a lavish lifestyle may temporarily cover up the symptoms, the absence of a natural fiscal insulin means that when the cash flow stops, the financial consequences can be just as severe.
+
+### Financial Diabetes Complications
+
+Like medical diabetes, financial diabetes leads to numerous complications if left untreated:
+
+1. **Financial Neuropathy**: Just as diabetes can cause nerve damage, financial diabetes leads to a numbing of financial sensitivity. Big purchases no longer register as significant, making it harder to feel the impact of spending decisions.
+
+2. **Lifestyle Creep Hyperglycemia**: Similar to how untreated diabetes leads to chronically high blood sugar, financial diabetes causes "lifestyle creep" where baseline expenses continuously rise, requiring ever-increasing income to maintain.
+
+3. **Inheritance Insulin Resistance**: When wealth passes to the next generation without financial education, children develop resistance to financial discipline, requiring increasingly dramatic interventions to correct spending habits.
+
+4. **Emergency Fund Ketoacidosis**: Just as diabetic ketoacidosis is a dangerous complication of uncontrolled diabetes, the absence of emergency savings creates a dangerous vulnerability where any financial shock can lead to catastrophic consequences.
+
+5. **Delayed Diagnosis Syndrome**: Like undiagnosed diabetes, financial diabetes often remains hidden until a major life event (job loss, retirement) reveals the severity of the condition, when treatment becomes much more difficult.
+
+6. **Financial Retinopathy**: The inability to see long-term financial consequences clearly, similar to how diabetes can damage vision. This manifests as an inability to project how today's spending affects tomorrow's security.
+
+7. **Wealth Wound Healing**: Just as diabetics struggle with wound healing, those with financial diabetes struggle to recover from financial setbacks, taking much longer to rebuild savings after unexpected expenses.
+
+8. **Intergenerational Transmission**: Financial diabetes can be "hereditary" in the sense that parents who never developed financial discipline often fail to instill it in their children, creating a cycle that's difficult to break.
+
+9. **Hedonic Adaptation Hypoglycemia**: The financial equivalent of low blood sugar crashes - when spending no longer provides the same emotional high, leading to increasingly extravagant purchases to achieve the same feeling of satisfaction.
+
+10. **Financial Education Therapy**: Just as diabetes management requires education and lifestyle changes, overcoming financial diabetes requires intentional financial education and the development of new habits - essentially a form of "financial therapy."
 
 ## Assumptions and Hannah
 
@@ -200,65 +321,6 @@ Medicare is the federal health insurance program for people 65+ (and some younge
 - **Medigap:** Optional supplemental insurance to cover what Medicare doesn't; cost varies by plan and location.
 
 Medicare doesn't cover everything (e.g., dental, vision, long-term care), so most people buy a supplemental plan (Medigap or Advantage). If you're approaching 65, plan ahead for the transition—there are deadlines and penalties for late enrollment.
-
-### Stock options
-
-I keep getting these words confused, here are my notes in case they are helpful to others. For these examples assume today a stock is 100\$, and your options are for 30 days. In our example we'll buy 1 option, but the standard size is 100 options.
-
-#### Sell a Put Option
-
-You guarantee to "buy at a particular price". You will be given a low amount of money to guarantee you'll buy at a particular price. This lets you make money if a stock rises.
-
-Imagine you sell a put for 1$, for a strike price of 100$.
-
-If the stock goes to 90$ in 30 days, the "put will be exercised", and you'll need to buy the stock for 100$. As a result, you'll end up buying the stock for 100$ instead of 90$ which is the market price. This means you bought stock for an extra 10$ (recall the stock is worth 90$ today), but since you were paid 1$ for the put it ended up \*\*costing you 9$\*\*.
-
-If the stock goes up to 120$, the buyer won't want to sell you the stock at 100$ (they'd lose 20$), so they let the put expire. This lets you **gain 1$\*\* over the price of the stock.
-
-#### Buy a Put Option
-
-Allows you to "sell at a particular price". You spend a low amount of money to be able to sell at a price. This protects you from a price drop.
-
-Imagine you buy a put for 1$, for a strike price of 100$.
-
-If the stock goes to 90$ in 30 days, you can "exercise the put" and sell the stock for 100$, making you 10$, for a price of 1$, **netting you 9\$**.
-
-If the stock goes up to 110$, you don't want to sell at 100$ (you'd lose 10$), so you let the put expire. This lets you ensure you won't lose any money (recall the option was at the strike price) **costing you 1$\*\*
-
-NOTE: You don't need to own the stock to be able to make money in a put, in our example where the stock drops to 90$, you'd buy the stock at 90 for market price, and sell it for 100$, again **netting you 9\$**
-
-#### Uncovered vs Covered
-
-As with buying a put option, you don't need to own the stock to sell the option (this is an uncovered put), however this can cost you a lot of money. Imagine you sold a put option for 1$, but the stock drops 85$ to 15$, at this point you need to buy the stock for 100$ when it's only worth 15$. When this happens you'll lose 85, and gain 1$, giving a **net loss of 84\$**.
-
-#### Selling your options early
-
-You don't need to hold a put or call option for the entire duration, you can sell it early. This lets you tune your risk for reward early.
-
-#### Put vs Call
-
-Call is the inverse of puts, where you buy the right to "buy", and sell the right to "sell". see the table below.
-
-#### Play safe - Guaranteed minimum value of unvested stock awards - buy a put
-
-Imagine you have a grant of 100 stock awards, vesting in a year, for which you had a 10$ strike price - you then have 1000$ in paper money. You'll need that money for your kids education, so you need to guarantee you don't lose money, in that case, buy a put.
-
-#### The company can't go up that high - sell a call
-
-Imagine you have a grant of 100 stock awards, vesting in a year, for which you had a 10$ strike price - you then have 1000$ in paper money. You know the CEO and even though you think the stock will go up, you're sure it won't go up above 15$, in that case you can sell a call at 15$, and take some profit.
-
-#### Summary
-
-Imagine a 100$ stock, for which you buy/sell a put/call for 1$ with a strike price of 100\$.
-
-| Type | Direction | You       | Price = 110 | Price = 90 |
-| ---- | --------- | --------- | ----------- | ---------- |
-| Sell | Put       | Must Buy  | Gain 1\$    | Lose 9\$   |
-| Buy  | Put       | Can Sell  | Lose 1\$    | Gain 9\$   |
-| Sell | Call      | Must Sell | Lose 9\$\*  | Gain 1\$   |
-| Buy  | Call      | Can Buy   | Gain 9\$\*  | Lose 1\$   |
-
-(\*) A call's gain or loss keeps growing as the stock goes up. A put's stops at 99\$, when the stock hits zero.
 
 ## Metrics
 
@@ -434,119 +496,6 @@ A "cheap" P/E of 10 might be expensive if earnings are about to collapse. A "ric
 - Traditional value sectors (banks, pharma) offer 2-3% dividends
 - Tech offers growth but little income (except Broadcom)
 - P/E over 40 = market expects something special (Tesla autonomous, Walmart AI)
-
-## Philosophy
-
-### The point of money
-
-When seeing a financial planner, they asked me - what is the point of your savings? I said the point was making a big pile of money so I'd feel safe.
-
-Yeah that was a mistake. Money is a tool. Use it to make your life better. Great uses are experiences with your children, investments in your health, and things that avoid a fight.
-
-### Retirement Ideas
-
-- [Why don't you retire already](https://medium.com/@docjamesw/why-dont-you-fucking-retire-already-3c47a039897c) - An interesting take that you should retire as a sign of goodwill to the future generation.
-- Don't focus on retirement, focus on financial independence (FI). FI gives you freedom and comfort regardless of your job.
-
-### What would you do for less money?
-
-If you wouldn't take a job for a pay cut, you probably shouldn't take the job.
-
-### Making more vs spending more
-
-See [Parkinson's law](/parkinson), which applies to both time and money. The task you have will expand to all the money (or time) available to it.
-
-### Does money make you happy?
-
-Famous study, saying after 75K (maybe 200K now), extra money doesn't make you happy. However, turns out that was flawed. The better model, which I buy, is that money is log-linear to happiness.
-
-E.g., every 10x increase in money doubles happiness. So going from 100K to 1M only doubles your happiness.
-
-Fascinating, the impact of log linear money depends on your happiness [paper](https://github.com/idvorkin/blob/blob/master/papers/money-vs-happiness.pdf)
-
-### Believing the market only goes up
-
-{%include blob_image.html src="gdp-delta-1960-2020.png" %}
-
-### Keeping a mortgage you can pay off since interest rates are low
-
-### Generational wealth and camels
-
-_My grandfather rode a camel, my father rode a camel, I drive a Mercedes, my son drives a Land Rover, his son will drive a Land Rover, but his son will ride a camel - Sheikh Rashid bin Saeed Al Maktoum_
-
-What a great line. Difficulty breeds strength, which translates to an easy time for the kids, which leads to weakness, which leads to the cycle. Not sure the best way to handle this.
-
-### Timing the markets
-
-Think you have a strategy or know something professional traders don't? I'm skeptical, and the base rates are against you. This is especially confusing when the markets are out performing.
-
-The correct strategy is buying no load broad spectrum index funds.
-
-Remember:
-
-> Time in market beats timing the market.
-
-### The 3 types of rich
-
-1. Rich enough you don't care the price of groceries
-1. Rich enough you don't care the price of vacation
-1. Rich enough you don't care the price of a car
-
-### How to trade money for happiness
-
-1. Money can lower unhappiness
-
-Above that. Buying crap won't make you happy
-
-5 things you can do
-
-1. Buy stuff - brings least happiness
-2. Buy time - time to spend with people you love
-3. Buy experiences - experiences with people you love.
-4. Give it away to others
-5. Save it - Makes you feel secure (limited)
-
-### The unquenchable thirst
-
-For the philosophically minded, from the [Prophet](https://poets.org/poem/giving-0):
-
-_For what are your possessions but things you keep and guard for fear you may need them tomorrow?_
-
-_And tomorrow, what shall tomorrow bring to the overprudent dog burying bones in the trackless sand?_
-
-_And what is fear of need by need itself? Is not dread of thirst when your well is full, the thirst that is unquenchable?_
-
-### Financial Diabetes: Managing Financial Health
-
-Diabetes is a huge problem in this country, but for kids who grow up privileged, there is another risky disease—**financial diabetes**. Imagine spending as your blood sugar: every extravagant purchase is a sugary spike. **Insulin** as your financial discipline—a built-in sense of the value of money. Those growing up with modest means develop this natural insulin early on, learning to budget and save, keeping their financial sugar levels in check.
-
-Unfortunately, children born into wealth often miss out on this early training, leaving them prone to wild spending binges that spike their financial sugar without the natural regulatory mechanism.
-
-Over time, these unchecked spikes can lead to serious complications—a credit score crash, dwindling savings, and even a legacy of money mismanagement passed on to the next generation. Yet, unlike actual insulin-dependent diabetes, this financial condition can remain hidden as long as external cash keeps flowing, masking the underlying imbalance. In other words, while a lavish lifestyle may temporarily cover up the symptoms, the absence of a natural fiscal insulin means that when the cash flow stops, the financial consequences can be just as severe.
-
-### Financial Diabetes Complications
-
-Like medical diabetes, financial diabetes leads to numerous complications if left untreated:
-
-1. **Financial Neuropathy**: Just as diabetes can cause nerve damage, financial diabetes leads to a numbing of financial sensitivity. Big purchases no longer register as significant, making it harder to feel the impact of spending decisions.
-
-2. **Lifestyle Creep Hyperglycemia**: Similar to how untreated diabetes leads to chronically high blood sugar, financial diabetes causes "lifestyle creep" where baseline expenses continuously rise, requiring ever-increasing income to maintain.
-
-3. **Inheritance Insulin Resistance**: When wealth passes to the next generation without financial education, children develop resistance to financial discipline, requiring increasingly dramatic interventions to correct spending habits.
-
-4. **Emergency Fund Ketoacidosis**: Just as diabetic ketoacidosis is a dangerous complication of uncontrolled diabetes, the absence of emergency savings creates a dangerous vulnerability where any financial shock can lead to catastrophic consequences.
-
-5. **Delayed Diagnosis Syndrome**: Like undiagnosed diabetes, financial diabetes often remains hidden until a major life event (job loss, retirement) reveals the severity of the condition, when treatment becomes much more difficult.
-
-6. **Financial Retinopathy**: The inability to see long-term financial consequences clearly, similar to how diabetes can damage vision. This manifests as an inability to project how today's spending affects tomorrow's security.
-
-7. **Wealth Wound Healing**: Just as diabetics struggle with wound healing, those with financial diabetes struggle to recover from financial setbacks, taking much longer to rebuild savings after unexpected expenses.
-
-8. **Intergenerational Transmission**: Financial diabetes can be "hereditary" in the sense that parents who never developed financial discipline often fail to instill it in their children, creating a cycle that's difficult to break.
-
-9. **Hedonic Adaptation Hypoglycemia**: The financial equivalent of low blood sugar crashes - when spending no longer provides the same emotional high, leading to increasingly extravagant purchases to achieve the same feeling of satisfaction.
-
-10. **Financial Education Therapy**: Just as diabetes management requires education and lifestyle changes, overcoming financial diabetes requires intentional financial education and the development of new habits - essentially a form of "financial therapy."
 
 ## Appendix
 

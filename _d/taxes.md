@@ -12,7 +12,7 @@ Most of the tax information on the web is a mess. It's confusing because it trie
 
 {% include local_image_float_right.html src="raccoon-tax-desk-felt.webp" alt="Felt raccoon in rainbow glasses, a grey suit and a tie, signing a TAX form at a desk with two calculators and stacks of gold coins" %}
 
-For RSUs, stock options, metrics, health insurance, and money philosophy, see the companion [money post](/money). To run your own numbers against the tables below, use the [capital gains calculator](https://idvorkin-ai-tools.github.io/cap-gains-explainer/) — same 2026 federal figures, same WA kinks, with wages as a slider so you can watch a salary eat the 0% bracket.
+For RSUs, metrics, health insurance, and money philosophy, see the companion [money post](/money). Stock options are in [stock concentration](/stock-concentration#stock-options). To run your own numbers against the tables below, use the [capital gains calculator](https://idvorkin-ai-tools.github.io/cap-gains-explainer/) — same 2026 federal figures, same WA kinks, with wages as a slider so you can watch a salary eat the 0% bracket.
 
 <!-- prettier-ignore-start -->
 
@@ -42,7 +42,7 @@ For RSUs, stock options, metrics, health insurance, and money philosophy, see th
 
 ## Hannah — assumptions
 
-Everything here assumes you're roughly in Hannah's shoes: a software engineer at a big company, maxing a 401k, earning too much to contribute to a Roth, with a 35% federal marginal rate and 15% long-term capital gains rate. Retirement-account mechanics (IRAs, 401(k)s, Roth rules, 529s) are covered below — the RSU grants, stock-option strategy, and money philosophy live on the [money post](/money).
+Everything here assumes you're roughly in Hannah's shoes: a software engineer at a big company, maxing a 401k, earning too much to contribute to a Roth, with a 35% federal marginal rate and 15% long-term capital gains rate. Retirement-account mechanics (IRAs, 401(k)s, Roth rules, 529s) are covered below — the RSU grants and money philosophy live on the [money post](/money), stock options in [stock concentration](/stock-concentration#stock-options).
 
 ## Taxable income, and capital gains
 
