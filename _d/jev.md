@@ -14,7 +14,7 @@ INSTRUCTIONS FOR CLAUDE — do not render
 - Every number here is from a small test and carries its date. Re-check before changing one.
 -->
 
-I practice a card change over and over, and the whole time one card has to stay hidden. Did it show? It's hard to tell while I'm busy doing the move. So I have a model go through the video a frame at a time and answer one question: can you see any of the hidden card? It gives me back a number between 0 and 1.
+I practice a card change over and over, and the whole time one card has to stay hidden. Did it show? It's hard to tell while I'm busy doing the move. So I'm trying a model that looks at the video a frame at a time and answers one question: can you see any of the hidden card? It gives me back a number between 0 and 1.
 
 {% include ai-slop.html percent="90" %}
 
@@ -56,7 +56,7 @@ TypeSafe's CTO says ["Jev is just a classifier"](https://x.com/EGafni/status/212
 
 ## Where else is a judge enough?
 
-- **Did I make all my points?** [Intelliprompter](https://docs.typesafe.ai/cookbooks/intelliprompter) is a teleprompter that listens and ticks off your points as you cover them. "Did they say this yet?" is a yes or no, asked again every half second.
+- **Did I make all my points?** [Intelliprompter](https://docs.typesafe.ai/cookbooks/intelliprompter) is a teleprompter that listens and ticks off your points as you cover them. It's one small question per point, "how much of this have they covered?", asked again as you talk.
 - **Does this comment need me?** Mine reads comments on public GitHub repos and drops the ones that are just "merged, thanks". In October and November 2026 it dropped 6 of 16 from other people. All 6 were right to drop, and it kept all 3 that needed an answer.
 - **Which helper should hear this?** I talk to AI on calls, and some sentences belong with a different helper. The list of helpers is fixed, so it's a pick. On one call (December 26, 2026) it caught 24 of the 32 that should have gone over, and sent 6 of 22 that shouldn't have.
 - **Was that answer a mistake?** Does what the AI just told me match what it looked up? This one is weak so far. On ten old calls it flagged 11 answers, and only 4 were real mistakes (December 26, 2026).
