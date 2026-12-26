@@ -45,18 +45,30 @@ I think TikTok is so effective because it puts us in flow. Flow is one of the st
 
 **Borrow these:**
 
-- **It starts by itself.** You open it and it's already playing. For making things: say the idea out loud, and an agent starts on the first version.
-- **One small piece at a time.** Nobody decides to watch 9 hours. You decide on 15 seconds, over and over. For making things: one small change, look at it, then one more. For learning: one card, one question.
-- **The next one is already there.** No choosing, no gap where you could leave. In [a small experiment with 76 people](https://arxiv.org/html/2412.16040v1), turning off autoplay on Netflix made each sitting about 18 minutes shorter. For making things: while one agent works, another has something to show. For learning: finish one card and the next is up.
+- **It starts by itself.** You open it and it's already playing.
+- **One small piece at a time.** Nobody decides to watch 9 hours. You decide on 15 seconds, over and over. For learning: one card, one question.
+- **The next one is already there.** No choosing, no gap where you could leave. In [a small experiment with 76 people](https://arxiv.org/html/2412.16040v1), turning off autoplay on Netflix made each sitting about 18 minutes shorter. For learning: finish one card and the next is up.
 - **You never know what's next.** Most clips are so-so, and then one is great. For learning: mix the topics, and hide a good one among them.
 - **It fits you.** It learns what you like without asking. For learning: an agent that knows what you know can pick something [just hard enough](#one-model-fit-the-task-to-your-energy).
-- **You can't do it wrong.** Swipe, and nothing is lost. For making things: every try can be undone, so a bad one costs little.
+- **You can't do it wrong.** Swipe, and nothing is lost.
 
 **Leave this one:** it has no end. That's what makes it [so hard to stop](/activation#stopping-energy), and it's how 15 seconds becomes 9 hours. Keep the easy start, and build in a place to stop.
 
 ## Vibing got there by accident
 
-You can get the same thing from [vibing](/vibing). With a bunch of terminals, when one agent stalls, another one needs you, so [you never drop out of flow](/vibing#why-multi-agent-covering-for-stalls). It happened almost accidentally, and I wonder if TikTok was an accident as well.
+You can get the same thing from [vibing](/vibing). Look, it has the same properties:
+
+|                                | TikTok                             | A bunch of agents                       |
+| ------------------------------ | ---------------------------------- | --------------------------------------- |
+| **Starts by itself**           | It's already playing               | Say the idea, and an agent starts       |
+| **One small piece**            | One clip                           | One question, one change                |
+| **The next one is there**      | Autoplay                           | One agent stalls, another one needs you |
+| **You never know what's next** | Most clips are so-so, one is great | Most results are so-so, one is great    |
+| **It fits you**                | It learns what you like            | They're all your own ideas              |
+| **You can't do it wrong**      | Swipe                              | Undo                                    |
+| **It has no end**              | There's always another clip        | There's always another agent            |
+
+So [you never drop out of flow](/vibing#why-multi-agent-covering-for-stalls). It happened almost accidentally, and I wonder if TikTok was an accident as well. The difference is what's left when you stop: with the agents, you made something.
 
 ## Can we do it on purpose?
 
