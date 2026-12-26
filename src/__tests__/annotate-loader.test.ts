@@ -61,7 +61,17 @@ function type(text: string) {
   note().dispatchEvent(new Event("input", { bubbles: true }));
 }
 
+// happy-dom holds a MutationObserver's callback by a WeakRef alone, so a garbage collection in mid-test ends the
+// observing, as no browser does. Tests of a page that changes in place then fail now and again.
+class StrongRef {
+  constructor(private target: unknown) {}
+  deref() {
+    return this.target;
+  }
+}
+
 beforeEach(() => {
+  vi.stubGlobal("WeakRef", StrongRef);
   vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout", "setInterval", "clearInterval", "Date"] });
   localStorage.clear();
   document.documentElement.className = "";
