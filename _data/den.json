@@ -1,5 +1,19 @@
 [
   {
+    "num": 30,
+    "title": "Waiting on You",
+    "blurb": "The piano has to go upstairs. Larry says it's waiting on Igor.",
+    "date": "December 27, 2026",
+    "img": "/images/den/den-030.webp",
+    "alt": "The Den #30: Waiting on You — four panels in the plush-render house style, all in the lamp-lit attic den with a wooden staircase. 1: Larry — the grey-bearded raccoon in wire-rim spectacles and a tweed waistcoat, one arm ending in a giant red lobster claw — sits high on something big hidden under a cream dust sheet: 'THE PIANO GOES UPSTAIRS. IT'S WAITING ON YOU.' Igor, a raccoon in rainbow glasses, a green TECHNOLOGIST tee, denim shorts and one blue and one yellow croc, looks up at him, a brown upright piano beside him: 'ON ME?' 2: Igor shoves the piano with both arms, teeth gritted, sweat flying, the rug bunched up under his feet. The piano has not moved. Larry, still on the sheet, one paw raised: 'LIFT WITH YOUR KNEES.' 3: Sunset. Igor is on his hands and knees at the foot of the stairs with the whole piano tipped onto his back: 'HNNNGH!' Larry gives him a thumbs-up: 'YOU'RE DOING GREAT.' 4: Night, a moon in the window. Igor lies flat on the rug, the piano still at the foot of the stairs, and points: 'WHY CAN'T YOU DO IT?' The dust sheet is on the floor and Larry sits at the wheel of what was under it, a yellow forklift, claw raised: 'OH, I CAN.'",
+    "panels": [
+      "/images/den/den-030-p1.webp",
+      "/images/den/den-030-p2.webp",
+      "/images/den/den-030-p3.webp",
+      "/images/den/den-030-p4.webp"
+    ]
+  },
+  {
     "num": 29,
     "title": "Results",
     "blurb": "Igor gets his happiness scored out of ten. Larry double-checks the machine.",
