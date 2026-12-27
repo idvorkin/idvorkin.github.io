@@ -6,7 +6,7 @@ tags:
   - ai
   - tools
   - how
-  - building at the speed of thought
+  - creating at the speed of thought
 ---
 
 I edit this blog by reading it and talking. Select content, press one button, and voice input pops up. Speak, press one more button, and it goes to [Larry](/larry), my AI agent. He hands back a pull request with a live preview, and I read it and talk again.
@@ -40,7 +40,7 @@ _Edit at the Speed of Thought: what it's like to edit my blog, in 70 seconds._
 </svg>
 </figure>
 
-The mic and the button are in [Voice Input](/ai-cockpit#voice-input---the-primary-interface). Why the page I'm looking at counts as input is in [Building at the speed of thought](/building-at-the-speed-of-thought#picking-up-context).
+The mic and the button are in [Voice Input](/ai-cockpit#voice-input---the-primary-interface). Why the page I'm looking at counts as input is in [Creating at the speed of thought](/creating-at-the-speed-of-thought#picking-up-context).
 
 ## The previewer
 
