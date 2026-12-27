@@ -247,7 +247,7 @@ describe("a page with its own thread", () => {
     tap("line");
     await saveNote("again");
     expect(buffer()).toHaveLength(1);
-    expect($("blog-annot-send").textContent).toBe("Not sent (the day is still loading): saved to Review");
+    expect($("blog-annot-send").textContent).toBe("Not sent (the day is still loading): saved in your comments");
     expect($("blog-annot-pill").hidden).toBe(false);
     send.mockImplementation(async () => ({}));
     await vi.advanceTimersByTimeAsync(60000);

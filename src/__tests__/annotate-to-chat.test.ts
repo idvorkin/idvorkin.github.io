@@ -111,7 +111,7 @@ describe("Notes straight to chat", () => {
     el("blog-annot-save").click();
     await flush();
     expect(buffer()).toHaveLength(1);
-    expect(el("blog-annot-send").textContent).toMatch(/Chat unreachable: saved to Review/);
+    expect(el("blog-annot-send").textContent).toMatch(/Chat unreachable: saved in your comments/);
     expect(el("blog-annot-connect").hidden).toBe(false);
     up = true;
     await api().refreshLarry();
