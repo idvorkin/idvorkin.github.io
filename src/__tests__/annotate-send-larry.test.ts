@@ -112,12 +112,12 @@ describe("Send to Larry", () => {
     expect(dot()?.title).toContain("not on the tailnet");
   });
 
-  it("puts a Send on the pill next to Open that greys out with no notes", async () => {
+  it("puts a Send on the pill next to Read comments that greys out with no notes", async () => {
     stubFetch(() => json({ ok: true, state: "idle" }));
     boot(TAILNET);
     const send = document.getElementById("blog-annot-send") as HTMLButtonElement;
-    expect(document.getElementById("blog-annot-open")?.nextElementSibling).toBe(dot());
-    expect(dot()?.nextElementSibling).toBe(send);
+    expect(document.getElementById("blog-annot-open")?.previousElementSibling).toBe(send);
+    expect(document.getElementById("blog-annot-check")?.contains(dot())).toBe(true);
     expect(send.disabled).toBe(true);
     localStorage.setItem("blogAnnotateBuffer", JSON.stringify([note("/foo", "a", "x", `http://${TAILNET}:8445`)]));
     document.head.innerHTML = "";

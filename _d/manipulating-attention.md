@@ -8,7 +8,7 @@ tags:
   - ai
 ---
 
-Why can I watch 9 hours of TikTok without missing a beat? It takes nothing to [start](/activation#starting-energy), and it's really hard to [stop](/activation#stopping-energy). The work I care about is often the other way around. Can I swap them? This is about managing my attention while I'm [creating at the speed of thought](/building-at-the-speed-of-thought).
+Why can I watch 9 hours of TikTok without missing a beat? It takes nothing to [start](/activation#starting-energy), and it's really hard to [stop](/activation#stopping-energy). The work I care about is often the other way around. Can I swap them? This is about managing my attention while I'm [creating at the speed of thought](/creating-at-the-speed-of-thought).
 
 TikTok sucks up your attention, and something about that feels good, like it hacks flow. It turns out Claude Code with a bunch of terminals hacks flow the same way. Can we do it on purpose, and get something good for the time?
 
@@ -119,7 +119,7 @@ How to drive it:
 
 1. **Give the fresh hours to one heavy thing.** Agents hold their questions until a natural stop, unless it's urgent. A new question keeps a run of light work going, but it breaks a heavy one.
 2. **Keep a list for tired hours.** [GTD](/gtd) says to pick the next action by [context, time, energy and priority](https://gettingthingsdone.com/2023/01/choosing-what-to-do/). Energy is the one that's easy to skip. An inbox can help by asking how much attention you want to spend, a little, some or a lot, and showing only what fits.
-3. **Turn TikTok's levers around.** It takes nothing to [start](/activation#starting-energy) and it's always hard to [stop](/activation#stopping-energy). What matters should be easy to start and easy to leave: one voice line, a page with three things on it, a question that arrives with its context and a pick, [sized to what it's worth](/building-at-the-speed-of-thought#right-size-the-attention). An endless inbox has it backwards, hard to start and no end.
+3. **Turn TikTok's levers around.** It takes nothing to [start](/activation#starting-energy) and it's always hard to [stop](/activation#stopping-energy). What matters should be easy to start and easy to leave: one voice line, a page with three things on it, a question that arrives with its context and a pick, [sized to what it's worth](/creating-at-the-speed-of-thought#right-size-the-attention). An endless inbox has it backwards, hard to start and no end.
 
 My call page tries this. The three things that need me are large, running and done are small, and the cup lights up when a break is due.
 

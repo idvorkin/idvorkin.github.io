@@ -71,6 +71,10 @@ async function openBox(page: Page, id = "a") {
 const note = (page: Page) => page.locator("#blog-annot-text");
 const chat = (page: Page) => page.locator("#blog-annot-chat-text");
 const unsent = (page: Page) => page.locator('#blog-annot-chat .bac-msg[data-state="unsent"]');
+const readComments = async (page: Page) => {
+  await page.locator("#blog-annot-more").click();
+  await page.locator("#blog-annot-open").click();
+};
 const openChat = (page: Page) => page.locator("#blog-annot-chat-toggle").click();
 const full = (page: Page) =>
   page.evaluate(() => {
@@ -107,7 +111,7 @@ test("a tap outside the box keeps the note; Review opens it again, and saving en
   await note(page).pressSequentially("half a thought");
   await page.mouse.click(5, 5);
   await expect(page.locator("#blog-annot-modal")).toBeHidden();
-  await page.locator("#blog-annot-open").click();
+  await readComments(page);
   await page.locator("[data-draft]").first().click();
   await expect(note(page)).toHaveValue("half a thought");
   await page.locator("#blog-annot-save").click();
@@ -235,7 +239,7 @@ test("Unfinished, Not sent and their buttons fit a phone", async ({ page, baseUR
   await openBox(page, "b");
   await note(page).fill("half a note");
   await page.locator("#blog-annot-cancel").click();
-  await page.locator("#blog-annot-open").click();
+  await readComments(page);
   await expect(page.locator("#blog-annot-card")).toContainText("Not sent");
   await page.screenshot({ path: info.outputPath("review.png") });
   await page.locator("#blog-annot-close").click();
@@ -247,7 +251,7 @@ test("Unfinished, Not sent and their buttons fit a phone", async ({ page, baseUR
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   cockpit.mode = "up";
   await page.locator("#blog-annot-chat-close").click();
-  await page.locator("#blog-annot-open").click();
+  await readComments(page);
   await page.locator("[data-retry]").click();
   await expect(page.locator("#blog-annot-count")).toHaveText("Review (0) · Unfinished (1)");
   expect(new Set(cockpit.posts.filter((p) => p.path === "/blog-review").map((p) => p.body.id)).size).toBe(1);

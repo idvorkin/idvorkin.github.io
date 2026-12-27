@@ -4,12 +4,14 @@ title: "Anxiety, the gap between reality and expectations"
 tags:
 permalink: /anxiety
 aliases: ["/anxiety", "/anxious"]
-imagefeature: https://github.com/idvorkin/blob/raw/master/noun-depression.png
+imagefeature: https://github.com/idvorkin/blob/raw/master/blog/raccoon-anxiety-wrapped-in-cloud.webp
 redirect_from:
   - /anxious
 ---
 
-Anxiety is the difference between reality and expectations, often from the misguided belief that you control things, where all you can do is maximize your influence. Anxiety is the pain, while stress is the suffering. The pain of anxiety is designed for threatening circumstances drawing your attention to a problem requiring urgent attention. This narrows your perspective allowing you to focus on a resolution. However, like many autonomous systems anxiety can be over-triggered, and handled poorly without deliberate action.
+Anxiety is the gap between reality and your expectations. It usually opens because you believe you control things, when all you can do is maximize your influence.
+
+That gap hurts, and the hurt has a job. Like any pain, it drags your attention to something that looks like a threat, and narrows your perspective so you can focus on fixing it. But like many autonomous systems, it's easily over-triggered. Anxiety is the pain; handle it poorly and you get the suffering, which is stress.
 
 <!-- prettier-ignore-start -->
 
@@ -35,7 +37,7 @@ Anxiety is the difference between reality and expectations, often from the misgu
 
 #### Reality
 
-1. Psychiatrist calls this the difference between the desire to control, and the fact it's uncontrollable.
+My psychiatrist puts the gap this way: on one side is what you want to control, and on the other is the fact that you can't.
 
 #### Expectations
 
@@ -63,6 +65,10 @@ So increasing your perspective. When it comes to the remodel stress, expand. Sur
 A way to automatically increase perspective is humor, it breaks us out of our reverie, and lets us laugh (TBD, positive vs negative stress). A flip side of this is, if you notice you're not laughing, nor enjoying other parts of life, you need to expand your perspective.
 
 Interesting, I picked up a mantra, "This too shall pass", with the idea of smoothing out the highs and the lows, the Psychiatrist observed this is the Buddhist impermanence idea, which BTW is not apathy. So this is helpful as it reduces suffering, which is attachment, to cut attachment, the good isn't as valuable, and the bad isn't as concerning. Yup, I wonder if switching my mantra from this too shall pass to more, how does this look in a larger time frame?
+
+{% include anxiety-still.html %}
+
+{% include anxiety-view.html %}
 
 ### Perspective
 
