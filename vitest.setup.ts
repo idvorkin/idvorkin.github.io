@@ -79,3 +79,14 @@ Object.defineProperty(window, "localStorage", {
 });
 
 // Add any other global mocks or setup here
+
+// happy-dom (20.7.0) holds a MutationObserver's callback only through a WeakRef,
+// so a garbage collection in the middle of a test silently stops the observer.
+// A browser keeps it for as long as the observed node lives. Hold it strongly here.
+globalThis.WeakRef = class<T extends WeakKey> {
+  readonly [Symbol.toStringTag] = "WeakRef";
+  constructor(private target: T) {}
+  deref(): T | undefined {
+    return this.target;
+  }
+} as WeakRefConstructor;
