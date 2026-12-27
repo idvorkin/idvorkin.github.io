@@ -1529,7 +1529,7 @@ _61 commits this week_
 
 ### CHOP & Tooling
 
-- **[The flow question](/how-igor-chops#the-flow-question)** - [Flow survives chopping](https://github.com/idvorkin/idvorkin.github.io/commit/07a70ed21): it comes from orchestrating agents at different stages and mastering a skill.
+- **[The flow question](/chop-history#the-flow-question)** - [Flow survives chopping](https://github.com/idvorkin/idvorkin.github.io/commit/07a70ed21): it comes from orchestrating agents at different stages and mastering a skill.
 - **[CPU safety net](/how-igor-chops#vm-setup-cattle-not-pets)** - [A hypervisor cap plus a userspace watchdog](https://github.com/idvorkin/idvorkin.github.io/commit/63fc22051) keeps runaway agents from melting the Mac, with [a reference page](https://github.com/idvorkin/idvorkin.github.io/commit/0a105f381).
 
 ### Infrastructure & CI (2026-04-12)
@@ -1727,7 +1727,7 @@ _41 commits this week_
 
 ### Product Management
 
-- **[Desire paths](/product#desire-paths-a-methodology-for-discovering-revealed-preferences)** - Discover revealed preferences by [paving where users already walk](https://github.com/idvorkin/idvorkin.github.io/commit/c7a04a612), from campus paths to hashtags to Yegge's hallucination squatting.
+- **[Desire paths](/desire-paths)** - Discover revealed preferences by [paving where users already walk](https://github.com/idvorkin/idvorkin.github.io/commit/c7a04a612), from campus paths to hashtags to Yegge's hallucination squatting.
 
 ### Physical Health Content
 

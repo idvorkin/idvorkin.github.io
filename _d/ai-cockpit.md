@@ -214,7 +214,7 @@ Is all this cockpit infrastructure a waste? Every month, models get smarter. May
 
 Maybe. But the meta-skill here isn't "how to configure tmux" - it's **how to build a human interface for AI delegation**. That problem isn't going away. The specific tools will change (tmux already became Herdr, Alfred might not exist), but the pattern of needing visibility, fast switching, and ambient awareness when orchestrating autonomous systems? That's permanent.
 
-Same thing I said about [CHOP tools in general](/how-igor-chops#is-this-a-waste): learn the transferable skills, hold the specific tools loosely.
+Same thing I said about [CHOP tools in general](/chop-history#is-this-a-waste): learn the transferable skills, hold the specific tools loosely.
 
 There's also a psychological side to flying this thing — the flow, the dopamine, the hours that vanish. That's [The Psychology of Vibing](/vibing).
 

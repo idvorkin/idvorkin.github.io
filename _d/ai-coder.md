@@ -131,7 +131,7 @@ There are two reasons to program. For the love of it: solving a problem, making 
 
 {%include youtube.html src="mTa2d3OLXhg?start=5160" %}
 
-My answer is that the joy shifts; it doesn't disappear. Mastering CHOP is its own craft: the perfect specification, the conventions that compound, orchestrating agents to build things you couldn't build alone. And the flow is real, it just comes from running the loop rather than typing in it. [The Joy Question](/how-igor-chops#the-joy-question) and [The Flow Question](/how-igor-chops#the-flow-question) are the longer version; [all game show, no hammock](/vibing#all-game-show-no-hammock) is the honest counterpoint.
+My answer is that the joy shifts; it doesn't disappear. Mastering CHOP is its own craft: the perfect specification, the conventions that compound, orchestrating agents to build things you couldn't build alone. And the flow is real, it just comes from running the loop rather than typing in it. [The Joy Question](/chop-history#the-joy-question) and [The Flow Question](/chop-history#the-flow-question) are the longer version; [all game show, no hammock](/vibing#all-game-show-no-hammock) is the honest counterpoint.
 
 ## The Skills That Matter Now
 
@@ -144,7 +144,7 @@ Most of this is picked up from others (there are no unique thoughts), but here's
 - AI Usage >> AI Understanding
 - Curiosity, because the ground moves every few months and the winners are the ones still learning
 
-You don't need to know the _how_ nearly as much. The key skill is spec and verify, which is closer to PM than to traditional engineering. [The Evolution of Junior Developers](/how-igor-chops#the-evolution-of-junior-developers) and [What's Left in Engineering?](/whats-left) take that further.
+You don't need to know the _how_ nearly as much. The key skill is spec and verify, which is closer to PM than to traditional engineering. [The Evolution of Junior Developers](/chop-history#the-evolution-of-junior-developers) and [What's Left in Engineering?](/whats-left) take that further.
 
 {% include summarize-page.html src="/humans-are-underrated" %}
 

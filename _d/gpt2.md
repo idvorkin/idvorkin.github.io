@@ -10,12 +10,13 @@ ai_default_image: true
 
 Just like the search bar in google fills in what you're typing when you say "Where can I ge .. " GPT3 completes strings as well. Except, it can do this for very long strings, like 3 page strings, and by crafting the prompts well (called prompt engineering), it can do completions that summarize, complexify, answer math, you name it. But there's a catch, GPT3 doesn't do the same thing twice (non-deterministic), it's like coaching a super intelligent cat into learning a new trick: you can ask it, and it will do the trick perfectly sometimes, which makes it all the more frustrating when it rolls over to lick its butt instead. You know the problem is not that it can’t but that it won’t([From Gwern](https://www.gwern.net/GPT-3)).
 
+{% include alert.html content="A snapshot from 2022, when GPT-3 was the new thing. For how the models work now, see the [AI FAQ](/ai-faq)." style="info" %}
+
 <!-- prettier-ignore-start -->
 <!-- vim-markdown-toc-start -->
 
 - [Philosophy](#philosophy)
   - [How humans tell if we're being lied to, accuracy versus precision](#how-humans-tell-if-were-being-lied-to-accuracy-versus-precision)
-  - [Is it thinking?](#is-it-thinking)
 - [Ethics](#ethics)
   - [What happens when GPT3 is trained on biases?](#what-happens-when-gpt3-is-trained-on-biases)
   - [What happens when GPT3 has gender biases?](#what-happens-when-gpt3-has-gender-biases)
@@ -60,10 +61,6 @@ Let me give an example, the prompt is bolded:
 GPT3 answered my question then since I wanted more tokens answered some other questions as well. Easy to look and think wow it's brilliant. But if you check its math, these answers are all wrong.
 
 And that's the problem with GPT-3 making false information added. Text to speech and deep fakes and wow, lots of opportunity for mass confusion.
-
-### Is it thinking?
-
-tk
 
 ## Ethics
 

@@ -50,7 +50,7 @@ The code was never the point. Somebody hires the app to do a job - that's the jo
 
 This part didn't go away. I still have to understand what people need, and what they'd use.
 
-Watch what people do, not what they say. [Desire paths](/product#desire-paths-a-methodology-for-discovering-revealed-preferences) - the worn trails that show up where people walk instead of where the planner drew the sidewalk - are the whole method. The app's feedback is the worn grass: the logs, the feature nobody touches, the workaround everyone uses. The speed of that loop is the thing to optimize now, and the loop is mostly not code.
+Watch what people do, not what they say. [Desire paths](/desire-paths) - the worn trails that show up where people walk instead of where the planner drew the sidewalk - are the whole method. The app's feedback is the worn grass: the logs, the feature nobody touches, the workaround everyone uses. The speed of that loop is the thing to optimize now, and the loop is mostly not code.
 
 <!-- TODO(igor): your story. One app where the JTBD/feedback loop was fast, or one where it wasn't and you shipped the wrong job for a month. Swing analyzer? Stack picker? -->
 
@@ -74,7 +74,7 @@ We used to have to build from smallest to biggest. Now we get the opposite probl
 
 With AI, I find out what I want by saying something, looking at it, and saying the next thing. That's [creating at the speed of thought](/creating-at-the-speed-of-thought).
 
-The uncomfortable corollary is that assessment becomes the bottleneck. If one person can run [200 times the projects](/how-igor-chops#what-happens-when-execution-is-no-longer-the-bottleneck), nobody has 200 times the attention to judge them. Think of a multimeter: it costs 100 times as much to build as the resistor it checks. So let's not get confused: code is the resistor now, checking it will cost more than building it, and we'll need to find new ways to do verification. Which is why evals ([part of job 2](#when-agents-are-part-of-the-software)) matter so much: once the job is written down as a scoring function, the agent can [hill-climb](/hill-climbing) toward it while I look at the result, not the diff.
+The uncomfortable corollary is that assessment becomes the bottleneck. If one person can run [200 times the projects](/chop-history#what-happens-when-execution-is-no-longer-the-bottleneck), nobody has 200 times the attention to judge them. Think of a multimeter: it costs 100 times as much to build as the resistor it checks. So let's not get confused: code is the resistor now, checking it will cost more than building it, and we'll need to find new ways to do verification. Which is why evals ([part of job 2](#when-agents-are-part-of-the-software)) matter so much: once the job is written down as a scoring function, the agent can [hill-climb](/hill-climbing) toward it while I look at the result, not the diff.
 
 <a id="job-2-keep-the-code-changeable-by-agents"></a>
 
@@ -86,7 +86,7 @@ There are three kinds of making sure. Two of them are old, and one is new.
 
 Does it do what I asked? In the old school, we did a lot of the testing by hand, just by using the thing while we were building it. That no longer happens. The agent built it, and it could be completely wrong, so verification takes more thinking now. The new focus is on how the agent can bring me the evidence, and how the code can be correct by construction.
 
-For evidence, what works is tests the agent runs, not tests I run. [Tests as the specification](/how-igor-chops#what-works-well---review-this-weekly): the clearer the tests, the less I intervene. If the agent writes the code and I do the manual testing, I've hired myself as the junior tester. The [SDETs were ahead of their time](/how-igor-chops#revenge-of-the-sdet).
+For evidence, what works is tests the agent runs, not tests I run. [Tests as the specification](/how-igor-chops#what-works-well---review-this-weekly): the clearer the tests, the less I intervene. If the agent writes the code and I do the manual testing, I've hired myself as the junior tester. The [SDETs were ahead of their time](/chop-history#revenge-of-the-sdet).
 
 <a id="it-changes-over-time"></a>
 

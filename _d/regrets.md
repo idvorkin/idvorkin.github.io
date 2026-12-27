@@ -57,25 +57,15 @@ Use regrets to:
 
 ### Be compassionate to yourself - forgive
 
-Compassion is about removing suffering and accepting people as they are. It's easy to extend compassion to others - but it's even more important (and harder) to apply it to yourself.
+It's easy to extend compassion to others - but it's even more important (and harder) to apply it to yourself.
 
 When you have regrets, treat yourself with the same compassion you'd offer a friend struggling with similar feelings.
-
-Compassion can be broken down with a time dimension.
-
-| Time    | Behavior    | Practice     | Behavior Definition                                     |
-| ------- | ----------- | ------------ | ------------------------------------------------------- |
-| Past    | Forgiveness | Humility     | Give up hope for a better past                          |
-| Present | Acceptance  | Gratefulness | Recognizing you have received more than your fair share |
-| Future  | Hope        | Patience     | Believe the future can be better than the present       |
 
 {%include summarize-page.html src="/compassion" %}
 
 ### Judgment vs Curiosity
 
-Judgment throws up barriers and causes us to hide the truth which can lead to guilt and [shame](/shame). Curiosity is gentle and helps us find what is going on. Compassion reduces judgment, reducing the barrier to compassion.
-
-When processing regrets, lead with curiosity rather than judgment. Instead of beating yourself up over past decisions, get curious about what drove those choices and what you can learn from them.
+When processing regrets, lead with [curiosity rather than judgment](/curious#judgment-vs-curiosity). Instead of beating yourself up over past decisions, get curious about what drove those choices and what you can learn from them.
 
 ## The Four Regrets
 

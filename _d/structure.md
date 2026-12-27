@@ -269,7 +269,7 @@ Classically this would be a rigid data model, with rows and columns, and trendin
 
 ## Thoughts to merge
 
-- You only track stuff on the way in the good direction (look at stocks when going up, weight when going down)
+- You only track stuff on the way in the good direction: see [looking at the number](/resistance#looking-at-the-number)
 - Every deposit is valuable and matters
 - Easy to forget all the progress you've made
 - Easy to lose confidence

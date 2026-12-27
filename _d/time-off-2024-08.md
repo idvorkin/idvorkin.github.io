@@ -193,8 +193,6 @@ I found a lighthouse passport thing! I assumed it was a stamp book (A book with 
 
 {%include summarize-page.html src="/moments" %}
 
-First night: - Arrived: Went to beach and did 30 minutes of meditation on the sunset. It was amazing - Maybe an hour today
-
 Things to do:
 
 - Go to Seaside

@@ -34,8 +34,6 @@ Humorously, I can just copy much of my todo from last year as it's pretty simila
 
 {%include summarize-page.html src="/moments" %}
 
-First night: - Arrived: Went to beach and did 30 minutes of meditation on the sunset. It was amazing - Maybe an hour today
-
 Things to do:
 
 - Go to Seaside
