@@ -72,7 +72,7 @@ We used to have to build from smallest to biggest. Now we get the opposite probl
 
 ### Iterate at the speed of thought
 
-With AI, I find out what I want by saying something, looking at it, and saying the next thing. That's [building at the speed of thought](/building-at-the-speed-of-thought).
+With AI, I find out what I want by saying something, looking at it, and saying the next thing. That's [creating at the speed of thought](/creating-at-the-speed-of-thought).
 
 The uncomfortable corollary is that assessment becomes the bottleneck. If one person can run [200 times the projects](/how-igor-chops#what-happens-when-execution-is-no-longer-the-bottleneck), nobody has 200 times the attention to judge them. Think of a multimeter: it costs 100 times as much to build as the resistor it checks. So let's not get confused: code is the resistor now, checking it will cost more than building it, and we'll need to find new ways to do verification. Which is why evals ([part of job 2](#when-agents-are-part-of-the-software)) matter so much: once the job is written down as a scoring function, the agent can [hill-climb](/hill-climbing) toward it while I look at the result, not the diff.
 
