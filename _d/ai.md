@@ -37,7 +37,7 @@ For how the topics fit together, see my [AI interests map](/ai-interests-map).
 
 {%include summarize-page.html src="/ai-orchestrator" %}
 
-{%include summarize-page.html src="/building-at-the-speed-of-thought" %}
+{%include summarize-page.html src="/creating-at-the-speed-of-thought" %}
 
 {%include summarize-page.html src="/motto" %}
 
