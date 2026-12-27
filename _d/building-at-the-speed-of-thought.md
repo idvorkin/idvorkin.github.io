@@ -46,7 +46,7 @@ The more the agent already knows, the less I have to say, and the less it has to
 <figure style="margin:1.5em auto;max-width:560px;">
 <svg viewBox="-10 -10 380 366" role="img" aria-labelledby="sot-core-t sot-core-d" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" style="display:block;width:100%;height:auto;">
 <title id="sot-core-t">Fewest bytes in, fewest bytes out</title>
-<desc id="sot-core-d">My intent becomes bytes in. Reality, sensed now, is pushed in beside them. Both flow into building, done by Larry and the agents, who pull written History as needed. Bytes out come back through five channels, from voice to interactive, and become understanding. My attention caps both directions, and friction (typing, re-explaining, checking, hunting) subtracts along the way.</desc>
+<desc id="sot-core-d">My intent becomes bytes in. Reality, sensed now, is pushed in beside them. Both flow into creating, done by Larry and the agents, who pull written History as needed. Bytes out come back through five channels, from voice to interactive, and become understanding. My attention caps both directions, and friction (typing, re-explaining, checking, hunting) subtracts along the way.</desc>
 <rect x="-10" y="-10" width="380" height="366" rx="12" fill="#fbfaf7" stroke="#d9d5ca"/>
 <defs><marker id="sot-core-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#6b6a65"/></marker><marker id="sot-core-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#7a4fa8"/></marker><marker id="sot-core-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#b23a2a"/></marker></defs>
 <rect x="2" y="6" width="104" height="248" rx="10" fill="#fbf3dc" stroke="#9a6a00" stroke-width="2" stroke-dasharray="6 4"/>
@@ -61,7 +61,7 @@ The more the agent already knows, the less I have to say, and the less it has to
 <path d="M176 58 L176 92" fill="none" stroke="#6b6a65" stroke-width="1.5" marker-end="url(#sot-core-g)"/>
 <path d="M299 58 C299 78 236 74 236 92" fill="none" stroke="#7a4fa8" stroke-width="2" marker-end="url(#sot-core-p)"/>
 <text x="290" y="82" font-size="11" fill="#7a4fa8">pushed in</text>
-<rect x="124" y="94" width="140" height="62" rx="8" fill="#1d1d1b" stroke="#1d1d1b" stroke-width="1.5"/><text x="136" y="122.0" font-size="13" fill="#fbfaf7" font-weight="650">building</text><text x="136" y="138.0" font-size="11" fill="#d9d5ca">Larry + agents</text>
+<rect x="124" y="94" width="140" height="62" rx="8" fill="#1d1d1b" stroke="#1d1d1b" stroke-width="1.5"/><text x="136" y="122.0" font-size="13" fill="#fbfaf7" font-weight="650">creating</text><text x="136" y="138.0" font-size="11" fill="#d9d5ca">Larry + agents</text>
 <rect x="280" y="100" width="74" height="50" rx="8" fill="#f3ecfa" stroke="#7a4fa8" stroke-width="1.5" stroke-dasharray="3 2"/><text x="288" y="122.0" font-size="13" fill="#1d1d1b" font-weight="650">History</text><text x="288" y="138.0" font-size="11" fill="#6b6a65">written</text>
 <path d="M280 125 L267 125" fill="none" stroke="#7a4fa8" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#sot-core-p)"/>
 <text x="284" y="166" font-size="11" fill="#7a4fa8">Larry pulls</text>
