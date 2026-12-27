@@ -7,14 +7,14 @@ tags:
   - ai
   - tools
   - how
-  - building at the speed of thought
+  - creating at the speed of thought
 redirect_from:
   - /mac-just-talk
   - /osx-enable
   - /mac-enable
 ---
 
-[Building at the speed of thought](/building-at-the-speed-of-thought) makes us rethink everything. I say something, the AI does it, I look, and I say the next thing. Every bit of friction in that loop slows me down, so how do I minimize my input friction?
+[Creating at the speed of thought](/creating-at-the-speed-of-thought) makes us rethink everything. I say something, the AI does it, I look, and I say the next thing. Every bit of friction in that loop slows me down, so how do I minimize my input friction?
 
 {% include blob_image_float_right.html src="blog/larry-binoculars-mac.webp" alt="Larry, a felt raccoon with a gray beard and a red lobster claw, leaning out of a laptop screen and watching you through big binoculars" %}
 

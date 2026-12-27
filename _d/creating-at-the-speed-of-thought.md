@@ -1,19 +1,19 @@
 ---
 layout: post
-title: "Building at the speed of thought"
-permalink: /building-at-the-speed-of-thought
+title: "Creating at the speed of thought"
+permalink: /creating-at-the-speed-of-thought
+redirect_from:
+  - /building-at-the-speed-of-thought
 tags:
   - ai
   - tools
-  - building at the speed of thought
+  - creating at the speed of thought
   - how
 ---
 
-I want to go from a thought to a built thing with as little of me in between as possible. My agents are the middle of that path, and they're fast. The slow parts are at the ends: getting what's in my head into them, and getting what they built back into my head. So I've started treating my setup as an I/O problem.
+I want to go from a thought to a creation with as little of me in between as possible. My agents are the middle of that path, and they're fast. The slow parts are at the ends: getting what's in my head into them, and getting what they created back into my head. So I've started treating my setup as an I/O problem.
 
 {% include ai-slop.html percent="90" %}
-
-<!-- TODO: once the motto post merges (PR 1160), link the history of the phrase: /motto -->
 
 <!-- prettier-ignore-start -->
 <!-- vim-markdown-toc-start -->
@@ -91,7 +91,7 @@ The more the agent already knows, the less I have to say, and the less it has to
 
 That picture is the whole model. The rest of this post walks it in three parts: input, processing and output. Input is written up. The other two are sketches, marked as next.
 
-I wrote about why this matters to me in [AI lets you create at the speed of thought](/ai-optimism#ai-lets-you-create-at-the-speed-of-thought). The tools live in [the AI Cockpit](/ai-cockpit) and [How Igor CHOPs](/how-igor-chops).
+I wrote about why this matters to me in [AI lets you create at the speed of thought](/ai-optimism#ai-lets-you-create-at-the-speed-of-thought), and about where the phrase came from in [my motto](/motto). The tools live in [the AI Cockpit](/ai-cockpit) and [How Igor CHOPs](/how-igor-chops).
 
 ## Input
 
@@ -211,7 +211,7 @@ The other starts from the fact that my reaction to any output is the next input.
 <desc id="sot-rev-d">A loop: output, I review it, my reaction becomes the next input, which goes back to the agent. Today I review in three places: page notes, blog and website diffs, and board ink. A dedicated review surface is an open question.</desc>
 <rect x="-10" y="-10" width="380" height="254" rx="12" fill="#fbfaf7" stroke="#d9d5ca"/>
 <defs><marker id="sot-rev-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#6b6a65"/></marker></defs>
-<rect x="8" y="8" width="104" height="44" rx="8" fill="#eaf6f0" stroke="#1f7a55" stroke-width="1.5"/><text x="18" y="27.0" font-size="13" fill="#1d1d1b" font-weight="650">Output</text><text x="18" y="43.0" font-size="11" fill="#6b6a65">what was built</text>
+<rect x="8" y="8" width="104" height="44" rx="8" fill="#eaf6f0" stroke="#1f7a55" stroke-width="1.5"/><text x="18" y="27.0" font-size="13" fill="#1d1d1b" font-weight="650">Output</text><text x="18" y="43.0" font-size="11" fill="#6b6a65">the creation</text>
 <path d="M112 30 L126 30" fill="none" stroke="#6b6a65" stroke-width="1.5" marker-end="url(#sot-rev-g)"/>
 <rect x="128" y="8" width="104" height="44" rx="8" fill="#fbf3dc" stroke="#9a6a00" stroke-width="1.5"/><text x="138" y="27.0" font-size="13" fill="#1d1d1b" font-weight="650">I review</text><text x="138" y="43.0" font-size="11" fill="#6b6a65">read · mark</text>
 <path d="M232 30 L246 30" fill="none" stroke="#6b6a65" stroke-width="1.5" marker-end="url(#sot-rev-g)"/>

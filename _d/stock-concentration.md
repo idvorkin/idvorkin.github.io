@@ -44,6 +44,15 @@ When you work at a tech company and receive RSUs, it's easy to accidentally beco
   - [Collars: Making Protection Affordable](#collars-making-protection-affordable)
   - [Exchange Funds for Diversification](#exchange-funds-for-diversification)
 - [The Ultimate Tax Escape: Step-Up in Basis](#the-ultimate-tax-escape-step-up-in-basis)
+- [Stock options](#stock-options)
+  - [Sell a Put Option](#sell-a-put-option)
+  - [Buy a Put Option](#buy-a-put-option)
+  - [Uncovered vs Covered](#uncovered-vs-covered)
+  - [Selling your options early](#selling-your-options-early)
+  - [Put vs Call](#put-vs-call)
+  - [Play safe - Guaranteed minimum value of unvested stock awards - buy a put](#play-safe---guaranteed-minimum-value-of-unvested-stock-awards---buy-a-put)
+  - [The company can't go up that high - sell a call](#the-company-cant-go-up-that-high---sell-a-call)
+  - [Puts and calls in one table](#puts-and-calls-in-one-table)
 - [Related Articles](#related-articles)
 
 <!-- vim-markdown-toc-end -->
@@ -141,9 +150,7 @@ The core dilemma:
 - **Sell now** while you're working, earning a high salary, and in the top tax bracket (federal + WA state capital gains)?
 - **Wait until you retire** (or take a break), when your ordinary income drops and you can control how much capital gains you realize each year?
 
-If long-term capital gains are your only income, you can use the standard deduction to further reduce your taxable income. For 2024, the standard deduction for married filing jointly is $29,200. The 0% federal long-term capital gains rate applies up to $94,050 of taxable income (after the standard deduction). This means you could sell over $120,000 of appreciated stock and pay no federal tax on those gains if you have no other income.
-
-However, in practice, most people will have at least some dividend or interest income from fixed income positions (like bonds, CDs, or high-yield savings). These count toward your taxable income and reduce the amount of capital gains that can be taxed at the 0% rate. Be sure to include all sources of income when planning your withdrawals and tax strategy.
+If long-term capital gains are your only income, a good chunk of them is free of federal tax: see [Standard deduction + 0% LTCG](/taxes#standard-deduction--0-ltcg).
 
 The raw numbers - total taxes paid
 
@@ -171,11 +178,11 @@ The raw numbers - total taxes paid
 | **$400K**          | 15.8%            | 15% fed + 3.8% NIIT + 7% WA on $110K over $290K                                           |
 | **$500K**          | 17.8%            | 15% fed + 3.8% NIIT + 7% WA on $210K over $290K                                           |
 
-_Key thresholds for 2026: NIIT starts at $250K total income, gains included (married filing jointly). WA state tax applies to capital gains over $290K. Federal LTCG rate jumps from 15% to 20% at $613,700 taxable income._
+_2026 figures, married filing jointly. The thresholds behind them are in [Taxes](/taxes#rates-taxes-and-savings)._
 
 ## Risk Management Strategies
 
-When you're sitting on a concentrated position, you have several tools beyond just "sell it all and pay the taxes." Here are sophisticated strategies that can help manage risk while controlling tax timing:
+When you're sitting on a concentrated position, you have several tools beyond just "sell it all and pay the taxes." Here are sophisticated strategies that can help manage risk while controlling tax timing. If puts and calls blur together, start with [Stock options](#stock-options).
 
 ### Buying Put Options for Protection
 
@@ -312,6 +319,65 @@ When you die, your heirs inherit your appreciated stock at current market value 
 In Washington State (a community property state), it's even better - when one spouse dies, **both halves** of jointly-owned stock get stepped up, allowing the surviving spouse to immediately diversify tax-free.
 
 For detailed information on step-up in basis, the "Buy, Borrow, Die" strategy, and when this approach makes sense, see the [Step-Up in Basis section in the Tax Guide](/taxes#step-up-in-basis-at-death---the-ultimate-tax-escape).
+
+## Stock options
+
+I keep getting these words confused, here are my notes in case they are helpful to others. For these examples assume today a stock is 100\$, and your options are for 30 days. In our example we'll buy 1 option, but the standard size is 100 options.
+
+### Sell a Put Option
+
+You guarantee to "buy at a particular price". You will be given a low amount of money to guarantee you'll buy at a particular price. This lets you make money if a stock rises.
+
+Imagine you sell a put for 1$, for a strike price of 100$.
+
+If the stock goes to 90$ in 30 days, the "put will be exercised", and you'll need to buy the stock for 100$. As a result, you'll end up buying the stock for 100$ instead of 90$ which is the market price. This means you bought stock for an extra 10$ (recall the stock is worth 90$ today), but since you were paid 1$ for the put it ended up \*\*costing you 9$\*\*.
+
+If the stock goes up to 120$, the buyer won't want to sell you the stock at 100$ (they'd lose 20$), so they let the put expire. This lets you **gain 1$\*\* over the price of the stock.
+
+### Buy a Put Option
+
+Allows you to "sell at a particular price". You spend a low amount of money to be able to sell at a price. This protects you from a price drop.
+
+Imagine you buy a put for 1$, for a strike price of 100$.
+
+If the stock goes to 90$ in 30 days, you can "exercise the put" and sell the stock for 100$, making you 10$, for a price of 1$, **netting you 9\$**.
+
+If the stock goes up to 110$, you don't want to sell at 100$ (you'd lose 10$), so you let the put expire. This lets you ensure you won't lose any money (recall the option was at the strike price) **costing you 1$\*\*
+
+NOTE: You don't need to own the stock to be able to make money in a put, in our example where the stock drops to 90$, you'd buy the stock at 90 for market price, and sell it for 100$, again **netting you 9\$**
+
+### Uncovered vs Covered
+
+As with buying a put option, you don't need to own the stock to sell the option (this is an uncovered put), however this can cost you a lot of money. Imagine you sold a put option for 1$, but the stock drops 85$ to 15$, at this point you need to buy the stock for 100$ when it's only worth 15$. When this happens you'll lose 85, and gain 1$, giving a **net loss of 84\$**.
+
+### Selling your options early
+
+You don't need to hold a put or call option for the entire duration, you can sell it early. This lets you tune your risk for reward early.
+
+### Put vs Call
+
+Call is the inverse of puts, where you buy the right to "buy", and sell the right to "sell". see the table below.
+
+### Play safe - Guaranteed minimum value of unvested stock awards - buy a put
+
+Imagine you have a grant of 100 stock awards, vesting in a year, for which you had a 10$ strike price - you then have 1000$ in paper money. You'll need that money for your kids education, so you need to guarantee you don't lose money, in that case, buy a put.
+
+### The company can't go up that high - sell a call
+
+Imagine you have a grant of 100 stock awards, vesting in a year, for which you had a 10$ strike price - you then have 1000$ in paper money. You know the CEO and even though you think the stock will go up, you're sure it won't go up above 15$, in that case you can sell a call at 15$, and take some profit.
+
+### Puts and calls in one table
+
+Imagine a 100$ stock, for which you buy/sell a put/call for 1$ with a strike price of 100\$.
+
+| Type | Direction | You       | Price = 110 | Price = 90 |
+| ---- | --------- | --------- | ----------- | ---------- |
+| Sell | Put       | Must Buy  | Gain 1\$    | Lose 9\$   |
+| Buy  | Put       | Can Sell  | Lose 1\$    | Gain 9\$   |
+| Sell | Call      | Must Sell | Lose 9\$\*  | Gain 1\$   |
+| Buy  | Call      | Can Buy   | Gain 9\$\*  | Lose 1\$   |
+
+(\*) A call's gain or loss keeps growing as the stock goes up. A put's stops at 99\$, when the stock hits zero.
 
 ## Related Articles
 

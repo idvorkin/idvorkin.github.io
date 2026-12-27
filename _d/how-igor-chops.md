@@ -16,11 +16,13 @@ redirect_from:
   - /vibe-coding
 ---
 
-I mumble to Claude on my couch while my family wonders who I'm talking to. I vibe code in the car while my son drives. I rent the most expensive brain I can get. This is my CHOP (Chat-Oriented Programming) setup: the models, the tools, the machines, and what I've learned. The ideas behind it are in [The CHOP Shop](/chop); how it got this way is in [The CHOP Shop, 2024 to 2026](/chop-history).
+I mumble to Claude on my couch while my family wonders who I'm talking to. I vibe code in the car while my son drives. I rent the most expensive brain I can get. This is my CHOP (Chat-Oriented Programming) setup: the models, the tools, the machines, and what I've learned. The ideas behind it are in [The CHOP Shop](/chop); how it got this way, and the long view, is in [The CHOP Shop, 2024 to 2026](/chop-history).
 
 {% include local_image_float_right.html src="raccoon-chop-wood-felt.webp" alt="Felt raccoon in rainbow glasses and an Always Vibing shirt, an ax on one shoulder, one foot on a stump as a log splits in two and wood chips fly" %}
 
 {% include ai-slop.html percent="50" %}
+
+{% include moved-anchors.html to="/chop-history" anchors="when-models-get-smarter the-enabling-environment my-relationship-with-tools is-this-a-waste what-management-taught-me-about-ai the-evolution-of-junior-developers revenge-of-the-sdet hyper-personalized-software the-joy-question the-flow-question what-im-betting-on what-happens-when-execution-is-no-longer-the-bottleneck what-happens-post-singularity is-sloppy-process-okay-if-agents-can-clean-up-the-mess" %}
 
 <!-- prettier-ignore-start -->
 <!-- vim-markdown-toc-start -->
@@ -30,9 +32,7 @@ I mumble to Claude on my couch while my family wonders who I'm talking to. I vib
   - [Why Not Codex, Gemini, etc.?](#why-not-codex-gemini-etc)
   - [The Tiers I Delegate To](#the-tiers-i-delegate-to)
   - [When I Need Speed](#when-i-need-speed)
-  - [When Models Get Smarter](#when-models-get-smarter)
 - [Tools of the Trade](#tools-of-the-trade)
-  - [The Past: Cursor](#the-past-cursor)
   - [The Present: Claude Code](#the-present-claude-code)
   - [The Upgrade: Herdr](#the-upgrade-herdr)
   - [Codex, Muse and Grok Through Herdr](#codex-muse-and-grok-through-herdr)
@@ -62,40 +62,20 @@ I mumble to Claude on my couch while my family wonders who I'm talking to. I vib
   - [MCP Servers and Skills](#mcp-servers-and-skills)
 - [My Projects](#my-projects)
   - [Command Line, PWAs, and Now Apps](#command-line-pwas-and-now-apps)
-  - [iOS: What the Agents Use](#ios-what-the-agents-use)
-  - [Testing and Evals](#testing-and-evals)
 - [The Server Behind the Curtain](#the-server-behind-the-curtain)
   - [Why Not Cloud Environments?](#why-not-cloud-environments)
   - [Hardware Setup](#hardware-setup)
   - [VM Setup: Cattle, Not Pets](#vm-setup-cattle-not-pets)
   - [Network Setup](#network-setup)
 - [A Typical CHOP Session](#a-typical-chop-session)
-- [Appendix: Origin of a Tool Nerd](#appendix-origin-of-a-tool-nerd)
-  - [The Enabling Environment](#the-enabling-environment)
-  - [My Relationship with Tools](#my-relationship-with-tools)
-  - [Is This a Waste?](#is-this-a-waste)
 - [Appendix: Who I Follow](#appendix-who-i-follow)
   - [Simon Willison](#simon-willison)
   - [Steve Yegge](#steve-yegge)
   - [Kun Chen](#kun-chen)
   - [Twitter](#twitter)
-- [Appendix: The Long View](#appendix-the-long-view)
-  - [What Management Taught Me About AI](#what-management-taught-me-about-ai)
-  - [The Evolution of Junior Developers](#the-evolution-of-junior-developers)
-  - [Revenge of the SDET](#revenge-of-the-sdet)
-  - [Hyper-Personalized Software](#hyper-personalized-software)
-  - [The Joy Question](#the-joy-question)
-  - [The Flow Question](#the-flow-question)
-  - [What I'm Betting On](#what-im-betting-on)
-- [Appendix: Open Questions](#appendix-open-questions)
-  - [What happens when execution is no longer the bottleneck?](#what-happens-when-execution-is-no-longer-the-bottleneck)
-  - [What happens post-singularity?](#what-happens-post-singularity)
-  - [Is sloppy process okay if agents can clean up the mess?](#is-sloppy-process-okay-if-agents-can-clean-up-the-mess)
 
 <!-- vim-markdown-toc-end -->
 <!-- prettier-ignore-end -->
-
-{% include alert.html content="**On terminology:** Before 'vibe coding' became the buzzword, I called this CHOP - Chat-Oriented Programming. The nice thing about the CHO* pattern is it extends naturally: [CHOW](/chow) for Chat-Oriented Writing, and really, Chat-Oriented Anything you want. The core idea is the same: natural language dialogue with AI as the primary interface." style="info" %}
 
 ## The Brain I Rent
 
@@ -125,19 +105,9 @@ Sometimes I need really low latency: an interactive loop where a two-second thin
 
 (A terminology nit: "Claude" and "ChatGPT" are products, not models. The actual models are Opus, Haiku, GPT, Llama, with version numbers. Everyone, including me, uses these terms loosely.)
 
-### When Models Get Smarter
-
-Looking at [how fast things are moving](https://idvorkin-how-long-since-ai.surge.sh/?show=tool), a natural question: what happens when models get smarter? For this, read [Situational Awareness](https://situational-awareness.ai/) - it introduces the concept of "OOMs" or orders of magnitude in capability.
-
-Given history, I imagine there will be more OOMs. But honestly, even if there aren't, we're at the point of electricity being invented. Thomas Edison invented it, and then how long did it take to find all the applications? A really long time. We're still early.
-
 ## Tools of the Trade
 
 **The core problem:** The tools keep changing. What was state-of-the-art six months ago is now deprecated. How do you invest wisely when the ground keeps shifting?
-
-### The Past: Cursor
-
-It's crazy [how fast AI evolves](https://idvorkin-how-long-since-ai.surge.sh/?show=tool). Everything I used before Claude Code (Cursor, Aider, Avante, the chat logs committed next to the code) is in [The CHOP Shop, 2024 to 2026](/chop-history).
 
 ### The Present: Claude Code
 
@@ -307,9 +277,7 @@ Change once, propagate everywhere, version controlled. The first thing an agent 
 
 ### CLAUDE.md Structure
 
-Every repo has one `AGENTS.md`; `CLAUDE.md` is a symlink to it, so every agent reads the same file. The pattern inside: foundational rules (honesty, call out bad ideas), guardrails (no pushing to main, no removing tests), relationship framing (we're colleagues, push back when I'm wrong), and project-specific guidance. The global file is the same idea in layers: rules I want everywhere, rules for this class of machine, rules for this one box.
-
-The theory: tell Claude _how to think_, not just _what to do_. "Don't glaze me." Before writing code, climb the laziness ladder: does it need to exist, is it already in the codebase, is it in the standard library, is it one line? Whether that actually shapes behavior across sessions? I genuinely don't know. What I do know is that the file writes itself now: a `learn-from-session` pass at the end of a long session extracts the lessons and routes each to the file it belongs in.
+What goes in the file is in [Rules of Engagement](/chop#rules-of-engagement-dry-chop). The theory: tell Claude _how to think_, not just _what to do_. Whether that actually shapes behavior across sessions? I genuinely don't know.
 
 Here's the thing: every time models get smarter and tools get better, my CLAUDE.md becomes partially obsolete. Especially the alchemy - yelling at the model, begging it not to do a bad job, elaborate prompting tricks. That stuff has a short half-life. But some things stay useful: custom commands to run, project-specific context, where to find things. The challenge is knowing which is which.
 
@@ -341,37 +309,11 @@ CHOP widened what I'll attempt. iOS apps I'd never have built by hand ([a lift t
 
 CHOP has made it so much easier to spin up new ideas and actually finish them. [Build Stats](/build-stats) keeps the receipts: merged PRs, lines changed and commits, month over month.
 
-### iOS: What the Agents Use
-
-In November 2026 I gave the agents that build my iOS apps a kit, written down once in the [ios-codev skill](https://github.com/idvorkin/chop-conventions/blob/main/skills/ios-codev/SKILL.md). Every piece is a command an agent runs and reads, [not an MCP server](#mcp-servers-and-skills).
-
-- **Apple docs: [Sosumi](https://sosumi.ai/).** developer.apple.com needs JavaScript, so a plain fetch sees nothing. Swap the host and curl returns Markdown: `curl -s https://sosumi.ai/documentation/swiftui/view`.
-- **Previews before the simulator.** The rule is from [Natasha the Robot](https://www.natashatherobot.com/p/claude-mac-mini): every changed view gets a `#Preview` on fixture data, and the simulator boots only for what a preview can't show, like transitions and animations. Context Grabber had no previews when I adopted this, so they're being added now.
-- **Previews rendered from the command line.** Xcode 27.2 ships `xcrun mcpbridge`. A shell script hands it a Swift file and gets a PNG back, with no Xcode window and nothing registered as an MCP server. It took a one-time `sudo` approval of the calling binary and the project folders. [axe](https://github.com/k-kohey/axe) is the fallback; I haven't tried it yet.
-- **The simulator through Apple's own CLIs.** `xcodebuild` builds and tests; `xcrun simctl` boots, installs, launches and screenshots. Each agent gets its own simulator, deleted when it finishes and slimmed with [simslim](https://github.com/MobAI-App/simslim).
-- **Two machines, split by what each can build.** [The Linux VM](#the-server-behind-the-curtain) builds and tests the shared Swift board rules as WebAssembly and runs the Linux Swift tests. The Mac does Xcode, simulators, signing and device installs. Neither side skips the other's check: it pushes the branch and asks.
-
-What I've measured so far:
-
-- **Preview render:** about 0.5 s warm. Cold took 35 to 105 s depending on what else the Mac was doing, and the first one took 45.8 s with a rebuild in it. The same check through a simulator build and screenshot: not measured yet, so I have no ratio.
-- **simslim:** it doesn't make a test faster; it lets more simulators stay booted before memory runs out. On the same simulator, idle a minute after boot, stock ran 214 processes at 29.9 GB of summed memory and 1.4% CPU; slim ran 120 processes at 16.6 GB and 0.3%. That's about 45% less of both. The sum counts shared pages more than once, so read it as relative. Disk is unchanged: it stops daemons, it doesn't shrink the image. The README claims about 4 GB down to 0.9 GB of memory per simulator, measured its own way with everything off, so mine isn't a like-for-like test of that.
-- **Tests on a slimmed simulator:** no real difference. The same UI test set, on the same simulator, alternating slim and stock, took 184 s slim and 178 s stock on the warm pair, with single tests within 1 to 2 s either way. My first measurement said 255 s stock and 185 s slim, a 27% win. It wasn't: it compared different simulators, loads and build caches. Pair the runs before believing a speedup.
-- **What slimming cost:** switching off services can silently break tests that need them. With widgets off, two UI test classes failed until I kept Widgets on too. Then a catch-all category turned off `linkd`, the App Intents index, and a widget's tap stopped firing its intent. That's three silent breaks in one night, so switch categories off one at a time and run the full suite after each. Context Grabber keeps Siri, Health, iCloud, Photos, Widgets and the App Intents index (linkd). Each agent's simulator now gets slimmed once after it boots, with no one asking.
-- **Build and test time before and after the machine split:** not measured yet.
-
-The split paid for itself the first night in a bug, not in seconds. A branch used `NSNumber`, which compiles on the Mac and doesn't exist in the wasm build. The VM's build failed on it. After the fix, the VM ran 324 wasm checks with 0 failures, and a check that fails the Mac's own tests on that class of Mac-only type is written, not merged yet. Earlier that night the VM confirmed a board header fix: its golden test went from 7 of 10 to 10 of 10, with 319 wasm checks passing on that branch.
-
-### Testing and Evals
-
-This might be the most important thing. In the CHOP world, knowing how to verify that AI output is correct matters more than knowing how to produce it. It's all about evals - can you define what "good" looks like and measure whether you're there?
-
-Once the eval is sharp, the search loop runs itself: [eval-driven hill climbing](/hill-climbing) — the agent proposes variants, the eval scores them, the winner becomes the next baseline. You write the fitness function; the agent does the climbing. How I test the models themselves is in [Testing AI](/ai-testing), the tools are compared in [AI Eval Tools](/ai-eval-tools), and the gate that runs the checks on every PR is in [A Typical CHOP Session](#a-typical-chop-session).
+How the agents build and test the iOS ones is in [iOS: What the Agents Use](/ios-agents).
 
 ## The Server Behind the Curtain
 
-The metric that matters most in CHOP is **time between interventions**. Like Tesla's self-driving, the goal is reducing how often you need to take over. Every friction point - waiting for a slow laptop, losing context when you switch machines, being scared to let the AI run autonomously - increases interventions and kills your flow.
-
-My hosting environment is designed to minimize these interruptions.
+My hosting environment is designed to cut [interventions](/chop#interventions-per-hour).
 
 ### Why Not Cloud Environments?
 
@@ -450,43 +392,12 @@ The loop is the same every time; [The CHOP Shop](/chop#the-loop) has the why, th
 3. **Worktree.** A background agent gets its own worktree. For the blog the worktrees come from a pool of pre-warmed ones ([Treehouse](https://github.com/kunchenguid/treehouse)), because a fresh checkout here needs gems, `node_modules`, and a site build before the first commit can pass the hooks.
 4. **Agent.** An Opus or Fable sub-agent for most things; Codex or Muse through Herdr when I want a different vendor on it; Grok when it's about X.
 5. **Gates.** Pre-commit hooks (`prek`) catch the cheap mistakes. A `pr-checks` skill prints the PR review checklist, with the structural checks as code and the prose checks judged by a model. The [no-mistakes](https://github.com/kunchenguid/no-mistakes) gate runs lint, the site build, the fast tests, and that checklist before the PR opens.
-6. **PR plus preview.** The PR goes to my repo from the agent's fork. A Jekyll serve of the branch runs on the VM, served tailnet-only, and the dev banner at the top shows the PR number and a diff of the page against main, so I review on my phone.
+6. **PR plus preview.** The PR goes to my repo from the agent's fork. A live preview of the branch runs on the VM, served tailnet-only, and the dev banner at the top shows the PR number and a diff of the page against main, so I review on my phone.
 7. **Review.** For anything bigger than a paragraph the agent builds a [Lavish](#the-review-board-lavish) board, and a blog post gets [the red pen](#the-red-pen-send-to-larry); either way my notes go back to the agent as its next prompt. A build by one model gets a review pass by a different one.
 8. **Merge.** Mine, on my repos. On the agent org the agent merges and I triage after.
 9. **Close-out.** `pr-hygiene` checks every open PR for unanswered review feedback before the session ends; `learn-from-session` writes the durable lessons back into the conventions; the weekly [changelog](/changelog) picks up the rest.
 
 {% include alert.html content="**My stack, October 2026.** Claude Code (Opus 5.5 in the main seat, Fable 5.1 for the hard problems) · Herdr 0.9 as the multiplexer · Treehouse 3 for pooled worktrees · beads 1.3 for tasks · Codex, Muse and Grok as sub-agents · prek hooks, pr-checks and no-mistakes as gates · Lavish boards for review · quota-axi for the meters (AgentsView on trial) · Wispr Flow and a Lark lav mic for voice · OrbStack Ubuntu VMs on a desktop, behind Tailscale. When this rots, replace the box, not the prose." style="info" %}
-
-## Appendix: Origin of a Tool Nerd
-
-### The Enabling Environment
-
-{% include summarize-page.html src="/enable" %}
-
-This philosophy is _why_ I invest in CHOP infrastructure. Every minute spent on VM setup, conventions, and tooling is friction removed from future work. The enabling environment isn't about productivity for its own sake - it's about creating the conditions where good work can happen naturally.
-
-CHOP is the latest chapter in this story: building systems that let me focus on the interesting problems while automating the tedious ones.
-
-### My Relationship with Tools
-
-I've always been a tool nerd. VIM since forever. Command line over GUI. Custom scripts for everything. The joy isn't just efficiency - it's the craft of building your own workshop.
-
-CHOP fits this pattern: I'm not just using AI, I'm building an AI-augmented development environment. The VMs, the conventions, the workflows - they're all tools I'm crafting for a new kind of work.
-
-### Is This a Waste?
-
-Every month your setup is stale. New models drop. New tools appear. Best practices from six months ago are now anti-patterns. Is it even worth trying to keep up?
-
-I spent years mastering VIM. Was that a waste? I built elaborate tmux workflows. Will that matter in two years? (Partly answered: [Herdr replaced them](#the-upgrade-herdr) within the year.) I'm investing in VM infrastructure and conventions. Is this the buggy whip factory of 2025?
-
-My answer: **it depends on what you're actually learning.**
-
-- Learning specific keystrokes? Maybe a waste.
-- Learning to reduce friction and build enabling environments? Transferable forever.
-- Learning a specific tool's quirks? Probably temporary.
-- Learning how to delegate effectively to agents? That's the new core skill.
-
-The meta-skill is knowing which investments compound and which depreciate. Right now, I'm betting that _orchestration_ skills (conventions, delegation, verification) will outlast _implementation_ skills (specific languages, specific tools).
 
 ## Appendix: Who I Follow
 
@@ -505,111 +416,3 @@ Half the gates and meters in my loop are [Kun Chen's](https://github.com/kunchen
 ### Twitter
 
 Huge mixed bag. Sometimes there's something genuinely good. Usually it's people selling stuff. I keep a list but approach with skepticism.
-
-## Appendix: The Long View
-
-### What Management Taught Me About AI
-
-Good delegation to humans requires clear expectations, appropriate context, and defined success criteria. Same with AI.
-
-When delegation fails, it's usually because:
-
-- The task wasn't well-specified (AI hallucinates requirements)
-- Success criteria were unclear (AI optimizes for the wrong thing)
-- I didn't give enough context (AI makes reasonable but wrong assumptions)
-
-The conventions repo and CLAUDE.md are essentially delegation infrastructure - encoding all the context an AI needs to work autonomously.
-
-### The Evolution of Junior Developers
-
-You don't need to know the "how" nearly as much anymore. The key skill becomes spec/verify - which is closer to PM than traditional engineering.
-
-And what do PMs do? Two things: understand the business, and understand people - helping people feel good about what's happening. Those skills don't go away. If anything, they become more important when the "how" is increasingly handled by AI.
-
-We have junior PMs. Maybe that's the new on-ramp.
-
-### Revenge of the SDET
-
-Back when I started in programming, we had SDETs - Software Development Engineers in Test. They were software engineers who focused more on testing than writing the actual code. These folks were kind of looked down upon, and the role eventually disappeared at most companies.
-
-But now in the CHOP world? Testing is actually the most important thing. It's all about the evals. The person who can specify what "correct" looks like, write the tests that verify it, and evaluate whether the AI's output meets the bar - that's the bottleneck skill now.
-
-The SDETs were ahead of their time.
-
-### Hyper-Personalized Software
-
-With coding so easy, might as well make a tool just for your use case. No need to find an app that's 80% right - build exactly what you want in an afternoon.
-
-I think there's a pendulum here:
-
-- 90s: Every company needed their own IT department
-- 2000s: SaaS - rent the same software as everyone else
-- 2030s: Single dev does all the required tooling, personalized to their exact needs
-
-My most optimistic view: the cost of software goes down, so an engineer like me can be more ambitious, so demand for software goes up. A company that would never have dreamed of a custom CRM for its industry, because it took twenty engineers a year, is in the market when it takes four engineers three months.
-
-See more in my [hyper-personalization](/hyper-personal) post. Examples from my own life: [handwriting journal workflow](/process-journal#current-workflow), [mortality software](/mortality-software), [explainers](/explainers), [all my pet projects](/pet-projects).
-
-### The Joy Question
-
-Does CHOP kill the joy of coding? See the deeper exploration in [Will CHOP Kill the Joy of Coding?](/chop#will-chop-kill-the-joy-of-coding).
-
-My take: the joy shifts, it doesn't disappear. Less joy in typing code, more joy in:
-
-- Designing systems at a higher level
-- Crafting the perfect specification
-- Building the enabling environment itself
-- Solving problems I couldn't tackle alone
-
-It's like the transition from assembly to high-level languages. Some people mourned losing the craft of register allocation. Most found new joys in the problems they could now solve.
-
-### The Flow Question
-
-Someone asked me: "Can you still get flow when you're chopping? You're not even writing the code." They assumed no — that flow lives in the typing.
-
-I'm in flow constantly. It comes from orchestrating — juggling two or three agents at different points in their loops, nudging one, reviewing another, letting the third cook. That rhythm is its own zone, which is exactly why I built [the cockpit](#the-control-panel---for-this-human). And it comes from mastery — I'm nowhere near done learning how to operate these things (see [/ai-operator](/ai-operator)), and challenge-meeting-skill is where flow has always lived.
-
-That's where the joy of chopping comes from for me. Not mourning the typing — being in the zone while orchestrating a team.
-
-The honest counterpoint: [Sean Goedecke frames](https://www.seangoedecke.com/how-to-keep-thinking/) this exact mode as a frenetic game show — all rapid skimming and judging, crowding out the slow hammock time deep thought needs. My take on that trade is in [vibing](/vibing#all-game-show-no-hammock).
-
-### What I'm Betting On
-
-- **Practice and self-improvement always win**: The tools change, but [learning new skills](/new-skills) is the constant. You're going to suck until you die - that's just how mastery works.
-- **Conventions become critical**: As AI gets smarter, the bottleneck shifts to specification quality. CLAUDE.md-style files will matter more, not less.
-- **Verification beats implementation**: Knowing _what_ to build and _how to verify_ it matters more than _how_ to build it. The full ordering is in [The Skills That Matter Now](/chop#the-skills-that-matter-now).
-- **Multi-agent coordination will improve**: Today's pain of running parallel agents is a tooling problem, not a fundamental limit. (Scored a year on: worktrees, Herdr, and the city took most of the pain; see [the herd](/chop#the-herd-one-agent-to-a-city).)
-- **The enabling environment philosophy applies more than ever**: The winners will be those who invest in reducing friction.
-
-## Appendix: Open Questions
-
-### What happens when execution is no longer the bottleneck?
-
-Right now, we're still limited by how fast we can build things. But that's changing fast. What becomes the constraint then?
-
-**How do organizations handle 200x more projects?** Imagine a company like Meta that used to run N projects because engineering capacity was the limit. Now they can run 200N projects. How do they even assess them all? How do they A/B test that many variants? It's going to be a crazy world.
-
-My current answer is two jobs - articulating what should be built, and making sure it's right as agents keep changing it - in [What's Left in Engineering?](/whats-left).
-
-**Reviews become more expensive than creation.** LLVM hit this with PRs - they had to create a [whole AI tool policy](https://discourse.llvm.org/t/rfc-llvm-ai-tool-policy-human-in-the-loop/89159) because reviewing AI-generated contributions takes more human time than the AI spent creating them. TL;DR: You're responsible for anything your AI creates. If you can't answer questions about what the AI did, your PR fails. But this applies to everything - not just code.
-
-### What happens post-singularity?
-
-First, what's a singularity? It's when AI can generate the majority of economic value with a very small group of people who have a ton of leverage.
-
-At that point, two problems:
-
-1. **How do people eat?** There are solutions - easier said than done - like UBI.
-2. **How do people have purpose?** This one is even harder. I feel it in my bones. But you know what? Humans have always figured it out, and I'm sure they'll do it again.
-
-### Is sloppy process okay if agents can clean up the mess?
-
-[Beads](https://github.com/steveyegge/beads) constantly gets into broken states - leftover file leases, corrupted issue data, stale git references. Traditional software engineering says: prevent these states, make workflows deterministic, fail fast. But here's the thing: agents just... fix it. They see the mess, figure out what went wrong, and recover.
-
-Steve Yegge describes using [MCP Agent Mail](https://github.com/Dicklesworthstone/mcp_agent_mail) for multi-agent coordination: "You just give them a task and tell them to sort it out amongst themselves. There's no ego, so they quickly decide on a leader and split things up... Although it seems crazy to work that way, the agents just figure it out—they're quite resilient." See his [Beads Best Practices](https://steve-yegge.medium.com/beads-best-practices-2db636b9760c) post.
-
-This raises uncomfortable questions: If agents can recover from any workflow mess, do we still need disciplined processes? We've spent decades building guardrails to prevent non-deterministic states because _humans_ can't handle the chaos. But agents can. Maybe the discipline shifts from _how you work_ to _what you produce_. Maybe it's fine if your agents are sloppy, leave garbage lying around, and get into weird states - as long as the output is correct. The craftsmanship moves from the process to the artifact. I don't know what to do with this yet.
-
-The newer datapoint cuts the other way. An autonomous maintainer on the Beads project [shipped a release nobody approved](/ai-journal#an-agent-shipped-a-release-nobody-approved--and-the-postmortem-is-boring), because the real release process lived in private conversations and not in the file she read. Sloppy state was fine; sloppy _process_ was the bug. Maybe the discipline that survives is the kind you can write down for the agent.
-
-(By the way, this is how I use voice. My voice input ends up being garbage - half-formed thoughts, wrong words, trailing off mid-sentence - but agents figure out what I meant and respond to my intent, not my mangled transcription. Even the _input_ can be sloppy now.)

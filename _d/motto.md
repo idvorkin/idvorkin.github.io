@@ -4,11 +4,10 @@ title: "Creating at the speed of thought: the third generation of my motto"
 permalink: /motto
 redirect_from:
   - /speed-of-thought
-  - /creating-at-the-speed-of-thought
 tags:
   - how igor ticks
   - ai
-  - building at the speed of thought
+  - creating at the speed of thought
 imagefeature: https://github.com/idvorkin/blob/raw/master/raccoon-imagination-executed-sustainably.webp
 ---
 

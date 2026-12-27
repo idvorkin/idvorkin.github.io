@@ -40,46 +40,15 @@ Human action can be modeled by an elephant, a rider, and the path. Our emotional
 
 <!-- vim-markdown-toc-start -->
 
-- [About Change](#about-change)
-- [Direct the rider](#direct-the-rider)
-    - [2. Find the Bright Spots](#2-find-the-bright-spots)
-    - [3. Script the Critical Moves](#3-script-the-critical-moves)
-    - [4. Point to the Destination](#4-point-to-the-destination)
-- [Motivate the elephant](#motivate-the-elephant)
-    - [5. Find the Feeling](#5-find-the-feeling)
-    - [6. Shrink the Change](#6-shrink-the-change)
-    - [7. Grow Your People](#7-grow-your-people)
 - [Shape the path](#shape-the-path)
-    - [8. Tweak the Environment](#8-tweak-the-environment)
-    - [9. Build Habits](#9-build-habits)
-    - [10. Rally the Herd](#10-rally-the-herd)
-    - [11. Keep the Switch Going](#11-keep-the-switch-going)
-    - [How does this apply to diet](#how-does-this-apply-to-diet)
+  - [8. Tweak the Environment](#8-tweak-the-environment)
 - [Other models](#other-models)
-    - [Behavior Change - Prompt, Ability, Motivation](#behavior-change---prompt-ability-motivation)
-    - [Influencer 2.0](#influencer-20)
-    - [The Greeks - Pathos, Ethos, Logos](#the-greeks---pathos-ethos-logos)
+  - [Behavior Change - Prompt, Ability, Motivation](#behavior-change---prompt-ability-motivation)
+  - [Influencer 2.0](#influencer-20)
+  - [The Greeks - Pathos, Ethos, Logos](#the-greeks---pathos-ethos-logos)
 
 <!-- vim-markdown-toc-end -->
 <!-- prettier-ignore-end -->
-
-# About Change
-
-# Direct the rider
-
-## 2. Find the Bright Spots
-
-## 3. Script the Critical Moves
-
-## 4. Point to the Destination
-
-# Motivate the elephant
-
-## 5. Find the Feeling
-
-## 6. Shrink the Change
-
-## 7. Grow Your People
 
 # Shape the path
 
@@ -115,14 +84,6 @@ Human action can be modeled by an elephant, a rider, and the path. Our emotional
 - Can't lift parking brake off without touching brake.
 - Focus - Pre-Event; - Seat belts - Air Bags - Mid-Event ; - Post-Event - Get Ambulance There quickly - Training for physiotherapy
   Note, nothing about people's motivations or discipline.
-
-## 9. Build [Habits](/habits)
-
-## 10. Rally the Herd
-
-## 11. Keep the Switch Going
-
-## How does this apply to diet
 
 # Other models
 

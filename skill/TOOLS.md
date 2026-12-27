@@ -24,7 +24,7 @@ It solves "let the agent read Igor's blog" without scraping. Hosted on FastMCP C
 
 https://github.com/idvorkin/chop-conventions
 
-Igor's codified conventions for AI-assisted development (CHOP, chat-oriented programming): dev inner loop, repo modes, testing and verification expectations, and a set of reusable agent skills (`ios-codev`, for one, is the command-line kit his agents use to build iOS apps: https://idvork.in/how-igor-chops#ios-what-the-agents-use). It is meant to be pulled into other projects (copy, symlink, or reference) as the specifications layer that keeps vibe coding reliable.
+Igor's codified conventions for AI-assisted development (CHOP, chat-oriented programming): dev inner loop, repo modes, testing and verification expectations, and a set of reusable agent skills (`ios-codev`, for one, is the command-line kit his agents use to build iOS apps: https://idvork.in/ios-agents#the-kit). It is meant to be pulled into other projects (copy, symlink, or reference) as the specifications layer that keeps vibe coding reliable.
 
 It solves the fragility of "AI infers intent from a one-line prompt": specifications plus verification. Read `dev-inner-loop/a_readme_first.md` first. Background: https://idvork.in/chop#rules-of-engagement-dry-chop and https://idvork.in/how-igor-chops#the-chop-conventions-repo.
 

@@ -4,7 +4,7 @@ The refresh job reads this file, distills only what changed since these marks in
 
 | Source | Indexed through                                                                    |
 | ------ | ---------------------------------------------------------------------------------- |
-| Blog   | commit `06a5d67edccff028498e78be4e8b3fd5a6a6e060`, 2026-12-26 20:35 -08:00         |
+| Blog   | commit `e23673346da878f8f54a54e6ab2ad49fbe962ab0`, 2026-12-27 09:11 -08:00         |
 | X      | posts up to 2026-12-27 08:57 -08:00 (account: [@idvorkin](https://x.com/idvorkin)) |
 
 Indexed at: 2026-12-27 08:57 -08:00
