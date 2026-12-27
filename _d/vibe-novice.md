@@ -44,7 +44,7 @@ I 3D printed a card case, and it didn't have the springy action. I really like t
 
 ## Copy, choose, create
 
-I got this one from [who?]. When you're picking up a new skill, you copy, then you choose, then you invent:
+I got this one from Hansel. When you're picking up a new skill, you copy, then you choose, then you invent:
 
 1. **Copy** what someone else does.
 2. **Choose** between different approaches.
