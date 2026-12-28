@@ -13,7 +13,7 @@ imagefeaturelocal: raccoon-act-room-for-the-cloud.webp
 
 My back goes out a few times a year. My mood tracks the Meta stock price more than I'd like to admit. Twenty years ago I'd meet those moments with a thrash cycle — fused with the pain, angry at my body, tangled up in a story about why this was unfair — which made the experience much worse than the sensation itself. Now I aspire to [be calm like water](/affirmations), be present, remember that _this too shall pass_, and work the problem. I still catch myself mid-thrash often enough to know it's aspiration, not habit.
 
-The move I'm aiming at has many names. [7 Habits](/be-proactive) calls it _the space between stimulus and response_ — the gap Viktor Frankl said is where our freedom lives. Buddhism calls it _equanimity_. ACT therapy calls it _psychological flexibility_. Same move, named by three different traditions, arrived at from three different starting premises.
+The move I'm aiming at has many names. [7 Habits](/be-proactive) calls it _the space between stimulus and response_ — the gap where our freedom lives. Buddhism calls it _equanimity_. ACT therapy calls it _psychological flexibility_. Same move, named by three different traditions, arrived at from three different starting premises.
 
 These are my working notes on the convergence — reverse-engineered Buddhism. The thesis: **pain is the signal. Suffering is what I add. Equanimity is the capacity to stop adding.** Buddhism built a 2500-year practice around that capacity. ACT is the behavioral-science packaging that turns it into a repeatable skill instead of a lucky mood. Practical, repeatable under stress, and (mostly) resistant to my own excuses.
 
@@ -276,7 +276,7 @@ Most of these moves I've been circling on this blog for years under other names.
 
 ## The map back
 
-For the reader who wants the clinical and Buddhist vocabulary. All six moves have direct Buddhist ancestors — ACT's founders were explicit that they were rebuilding contemplative practice in the language of behavioral science. ACT strips out the cosmology, the rebirth talk and the monastic container, and keeps the practical moves. That's its strength (accessible to anyone) and its weakness (reinvents wheels that Buddhism already labeled).
+For the reader who wants the clinical and Buddhist vocabulary. All six moves have close Buddhist parallels, though ACT's founders [didn't set out to rebuild Buddhism](https://contextualscience.org/new_harbingers_interview_with_steve_hayes); they got there from behavioral science. ACT leaves out the cosmology, the rebirth talk and the monastic container, and keeps the practical moves. That's its strength (accessible to anyone) and its weakness (reinvents wheels that Buddhism already labeled).
 
 <details markdown="1">
 <summary>The four-column map: my words, Harris's words, academic ACT, Buddhist concept</summary>
