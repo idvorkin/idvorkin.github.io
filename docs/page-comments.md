@@ -103,6 +103,19 @@ Such a tool sends each comment as a chat message on the page's thread:
 
 ```
 [fix] "the exact words" — what Igor said
+Place: main > p:nth-of-type(3), match 2 of 2, after "words before", before "words after"
 ```
 
+The last line says where the words were: tag names and counts only, never an
+id, a class or another attribute. `match` is there when the page has the words
+more than once. "Send straight to chat" on the blog writes the same line, and
+`/blog-review` carries it as `selector`, `match` and `matches` on each
+annotation.
+
 It never asks for the states above, so Larry can't close its comments by id.
+
+It has no Talk unless the loader brings `annotateTransport.talk`: a microphone
+of its own, so that no site is granted one, and a way to post to
+`/point-review`. There Stop keeps the recording and only Send sends it, the
+words do not show while you speak, and what you pointed at goes without the
+page's ids and file names.
