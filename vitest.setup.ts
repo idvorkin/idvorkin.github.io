@@ -1,5 +1,6 @@
 // This file contains setup code that will run before each test
-import { vi } from "vitest";
+import { afterAll, vi } from "vitest";
+import { endTimersWithPage } from "./src/__tests__/page-timers";
 
 // Define a simplified jQuery mock
 const jQueryMock = vi.fn().mockImplementation((selector) => {
@@ -90,3 +91,7 @@ globalThis.WeakRef = class<T extends WeakKey> {
     return this.target;
   }
 } as WeakRefConstructor;
+
+// The globals' timers are Node's, so happy-dom does not stop them with its window.
+// Hooks run last in, first out: this one ends them after a file's own cleanup.
+afterAll(endTimersWithPage(globalThis));
