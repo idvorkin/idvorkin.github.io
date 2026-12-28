@@ -30,7 +30,6 @@ I want to go from a thought to a creation with as little of me in between as pos
   - [Right-size the attention](#right-size-the-attention)
 - [Appendix: the ideas behind this](#appendix-the-ideas-behind-this)
   - [The ideas, one line each](#the-ideas-one-line-each)
-  - [Should this reach me, and how?](#should-this-reach-me-and-how)
   - [From a thought to a creation](#from-a-thought-to-a-creation)
   - [What should I work on now?](#what-should-i-work-on-now)
 
@@ -365,9 +364,36 @@ Today my agent had 78 things waiting for me. That's [psychic weight](/psychic-we
 
 Two questions size a decision: what does a wrong answer cost, and how hard is it to undo?
 
-- **Cheap and easy to undo:** the agent decides, and tells me after.
-- **One of them is high:** one line and a recommendation. I say yes or no.
-- **Both are high:** a page with the options, when I'm at my desk.
+<figure style="margin:1.5em auto;max-width:560px;">
+<svg viewBox="-10 -10 380 630" role="img" aria-labelledby="sot-ask-t sot-ask-d" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" style="display:block;width:100%;height:auto;">
+<title id="sot-ask-t">Should this reach me, and how?</title>
+<desc id="sot-ask-d">A flowchart. A question for me. Is it still a decision? No: close it, it is done, answered or never was one. Yes: is it costly if wrong, or hard to undo? No: the agent decides and tells me after. Yes: is now a good time? No: it waits for my energy or a natural stop, unless it is urgent, then asks again. Yes: is it both costly and hard to undo? Yes: a full page with the options, for my desk. No: one line and a pick, and I say yes or no. No answer from me never counts as a yes.</desc>
+<rect x="-10" y="-10" width="380" height="630" rx="12" fill="#fbfaf7" stroke="#d9d5ca"/>
+<defs><marker id="sot-ask-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#6b6a65"/></marker></defs>
+<rect x="16" y="0" width="180" height="34" rx="8" fill="#fbf3dc" stroke="#9a6a00" stroke-width="1.5"/><text x="106.0" y="21.0" font-size="13" fill="#1d1d1b" font-weight="650" text-anchor="middle">A question for me</text>
+<path d="M106 34 L106 52" fill="none" stroke="#6b6a65" stroke-width="1.5" marker-end="url(#sot-ask-g)"/>
+<path d="M106 54.0 L212.0 96 L106 138.0 L0.0 96 Z" fill="#ffffff" stroke="#1d1d1b" stroke-width="1.8" stroke-linejoin="round"/><text x="106" y="92.5" font-size="13" fill="#1d1d1b" font-weight="650" text-anchor="middle">Is it still</text><text x="106" y="108.5" font-size="13" fill="#1d1d1b" font-weight="650" text-anchor="middle">a decision?</text>
+<path d="M212 96 L241 96" fill="none" stroke="#6b6a65" stroke-width="1.5" marker-end="url(#sot-ask-g)"/><text x="213" y="90" font-size="12" fill="#1d1d1b" font-weight="650">no</text>
+<rect x="244" y="66" width="116" height="60" rx="8" fill="#ffffff" stroke="#6b6a65" stroke-width="1.5"/><text x="254" y="84.0" font-size="13" fill="#1d1d1b" font-weight="650">Close it</text><text x="254" y="100.0" font-size="12" fill="#6b6a65">done, answered</text><text x="254" y="116.0" font-size="12" fill="#6b6a65">or never one</text>
+<path d="M106 138 L106 164" fill="none" stroke="#6b6a65" stroke-width="1.5" marker-end="url(#sot-ask-g)"/><text x="114" y="155.0" font-size="12" fill="#1d1d1b" font-weight="650">yes</text>
+<path d="M106 166.0 L212.0 208 L106 250.0 L0.0 208 Z" fill="#ffffff" stroke="#1d1d1b" stroke-width="1.8" stroke-linejoin="round"/><text x="106" y="204.5" font-size="13" fill="#1d1d1b" font-weight="650" text-anchor="middle">Costly if wrong,</text><text x="106" y="220.5" font-size="13" fill="#1d1d1b" font-weight="650" text-anchor="middle">or hard to undo?</text>
+<path d="M212 208 L241 208" fill="none" stroke="#6b6a65" stroke-width="1.5" marker-end="url(#sot-ask-g)"/><text x="213" y="202" font-size="12" fill="#1d1d1b" font-weight="650">no</text>
+<rect x="244" y="178" width="116" height="60" rx="8" fill="#eaf6f0" stroke="#1f7a55" stroke-width="1.5"/><text x="254" y="196.0" font-size="13" fill="#1d1d1b" font-weight="650">The agent</text><text x="254" y="212.0" font-size="12" fill="#6b6a65">decides, and</text><text x="254" y="228.0" font-size="12" fill="#6b6a65">tells me after</text>
+<path d="M106 250 L106 276" fill="none" stroke="#6b6a65" stroke-width="1.5" marker-end="url(#sot-ask-g)"/>
+<text x="98" y="268" font-size="12" fill="#1d1d1b" font-weight="650" text-anchor="end">yes</text>
+<path d="M106 278.0 L212.0 320 L106 362.0 L0.0 320 Z" fill="#ffffff" stroke="#1d1d1b" stroke-width="1.8" stroke-linejoin="round"/><text x="106" y="316.5" font-size="13" fill="#1d1d1b" font-weight="650" text-anchor="middle">Is now a</text><text x="106" y="332.5" font-size="13" fill="#1d1d1b" font-weight="650" text-anchor="middle">good time?</text>
+<path d="M212 320 L241 320" fill="none" stroke="#6b6a65" stroke-width="1.5" marker-end="url(#sot-ask-g)"/><text x="213" y="314" font-size="12" fill="#1d1d1b" font-weight="650">no</text>
+<a href="/manipulating-attention#one-model-fit-the-task-to-your-energy" style="text-decoration:none"><rect x="244" y="282" width="116" height="76" rx="8" fill="#fbf3dc" stroke="#9a6a00" stroke-width="1.5"/><text x="254" y="300.0" font-size="13" fill="#1d1d1b" font-weight="650" text-decoration="underline">It waits</text><text x="254" y="316.0" font-size="12" fill="#6b6a65">for my energy or</text><text x="254" y="332.0" font-size="12" fill="#6b6a65">a natural stop,</text><text x="254" y="348.0" font-size="12" fill="#6b6a65">unless urgent</text></a>
+<path d="M302 282 L302 263 L109 263" fill="none" stroke="#6b6a65" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#sot-ask-g)"/>
+<path d="M106 362 L106 388" fill="none" stroke="#6b6a65" stroke-width="1.5" marker-end="url(#sot-ask-g)"/><text x="114" y="379.0" font-size="12" fill="#1d1d1b" font-weight="650">yes</text>
+<path d="M106 390.0 L212.0 432 L106 474.0 L0.0 432 Z" fill="#ffffff" stroke="#1d1d1b" stroke-width="1.8" stroke-linejoin="round"/><text x="106" y="428.5" font-size="12" fill="#1d1d1b" font-weight="650" text-anchor="middle">Is it both costly</text><text x="106" y="444.5" font-size="12" fill="#1d1d1b" font-weight="650" text-anchor="middle">and hard to undo?</text>
+<path d="M212 432 L241 432" fill="none" stroke="#6b6a65" stroke-width="1.5" marker-end="url(#sot-ask-g)"/><text x="213" y="426" font-size="12" fill="#1d1d1b" font-weight="650">yes</text>
+<rect x="244" y="402" width="116" height="60" rx="8" fill="#eaf6f0" stroke="#1f7a55" stroke-width="1.5"/><text x="254" y="420.0" font-size="13" fill="#1d1d1b" font-weight="650">A full page</text><text x="254" y="436.0" font-size="12" fill="#6b6a65">the options, for</text><text x="254" y="452.0" font-size="12" fill="#6b6a65">my desk</text>
+<path d="M106 474 L106 500" fill="none" stroke="#6b6a65" stroke-width="1.5" marker-end="url(#sot-ask-g)"/><text x="114" y="491.0" font-size="12" fill="#1d1d1b" font-weight="650">no</text>
+<rect x="16" y="502" width="180" height="50" rx="8" fill="#eaf6f0" stroke="#1f7a55" stroke-width="1.5"/><text x="26" y="523.0" font-size="13" fill="#1d1d1b" font-weight="650">One line and a pick</text><text x="26" y="539.0" font-size="12" fill="#6b6a65">I say yes or no</text>
+<rect x="0" y="570" width="360" height="40" rx="8" fill="#fbeeeb" stroke="#b23a2a" stroke-width="1.5" stroke-dasharray="5 4"/><text x="180.0" y="594.0" font-size="13" fill="#1d1d1b" font-weight="650" text-anchor="middle">No answer from me never counts as a yes</text>
+</svg>
+</figure>
 
 It's the [GTD](/gtd) triage, drop, do, delegate, defer, except now the agent runs it before I see the list. And no answer from me never counts as a yes.
 
@@ -450,41 +476,6 @@ My attention:
 - **[Energy and load](/manipulating-attention#one-model-fit-the-task-to-your-energy):** when I'm tired I can still do a quick yes or no, but nothing I have to hold in my head.
 - **[Three rooms](/manipulating-attention#three-rooms):** one to run things, one to make things, one to learn. Pick the room, not the task.
 - **[Open loops](/gtd#open-loops-and-psychic-weight):** my brain keeps going back to anything I haven't put somewhere it trusts.
-
-### Should this reach me, and how?
-
-This is [right-size the attention](#right-size-the-attention) as a flowchart, plus [my energy](/manipulating-attention#one-model-fit-the-task-to-your-energy). Which screen it lands on is a separate question, and that's [the channels picture](#output).
-
-<figure style="margin:1.5em auto;max-width:560px;">
-<svg viewBox="-10 -10 380 630" role="img" aria-labelledby="sot-ask-t sot-ask-d" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" style="display:block;width:100%;height:auto;">
-<title id="sot-ask-t">Should this reach me, and how?</title>
-<desc id="sot-ask-d">A flowchart. A question for me. Is it still a decision? No: close it, it is done, answered or never was one. Yes: is it costly if wrong, or hard to undo? No: the agent decides and tells me after. Yes: is now a good time? No: it waits for my energy or a natural stop, unless it is urgent, then asks again. Yes: is it both costly and hard to undo? Yes: a full page with the options, for my desk. No: one line and a pick, and I say yes or no. No answer from me never counts as a yes.</desc>
-<rect x="-10" y="-10" width="380" height="630" rx="12" fill="#fbfaf7" stroke="#d9d5ca"/>
-<defs><marker id="sot-ask-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#6b6a65"/></marker></defs>
-<rect x="16" y="0" width="180" height="34" rx="8" fill="#fbf3dc" stroke="#9a6a00" stroke-width="1.5"/><text x="106.0" y="21.0" font-size="13" fill="#1d1d1b" font-weight="650" text-anchor="middle">A question for me</text>
-<path d="M106 34 L106 52" fill="none" stroke="#6b6a65" stroke-width="1.5" marker-end="url(#sot-ask-g)"/>
-<path d="M106 54.0 L212.0 96 L106 138.0 L0.0 96 Z" fill="#ffffff" stroke="#1d1d1b" stroke-width="1.8" stroke-linejoin="round"/><text x="106" y="92.5" font-size="13" fill="#1d1d1b" font-weight="650" text-anchor="middle">Is it still</text><text x="106" y="108.5" font-size="13" fill="#1d1d1b" font-weight="650" text-anchor="middle">a decision?</text>
-<path d="M212 96 L241 96" fill="none" stroke="#6b6a65" stroke-width="1.5" marker-end="url(#sot-ask-g)"/><text x="213" y="90" font-size="12" fill="#1d1d1b" font-weight="650">no</text>
-<rect x="244" y="66" width="116" height="60" rx="8" fill="#ffffff" stroke="#6b6a65" stroke-width="1.5"/><text x="254" y="84.0" font-size="13" fill="#1d1d1b" font-weight="650">Close it</text><text x="254" y="100.0" font-size="12" fill="#6b6a65">done, answered</text><text x="254" y="116.0" font-size="12" fill="#6b6a65">or never one</text>
-<path d="M106 138 L106 164" fill="none" stroke="#6b6a65" stroke-width="1.5" marker-end="url(#sot-ask-g)"/><text x="114" y="155.0" font-size="12" fill="#1d1d1b" font-weight="650">yes</text>
-<path d="M106 166.0 L212.0 208 L106 250.0 L0.0 208 Z" fill="#ffffff" stroke="#1d1d1b" stroke-width="1.8" stroke-linejoin="round"/><text x="106" y="204.5" font-size="13" fill="#1d1d1b" font-weight="650" text-anchor="middle">Costly if wrong,</text><text x="106" y="220.5" font-size="13" fill="#1d1d1b" font-weight="650" text-anchor="middle">or hard to undo?</text>
-<path d="M212 208 L241 208" fill="none" stroke="#6b6a65" stroke-width="1.5" marker-end="url(#sot-ask-g)"/><text x="213" y="202" font-size="12" fill="#1d1d1b" font-weight="650">no</text>
-<rect x="244" y="178" width="116" height="60" rx="8" fill="#eaf6f0" stroke="#1f7a55" stroke-width="1.5"/><text x="254" y="196.0" font-size="13" fill="#1d1d1b" font-weight="650">The agent</text><text x="254" y="212.0" font-size="12" fill="#6b6a65">decides, and</text><text x="254" y="228.0" font-size="12" fill="#6b6a65">tells me after</text>
-<path d="M106 250 L106 276" fill="none" stroke="#6b6a65" stroke-width="1.5" marker-end="url(#sot-ask-g)"/>
-<text x="98" y="268" font-size="12" fill="#1d1d1b" font-weight="650" text-anchor="end">yes</text>
-<path d="M106 278.0 L212.0 320 L106 362.0 L0.0 320 Z" fill="#ffffff" stroke="#1d1d1b" stroke-width="1.8" stroke-linejoin="round"/><text x="106" y="316.5" font-size="13" fill="#1d1d1b" font-weight="650" text-anchor="middle">Is now a</text><text x="106" y="332.5" font-size="13" fill="#1d1d1b" font-weight="650" text-anchor="middle">good time?</text>
-<path d="M212 320 L241 320" fill="none" stroke="#6b6a65" stroke-width="1.5" marker-end="url(#sot-ask-g)"/><text x="213" y="314" font-size="12" fill="#1d1d1b" font-weight="650">no</text>
-<a href="/manipulating-attention#one-model-fit-the-task-to-your-energy" style="text-decoration:none"><rect x="244" y="282" width="116" height="76" rx="8" fill="#fbf3dc" stroke="#9a6a00" stroke-width="1.5"/><text x="254" y="300.0" font-size="13" fill="#1d1d1b" font-weight="650" text-decoration="underline">It waits</text><text x="254" y="316.0" font-size="12" fill="#6b6a65">for my energy or</text><text x="254" y="332.0" font-size="12" fill="#6b6a65">a natural stop,</text><text x="254" y="348.0" font-size="12" fill="#6b6a65">unless urgent</text></a>
-<path d="M302 282 L302 263 L109 263" fill="none" stroke="#6b6a65" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#sot-ask-g)"/>
-<path d="M106 362 L106 388" fill="none" stroke="#6b6a65" stroke-width="1.5" marker-end="url(#sot-ask-g)"/><text x="114" y="379.0" font-size="12" fill="#1d1d1b" font-weight="650">yes</text>
-<path d="M106 390.0 L212.0 432 L106 474.0 L0.0 432 Z" fill="#ffffff" stroke="#1d1d1b" stroke-width="1.8" stroke-linejoin="round"/><text x="106" y="428.5" font-size="12" fill="#1d1d1b" font-weight="650" text-anchor="middle">Is it both costly</text><text x="106" y="444.5" font-size="12" fill="#1d1d1b" font-weight="650" text-anchor="middle">and hard to undo?</text>
-<path d="M212 432 L241 432" fill="none" stroke="#6b6a65" stroke-width="1.5" marker-end="url(#sot-ask-g)"/><text x="213" y="426" font-size="12" fill="#1d1d1b" font-weight="650">yes</text>
-<rect x="244" y="402" width="116" height="60" rx="8" fill="#eaf6f0" stroke="#1f7a55" stroke-width="1.5"/><text x="254" y="420.0" font-size="13" fill="#1d1d1b" font-weight="650">A full page</text><text x="254" y="436.0" font-size="12" fill="#6b6a65">the options, for</text><text x="254" y="452.0" font-size="12" fill="#6b6a65">my desk</text>
-<path d="M106 474 L106 500" fill="none" stroke="#6b6a65" stroke-width="1.5" marker-end="url(#sot-ask-g)"/><text x="114" y="491.0" font-size="12" fill="#1d1d1b" font-weight="650">no</text>
-<rect x="16" y="502" width="180" height="50" rx="8" fill="#eaf6f0" stroke="#1f7a55" stroke-width="1.5"/><text x="26" y="523.0" font-size="13" fill="#1d1d1b" font-weight="650">One line and a pick</text><text x="26" y="539.0" font-size="12" fill="#6b6a65">I say yes or no</text>
-<rect x="0" y="570" width="360" height="40" rx="8" fill="#fbeeeb" stroke="#b23a2a" stroke-width="1.5" stroke-dasharray="5 4"/><text x="180.0" y="594.0" font-size="13" fill="#1d1d1b" font-weight="650" text-anchor="middle">No answer from me never counts as a yes</text>
-</svg>
-</figure>
 
 ### From a thought to a creation
 
