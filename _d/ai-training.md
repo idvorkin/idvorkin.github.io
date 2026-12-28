@@ -155,7 +155,7 @@ For the basics ("what even is an LLM"), [/ai-faq](/ai-faq) is the canonical refe
 
 ## Appendix: engineering, science, and alchemy
 
-Training LLMs is three jobs at once. Two have clean definitions: **science** figures out a true fact about a model that already exists; **engineering** makes a system hit a target. The same question word tells you which — _"why is this true?"_ is science, _"how do I hit this number?"_ is engineering.
+Training LLMs is three jobs at once. Two have clean definitions: **science** figures out a true fact about a model that already exists; **engineering** makes a system hit a target. A researcher put it to me as where each one starts: science pushes out the edge of what anyone knows; engineering starts from a problem and stops when it's solved. The same question word tells you which — _"why is this true?"_ is science, _"how do I hit this number?"_ is engineering.
 
 Concrete pairs, same topic on each line:
 
