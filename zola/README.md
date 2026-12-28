@@ -52,7 +52,7 @@ A difference that Jekyll gets wrong and Zola gets right goes in
 | `verify/`          | `parity.sh` (the file-by-file gate, `accepted.txt`); screenshot, pixel and DOM diff tools                 |
 | `backlinks.sh`     | `back-links.json` from the Zola output, or the cached one on preview rebuilds                             |
 | `preview.sh`       | Serve a checkout, rebuild when it changes, reload open pages                                              |
-| `watch.py`         | The preview loop: inotify, page cache across builds, the build stamp                                      |
+| `watch.py`         | The preview loop: inotify or kqueue (macOS), page cache across builds, the build stamp                    |
 | `serve.py`         | Static server that answers `/x` from `x.html`, as GitHub Pages does; `--reload` for previews              |
 | `diff_base.py`     | Preview banner: changed pages, the PR, and main's build served at `/_diff-base/` for "Diff vs main"       |
 
@@ -66,7 +66,9 @@ A difference that Jekyll gets wrong and Zola gets right goes in
 - `sitemap: false` keeps a page out of `sitemap.xml`.
 
 `uv run --with pytest pytest zola/test_build_guards.py` checks these, the sitemap
-and the feed.
+and the feed. `uv run --with pytest pytest zola/test_watch.py` checks the preview
+loop: what counts as a save, on the system it runs on. Run it on Linux and on a
+Mac after touching `watch.py`; each has its own watcher.
 
 ## Known differences from Jekyll
 

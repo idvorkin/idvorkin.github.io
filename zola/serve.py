@@ -4,6 +4,7 @@ matters: /x 301s to /x/ (http.server does this already), and a miss serves
 /404.html with status 404.
 
 usage: serve.py <dir> <port> [--reload <stamp file>] [--diff-base <dir>]
+                [--parent <pid>]
        (binds $SERVE_HOST, default 127.0.0.1; `just serve` sets 0.0.0.0 on
        the dev VM so the tailnet reaches it, as `jekyll serve` did)
 
@@ -22,13 +23,18 @@ verify gate sees no difference.
 (diff_base.py), at /_diff-base/<path> for the banner's "Diff vs main". Until
 it exists (the first base build is still running) those requests get 503,
 not 404, so rich-diff does not call every page new.
+
+--parent (macOS previews only): exit when that process does. Linux previews
+get this from the kernel (watch.py's die_with_parent).
 """
 
 import functools
 import http.server
 import io
 import os
+import select
 import sys
+import threading
 from pathlib import Path
 
 root, port = Path(sys.argv[1]).resolve(), int(sys.argv[2])
@@ -160,6 +166,19 @@ class Server(http.server.ThreadingHTTPServer):
             super().handle_error(request, client_address)
 
 
+def exit_with(pid: int) -> None:
+    """Block until process pid is gone (at once if it already is), then exit."""
+    gone = select.kevent(
+        pid, select.KQ_FILTER_PROC, select.KQ_EV_ADD, select.KQ_NOTE_EXIT
+    )
+    select.kqueue().control([gone], 1)
+    os._exit(0)
+
+
+if "--parent" in opts:
+    threading.Thread(
+        target=exit_with, args=(int(opts["--parent"]),), daemon=True
+    ).start()
 Server(
     (os.environ.get("SERVE_HOST", "127.0.0.1"), port),
     functools.partial(Handler, directory=str(root)),

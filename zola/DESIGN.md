@@ -90,7 +90,7 @@ Pagefind when asked:
 | `BACKLINKS=1`  | run `tools/backlinks` over the output (`BACKLINKS_PY=1`: the Python) |
 | `PAGEFIND=1`   | build the search index                                               |
 | `STRICT=1`     | fail on an unknown Liquid filter, convert fallback or shared address |
-| `WORKERS`      | processes converting pages (default 4, at most the CPUs)             |
+| `WORKERS`      | processes converting pages (default 4, at most the CPUs; macOS: 1)   |
 | `CONVERT_PY=1` | the Markdown fixes in Python, not `tools/convert`                    |
 | `SITE_TIME`    | pin the build clock (ISO 8601), so two builds compare byte for byte  |
 
@@ -122,7 +122,9 @@ cache, so there is one code path and nothing to keep in sync.
   fork inherits the site model, the Liquid environment and `SITE_TIME`, and
   results merge in source order, so the output is byte-identical at 1, 2, 4
   and 8 workers (checked with the clock pinned). A one-post edit converts
-  about 8 pages and stays in process. Not kept across cold builds: about
+  about 8 pages and stays in process. macOS converts in one process: a
+  forked one there reads the time zone file again for every local time, which
+  made `/weeks` alone slower than the whole site. Not kept across cold builds: about
   two-thirds of pages print the build clock (`site.time` is the date of an
   undated document), so a disk cache would mix clocks from different builds,
   and CI starts with an empty `WORK` anyway.
@@ -144,11 +146,14 @@ cache, so there is one code path and nothing to keep in sync.
   pinned and diffs every output and `WORK` file; `parity.sh` runs it. The
   `.so` is compiled once per crate change into `~/.cache/zola-convert/` (CI
   caches that directory, keyed like `tools/backlinks`).
-- **Watching.** inotify through libc (`watch.py`, no dependency, Linux only):
-  the collections, `_includes`, `_layouts`, `_data`, `assets` and `images`
-  recursively, and the checkout's root files, not its directories (a main
-  checkout holds `.worktrees` and `node_modules`). A burst of events ends
-  after 30 ms of quiet; events that land during a build start the next one.
+- **Watching.** `watch.py`, with no dependency: inotify through libc on Linux,
+  the standard library's kqueue on macOS. Both watch the collections,
+  `_includes`, `_layouts`, `_data`, `assets` and `images` recursively, and the
+  checkout's root files, not its directories (a main checkout holds
+  `.worktrees` and `node_modules`). A burst of events ends after 30 ms of
+  quiet; events that land during a build start the next one. kqueue watches
+  open files, so a Mac preview holds about 1,000 open; a bare `touch` starts
+  no build there.
 - **Live reload.** After each build (and back-links and the overlay),
   `watch.py` rewrites `$WORK/.built`. `serve.py --reload` adds a small script
   to each HTML response that fetches `/__reload` once a second and reloads

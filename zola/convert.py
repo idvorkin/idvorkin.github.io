@@ -1512,9 +1512,13 @@ JOB: tuple = ()  # (parsed, ctx) while forked workers convert
 
 def workers() -> int:
     """How many processes convert pages: WORKERS, else 4 (or the CPU count
-    when that is lower)."""
+    when that is lower). On macOS one: there a forked process reads the time
+    zone file again for every local time it works out, 0.3 ms each, and /weeks
+    asks for tens of thousands."""
     n = os.environ.get("WORKERS")
-    return max(1, int(n)) if n else min(4, os.cpu_count() or 1)
+    if n:
+        return max(1, int(n))
+    return 1 if sys.platform == "darwin" else min(4, os.cpu_count() or 1)
 
 
 def convert_pages(todo: list[str], parsed: dict, ctx: dict) -> dict:

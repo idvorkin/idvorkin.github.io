@@ -9,8 +9,9 @@ usage: SRC=<checkout> WORK=<dir> OUT=<dir> BASE_URL=<url> ZOLA=<bin> watch.py <p
 
 One long-lived process, so a rebuild pays no interpreter or Liquid start-up
 and reuses every page whose inputs did not change (convert.Cache). It waits
-on inotify, not a poll, and after each rebuild rewrites $WORK/.built, which
-serve.py --reload long-polls so open pages reload themselves.
+on inotify (Linux) or kqueue (macOS), not a poll, and after each rebuild
+rewrites $WORK/.built, which serve.py --reload asks for once a second so open
+pages reload themselves.
 
 Watched: the collections, _includes, _layouts, _data, assets and images
 (recursively) and the checkout's root files, the same set the old polling
@@ -20,6 +21,7 @@ node_modules.
 
 import ctypes
 import os
+import resource
 import select
 import shutil
 import signal
@@ -42,12 +44,36 @@ IN_MOVED_FROM, IN_MOVED_TO, IN_CREATE, IN_DELETE = 0x40, 0x80, 0x100, 0x200
 IN_ISDIR, IN_Q_OVERFLOW = 0x40000000, 0x4000
 MASK = IN_ATTRIB | IN_CLOSE_WRITE | IN_MOVED_FROM | IN_MOVED_TO | IN_CREATE | IN_DELETE
 PR_SET_PDEATHSIG = 1
+MAC = sys.platform == "darwin"
 QUIET = 0.03  # s without events that ends a burst (an editor's save is several)
 
 
-class Inotify:
-    """Just enough of inotify(7) through libc: no dependency, Linux only.
-    ponytail: no macOS (no FSEvents); preview there would need a poll."""
+def unread(name: str, is_dir: bool, root: bool) -> bool:
+    """Names no build reads: dot files and, among the checkout's root entries,
+    directories and _zsite-style scratch."""
+    if not name or name.startswith("."):
+        return True
+    return root and (is_dir or (name.startswith("_") and name != "_config.yml"))
+
+
+class Watcher:
+    """What Inotify and Kqueue share: self.fd turns readable on a change, and
+    _read() returns the paths that changed, without those no build reads."""
+
+    def wait(self) -> list[Path]:
+        """Block until something changed, then gather the whole burst."""
+        changed: list[Path] = []
+        timeout = None
+        while select.select([self.fd], [], [], timeout)[0]:
+            changed += self._read()
+            timeout = QUIET
+            if not changed:
+                timeout = None  # only ignored names so far: keep waiting
+        return changed
+
+
+class Inotify(Watcher):
+    """Linux: just enough of inotify(7) through libc, no dependency."""
 
     def __init__(self):
         self.libc = ctypes.CDLL(None, use_errno=True)
@@ -66,17 +92,6 @@ class Inotify:
         for p, _, _ in os.walk(d):
             self.add(Path(p))
 
-    def wait(self) -> list[Path]:
-        """Block until something changed, then gather the whole burst."""
-        changed: list[Path] = []
-        timeout = None
-        while select.select([self.fd], [], [], timeout)[0]:
-            changed += self._read()
-            timeout = QUIET
-            if not changed:
-                timeout = None  # only ignored names so far: keep waiting
-        return changed
-
     def _read(self) -> list[Path]:
         buf, out, i = os.read(self.fd, 1 << 16), [], 0
         while i < len(buf):
@@ -86,16 +101,98 @@ class Inotify:
             if mask & IN_Q_OVERFLOW:
                 out.append(build.SRC)  # lost events: rebuild anyway
                 continue
-            if wd not in self.dirs or not name or name.startswith("."):
+            if wd not in self.dirs:
                 continue
             d, root = self.dirs[wd]
-            if root and (
-                mask & IN_ISDIR or (name.startswith("_") and name != "_config.yml")
-            ):
-                continue  # root directories and _zsite-style scratch are not read
+            if unread(name, bool(mask & IN_ISDIR), root):
+                continue
             if mask & IN_ISDIR and mask & (IN_CREATE | IN_MOVED_TO):
                 self.add_tree(d / name)
             out.append(d / name)
+        return out
+
+
+class Kqueue(Watcher):
+    """macOS: the standard library's kqueue. It watches open files, not names,
+    so this holds every watched file open (about 1,000). A directory's note
+    says only that some name in it came, went or was replaced; listing it again
+    tells which."""
+
+    def __init__(self):
+        # A Mac shell allows 256 open files by default.
+        soft, hard = resource.getrlimit(resource.RLIMIT_NOFILE)
+        if soft < 10240:
+            resource.setrlimit(resource.RLIMIT_NOFILE, (min(10240, hard), hard))
+        self.fd = select.kqueue()
+        self.files: dict[int, Path] = {}
+        # fd -> (dir, is_root, its entries: name -> (inode, fd))
+        self.dirs: dict[int, tuple[Path, bool, dict[str, tuple[int, int]]]] = {}
+
+    def add(self, d: Path, root: bool = False) -> int:
+        fd = self._open(d)
+        self.dirs[fd] = (d, root, {})
+        self._list(fd)
+        return fd
+
+    add_tree = add  # listing a directory adds the ones in it
+
+    def _open(self, p: Path) -> int:
+        fd = os.open(p, os.O_EVTONLY | os.O_SYMLINK)
+        # A file's bytes only, or every build would start the next: making and
+        # dropping stage_static.py's hard link raises NOTE_LINK and NOTE_DELETE
+        # on the source file, and git, which then has to read it again for the
+        # banner, maps it into memory if it is over 32 KB: NOTE_ATTRIB.
+        notes = select.KQ_NOTE_WRITE | select.KQ_NOTE_EXTEND
+        flags = select.KQ_EV_ADD | select.KQ_EV_CLEAR
+        self.fd.control([select.kevent(fd, select.KQ_FILTER_VNODE, flags, notes)], 0)
+        return fd
+
+    def _close(self, fd: int) -> None:
+        os.close(fd)  # which also ends its watch
+        self.files.pop(fd, None)
+        for _, child in self.dirs.pop(fd, (None, None, {}))[2].values():
+            self._close(child)
+
+    def _list(self, fd: int) -> list[Path]:
+        """Match the watches to what the directory holds now; return the
+        entries that came, went or are another file under the same name."""
+        d, root, had = self.dirs[fd]
+        now = {}
+        try:
+            with os.scandir(d) as entries:
+                for e in entries:
+                    is_dir = e.is_dir(follow_symlinks=False)
+                    if not unread(e.name, is_dir, root):
+                        now[e.name] = (e.inode(), is_dir)
+        except (FileNotFoundError, NotADirectoryError):
+            pass  # the directory itself is gone; its parent's note drops it
+        changed = []
+        for name, (inode, child) in list(had.items()):
+            if name not in now or now[name][0] != inode:
+                self._close(child)
+                del had[name]
+                changed.append(d / name)
+        for name, (inode, is_dir) in now.items():
+            if name in had:
+                continue
+            p = d / name
+            try:
+                child = self.add(p) if is_dir else self._open(p)
+            except FileNotFoundError:
+                continue  # gone since the listing
+            had[name] = (inode, child)
+            if not is_dir:
+                self.files[child] = p
+            changed.append(p)
+        return changed
+
+    def _read(self) -> list[Path]:
+        out = []
+        for event in self.fd.control(None, 1024, 0):
+            if event.ident in self.dirs:
+                out += self._list(event.ident)
+            elif event.ident in self.files:
+                out.append(self.files[event.ident])
         return out
 
 
@@ -179,11 +276,15 @@ class DevBanner:
         return times
 
 
+def die_with_parent() -> None:
+    ctypes.CDLL(None).prctl(PR_SET_PDEATHSIG, signal.SIGTERM)
+
+
 def main() -> None:
     port = sys.argv[1]
     src = build.SRC
     banner = DevBanner(src)
-    notify = Inotify()
+    notify = Kqueue() if MAC else Inotify()
     notify.add(src, root=True)
     for t in TREES:
         if (src / t).is_dir():
@@ -205,9 +306,10 @@ def main() -> None:
             build.WORK / ".built",
             "--diff-base",
             banner.base.current,
+            # The server dies with this process, however it dies.
+            *(["--parent", str(os.getpid())] if MAC else []),
         ],
-        # The server dies with this process, however it dies.
-        preexec_fn=lambda: ctypes.CDLL(None).prctl(PR_SET_PDEATHSIG, signal.SIGTERM),
+        preexec_fn=None if MAC else die_with_parent,
     )
 
     def stop(*_):
