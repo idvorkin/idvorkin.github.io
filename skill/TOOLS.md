@@ -24,7 +24,7 @@ It solves "let the agent read Igor's blog" without scraping. Hosted on FastMCP C
 
 https://github.com/idvorkin/chop-conventions
 
-Igor's codified conventions for AI-assisted development (CHOP, chat-oriented programming): dev inner loop, repo modes, testing and verification expectations, and a set of reusable agent skills (`ios-codev`, for one, is the command-line kit his agents use to build iOS apps: https://idvork.in/how-igor-chops#ios-what-the-agents-use). It is meant to be pulled into other projects (copy, symlink, or reference) as the specifications layer that keeps vibe coding reliable.
+Igor's codified conventions for AI-assisted development (CHOP, chat-oriented programming): dev inner loop, repo modes, testing and verification expectations, and a set of reusable agent skills (`ios-codev`, for one, is the command-line kit his agents use to build iOS apps: https://idvork.in/ios-agents#the-kit). It is meant to be pulled into other projects (copy, symlink, or reference) as the specifications layer that keeps vibe coding reliable.
 
 It solves the fragility of "AI infers intent from a one-line prompt": specifications plus verification. Read `dev-inner-loop/a_readme_first.md` first. Background: https://idvork.in/chop#rules-of-engagement-dry-chop and https://idvork.in/how-igor-chops#the-chop-conventions-repo.
 
@@ -56,7 +56,7 @@ It solves "I want a coach I can talk to while driving who will call me on my exc
 
 https://humane-tracker.surge.sh (source: https://github.com/idvorkin/humane-tracker-1)
 
-A local-first habit tracker: open the page and start tracking, data stays in the browser (IndexedDB), optional Dexie Cloud sync, installable as a PWA, weekly views across wellness categories.
+Retired in December 2026; the page still works. A local-first habit tracker: open the page and start tracking, data stays in the browser (IndexedDB), optional Dexie Cloud sync, installable as a PWA, weekly views across wellness categories.
 
 It solves "I want to track habits without an account or an app store". Install it to the home screen; enable sync only if you want cross-device.
 
@@ -84,7 +84,7 @@ https://idvorkin-ai-tools.github.io (index), https://idvork.in/explainers
 
 Igor's "field maps": dark, static explainer sites built by a fan-out of agents from a course, a lecture series, a paper, or a body of writing, one page per unit, every claim linked back to the source with timestamps. The org index lists all of them (Karpathy's build-GPT and micrograd, Stanford CS336, BlueDot technical AI safety, Steve Yegge's essays, Arthur Brooks on happiness, HarmBench, the Pain Axis paper, the Claude constitution, Anālayo's Compassion and Emptiness in Early Buddhist Meditation (https://idvork.in/sublime#going-deeper), and more).
 
-They solve "I want to actually understand this course/paper, not skim it". Read them, or read https://idvork.in/explainers#my-stack for how he builds one.
+They solve "I want to actually understand this course/paper, not skim it". Read them, or read https://idvork.in/explainers#my-stack for how he builds one. Posts That Explain Themselves (https://idvorkin-ai-tools.github.io/posts-that-explain-themselves/) is the hyper-personalization experiment: four blog posts rewritten for made-up readers, with each agent-to-agent haggle readable (https://idvork.in/hyper-personal#i-tried-it-a-post-that-rewrites-itself-for-you).
 
 ## Evals, benchmarks, and the agent dashboard
 
@@ -122,6 +122,14 @@ https://github.com/idvorkin/streamdeck-igor-vibe
 A Stream Deck plugin for vibe coding: big tactile buttons for the handful of keys you still need when you code by voice and AI (navigate tmux panes, trigger dictation, send Enter/Tab/Esc/Ctrl-C, switch terminal and browser). Works with the physical deck or the phone app.
 
 It solves "when the AI writes the code, I mostly press yes, no, and next". Retired: it was built for his tmux rig, and the voice ring took over the dictation toggle; the cockpit post now lists it under historical artifacts (https://idvork.in/ai-cockpit#stream-deck---the-physical-buttons).
+
+## The Mac enabling environment
+
+https://idvork.in/mac-enabling-environment
+
+How Igor's Mac lets an agent see what "this" is, so talking is enough. What sees: Live Control (off until turned on; an agent on a call reads the app, page, screen text and selection) and Browser Tab Helper (https://idvork.in/mac-enabling-environment#what-sees). What acts: Hand Control (camera gestures press keys and pick windows), Alfred, yabai, and a browser bridge agents use to read and click pages, off unless needed because any program on the Mac could drive it (https://idvork.in/mac-enabling-environment#what-acts). How Igor signals: talk buttons, mics, hand gestures, calls (https://idvork.in/mac-enabling-environment#how-i-signal).
+
+It solves "I spend the prompt explaining which page, which line and which window".
 
 ## Settings (dotfiles)
 
