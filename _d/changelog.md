@@ -417,8 +417,8 @@ _12 commits this week_
 - **[idvorkin-ai-tools.github.io](https://github.com/idvorkin-ai-tools/idvorkin-ai-tools.github.io)** - A [Safety and alignment hub](https://github.com/idvorkin-ai-tools/idvorkin-ai-tools.github.io/commit/ee48092ff) whose [diagram links every box and line](https://github.com/idvorkin-ai-tools/idvorkin-ai-tools.github.io/commit/f686fb883).
 - **[kludge-cli](https://github.com/idvorkin/kludge-cli)** - [rkkb apply sets a keyboard to exactly a checked-in TOML keymap](https://github.com/idvorkin/kludge-cli/commit/c1b3993dc).
 - **[Agentic Privacy](https://idvorkin-ai-tools.github.io/agentic-privacy-field-map/)** (new) - [A field map of the CAPS workshop report](https://github.com/idvorkin-ai-tools/agentic-privacy-field-map/commit/60c85a0ea): contextual integrity, [policy engines](https://github.com/idvorkin-ai-tools/agentic-privacy-field-map/commit/c38f712b3) and 51 open problems.
-- **[CIMemories](https://idvorkin-ai-tools.github.io/cimemories-field-map/)** (new) - [Nine parts on whether LLM memory leaks across contexts](https://github.com/idvorkin-ai-tools/cimemories-field-map/commit/888990d52), with [figures for the core concepts](https://github.com/idvorkin-ai-tools/cimemories-field-map/commit/cab954a43).
-- **[Constitutional AI](https://idvorkin-ai-tools.github.io/constitutional-ai-field-map/)** (new) - [The 2022 paper page by page](https://github.com/idvorkin-ai-tools/constitutional-ai-field-map/commit/de02e91cd), [bridged to Claude's 2026 constitution](https://github.com/idvorkin-ai-tools/constitutional-ai-field-map/commit/295e6d246).
+- **[CIMemories](https://idvorkin-ai-tools.github.io/agentic-privacy-field-map/guide/bridge.html)** (new) - [Nine parts on whether LLM memory leaks across contexts](https://github.com/idvorkin-ai-tools/cimemories-field-map/commit/888990d52), with [figures for the core concepts](https://github.com/idvorkin-ai-tools/cimemories-field-map/commit/cab954a43).
+- **[Constitutional AI](https://idvorkin-ai-tools.github.io/claude-constitution-field-map/origin/index.html)** (new) - [The 2022 paper page by page](https://github.com/idvorkin-ai-tools/constitutional-ai-field-map/commit/de02e91cd), [bridged to Claude's 2026 constitution](https://github.com/idvorkin-ai-tools/constitutional-ai-field-map/commit/295e6d246).
 - **[Instruction Hierarchy](https://idvorkin-ai-tools.github.io/instruction-hierarchy-field-map/)** (new) - [Four papers compared](https://github.com/idvorkin-ai-tools/instruction-hierarchy-field-map/commit/955f144cc), plus [a privilege ladder you drag instructions across](https://github.com/idvorkin-ai-tools/instruction-hierarchy-field-map/commit/9f6c8d2e7).
 
 ## Week of 2026-10-18
@@ -938,7 +938,7 @@ _7 commits this week_
 
 - **[New explainer](https://github.com/idvorkin-ai-tools/airpods-mic-explainer/commit/a8d857232)** - [Why on-device speech recognition failed](https://github.com/idvorkin-ai-tools/airpods-mic-explainer/commit/a8d857232) on AirPods but worked on a USB mic.
 
-**[clowns-explainer](https://idvorkin-ai-tools.github.io/clowns-explainer/)** ([dark single-page site](https://github.com/idvorkin-ai-tools/clowns-explainer))
+**[clowns-explainer](https://idvorkin-ai-tools.github.io/scandinavia-2026/explainers/history-of-clowning.html)** ([dark single-page site](https://github.com/idvorkin-ai-tools/clowns-explainer))
 
 - **[New explainer](https://github.com/idvorkin-ai-tools/clowns-explainer/commit/ddeac4c48)** - [Why nearly every culture invented clowns](https://github.com/idvorkin-ai-tools/clowns-explainer/commit/ddeac4c48), their lineage, and hospital-clown evidence ([Clown's Prayer](/joy#the-clowns-prayer)).
 
@@ -1052,7 +1052,7 @@ _39 commits this week_
 - **[War Context Pack](https://github.com/idvorkin-ai-tools/scandinavia-2026/commit/9759c20c6)** - [Viking Age through the Cold War](https://github.com/idvorkin-ai-tools/scandinavia-2026/commit/9759c20c6) as a chronological history pack.
 - **[Marble Church](https://github.com/idvorkin-ai-tools/scandinavia-2026/commit/89bd6780c)** - [New deep-dive page](https://github.com/idvorkin-ai-tools/scandinavia-2026/commit/89bd6780c).
 
-**[AI Safety — A Field Map](https://idvorkin-ai-tools.github.io/ai-safety-field-map/)** ([new explainer site](https://github.com/idvorkin-ai-tools/ai-safety-field-map))
+**[AI Safety — A Field Map](https://idvorkin-ai-tools.github.io/safety.html)** ([new explainer site](https://github.com/idvorkin-ai-tools/ai-safety-field-map))
 
 - **[New field map](https://github.com/idvorkin-ai-tools/ai-safety-field-map/commit/530e09ac2)** - [AI alignment for engineers](https://github.com/idvorkin-ai-tools/ai-safety-field-map/commit/530e09ac2): approaches, evals, failure modes, interpretability and key papers.
 
@@ -1118,7 +1118,7 @@ _7 commits this week_
 
 **New and smaller**
 
-- **[ai-safety-field-map](https://idvorkin-ai-tools.github.io/ai-safety-field-map/)** (new) - The [safety-side](https://github.com/idvorkin-ai-tools/ai-safety-field-map) [companion field map](https://github.com/idvorkin-ai-tools/ai-safety-field-map/commit/e55416ba9).
+- **[ai-safety-field-map](https://idvorkin-ai-tools.github.io/safety.html)** (new) - The [safety-side](https://github.com/idvorkin-ai-tools/ai-safety-field-map) [companion field map](https://github.com/idvorkin-ai-tools/ai-safety-field-map/commit/e55416ba9).
 - **[scandinavia-2026](https://github.com/idvorkin-ai-tools/scandinavia-2026)** (new) - [City-by-city guide](https://github.com/idvorkin-ai-tools/scandinavia-2026/commit/e55416ba9) for the family's summer Scandinavian tour.
 
 ## Week of 2026-06-15
