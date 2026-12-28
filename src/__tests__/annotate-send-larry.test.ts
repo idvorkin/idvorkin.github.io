@@ -171,6 +171,35 @@ describe("Send to Larry", () => {
     expect(document.getElementById("blog-annot-send")?.textContent).toBe("Sent ✓");
   });
 
+  // Source: the request that a comment names its element, so that repeated words can be told apart, here too.
+  it("sends where a note was made, and which of the repeats it is", async () => {
+    const posts: any[] = [];
+    stubFetch((url, init) => {
+      if (url.endsWith("/blog-review")) posts.push(JSON.parse(String(init?.body)));
+      return json({ ok: true, state: "idle" });
+    });
+    localStorage.setItem("blogAnnotateToChat", "0");
+    boot(TAILNET);
+    const holder = document.getElementById("content-holder") as HTMLElement;
+    holder.innerHTML =
+      '<p>Rest well.</p><ul><li id="secret-1">Rest well.</li><li class="secret-2">Rest well.</li></ul>';
+    const range = document.createRange();
+    range.selectNodeContents(holder.querySelectorAll("li")[1].firstChild as Text);
+    const s = window.getSelection() as Selection;
+    s.removeAllRanges();
+    s.addRange(range);
+    document.dispatchEvent(new Event("mouseup"));
+    vi.advanceTimersByTime(20);
+    (document.getElementById("blog-annot-btn") as HTMLElement).click();
+    (document.getElementById("blog-annot-text") as HTMLTextAreaElement).value = "cut";
+    (document.getElementById("blog-annot-save") as HTMLElement).click();
+    await api().sendToLarry();
+    expect(posts[0].annotations).toEqual([
+      expect.objectContaining({ quote: "Rest well.", selector: "li:nth-of-type(2)", match: 3, matches: 3 }),
+    ]);
+    expect(JSON.stringify(posts)).not.toContain("secret");
+  });
+
   it("sends the page's earlier addresses with its own notes, never with another page's", async () => {
     const origin = `http://${TAILNET}:8445`;
     const posts: any[] = [];
