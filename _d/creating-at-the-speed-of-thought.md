@@ -28,6 +28,10 @@ I want to go from a thought to a creation with as little of me in between as pos
   - [Two channels at once](#two-channels-at-once)
   - [Different screens, different output](#different-screens-different-output)
   - [Right-size the attention](#right-size-the-attention)
+- [Appendix: the ideas behind this](#appendix-the-ideas-behind-this)
+  - [The ideas, one line each](#the-ideas-one-line-each)
+  - [From a thought to a creation](#from-a-thought-to-a-creation)
+  - [What should I work on now?](#what-should-i-work-on-now)
 
 <!-- vim-markdown-toc-end -->
 <!-- prettier-ignore-end -->
@@ -360,9 +364,36 @@ Today my agent had 78 things waiting for me. That's [psychic weight](/psychic-we
 
 Two questions size a decision: what does a wrong answer cost, and how hard is it to undo?
 
-- **Cheap and easy to undo:** the agent decides, and tells me after.
-- **One of them is high:** one line and a recommendation. I say yes or no.
-- **Both are high:** a page with the options, when I'm at my desk.
+<figure style="margin:1.5em auto;max-width:560px;">
+<svg viewBox="-10 -10 380 630" role="img" aria-labelledby="sot-ask-t sot-ask-d" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" style="display:block;width:100%;height:auto;">
+<title id="sot-ask-t">Should this reach me, and how?</title>
+<desc id="sot-ask-d">A flowchart. A question for me. Is it still a decision? No: close it, it is done, answered or never was one. Yes: is it costly if wrong, or hard to undo? No: the agent decides and tells me after. Yes: is now a good time? No: it waits for my energy or a natural stop, unless it is urgent, then asks again. Yes: is it both costly and hard to undo? Yes: a full page with the options, for my desk. No: one line and a pick, and I say yes or no. No answer from me never counts as a yes.</desc>
+<rect x="-10" y="-10" width="380" height="630" rx="12" fill="#fbfaf7" stroke="#d9d5ca"/>
+<defs><marker id="sot-ask-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#6b6a65"/></marker></defs>
+<rect x="16" y="0" width="180" height="34" rx="8" fill="#fbf3dc" stroke="#9a6a00" stroke-width="1.5"/><text x="106.0" y="21.0" font-size="13" fill="#1d1d1b" font-weight="650" text-anchor="middle">A question for me</text>
+<path d="M106 34 L106 52" fill="none" stroke="#6b6a65" stroke-width="1.5" marker-end="url(#sot-ask-g)"/>
+<path d="M106 54.0 L212.0 96 L106 138.0 L0.0 96 Z" fill="#ffffff" stroke="#1d1d1b" stroke-width="1.8" stroke-linejoin="round"/><text x="106" y="92.5" font-size="13" fill="#1d1d1b" font-weight="650" text-anchor="middle">Is it still</text><text x="106" y="108.5" font-size="13" fill="#1d1d1b" font-weight="650" text-anchor="middle">a decision?</text>
+<path d="M212 96 L241 96" fill="none" stroke="#6b6a65" stroke-width="1.5" marker-end="url(#sot-ask-g)"/><text x="213" y="90" font-size="12" fill="#1d1d1b" font-weight="650">no</text>
+<rect x="244" y="66" width="116" height="60" rx="8" fill="#ffffff" stroke="#6b6a65" stroke-width="1.5"/><text x="254" y="84.0" font-size="13" fill="#1d1d1b" font-weight="650">Close it</text><text x="254" y="100.0" font-size="12" fill="#6b6a65">done, answered</text><text x="254" y="116.0" font-size="12" fill="#6b6a65">or never one</text>
+<path d="M106 138 L106 164" fill="none" stroke="#6b6a65" stroke-width="1.5" marker-end="url(#sot-ask-g)"/><text x="114" y="155.0" font-size="12" fill="#1d1d1b" font-weight="650">yes</text>
+<path d="M106 166.0 L212.0 208 L106 250.0 L0.0 208 Z" fill="#ffffff" stroke="#1d1d1b" stroke-width="1.8" stroke-linejoin="round"/><text x="106" y="204.5" font-size="13" fill="#1d1d1b" font-weight="650" text-anchor="middle">Costly if wrong,</text><text x="106" y="220.5" font-size="13" fill="#1d1d1b" font-weight="650" text-anchor="middle">or hard to undo?</text>
+<path d="M212 208 L241 208" fill="none" stroke="#6b6a65" stroke-width="1.5" marker-end="url(#sot-ask-g)"/><text x="213" y="202" font-size="12" fill="#1d1d1b" font-weight="650">no</text>
+<rect x="244" y="178" width="116" height="60" rx="8" fill="#eaf6f0" stroke="#1f7a55" stroke-width="1.5"/><text x="254" y="196.0" font-size="13" fill="#1d1d1b" font-weight="650">The agent</text><text x="254" y="212.0" font-size="12" fill="#6b6a65">decides, and</text><text x="254" y="228.0" font-size="12" fill="#6b6a65">tells me after</text>
+<path d="M106 250 L106 276" fill="none" stroke="#6b6a65" stroke-width="1.5" marker-end="url(#sot-ask-g)"/>
+<text x="98" y="268" font-size="12" fill="#1d1d1b" font-weight="650" text-anchor="end">yes</text>
+<path d="M106 278.0 L212.0 320 L106 362.0 L0.0 320 Z" fill="#ffffff" stroke="#1d1d1b" stroke-width="1.8" stroke-linejoin="round"/><text x="106" y="316.5" font-size="13" fill="#1d1d1b" font-weight="650" text-anchor="middle">Is now a</text><text x="106" y="332.5" font-size="13" fill="#1d1d1b" font-weight="650" text-anchor="middle">good time?</text>
+<path d="M212 320 L241 320" fill="none" stroke="#6b6a65" stroke-width="1.5" marker-end="url(#sot-ask-g)"/><text x="213" y="314" font-size="12" fill="#1d1d1b" font-weight="650">no</text>
+<a href="/manipulating-attention#one-model-fit-the-task-to-your-energy" style="text-decoration:none"><rect x="244" y="282" width="116" height="76" rx="8" fill="#fbf3dc" stroke="#9a6a00" stroke-width="1.5"/><text x="254" y="300.0" font-size="13" fill="#1d1d1b" font-weight="650" text-decoration="underline">It waits</text><text x="254" y="316.0" font-size="12" fill="#6b6a65">for my energy or</text><text x="254" y="332.0" font-size="12" fill="#6b6a65">a natural stop,</text><text x="254" y="348.0" font-size="12" fill="#6b6a65">unless urgent</text></a>
+<path d="M302 282 L302 263 L109 263" fill="none" stroke="#6b6a65" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#sot-ask-g)"/>
+<path d="M106 362 L106 388" fill="none" stroke="#6b6a65" stroke-width="1.5" marker-end="url(#sot-ask-g)"/><text x="114" y="379.0" font-size="12" fill="#1d1d1b" font-weight="650">yes</text>
+<path d="M106 390.0 L212.0 432 L106 474.0 L0.0 432 Z" fill="#ffffff" stroke="#1d1d1b" stroke-width="1.8" stroke-linejoin="round"/><text x="106" y="428.5" font-size="12" fill="#1d1d1b" font-weight="650" text-anchor="middle">Is it both costly</text><text x="106" y="444.5" font-size="12" fill="#1d1d1b" font-weight="650" text-anchor="middle">and hard to undo?</text>
+<path d="M212 432 L241 432" fill="none" stroke="#6b6a65" stroke-width="1.5" marker-end="url(#sot-ask-g)"/><text x="213" y="426" font-size="12" fill="#1d1d1b" font-weight="650">yes</text>
+<rect x="244" y="402" width="116" height="60" rx="8" fill="#eaf6f0" stroke="#1f7a55" stroke-width="1.5"/><text x="254" y="420.0" font-size="13" fill="#1d1d1b" font-weight="650">A full page</text><text x="254" y="436.0" font-size="12" fill="#6b6a65">the options, for</text><text x="254" y="452.0" font-size="12" fill="#6b6a65">my desk</text>
+<path d="M106 474 L106 500" fill="none" stroke="#6b6a65" stroke-width="1.5" marker-end="url(#sot-ask-g)"/><text x="114" y="491.0" font-size="12" fill="#1d1d1b" font-weight="650">no</text>
+<rect x="16" y="502" width="180" height="50" rx="8" fill="#eaf6f0" stroke="#1f7a55" stroke-width="1.5"/><text x="26" y="523.0" font-size="13" fill="#1d1d1b" font-weight="650">One line and a pick</text><text x="26" y="539.0" font-size="12" fill="#6b6a65">I say yes or no</text>
+<rect x="0" y="570" width="360" height="40" rx="8" fill="#fbeeeb" stroke="#b23a2a" stroke-width="1.5" stroke-dasharray="5 4"/><text x="180.0" y="594.0" font-size="13" fill="#1d1d1b" font-weight="650" text-anchor="middle">No answer from me never counts as a yes</text>
+</svg>
+</figure>
 
 It's the [GTD](/gtd) triage, drop, do, delegate, defer, except now the agent runs it before I see the list. And no answer from me never counts as a yes.
 
@@ -372,3 +403,151 @@ Next for this section:
 
 - **Pick the channel from my attention.** It should follow where I am, and [which room I'm in](/manipulating-attention#three-rooms), without me asking.
 - **Send only the delta.** "Done, the second one too" beats a status report, because I already know the rest.
+
+## Appendix: the ideas behind this
+
+This post is one piece of a bigger set of ideas, and they're scattered all over the blog. Here's how they fit together. Tap a box to go to where I wrote about it.
+
+<figure style="margin:1.5em auto;max-width:560px;">
+<svg viewBox="-10 -10 380 482" role="img" aria-labelledby="sot-map-t sot-map-d" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" style="display:block;width:100%;height:auto;">
+<title id="sot-map-t">How the ideas connect</title>
+<desc id="sot-map-d">What I want, the motto and taste, leads to getting it in: this, talking and the second brain. That feeds the middle: chief of staff, covering for stalls, verification and one place to change. The middle feeds what comes out: the cockpit, the rich diff and explainers. My reaction goes back in. Beside all of it, my attention limits everything: energy and load, three rooms and open loops. Each box links to where I wrote about it.</desc>
+<rect x="-10" y="-10" width="380" height="482" rx="12" fill="#fbfaf7" stroke="#d9d5ca"/>
+<defs><marker id="sot-map-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#6b6a65"/></marker></defs>
+<rect x="0" y="0" width="104" height="462" rx="10" fill="#fbf3dc" stroke="#9a6a00" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="10" y="22" font-size="13" fill="#9a6a00" font-weight="650">My</text>
+<text x="10" y="38" font-size="13" fill="#9a6a00" font-weight="650">attention</text>
+<text x="10" y="56" font-size="12" fill="#9a6a00">limits it all</text>
+<a href="/manipulating-attention#one-model-fit-the-task-to-your-energy" style="text-decoration:none"><rect x="7" y="110" width="90" height="44" rx="8" fill="#ffffff" stroke="#6b6a65" stroke-width="1.5"/><text x="17" y="128.0" font-size="13" fill="#1d1d1b" font-weight="650" text-decoration="underline">Energy</text><text x="17" y="144.0" font-size="13" fill="#1d1d1b" font-weight="650" text-decoration="underline">and load</text></a>
+<a href="/manipulating-attention#three-rooms" style="text-decoration:none"><rect x="7" y="210" width="90" height="44" rx="8" fill="#ffffff" stroke="#6b6a65" stroke-width="1.5"/><text x="17" y="228.0" font-size="13" fill="#1d1d1b" font-weight="650" text-decoration="underline">Three</text><text x="17" y="244.0" font-size="13" fill="#1d1d1b" font-weight="650" text-decoration="underline">rooms</text></a>
+<a href="/gtd#open-loops-and-psychic-weight" style="text-decoration:none"><rect x="7" y="310" width="90" height="44" rx="8" fill="#ffffff" stroke="#6b6a65" stroke-width="1.5"/><text x="17" y="328.0" font-size="13" fill="#1d1d1b" font-weight="650" text-decoration="underline">Open</text><text x="17" y="344.0" font-size="13" fill="#1d1d1b" font-weight="650" text-decoration="underline">loops</text></a>
+<rect x="114" y="0" width="222" height="72" rx="10" fill="#ffffff" stroke="#6b6a65" stroke-width="1.5"/><text x="124" y="18" font-size="12" fill="#6b6a65" font-weight="650">WHAT I WANT</text>
+<a href="/motto#ai-native-ic-kids-growing-up-creating-at-the-speed-of-thought" style="text-decoration:none"><rect x="122" y="26" width="100" height="38" rx="8" fill="#ffffff" stroke="#6b6a65" stroke-width="1.5"/><text x="132" y="49.0" font-size="13" fill="#1d1d1b" font-weight="650" text-decoration="underline">The motto</text></a>
+<a href="/ai-optimism#ai-lets-you-create-at-the-speed-of-thought" style="text-decoration:none"><rect x="228" y="26" width="100" height="38" rx="8" fill="#ffffff" stroke="#6b6a65" stroke-width="1.5"/><text x="238" y="49.0" font-size="13" fill="#1d1d1b" font-weight="650" text-decoration="underline">Taste</text></a>
+<path d="M225 72 L225 90" fill="none" stroke="#6b6a65" stroke-width="1.5" marker-end="url(#sot-map-g)"/>
+<rect x="114" y="92" width="222" height="116" rx="10" fill="#e9f0f7" stroke="#2f5d8a" stroke-width="1.5"/><text x="124" y="110" font-size="12" fill="#2f5d8a" font-weight="650">IN</text>
+<a href="/mac-enabling-environment#what-sees" style="text-decoration:none"><rect x="122" y="118" width="100" height="38" rx="8" fill="#ffffff" stroke="#6b6a65" stroke-width="1.5"/><text x="132" y="141.0" font-size="13" fill="#1d1d1b" font-weight="650" text-decoration="underline">“This”</text></a>
+<a href="/ai-cockpit#voice-input---the-primary-interface" style="text-decoration:none"><rect x="228" y="118" width="100" height="38" rx="8" fill="#ffffff" stroke="#6b6a65" stroke-width="1.5"/><text x="238" y="141.0" font-size="13" fill="#1d1d1b" font-weight="650" text-decoration="underline">Talking</text></a>
+<a href="/ai-second-brain#second-brain-vs-larry-and-tony" style="text-decoration:none"><rect x="122" y="162" width="206" height="38" rx="8" fill="#ffffff" stroke="#6b6a65" stroke-width="1.5"/><text x="132" y="185.0" font-size="13" fill="#1d1d1b" font-weight="650" text-decoration="underline">Second brain</text></a>
+<path d="M225 208 L225 226" fill="none" stroke="#6b6a65" stroke-width="1.5" marker-end="url(#sot-map-g)"/>
+<rect x="114" y="228" width="222" height="116" rx="10" fill="#f3ecfa" stroke="#7a4fa8" stroke-width="1.5"/><text x="124" y="246" font-size="12" fill="#7a4fa8" font-weight="650">THE MIDDLE</text>
+<a href="/larry#what-its-like-using-larry-my-chief-of-staff" style="text-decoration:none"><rect x="122" y="254" width="100" height="38" rx="8" fill="#ffffff" stroke="#6b6a65" stroke-width="1.5"/><text x="132" y="269.0" font-size="13" fill="#1d1d1b" font-weight="650" text-decoration="underline">Chief</text><text x="132" y="285.0" font-size="13" fill="#1d1d1b" font-weight="650" text-decoration="underline">of staff</text></a>
+<a href="/vibing#why-multi-agent-covering-for-stalls" style="text-decoration:none"><rect x="228" y="254" width="100" height="38" rx="8" fill="#ffffff" stroke="#6b6a65" stroke-width="1.5"/><text x="238" y="269.0" font-size="13" fill="#1d1d1b" font-weight="650" text-decoration="underline">Covering</text><text x="238" y="285.0" font-size="13" fill="#1d1d1b" font-weight="650" text-decoration="underline">for stalls</text></a>
+<a href="/dark-factory#limit-1-verification-the-one-everyone-names" style="text-decoration:none"><rect x="122" y="298" width="100" height="38" rx="8" fill="#ffffff" stroke="#6b6a65" stroke-width="1.5"/><text x="132" y="321.0" font-size="13" fill="#1d1d1b" font-weight="650" text-decoration="underline">Verification</text></a>
+<a href="/whats-left#what-makes-software-safe-to-change" style="text-decoration:none"><rect x="228" y="298" width="100" height="38" rx="8" fill="#ffffff" stroke="#6b6a65" stroke-width="1.5"/><text x="238" y="313.0" font-size="13" fill="#1d1d1b" font-weight="650" text-decoration="underline">One place</text><text x="238" y="329.0" font-size="13" fill="#1d1d1b" font-weight="650" text-decoration="underline">to change</text></a>
+<path d="M225 344 L225 362" fill="none" stroke="#6b6a65" stroke-width="1.5" marker-end="url(#sot-map-g)"/>
+<rect x="114" y="364" width="222" height="98" rx="10" fill="#eaf6f0" stroke="#1f7a55" stroke-width="1.5"/><text x="124" y="382" font-size="12" fill="#1f7a55" font-weight="650">OUT</text>
+<a href="/ai-cockpit#why-you-need-a-cockpit" style="text-decoration:none"><rect x="122" y="390" width="100" height="66" rx="8" fill="#ffffff" stroke="#6b6a65" stroke-width="1.5"/><text x="132" y="419.0" font-size="13" fill="#1d1d1b" font-weight="650" text-decoration="underline">The</text><text x="132" y="435.0" font-size="13" fill="#1d1d1b" font-weight="650" text-decoration="underline">cockpit</text></a>
+<a href="/blog-editing-workflow#the-previewer" style="text-decoration:none"><rect x="228" y="390" width="100" height="30" rx="8" fill="#ffffff" stroke="#6b6a65" stroke-width="1.5"/><text x="238" y="409.0" font-size="13" fill="#1d1d1b" font-weight="650" text-decoration="underline">Rich diff</text></a>
+<a href="/explainers#ai-makes-explainers-critically-necessary" style="text-decoration:none"><rect x="228" y="426" width="100" height="30" rx="8" fill="#ffffff" stroke="#6b6a65" stroke-width="1.5"/><text x="238" y="445.0" font-size="13" fill="#1d1d1b" font-weight="650" text-decoration="underline">Explainers</text></a>
+<path d="M336 413 L348 413 L348 150 L339 150" fill="none" stroke="#6b6a65" stroke-width="1.5" marker-end="url(#sot-map-g)"/>
+<g transform="translate(362 282) rotate(-90)"><text x="0" y="0" font-size="12" fill="#6b6a65" text-anchor="middle">my reaction goes back in</text></g>
+</svg>
+</figure>
+
+### The ideas, one line each
+
+What I want:
+
+- **[The motto](/motto#ai-native-ic-kids-growing-up-creating-at-the-speed-of-thought):** measure the time from having the idea to holding the thing.
+- **[Taste](/ai-optimism#ai-lets-you-create-at-the-speed-of-thought):** making things got easy, so the hard part is knowing what's good.
+
+In:
+
+- **[“This”](/mac-enabling-environment#what-sees):** my Mac sees what I see, so I can point instead of explaining.
+- **[Talking](/ai-cockpit#voice-input---the-primary-interface):** I say things I'd never bother typing, and the agent works out what I meant.
+- **[Second brain](/ai-second-brain#second-brain-vs-larry-and-tony):** everything I've written down, so Larry can use it.
+
+The middle:
+
+- **[Chief of staff](/larry#what-its-like-using-larry-my-chief-of-staff):** I dictate from wherever I am, and Larry runs the agents.
+- **[Covering for stalls](/vibing#why-multi-agent-covering-for-stalls):** waiting on one agent breaks my flow, so I run several.
+- **[Verification](/dark-factory#limit-1-verification-the-one-everyone-names):** when checking is cheap, the agents can run without me.
+- **[One place to change](/whats-left#what-makes-software-safe-to-change):** if an agent has to guess where a change goes, it guesses differently each time.
+
+Out:
+
+- **[The cockpit](/ai-cockpit#why-you-need-a-cockpit):** the agents are fine, it's the human interface that's the bottleneck.
+- **[Rich diff](/blog-editing-workflow#the-previewer):** an edit comes back as the real page, with the changes marked on it.
+- **[Explainers](/explainers#ai-makes-explainers-critically-necessary):** AI builds faster than I can follow, so I ask it to explain what it built.
+
+My attention:
+
+- **[Energy and load](/manipulating-attention#one-model-fit-the-task-to-your-energy):** when I'm tired I can still do a quick yes or no, but nothing I have to hold in my head.
+- **[Three rooms](/manipulating-attention#three-rooms):** one to run things, one to make things, one to learn. Pick the room, not the task.
+- **[Open loops](/gtd#open-loops-and-psychic-weight):** my brain keeps going back to anything I haven't put somewhere it trusts.
+
+### From a thought to a creation
+
+There are three ways back in this loop, and only two of them need me.
+
+<figure style="margin:1.5em auto;max-width:560px;">
+<svg viewBox="-10 -10 380 672" role="img" aria-labelledby="sot-make-t sot-make-d" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" style="display:block;width:100%;height:auto;">
+<title id="sot-make-t">From a thought to a creation</title>
+<desc id="sot-make-d">A flowchart with loops. I say it, and what I’m looking at goes along. Larry looks it up before he asks me. Is it clear enough to build? No: Larry asks one question and I say more. Yes: the agents build it. Do the checks pass? No: back to the agents. Yes: it comes back to me as the finished thing. Is it right? No: I react, and that is my next input, back to the top. Yes: I merge it.</desc>
+<rect x="-10" y="-10" width="380" height="672" rx="12" fill="#fbfaf7" stroke="#d9d5ca"/>
+<defs><marker id="sot-make-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#6b6a65"/></marker></defs>
+<a href="#picking-up-context" style="text-decoration:none"><rect x="16" y="0" width="180" height="50" rx="8" fill="#e9f0f7" stroke="#2f5d8a" stroke-width="1.5"/><text x="26" y="21.0" font-size="13" fill="#1d1d1b" font-weight="650" text-decoration="underline">I say it</text><text x="26" y="37.0" font-size="12" fill="#6b6a65">my screen goes along</text></a>
+<path d="M106 50 L106 70" fill="none" stroke="#6b6a65" stroke-width="1.5" marker-end="url(#sot-make-g)"/>
+<a href="#processing-next" style="text-decoration:none"><rect x="16" y="72" width="180" height="50" rx="8" fill="#f3ecfa" stroke="#7a4fa8" stroke-width="1.5"/><text x="26" y="93.0" font-size="13" fill="#1d1d1b" font-weight="650" text-decoration="underline">Larry looks it up</text><text x="26" y="109.0" font-size="12" fill="#6b6a65">before he asks me</text></a>
+<path d="M106 122 L106 140" fill="none" stroke="#6b6a65" stroke-width="1.5" marker-end="url(#sot-make-g)"/>
+<path d="M106 142.0 L212.0 184 L106 226.0 L0.0 184 Z" fill="#ffffff" stroke="#1d1d1b" stroke-width="1.8" stroke-linejoin="round"/><text x="106" y="180.5" font-size="13" fill="#1d1d1b" font-weight="650" text-anchor="middle">Clear enough</text><text x="106" y="196.5" font-size="13" fill="#1d1d1b" font-weight="650" text-anchor="middle">to build?</text>
+<path d="M212 184 L241 184" fill="none" stroke="#6b6a65" stroke-width="1.5" marker-end="url(#sot-make-g)"/><text x="213" y="178" font-size="12" fill="#1d1d1b" font-weight="650">no</text>
+<a href="/interaction-model#what-i-mean-by-interaction-model" style="text-decoration:none"><rect x="244" y="154" width="94" height="60" rx="8" fill="#fbf3dc" stroke="#9a6a00" stroke-width="1.5"/><text x="254" y="180.0" font-size="13" fill="#1d1d1b" font-weight="650" text-decoration="underline">Larry asks</text><text x="254" y="196.0" font-size="12" fill="#6b6a65">one question</text></a>
+<path d="M106 226 L106 252" fill="none" stroke="#6b6a65" stroke-width="1.5" marker-end="url(#sot-make-g)"/><text x="114" y="243.0" font-size="12" fill="#1d1d1b" font-weight="650">yes</text>
+<rect x="16" y="254" width="180" height="50" rx="8" fill="#1d1d1b" stroke="#1d1d1b" stroke-width="1.5"/><text x="26" y="275.0" font-size="13" fill="#fbfaf7" font-weight="650">The agents build it</text><text x="26" y="291.0" font-size="12" fill="#d9d5ca">on the VM and the Macs</text>
+<path d="M106 304 L106 322" fill="none" stroke="#6b6a65" stroke-width="1.5" marker-end="url(#sot-make-g)"/>
+<path d="M106 324.0 L212.0 366 L106 408.0 L0.0 366 Z" fill="#ffffff" stroke="#1d1d1b" stroke-width="1.8" stroke-linejoin="round"/><text x="106" y="362.5" font-size="13" fill="#1d1d1b" font-weight="650" text-anchor="middle">Do the checks</text><text x="106" y="378.5" font-size="13" fill="#1d1d1b" font-weight="650" text-anchor="middle">pass?</text>
+<path d="M212 366 L236 366 L236 279 L199 279" fill="none" stroke="#6b6a65" stroke-width="1.5" marker-end="url(#sot-make-g)"/>
+<text x="242" y="318" font-size="12" fill="#1d1d1b" font-weight="650">no: back to</text>
+<text x="242" y="334" font-size="12" fill="#1d1d1b" font-weight="650">the agents</text>
+<path d="M106 408 L106 434" fill="none" stroke="#6b6a65" stroke-width="1.5" marker-end="url(#sot-make-g)"/><text x="114" y="425.0" font-size="12" fill="#1d1d1b" font-weight="650">yes</text>
+<a href="/blog-editing-workflow#the-previewer" style="text-decoration:none"><rect x="16" y="436" width="180" height="50" rx="8" fill="#eaf6f0" stroke="#1f7a55" stroke-width="1.5"/><text x="26" y="457.0" font-size="13" fill="#1d1d1b" font-weight="650" text-decoration="underline">It comes back to me</text><text x="26" y="473.0" font-size="12" fill="#6b6a65">as the finished thing</text></a>
+<path d="M106 486 L106 504" fill="none" stroke="#6b6a65" stroke-width="1.5" marker-end="url(#sot-make-g)"/>
+<path d="M106 506.0 L212.0 548 L106 590.0 L0.0 548 Z" fill="#ffffff" stroke="#1d1d1b" stroke-width="1.8" stroke-linejoin="round"/><text x="106" y="552.5" font-size="13" fill="#1d1d1b" font-weight="650" text-anchor="middle">Is it right?</text>
+<path d="M212 548 L241 548" fill="none" stroke="#6b6a65" stroke-width="1.5" marker-end="url(#sot-make-g)"/><text x="213" y="542" font-size="12" fill="#1d1d1b" font-weight="650">no</text>
+<a href="#review-surfaces-for-input" style="text-decoration:none"><rect x="244" y="518" width="94" height="60" rx="8" fill="#e9f0f7" stroke="#2f5d8a" stroke-width="1.5"/><text x="254" y="536.0" font-size="13" fill="#1d1d1b" font-weight="650" text-decoration="underline">I react</text><text x="254" y="552.0" font-size="12" fill="#6b6a65">my next</text><text x="254" y="568.0" font-size="12" fill="#6b6a65">input</text></a>
+<path d="M106 590 L106 616" fill="none" stroke="#6b6a65" stroke-width="1.5" marker-end="url(#sot-make-g)"/><text x="114" y="607.0" font-size="12" fill="#1d1d1b" font-weight="650">yes</text>
+<rect x="16" y="618" width="180" height="34" rx="8" fill="#eaf6f0" stroke="#1f7a55" stroke-width="1.5"/><text x="106.0" y="639.0" font-size="13" fill="#1d1d1b" font-weight="650" text-anchor="middle">I merge it</text>
+<path d="M338 548 L354 548 L354 25 L199 25" fill="none" stroke="#6b6a65" stroke-width="1.5" marker-end="url(#sot-make-g)"/>
+<path d="M338 184 L354 184" fill="none" stroke="#6b6a65" stroke-width="1.5"/>
+</svg>
+</figure>
+
+### What should I work on now?
+
+This one is about me, not the agents. It's the [energy and load grid](/manipulating-attention#one-model-fit-the-task-to-your-energy) as questions I can ask myself.
+
+<figure style="margin:1.5em auto;max-width:560px;">
+<svg viewBox="-10 -10 380 470" role="img" aria-labelledby="sot-now-t sot-now-d" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" style="display:block;width:100%;height:auto;">
+<title id="sot-now-t">What should I work on now?</title>
+<desc id="sot-now-d">A flowchart. Should it exist at all? No: drop it for good, on my won’t-touch list. Yes: is it a lot to hold in my head? If yes and I’m fresh: flow, one thing and nobody interrupts. If yes and I’m tired: it waits, or I avoid it and go to TikTok. If no and I’m fresh: save it, or I’d waste a fresh hour. If no and I’m tired: do it now, a quick yes or no, or tidying. Before I start, I pick where I’ll stop.</desc>
+<rect x="-10" y="-10" width="380" height="470" rx="12" fill="#fbfaf7" stroke="#d9d5ca"/>
+<defs><marker id="sot-now-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#6b6a65"/></marker></defs>
+<path d="M106 0.0 L212.0 42 L106 84.0 L0.0 42 Z" fill="#ffffff" stroke="#1d1d1b" stroke-width="1.8" stroke-linejoin="round"/><text x="106" y="38.5" font-size="13" fill="#1d1d1b" font-weight="650" text-anchor="middle">Should it</text><text x="106" y="54.5" font-size="13" fill="#1d1d1b" font-weight="650" text-anchor="middle">exist at all?</text>
+<path d="M212 42 L241 42" fill="none" stroke="#6b6a65" stroke-width="1.5" marker-end="url(#sot-now-g)"/><text x="213" y="36" font-size="12" fill="#1d1d1b" font-weight="650">no</text>
+<a href="/manipulating-attention#the-wont-touch-list" style="text-decoration:none"><rect x="244" y="12" width="116" height="60" rx="8" fill="#ffffff" stroke="#6b6a65" stroke-width="1.5"/><text x="254" y="30.0" font-size="13" fill="#1d1d1b" font-weight="650" text-decoration="underline">Drop it</text><text x="254" y="46.0" font-size="12" fill="#6b6a65">for good: my</text><text x="254" y="62.0" font-size="12" fill="#6b6a65">won’t-touch list</text></a>
+<path d="M106 84 L106 98 L180 98 L180 110" fill="none" stroke="#6b6a65" stroke-width="1.5" marker-end="url(#sot-now-g)"/>
+<text x="118" y="94" font-size="12" fill="#1d1d1b" font-weight="650">yes</text>
+<path d="M180 112.0 L274.0 154 L180 196.0 L86.0 154 Z" fill="#ffffff" stroke="#1d1d1b" stroke-width="1.8" stroke-linejoin="round"/><text x="180" y="150.5" font-size="13" fill="#1d1d1b" font-weight="650" text-anchor="middle">A lot to hold</text><text x="180" y="166.5" font-size="13" fill="#1d1d1b" font-weight="650" text-anchor="middle">in my head?</text>
+<path d="M86 154 L86 208" fill="none" stroke="#6b6a65" stroke-width="1.5" marker-end="url(#sot-now-g)"/>
+<text x="78" y="186" font-size="12" fill="#1d1d1b" font-weight="650" text-anchor="end">yes</text>
+<path d="M274 154 L274 208" fill="none" stroke="#6b6a65" stroke-width="1.5" marker-end="url(#sot-now-g)"/>
+<text x="282" y="186" font-size="12" fill="#1d1d1b" font-weight="650">no</text>
+<path d="M86 210.0 L146.0 252 L86 294.0 L26.0 252 Z" fill="#ffffff" stroke="#1d1d1b" stroke-width="1.8" stroke-linejoin="round"/><text x="86" y="256.5" font-size="13" fill="#1d1d1b" font-weight="650" text-anchor="middle">Am I fresh?</text>
+<path d="M274 210.0 L334.0 252 L274 294.0 L214.0 252 Z" fill="#ffffff" stroke="#1d1d1b" stroke-width="1.8" stroke-linejoin="round"/><text x="274" y="256.5" font-size="13" fill="#1d1d1b" font-weight="650" text-anchor="middle">Am I fresh?</text>
+<path d="M26 252 L26 312" fill="none" stroke="#6b6a65" stroke-width="1.5" marker-end="url(#sot-now-g)"/>
+<text x="32" y="303" font-size="12" fill="#1d1d1b" font-weight="650">yes</text>
+<path d="M146 252 L146 312" fill="none" stroke="#6b6a65" stroke-width="1.5" marker-end="url(#sot-now-g)"/>
+<text x="140" y="303" font-size="12" fill="#1d1d1b" font-weight="650" text-anchor="end">no</text>
+<path d="M214 252 L214 312" fill="none" stroke="#6b6a65" stroke-width="1.5" marker-end="url(#sot-now-g)"/>
+<text x="220" y="303" font-size="12" fill="#1d1d1b" font-weight="650">yes</text>
+<path d="M334 252 L334 312" fill="none" stroke="#6b6a65" stroke-width="1.5" marker-end="url(#sot-now-g)"/>
+<text x="328" y="303" font-size="12" fill="#1d1d1b" font-weight="650" text-anchor="end">no</text>
+<a href="/manipulating-attention#one-model-fit-the-task-to-your-energy" style="text-decoration:none"><rect x="0" y="314" width="86" height="78" rx="8" fill="#eaf6f0" stroke="#1f7a55" stroke-width="1.5"/><text x="10" y="333.0" font-size="13" fill="#1d1d1b" font-weight="650" text-decoration="underline">Flow</text><text x="10" y="349.0" font-size="12" fill="#6b6a65">one thing,</text><text x="10" y="365.0" font-size="12" fill="#6b6a65">nobody</text><text x="10" y="381.0" font-size="12" fill="#6b6a65">interrupts</text></a>
+<a href="/manipulating-attention#one-model-fit-the-task-to-your-energy" style="text-decoration:none"><rect x="92" y="314" width="82" height="78" rx="8" fill="#fbf3dc" stroke="#9a6a00" stroke-width="1.5"/><text x="102" y="333.0" font-size="13" fill="#1d1d1b" font-weight="650" text-decoration="underline">It waits</text><text x="102" y="349.0" font-size="12" fill="#6b6a65">or I avoid it</text><text x="102" y="365.0" font-size="12" fill="#6b6a65">and go to</text><text x="102" y="381.0" font-size="12" fill="#6b6a65">TikTok</text></a>
+<a href="/manipulating-attention#one-model-fit-the-task-to-your-energy" style="text-decoration:none"><rect x="186" y="314" width="82" height="78" rx="8" fill="#fbf3dc" stroke="#9a6a00" stroke-width="1.5"/><text x="196" y="333.0" font-size="13" fill="#1d1d1b" font-weight="650" text-decoration="underline">Save it</text><text x="196" y="349.0" font-size="12" fill="#6b6a65">I’d waste</text><text x="196" y="365.0" font-size="12" fill="#6b6a65">a fresh</text><text x="196" y="381.0" font-size="12" fill="#6b6a65">hour</text></a>
+<a href="/manipulating-attention#one-model-fit-the-task-to-your-energy" style="text-decoration:none"><rect x="274" y="314" width="86" height="78" rx="8" fill="#eaf6f0" stroke="#1f7a55" stroke-width="1.5"/><text x="284" y="333.0" font-size="13" fill="#1d1d1b" font-weight="650" text-decoration="underline">Do it now</text><text x="284" y="349.0" font-size="12" fill="#6b6a65">a quick yes</text><text x="284" y="365.0" font-size="12" fill="#6b6a65">or no, or</text><text x="284" y="381.0" font-size="12" fill="#6b6a65">tidying</text></a>
+<a href="/manipulating-attention#how-it-goes-wrong" style="text-decoration:none"><rect x="0" y="410" width="360" height="40" rx="8" fill="#fbeeeb" stroke="#b23a2a" stroke-width="1.5" stroke-dasharray="5 4"/><text x="180.0" y="434.0" font-size="13" fill="#1d1d1b" font-weight="650" text-anchor="middle" text-decoration="underline">Before I start, I pick where I’ll stop</text></a>
+</svg>
+</figure>
