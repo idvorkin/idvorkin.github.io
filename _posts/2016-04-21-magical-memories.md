@@ -17,6 +17,7 @@ Being a dealer of smiles and wonder is a priority in my life, and magic is my in
 
 <!-- vim-markdown-toc-start -->
 
+- [Freedom Magic](#freedom-magic)
 - [Early magic memories](#early-magic-memories)
 - [How I started](#how-i-started)
 - [Magic Get Together](#magic-get-together)
@@ -29,7 +30,6 @@ Being a dealer of smiles and wonder is a priority in my life, and magic is my in
   - [That's the coolest guy ever](#thats-the-coolest-guy-ever)
   - [Family Magic](#family-magic)
   - [Purple Intern Magic](#purple-intern-magic)
-  - [Freedom Magic](#freedom-magic)
 - [Training](#training)
 - [Philosophical Questions](#philosophical-questions)
   - [Wonder vs Joy vs Meaning vs Reactions](#wonder-vs-joy-vs-meaning-vs-reactions)
@@ -42,6 +42,20 @@ Being a dealer of smiles and wonder is a priority in my life, and magic is my in
 
 <!-- vim-markdown-toc-end -->
 <!-- prettier-ignore-end -->
+
+### Freedom Magic
+
+Magic is core to my identity. At my best, I practice 20 hours a week. I walk up to strangers and ask them to pick a card. That changed four months ago. One patch of ice, one bad landing, and magic transformed from absolute pleasure to searing pain. My wrist got better, but my magic was gone.
+
+My fate changed three weeks ago. I saw a woman that looked beaten down by life. Like instinct, I patted the side of my bag, and pulled out a deck of cards that was untouched for months. I asked her to pick a card and write down what she wanted on it. She wrote down freedom. I was a bit disappointed, I like it when magic is personal, and I figured freedom was some political cause. I was wrong.
+
+She placed the freedom card in the middle of the deck. I told her to focus on her freedom, and her card jumped to the top of the deck. She was surprised. The second time the freedom card jumped to the top, some wonder began creeping into her expression. The third time she was smiling. I told her _"Take this card, and remember whenever you concentrate on what you want, you'll get it."_ Surprised, she looked up, and said quietly _"I really needed that - thank you"_.
+
+The next day the woman caught my attention while I was going by and said _That magic thing you did was life-changing thank you_. I figured she wanted to say something nice so was lying. _"Glad you enjoyed it"_ I said without really stopping. But a lie can be enough, and I restarted my daily magic practice.
+
+Yesterday I ran into the woman and thanked her - _"When you told me the magic mattered to you, it inspired me to get back into magic"._ She was like, _"oh it was mutually beneficial then"._ She went on _" Literally 2 hours before you did that magic, I'd finalized my divorce of 15 years, and was lost._ She paused for a second, looked me in the eye and said - _"When you gave me that card, you literally handed me my freedom"._
+
+She got her freedom, I got my magic. What will you write on your card?
 
 ### Early magic memories
 
@@ -144,20 +158,6 @@ After warming up by doing the magic for a few interns, I went to the bathroom (I
 I asked Jeff to sign the card and place it in the deck. I then asked Jeff to concentrate on my right pocket, and when he did, the card appeared in the right pocket. Next I asked Jeff to concentrate on my left pocket. But the card wasn't there.
 
 When the card wasn't there, I told Jeff this magic is foolproof. If the card wasn't in my pocket, then you must have been concentrating on something else. Jeff rolled his eyes, giving me the "you're crappy at magic" look. Before he could open his mouth I said _"Jeff, look I know you're skeptical, but this magic is bulletproof. The only way that card isn't in my pocket is if you were concentrating on something else. What were you concentrating on?"_ Jeff was going to answer when the waitress made a startled sound, and started patting her blouse. To Jeff's surprise, and everyone else's entertainment, the signed card was in the waitress's blouse. Jeff turned very, very, very purple.
-
-#### Freedom Magic
-
-Magic is core to my identity. At my best, I practice 20 hours a week. I walk up to strangers and ask them to pick a card. That changed four months ago. One patch of ice, one bad landing, and magic transformed from absolute pleasure to searing pain. My wrist got better, but my magic was gone.
-
-My fate changed three weeks ago. I saw a woman that looked beaten down by life. Like instinct, I patted the side of my bag, and pulled out a deck of cards that was untouched for months. I asked her to pick a card and write down what she wanted on it. She wrote down freedom. I was a bit disappointed, I like it when magic is personal, and I figured freedom was some political cause. I was wrong.
-
-She placed the freedom card in the middle of the deck. I told her to focus on her freedom, and her card jumped to the top of the deck. She was surprised. The second time the freedom card jumped to the top, some wonder began creeping into her expression. The third time she was smiling. I told her _"Take this card, and remember whenever you concentrate on what you want, you'll get it."_ Surprised, she looked up, and said quietly _"I really needed that - thank you"_.
-
-The next day the woman caught my attention while I was going by and said _That magic thing you did was life-changing thank you_. I figured she wanted to say something nice so was lying. _"Glad you enjoyed it"_ I said without really stopping. But a lie can be enough, and I restarted my daily magic practice.
-
-Yesterday I ran into the woman and thanked her - _"When you told me the magic mattered to you, it inspired me to get back into magic"._ She was like, _"oh it was mutually beneficial then"._ She went on _" Literally 2 hours before you did that magic, I'd finalized my divorce of 15 years, and was lost._ She paused for a second, looked me in the eye and said - _"When you gave me that card, you literally handed me my freedom"._
-
-She got her freedom, I got my magic. What will you write on your card?
 
 ### Training
 

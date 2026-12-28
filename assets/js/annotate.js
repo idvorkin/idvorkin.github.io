@@ -50,7 +50,8 @@
                    error} says nothing was taken; with `unknown: true`, as with
                    a rejection, that it may have been. The tool
                    then never fetches. Comments are on, and there is no toggle,
-                   address, pairing, token, gist, Check, Talk or open PRs.
+                   address, pairing, token, gist, Check or open PRs, and Talk
+                   only with `talk` (below).
                    Nothing goes to `send` before a press of Send, and `read` is
                    called only for a page something was sent from: the note box
                    has Send beside Save, and no "straight to chat". In the chat
@@ -61,6 +62,17 @@
                    without one stay in memory, on the transport object.
                    #blog-annot-meta is not read: it would be the page's word.
                    A page whose query names it needs the `page` setting.
+    annotateTransport.talk   {open(), send(body)}: Talk, with a microphone that
+                   is the loader's, so the site is never granted one. `open`
+                   resolves to a recorder for one recording, shaped as a
+                   MediaRecorder (mimeType, state, start, stop, onstart with a
+                   timeStamp on the page's event clock, ondataavailable,
+                   onstop), with close() to turn the microphone off and, when it
+                   can tell, level(): 0 to 1, or null. A rejection's message is
+                   shown. `send` gets the body of a POST to /point-review and
+                   promises what that answers, as above. Stop keeps the
+                   recording and Send sends it. No live words, and no page id or
+                   file name in what was pointed at.
     window.annotateRoot   an element or a shadow root, which may be closed: every
                    part and style goes in it. Only the highlight on the quoted
                    words stays in the page. With a shadow root, keys and clicks
@@ -260,6 +272,15 @@
   keeps it too (same id, so a duplicate wakes nobody), until the page reloads. There is no gist
   fallback for audio.
 
+  PLACE (asked for so that repeated words can be told apart): a
+  note on selected text knows where it was made: `selector` (tag names and
+  counts, the shortest path that finds only that element; never an id, a class
+  or another attribute, which can be private) and, when the words are on the
+  page more than once, `match` of `matches`. /blog-review gets them as fields
+  beside prefix and suffix. A chat message gets one last line: Place: main >
+  p:nth-of-type(3), match 2 of 2, after "...", before "...". The mark on the
+  page goes by them too, where the words around two matches are the same.
+
   NOTHING TYPED IS LOST. What is in the note box, the chat box and Talk's box
   is kept as it is typed, by page and by spot (the quote, or the note being
   edited), so a reload, a tap outside the box, Escape or another page never
@@ -396,6 +417,12 @@
       ? t
       : null;
   })(window.annotateTransport);
+  // The loader's own microphone and its own way to /point-review, or null.
+  var TALK = (function (t) {
+    return t && typeof t.open === "function" && typeof t.send === "function"
+      ? t
+      : null;
+  })(TRANSPORT && TRANSPORT.talk);
   var ROOT = (function (r) {
     var node = r && (r.nodeType === 1 || r.nodeType === 11);
     return node && r.id !== "annotateRoot" ? r : null;
@@ -1107,9 +1134,11 @@
       quote =
         el.getAttribute("alt") ||
         el.getAttribute("title") ||
-        String(el.getAttribute("src") || "")
-          .split("/")
-          .pop();
+        (TRANSPORT
+          ? ""
+          : String(el.getAttribute("src") || "")
+              .split("/")
+              .pop());
     else if (tag === "svg")
       quote =
         el.getAttribute("aria-label") ||
@@ -1117,7 +1146,8 @@
         el.textContent;
     else quote = el.textContent;
     var out = { tag: tag, heading: heading, quote: talkClean(quote, 160) };
-    if (el.id) out.id = talkClean(el.id, 100);
+    // On any page of the web an id or a file name can be someone's account.
+    if (el.id && !TRANSPORT) out.id = talkClean(el.id, 100);
     return out;
   }
 
@@ -1922,7 +1952,59 @@
         // ones it can't find rather than guessing.
       }
 
-      return { quote: quote, prefix: prefix, suffix: suffix };
+      return Object.assign(
+        { quote: quote, prefix: prefix, suffix: suffix },
+        placeOf(range, quote)
+      );
+    }
+
+    // See PLACE. Which of the quote's matches this is, and the element it is in.
+    function placeOf(range, quote) {
+      var out = { selector: selectorOf(range.commonAncestorContainer) };
+      var page = shownText();
+      var hits = findHits(page.text, quote);
+      if (hits.length < 2) return out;
+      out.matches = hits.length;
+      for (var i = 0, n = 0; i < hits.length; i++) {
+        while (
+          page.pieces[n + 1] &&
+          page.pieces[n + 1].at <= hits[i][0]
+        )
+          n++;
+        // the first one that does not begin before the selection does
+        if (
+          range.comparePoint(
+            page.pieces[n].node,
+            hits[i][0] - page.pieces[n].at
+          ) >= 0
+        ) {
+          out.match = i + 1;
+          break;
+        }
+      }
+      return out;
+    }
+
+    // The shortest path of tag names and counts that finds only this element,
+    // or "": the Cockpit takes nothing else, and no more than 400 characters.
+    function selectorOf(node) {
+      var el = node.nodeType === 1 ? node : node.parentElement;
+      var path = "";
+      for (; el; el = el.parentElement) {
+        var tag = el.localName;
+        var same = [].filter.call(
+          el.parentElement ? el.parentElement.children : [],
+          function (c) {
+            return c.localName === tag;
+          }
+        );
+        if (!/^[a-z][a-z0-9-]*$/.test(tag)) return ""; // CSS can't say it as it is
+        if (same.length > 1)
+          tag += ":nth-of-type(" + (same.indexOf(el) + 1) + ")";
+        path = tag + (path && " > " + path);
+        if (document.querySelectorAll(path).length === 1) break;
+      }
+      return path.length > 400 ? "" : path;
     }
 
     // ------------------------------------------------------- page versioning
@@ -2374,7 +2456,7 @@
             "chat",
             "Chat"
           )) +
-      (OWN_WAY
+      (OWN_WAY && !TALK
         ? ""
         : iconButton(
             'id="blog-annot-talk" class="ba-ico" hidden title="' + TALK_TITLE + '"',
@@ -2724,20 +2806,42 @@
       if (e.persisted) askStates();
     });
 
+    // Every [start, end] of the quote in the text. Whitespace may differ. In
+    // steps, since one pattern of 2000 words overflows the browser's stack.
+    var HIT_STEP = 200; // words
+    function findHits(text, quote) {
+      var words = String(quote || "").match(/\S+/g) || [];
+      var steps = [];
+      for (var w = 0; w < words.length; w += HIT_STEP)
+        steps.push(
+          new RegExp(
+            (w ? "\\s*" : "") +
+              words
+                .slice(w, w + HIT_STEP)
+                .map(function (word) {
+                  return word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+                })
+                .join("\\s*"),
+            w ? "y" : "g"
+          )
+        );
+      var hits = [];
+      for (var m; steps.length && (m = steps[0].exec(text));) {
+        var end = steps[0].lastIndex;
+        for (var i = 1; i < steps.length && end; i++) {
+          steps[i].lastIndex = end;
+          end = steps[i].test(text) ? steps[i].lastIndex : 0;
+        }
+        if (end) hits.push([m.index, end]);
+        steps[0].lastIndex = end || m.index + 1;
+      }
+      return hits;
+    }
+
     // The quote in the text on show (the diff view while that is open), or
-    // null. Whitespace may differ; of repeats, the one whose surroundings
-    // best match the saved prefix and suffix.
+    // null. Of repeats, the one whose surroundings best match the saved
+    // prefix and suffix; of those that match alike, the one it was made on.
     function findQuote(page, a) {
-      var words = String(a.quote || "").match(/\S+/g);
-      if (!words) return null;
-      var re = new RegExp(
-        words
-          .map(function (w) {
-            return w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-          })
-          .join("\\s*"),
-        "g"
-      );
       function squash(t) {
         return String(t || "").replace(/\s+/g, "");
       }
@@ -2756,21 +2860,22 @@
       var after = squash(a.suffix);
       var best = null;
       var bestScore = -1;
-      page.hits = 0;
-      for (var m; (m = re.exec(page.text));) {
-        page.hits++;
-        var end = m.index + m[0].length;
+      var hits = findHits(page.text, a.quote);
+      page.hits = hits.length;
+      hits.forEach(function (hit, i) {
         var score =
           same(
-            squash(page.text.slice(Math.max(0, m.index - 80), m.index)),
+            squash(page.text.slice(Math.max(0, hit[0] - 80), hit[0])),
             before,
             true
-          ) + same(squash(page.text.slice(end, end + 80)), after, false);
+          ) +
+          same(squash(page.text.slice(hit[1], hit[1] + 80)), after, false) +
+          (a.matches === hits.length && a.match === i + 1 ? 0.5 : 0);
         if (score > bestScore) {
           bestScore = score;
-          best = [m.index, end];
+          best = hit;
         }
-      }
+      });
       if (!best) return null;
       var range = document.createRange();
       page.pieces.forEach(function (p) {
@@ -3349,6 +3454,11 @@
       }
       if (sel_info.diff) entry.diff = sel_info.diff;
       if (sel_info.kind) entry.kind = sel_info.kind;
+      if (sel_info.selector) entry.selector = sel_info.selector;
+      if (sel_info.match) {
+        entry.match = sel_info.match;
+        entry.matches = sel_info.matches;
+      }
       return entry;
     }
 
@@ -3928,6 +4038,9 @@
             quote: a.quote || "",
             prefix: a.prefix || "",
             suffix: a.suffix || "",
+            selector: a.selector,
+            match: a.match,
+            matches: a.matches,
             intent: a.intent || DEFAULT_INTENT,
             note: a.comment || "",
           };
@@ -4212,19 +4325,50 @@
       });
     }
 
+    // Where a note was made, for a message that has no fields for it: tag names
+    // and counts only (an id or a class can be private), then a few words of
+    // the text on each side.
+    function placeText(a) {
+      if (!a.selector) return "";
+      function words(text, cut) {
+        return String(text || "")
+          .replace(cut, "")
+          .replace(/["“”]/g, "'")
+          .replace(/\s+/g, " ")
+          .trim();
+      }
+      // a full-length piece begins, or ends, in the middle of a word
+      var before = words(
+        a.prefix,
+        String(a.prefix).length < CTX ? "" : /^\S*\s/
+      );
+      var after = words(a.suffix, String(a.suffix).length < CTX ? "" : /\s\S*$/);
+      return (
+        "Place: " +
+        a.selector +
+        (a.match ? ", match " + a.match + " of " + a.matches : "") +
+        (before ? ', after "' + before + '"' : "") +
+        (after ? ', before "' + after + '"' : "")
+      );
+    }
+
     // A note as a chat message, in the words of docs/page-comments.md. The
-    // Cockpit takes 4000 characters, so a long quote gives way to the note.
+    // Cockpit takes 4000 characters, so a long quote gives way to the note, and
+    // the place to both.
     function noteText(a) {
       var intent = a.intent || DEFAULT_INTENT;
       var quote = String(a.quote || "").replace(/\s+/g, " ").trim();
       if (quote.length > 1500) quote = quote.slice(0, 1500) + "…";
-      return (
+      var text =
         (intent === DEFAULT_INTENT ? "" : "[" + intent + "] ") +
         '"' +
         quote +
         '"' +
-        (a.comment ? " — " + a.comment.trim() : "")
-      );
+        (a.comment ? " — " + a.comment.trim() : "");
+      var place = placeText(a);
+      return place && text.length + place.length < 4000
+        ? text + "\n" + place
+        : text;
     }
 
     // One page's batch as the review.json a Send writes to its own gist:
@@ -5937,12 +6081,13 @@
     var talkSending = false;
     var talkSure = 0; // Discard was tapped once, until this time
     var talkTick = null;
-    var TALK_OK = !!(
-      !OWN_WAY &&
-      window.MediaRecorder &&
-      navigator.mediaDevices &&
-      navigator.mediaDevices.getUserMedia
-    );
+    var TALK_OK = OWN_WAY
+      ? !!TALK
+      : !!(
+          window.MediaRecorder &&
+          navigator.mediaDevices &&
+          navigator.mediaDevices.getUserMedia
+        );
 
     var talkBox = document.createElement("div");
     talkBox.id = "blog-annot-talkbox";
@@ -5972,7 +6117,7 @@
     // send, then start over
     talkBox.querySelector(".bat-next .ba-svg").insertAdjacentHTML("afterend", icon("again"));
     nameOnHold(talkBox);
-    if (!OWN_WAY) put(talkBox);
+    if (talkBtn) put(talkBox);
     var talkTa = talkBox.querySelector("textarea");
     function talkPart(name) {
       return talkBox.querySelector(".bat-" + name);
@@ -5991,7 +6136,7 @@
       else talkBox.removeAttribute("data-rec");
       talkPart("bar").hidden = !rec;
       talkTa.hidden = !it.live;
-      talkPart("stop").hidden = !rec || !it.live;
+      talkPart("stop").hidden = !rec || (!it.live && !TALK);
       talkPart("stop").disabled = talkSending;
       var sure = Date.now() < talkSure;
       setWords(talkPart("discard"), sure ? "Really discard?" : "Discard", sure);
@@ -6170,27 +6315,36 @@
     // The bar: how loud the mic is, off the recording's own stream.
     function talkMeter(mine) {
       var an;
-      try {
-        an = mine.ctx.createAnalyser();
-        an.fftSize = 1024;
-        mine.ctx.createMediaStreamSource(mine.stream).connect(an);
-      } catch (e) {
-        return; // no Web Audio: no bar, the recording is the same
-      }
-      var buf = new Float32Array(an.fftSize);
-      var bar = talkPart("level").firstChild;
-      var since = Date.now();
-      mine.meter = setInterval(function () {
+      var buf;
+      if (!TALK)
+        try {
+          an = mine.ctx.createAnalyser();
+          an.fftSize = 1024;
+          mine.ctx.createMediaStreamSource(mine.stream).connect(an);
+          buf = new Float32Array(an.fftSize);
+        } catch (e) {
+          return; // no Web Audio: no bar, the recording is the same
+        }
+      else if (!mine.rec.level) return;
+      // 0 to 1, or null while there is nothing to measure with
+      function loudness() {
+        if (TALK) return mine.rec.level();
         an.getFloatTimeDomainData(buf);
         var sum = 0;
         for (var i = 0; i < buf.length; i++) sum += buf[i] * buf[i];
-        var v = Math.sqrt(sum / buf.length);
+        return Math.sqrt(sum / buf.length);
+      }
+      var bar = talkPart("level").firstChild;
+      var since = Date.now();
+      mine.meter = setInterval(function () {
+        var v = loudness();
+        if (v === null) return;
         bar.style.width = Math.round(Math.min(1, v * TALK_GAIN) * 100) + "%";
         if (v > 0.003) mine.sound = true;
         else if (
           !mine.sound &&
           !mine.quiet &&
-          mine.ctx.state === "running" &&
+          (TALK || mine.ctx.state === "running") &&
           Date.now() - since > TALK_QUIET_MS
         ) {
           mine.quiet = true;
@@ -6266,6 +6420,13 @@
       keep(talkKey(it), text ? { text: text } : null);
     }
 
+    function talkMicOff(stream) {
+      if (TALK) return stream.close();
+      stream.getTracks().forEach(function (tr) {
+        tr.stop();
+      });
+    }
+
     // `last`: the recording "Send + next" just ended, whose open microphone
     // and audio this one takes over.
     function talkStart(last) {
@@ -6276,32 +6437,38 @@
       var ctx = last ? last.ctx : null;
       try {
         // in the tap itself, or an iPhone leaves it suspended
-        if (!last)
+        if (!last && !TALK)
           ctx = new (window.AudioContext || window.webkitAudioContext)();
         if (ctx && ctx.state === "suspended") ctx.resume();
       } catch (e) {
         /* no Web Audio: no bar and no live words */
       }
       return Promise.all([
-        last ? last.stream : navigator.mediaDevices.getUserMedia({ audio: true }),
+        TALK
+          ? Promise.resolve().then(function () {
+              return TALK.open();
+            })
+          : last
+            ? last.stream
+            : navigator.mediaDevices.getUserMedia({ audio: true }),
         talkWords(ctx),
       ]).then(
         function (got) {
-          var stream = got[0];
+          var stream = got[0]; // of a loader: its recorder, which owns one
           if (!live || !talk || !talk.starting) {
             // Comments went off while the mic prompt was up
-            stream.getTracks().forEach(function (tr) {
-              tr.stop();
-            });
+            talkMicOff(stream);
             if (ctx) ctx.close();
             talk = null;
             talkRender();
             return;
           }
-          var mime = talkMime();
-          var rec = mime
-            ? new MediaRecorder(stream, { mimeType: mime })
-            : new MediaRecorder(stream);
+          var mime = TALK ? "" : talkMime();
+          var rec = TALK
+            ? stream
+            : mime
+              ? new MediaRecorder(stream, { mimeType: mime })
+              : new MediaRecorder(stream);
           talk = {
             rec: rec,
             stream: stream,
@@ -6418,11 +6585,10 @@
       clearInterval(mine.meter);
       if (mine.stopWords) mine.stopWords();
       function micOff() {
-        mine.stream.getTracks().forEach(function (tr) {
-          tr.stop();
-        });
+        talkMicOff(mine.stream);
       }
-      if (!mine.next) micOff();
+      // a loader's recorder is one recording's; the next opens its own
+      if (!mine.next || TALK) micOff();
       var length = Math.round(mine.started ? Date.now() - mine.started : 0);
       if (!mine.dropped && mine.chunks.length) {
         talkSending = true; // the box holds still for its last words
@@ -6436,7 +6602,7 @@
         // Comments off or Discard may have come after the tap
         var next = mine.next && !mine.cancelled && !mine.dropped && mine.chunks.length;
         if (!next) {
-          if (mine.next) micOff();
+          if (mine.next && !TALK) micOff();
           if (mine.ctx) mine.ctx.close();
         }
         talkSending = false;
@@ -6476,8 +6642,10 @@
           talkHandOver();
           return talkStart(mine);
         }
-        // no words to look over: Stop sends, as Send does
-        if (!mine.cancelled && (mine.send || !mine.live)) return talkSend();
+        // no words to look over: Stop sends, as Send does. Not on a loader's
+        // page, where nothing goes before a press of Send.
+        if (!mine.cancelled && (mine.send || (!mine.live && !TALK)))
+          return talkSend();
         talkSay(
           !mine.live
             ? "Recorded, not sent."
@@ -6512,6 +6680,7 @@
         body.text = text;
         if (!it.whole) body.text_whole = false;
       }
+      if (TALK) return talkHand(body);
       var init = {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -6529,6 +6698,30 @@
             throw new Error("Cockpit returned " + res.status);
           }
         );
+      });
+    }
+    // A recording to the loader, which posts it.
+    function talkHand(body) {
+      var timer;
+      return Promise.race([
+        Promise.resolve()
+          .then(function () {
+            return TALK.send(body);
+          })
+          .then(function (out) {
+            if (!out || out.ok === false)
+              throw new Error((out && out.error) || "there was no answer");
+            // what tells that a send happened, so Chat looks for the answer
+            keep(SENT_FROM_KEY + body.page_url, { at: Date.now() });
+            return out;
+          }),
+        new Promise(function (_, fail) {
+          timer = setTimeout(function () {
+            fail(new Error("no answer in " + TALK_TIMEOUT_MS / 1000 + " s"));
+          }, TALK_TIMEOUT_MS);
+        }),
+      ]).finally(function () {
+        clearTimeout(timer);
       });
     }
     function talkWhy(err) {

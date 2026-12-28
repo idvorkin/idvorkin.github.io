@@ -24,6 +24,22 @@ My CHOP page started in August 2024 as a checkpoint file about Cursor's tab comp
 - [August to October 2026: The Herd Gets Tooling](#august-to-october-2026-the-herd-gets-tooling)
 - [What I Was Reading](#what-i-was-reading)
 - [The 2024 Predictions, Graded in 2026](#the-2024-predictions-graded-in-2026)
+- [The Long View](#the-long-view)
+  - [When Models Get Smarter](#when-models-get-smarter)
+  - [What Management Taught Me About AI](#what-management-taught-me-about-ai)
+  - [The Evolution of Junior Developers](#the-evolution-of-junior-developers)
+  - [Revenge of the SDET](#revenge-of-the-sdet)
+  - [Hyper-Personalized Software](#hyper-personalized-software)
+  - [The Joy Question](#the-joy-question)
+  - [The Flow Question](#the-flow-question)
+  - [What I'm Betting On](#what-im-betting-on)
+  - [The Enabling Environment](#the-enabling-environment)
+  - [My Relationship with Tools](#my-relationship-with-tools)
+  - [Is This a Waste?](#is-this-a-waste)
+- [Open Questions](#open-questions)
+  - [What happens when execution is no longer the bottleneck?](#what-happens-when-execution-is-no-longer-the-bottleneck)
+  - [What happens post-singularity?](#what-happens-post-singularity)
+  - [Is sloppy process okay if agents can clean up the mess?](#is-sloppy-process-okay-if-agents-can-clean-up-the-mess)
 
 <!-- vim-markdown-toc-end -->
 <!-- prettier-ignore-end -->
@@ -230,3 +246,148 @@ Two ways to use AI. Getting help: AI as the interactive replacement for Stack Ov
 | Source control and multi windows will solve "fast when AI is slow" (Jun 2025)              | True: a worktree per agent and a multiplexer that knows what an agent is.                                                                                                                                      |
 | Don't run four agents (Aug 2025)                                                           | Reversed, by tooling rather than discipline. The ladder is in [The Herd](/chop#the-herd-one-agent-to-a-city).                                                                                                  |
 | CHOP is a 30% productivity boost (Yegge, 2024)                                             | An undercount. The right unit stopped being my output and became [how many projects I'm willing to start](/how-igor-chops#command-line-pwas-and-now-apps).                                                     |
+
+## The Long View
+
+These essays used to close [How Igor CHOPs](/how-igor-chops).
+
+### When Models Get Smarter
+
+Looking at [how fast things are moving](https://idvorkin-how-long-since-ai.surge.sh/?show=tool), a natural question: what happens when models get smarter? For this, read [Situational Awareness](https://situational-awareness.ai/) - it introduces the concept of "OOMs" or orders of magnitude in capability.
+
+Given history, I imagine there will be more OOMs. But honestly, even if there aren't, we're at the point of electricity being invented. Thomas Edison invented it, and then how long did it take to find all the applications? A really long time. We're still early.
+
+### What Management Taught Me About AI
+
+Good delegation to humans requires clear expectations, appropriate context, and defined success criteria. Same with AI.
+
+When delegation fails, it's usually because:
+
+- The task wasn't well-specified (AI hallucinates requirements)
+- Success criteria were unclear (AI optimizes for the wrong thing)
+- I didn't give enough context (AI makes reasonable but wrong assumptions)
+
+The conventions repo and CLAUDE.md are essentially delegation infrastructure - encoding all the context an AI needs to work autonomously.
+
+### The Evolution of Junior Developers
+
+You don't need to know the "how" nearly as much anymore. The key skill becomes spec/verify - which is closer to PM than traditional engineering.
+
+And what do PMs do? Two things: understand the business, and understand people - helping people feel good about what's happening. Those skills don't go away. If anything, they become more important when the "how" is increasingly handled by AI.
+
+We have junior PMs. Maybe that's the new on-ramp.
+
+### Revenge of the SDET
+
+Back when I started in programming, we had SDETs - Software Development Engineers in Test. They were software engineers who focused more on testing than writing the actual code. These folks were kind of looked down upon, and the role eventually disappeared at most companies.
+
+But now in the CHOP world? Testing is actually the most important thing. It's all about the evals. The person who can specify what "correct" looks like, write the tests that verify it, and evaluate whether the AI's output meets the bar - that's the bottleneck skill now.
+
+The SDETs were ahead of their time.
+
+### Hyper-Personalized Software
+
+With coding so easy, might as well make a tool just for your use case. No need to find an app that's 80% right - build exactly what you want in an afternoon.
+
+I think there's a pendulum here:
+
+- 90s: Every company needed their own IT department
+- 2000s: SaaS - rent the same software as everyone else
+- 2030s: Single dev does all the required tooling, personalized to their exact needs
+
+My most optimistic view: the cost of software goes down, so an engineer like me can be more ambitious, so demand for software goes up. A company that would never have dreamed of a custom CRM for its industry, because it took twenty engineers a year, is in the market when it takes four engineers three months.
+
+See more in my [hyper-personalization](/hyper-personal) post. Examples from my own life: [handwriting journal workflow](/process-journal#current-workflow), [mortality software](/mortality-software), [explainers](/explainers), [all my pet projects](/pet-projects).
+
+### The Joy Question
+
+Does CHOP kill the joy of coding? See the deeper exploration in [Will CHOP Kill the Joy of Coding?](/chop#will-chop-kill-the-joy-of-coding).
+
+My take: the joy shifts, it doesn't disappear. Less joy in typing code, more joy in:
+
+- Designing systems at a higher level
+- Crafting the perfect specification
+- Building the enabling environment itself
+- Solving problems I couldn't tackle alone
+
+It's like the transition from assembly to high-level languages. Some people mourned losing the craft of register allocation. Most found new joys in the problems they could now solve.
+
+### The Flow Question
+
+Someone asked me: "Can you still get flow when you're chopping? You're not even writing the code." They assumed no — that flow lives in the typing.
+
+I'm in flow constantly. It comes from orchestrating — juggling two or three agents at different points in their loops, nudging one, reviewing another, letting the third cook. That rhythm is its own zone, which is exactly why I built [the cockpit](/how-igor-chops#the-control-panel---for-this-human). And it comes from mastery — I'm nowhere near done learning how to operate these things (see [/ai-operator](/ai-operator)), and challenge-meeting-skill is where flow has always lived.
+
+That's where the joy of chopping comes from for me. Not mourning the typing — being in the zone while orchestrating a team.
+
+The honest counterpoint: [Sean Goedecke frames](https://www.seangoedecke.com/how-to-keep-thinking/) this exact mode as a frenetic game show — all rapid skimming and judging, crowding out the slow hammock time deep thought needs. My take on that trade is in [vibing](/vibing#all-game-show-no-hammock).
+
+### What I'm Betting On
+
+- **Practice and self-improvement always win**: The tools change, but [learning new skills](/new-skills) is the constant. You're going to suck until you die - that's just how mastery works.
+- **Conventions become critical**: As AI gets smarter, the bottleneck shifts to specification quality. CLAUDE.md-style files will matter more, not less.
+- **Verification beats implementation**: Knowing _what_ to build and _how to verify_ it matters more than _how_ to build it. The full ordering is in [The Skills That Matter Now](/chop#the-skills-that-matter-now).
+- **Multi-agent coordination will improve**: Today's pain of running parallel agents is a tooling problem, not a fundamental limit. (Scored a year on: worktrees, Herdr, and the city took most of the pain; see [the herd](/chop#the-herd-one-agent-to-a-city).)
+- **The enabling environment philosophy applies more than ever**: The winners will be those who invest in reducing friction.
+
+### The Enabling Environment
+
+{% include summarize-page.html src="/enable" %}
+
+This philosophy is _why_ I invest in CHOP infrastructure. Every minute spent on VM setup, conventions, and tooling is friction removed from future work. The enabling environment isn't about productivity for its own sake - it's about creating the conditions where good work can happen naturally.
+
+CHOP is the latest chapter in this story: building systems that let me focus on the interesting problems while automating the tedious ones.
+
+### My Relationship with Tools
+
+I've always been a tool nerd. VIM since forever. Command line over GUI. Custom scripts for everything. The joy isn't just efficiency - it's the craft of building your own workshop.
+
+CHOP fits this pattern: I'm not just using AI, I'm building an AI-augmented development environment. The VMs, the conventions, the workflows - they're all tools I'm crafting for a new kind of work.
+
+### Is This a Waste?
+
+Every month your setup is stale. New models drop. New tools appear. Best practices from six months ago are now anti-patterns. Is it even worth trying to keep up?
+
+I spent years mastering VIM. Was that a waste? I built elaborate tmux workflows. Will that matter in two years? (Partly answered: [Herdr replaced them](/how-igor-chops#the-upgrade-herdr) within the year.) I'm investing in VM infrastructure and conventions. Is this the buggy whip factory of 2025?
+
+My answer: **it depends on what you're actually learning.**
+
+- Learning specific keystrokes? Maybe a waste.
+- Learning to reduce friction and build enabling environments? Transferable forever.
+- Learning a specific tool's quirks? Probably temporary.
+- Learning how to delegate effectively to agents? That's the new core skill.
+
+The meta-skill is knowing which investments compound and which depreciate. Right now, I'm betting that _orchestration_ skills (conventions, delegation, verification) will outlast _implementation_ skills (specific languages, specific tools).
+
+## Open Questions
+
+### What happens when execution is no longer the bottleneck?
+
+Right now, we're still limited by how fast we can build things. But that's changing fast. What becomes the constraint then?
+
+**How do organizations handle 200x more projects?** Imagine a company like Meta that used to run N projects because engineering capacity was the limit. Now they can run 200N projects. How do they even assess them all? How do they A/B test that many variants? It's going to be a crazy world.
+
+My current answer is two jobs - articulating what should be built, and making sure it's right as agents keep changing it - in [What's Left in Engineering?](/whats-left).
+
+**Reviews become more expensive than creation.** LLVM hit this with PRs - they had to create a [whole AI tool policy](https://discourse.llvm.org/t/rfc-llvm-ai-tool-policy-human-in-the-loop/89159) because reviewing AI-generated contributions takes more human time than the AI spent creating them. TL;DR: You're responsible for anything your AI creates. If you can't answer questions about what the AI did, your PR fails. But this applies to everything - not just code.
+
+### What happens post-singularity?
+
+First, what's a singularity? It's when AI can generate the majority of economic value with a very small group of people who have a ton of leverage.
+
+At that point, two problems:
+
+1. **How do people eat?** There are solutions - easier said than done - like UBI.
+2. **How do people have purpose?** This one is even harder. I feel it in my bones. But you know what? Humans have always figured it out, and I'm sure they'll do it again.
+
+### Is sloppy process okay if agents can clean up the mess?
+
+[Beads](https://github.com/steveyegge/beads) constantly gets into broken states - leftover file leases, corrupted issue data, stale git references. Traditional software engineering says: prevent these states, make workflows deterministic, fail fast. But here's the thing: agents just... fix it. They see the mess, figure out what went wrong, and recover.
+
+Steve Yegge describes using [MCP Agent Mail](https://github.com/Dicklesworthstone/mcp_agent_mail) for multi-agent coordination: "You just give them a task and tell them to sort it out amongst themselves. There's no ego, so they quickly decide on a leader and split things up... Although it seems crazy to work that way, the agents just figure it out—they're quite resilient." See his [Beads Best Practices](https://steve-yegge.medium.com/beads-best-practices-2db636b9760c) post.
+
+This raises uncomfortable questions: If agents can recover from any workflow mess, do we still need disciplined processes? We've spent decades building guardrails to prevent non-deterministic states because _humans_ can't handle the chaos. But agents can. Maybe the discipline shifts from _how you work_ to _what you produce_. Maybe it's fine if your agents are sloppy, leave garbage lying around, and get into weird states - as long as the output is correct. The craftsmanship moves from the process to the artifact. I don't know what to do with this yet.
+
+The newer datapoint cuts the other way. An autonomous maintainer on the Beads project [shipped a release nobody approved](/ai-journal#an-agent-shipped-a-release-nobody-approved--and-the-postmortem-is-boring), because the real release process lived in private conversations and not in the file she read. Sloppy state was fine; sloppy _process_ was the bug. Maybe the discipline that survives is the kind you can write down for the agent.
+
+(By the way, this is how I use voice. My voice input ends up being garbage - half-formed thoughts, wrong words, trailing off mid-sentence - but agents figure out what I meant and respond to my intent, not my mangled transcription. Even the _input_ can be sloppy now.)

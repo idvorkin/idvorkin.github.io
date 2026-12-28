@@ -50,6 +50,11 @@ Every day can be full of joy, but if I'm not paying attention I'll miss it, and 
 1. **Write them out.** By hand, at the same time every day. Thinking about them while brushing your teeth doesn't count.
 2. **Plan how you'll apply them today.** For example: "I'll prioritize ruthlessly by saying no to that optional meeting."
 3. **Review yesterday.** Did you live them? Celebrate where you did. Where you didn't, that's data, not a character flaw: adjust and try again tomorrow.
+4. **Say them with your body.** I had this idea one day at a Greek Orthodox church: make the sign of the cross, but with my affirmations. Each one gets its own place, so my hand remembers the one I'd skip. It takes a few seconds, and it ends on a breath.
+   - **Head:** do it anyways.
+   - **Heart:** an essentialist.
+   - **The other side:** a class act.
+   - **Belly:** a nice big breath, then calm like water.
 
 My full working notes, with history and every source, are at [Affirmations: Igor-only](/affirmations-igor-only).
 

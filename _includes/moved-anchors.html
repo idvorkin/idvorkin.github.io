@@ -1,0 +1,7 @@
+{% comment %} Sections that moved to another page: forwards /old#section to the "to" page. anchors: ids, space-separated. {% endcomment %}
+<script>
+(function () {
+  var id = window.location.hash.slice(1);
+  if (id && " {{ include.anchors }} ".indexOf(" " + id + " ") >= 0) window.location.replace("{{ include.to }}#" + id);
+})();
+</script>

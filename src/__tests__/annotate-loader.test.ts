@@ -6,7 +6,8 @@ import { loadAnnotate } from "./load-annotate";
 
 const w = window as any;
 const api = () => w.blogAnnotate;
-const PAGE = "<main><p>The quick brown fox jumps.</p><p>Another line here.</p></main>";
+const PAGE = "<main><p>The quick brown fox jumps.</p>\n<p>Another line here.</p></main>";
+const FOX_PLACE = '\nPlace: p:nth-of-type(1), after "The", before "jumps. Another line here."';
 const settle = () => vi.advanceTimersByTimeAsync(0);
 
 type Sent = { page_url: string; title: string; text: string; id: string };
@@ -119,6 +120,29 @@ afterEach(() => {
   window.location.pathname = "/";
 });
 
+// What a loader's `talk.open()` gives: shaped as a MediaRecorder, with close() and level().
+class LoaderRecorder {
+  state = "inactive";
+  mimeType = "audio/webm;codecs=opus";
+  closed = 0;
+  ondataavailable: ((e: { data: Blob }) => void) | null = null;
+  onstart: ((e: { timeStamp: number }) => void) | null = null;
+  onstop: (() => void) | null = null;
+  start() {
+    this.state = "recording";
+    this.onstart?.({ timeStamp: performance.now() });
+  }
+  stop() {
+    this.state = "inactive";
+    this.ondataavailable?.({ data: new Blob(["webm-bytes"]) });
+    this.onstop?.();
+  }
+  level?: () => number = () => 0.1;
+  close() {
+    this.closed++;
+  }
+}
+
 describe("annotateTransport", () => {
   it("turns Comments on with no toggle, pairing, Check or Talk, and asks nobody anything", async () => {
     w.annotateTransport = transport();
@@ -146,13 +170,16 @@ describe("annotateTransport", () => {
     inTool("blog-annot-send-one").click();
     await settle();
     expect(sent).toEqual([
-      { page_url: "https://news.example/story", title: "A story", text: '"jumps" — too fast', id: expect.any(String) },
+      { page_url: "https://news.example/story", title: "A story", text: expect.any(String), id: expect.any(String) },
     ]);
+    expect(sent[0].text).toBe(
+      '"jumps" — too fast\nPlace: p:nth-of-type(1), after "The quick brown fox", before ". Another line here."',
+    );
     // the one saved before still waits for its own Send
     expect(inTool("blog-annot-count").textContent).toBe("Review (1)");
     inTool("blog-annot-send").click();
     await vi.advanceTimersByTimeAsync(10);
-    expect(sent[1].text).toBe('"quick brown fox" — why this one?');
+    expect(sent[1].text).toBe(`"quick brown fox" — why this one?${FOX_PLACE}`);
     expect(fetched).toEqual([]);
   });
 
@@ -288,7 +315,7 @@ describe("annotateTransport", () => {
       type("my note");
       inTool("blog-annot-send-one").click();
       await settle();
-      expect(sent.map((m) => m.text)).toEqual(['"quick brown fox" — my note']);
+      expect(sent.map((m) => m.text)).toEqual([`"quick brown fox" — my note${FOX_PLACE}`]);
       expect(note()).toBeNull();
     } finally {
       Reflect.deleteProperty(w, "TextBox");
@@ -523,7 +550,7 @@ describe("annotateTransport", () => {
     inTool("blog-annot-close").click();
     inTool("blog-annot-send").click();
     await settle();
-    expect(sent.map((m) => m.text)).toEqual(['"quick brown fox" — on two']);
+    expect(sent.map((m) => m.text)).toEqual([`"quick brown fox" — on two${FOX_PLACE}`]);
     await moveTo("one");
     expect(inTool("blog-annot-count").textContent).toBe("Review (1)");
   });
@@ -584,7 +611,7 @@ describe("annotateTransport", () => {
     inTool("blog-annot-send-one").click();
     await settle();
     expect(sent[0].text.length).toBeLessThan(1600);
-    expect(sent[0].text.endsWith('…" — too long')).toBe(true);
+    expect(sent[0].text.split("\n")[0].endsWith('…" — too long')).toBe(true);
   });
 
   it("an element with that id, or half a transport, is not one", () => {
@@ -814,5 +841,200 @@ describe("close()", () => {
     expect(localStorage.getItem("blogAnnotate")).toBe("1");
     expect(localStorage.getItem("blogAnnotateBuffer")).toContain("mine");
     expect(document.querySelectorAll('[id^="blog-annot"]')).toHaveLength(0);
+  });
+});
+
+// Source: the request that a page opened with the extension has the Talk of the blog.
+describe("annotateTransport.talk", () => {
+  let made: LoaderRecorder[];
+  let posted: any[];
+  let answer: () => unknown;
+  const talk = () => ({
+    open: vi.fn(async () => {
+      made.push(new LoaderRecorder());
+      return made[made.length - 1];
+    }),
+    send: vi.fn(async (body: unknown) => {
+      posted.push(JSON.parse(JSON.stringify(body)));
+      return answer();
+    }),
+  });
+  const button = () => inTool("blog-annot-talk") as HTMLButtonElement;
+  const box = () => inTool("blog-annot-talkbox");
+  const press = (name: string) => (box().querySelector(`.bat-${name}`) as HTMLButtonElement).click();
+  // FileReader answers in real time, which the fake timers do not hold: until Talk is no longer busy
+  const landed = async () => {
+    const until = vi.getRealSystemTime() + 4000;
+    do {
+      await new Promise((r) => setImmediate(r));
+      await settle();
+    } while (
+      (api().talk.state()?.stopping || button().getAttribute("data-state") === "sending") &&
+      vi.getRealSystemTime() < until
+    );
+  };
+
+  beforeEach(() => {
+    made = [];
+    posted = [];
+    answer = () => ({ ok: true, messages: [] });
+    document.body.innerHTML =
+      '<main><h2>Setup</h2><p id="account-4711">The quick brown fox.</p><img src="/u/4711-secret.png"></main>';
+  });
+
+  it("puts Talk in the bar, and opens no microphone before it is pressed", async () => {
+    w.annotateTransport = transport({ talk: talk() });
+    loadAnnotate();
+    await vi.advanceTimersByTimeAsync(60_000);
+    expect(button().hidden).toBe(false);
+    expect(button().textContent).toBe("Talk");
+    expect(made).toEqual([]);
+  });
+
+  it("Stop keeps the recording, and only Send hands it over, with no id or file name of the page's", async () => {
+    w.annotateTransport = transport({ talk: talk() });
+    loadAnnotate();
+    button().click();
+    await settle();
+    expect(button().getAttribute("data-state")).toBe("rec");
+    for (const el of document.querySelectorAll("main p, main img"))
+      el.dispatchEvent(new MouseEvent("pointermove", { bubbles: true, clientX: 5, clientY: 5 }));
+    button().click();
+    await landed();
+    expect(made[0].closed).toBe(1);
+    expect(posted).toEqual([]);
+    expect(box().hidden).toBe(false);
+
+    press("send");
+    await landed();
+    expect(posted).toHaveLength(1);
+    expect(posted[0]).toMatchObject({
+      page_url: "https://news.example/story",
+      title: "A story",
+      mime: "audio/webm;codecs=opus",
+      targets: [
+        { tag: "p", heading: "Setup", quote: "The quick brown fox." },
+        { tag: "img", heading: "Setup", quote: "" },
+      ],
+    });
+    expect(atob(posted[0].audio)).toBe("webm-bytes");
+    expect(JSON.stringify(posted[0])).not.toContain("4711");
+    expect(box().hidden).toBe(true);
+    expect(fetched).toEqual([]);
+  });
+
+  it("a recording at its longest stops and waits; it does not send itself", async () => {
+    w.annotateTransport = transport({ talk: talk() });
+    loadAnnotate();
+    w.annotateTransport.talk.open.mockImplementation(async () => {
+      made.push(new LoaderRecorder());
+      made[0].level = undefined; // no bar to draw 12 times a second for five minutes
+      return made[0];
+    });
+    button().click();
+    await vi.advanceTimersByTimeAsync(5 * 60_000 + 1000);
+    await landed();
+    expect(made[0].state).toBe("inactive");
+    expect(posted).toEqual([]);
+    expect(box().hidden).toBe(false);
+  });
+
+  it("an answer that says no keeps the recording, and the next Send has the same id", async () => {
+    answer = () => ({ ok: false, error: "the chat server said no" });
+    w.annotateTransport = transport({ talk: talk() });
+    loadAnnotate();
+    button().click();
+    await settle();
+    press("send");
+    await landed();
+    expect(box().textContent).toContain("the chat server said no");
+    answer = () => ({ ok: true });
+    press("send");
+    await landed();
+    expect(posted.map((b) => b.id)).toEqual([posted[0].id, posted[0].id]);
+    expect(box().hidden).toBe(true);
+  });
+
+  it("close() leaves a recording alone and says so; once discarded the microphone is off", async () => {
+    w.annotateTransport = transport({ talk: talk() });
+    loadAnnotate();
+    button().click();
+    await settle();
+    expect(api().close().error).toContain("not saved or sent yet");
+    expect(made[0].state).toBe("recording");
+    press("discard");
+    press("discard");
+    await landed();
+    expect(made[0].closed).toBe(1);
+    expect(posted).toEqual([]);
+    expect(api().close()).toEqual({ ok: true });
+  });
+
+  it("says why there is no microphone", async () => {
+    const refuses = talk();
+    refuses.open.mockRejectedValue(new Error("Allow the microphone first"));
+    w.annotateTransport = transport({ talk: refuses });
+    loadAnnotate();
+    button().click();
+    await settle();
+    expect(button().textContent).toBe("No mic");
+    expect(button().title).toContain("Allow the microphone first");
+  });
+});
+
+// Source: the request that a comment names its element, so that repeated words can be told apart.
+describe("the place of a comment", () => {
+  // the words of the nth element that `css` finds
+  function selectIn(css: string, n: number) {
+    const range = document.createRange();
+    range.selectNodeContents(document.querySelectorAll(css)[n].firstChild as Text);
+    const s = window.getSelection() as Selection;
+    s.removeAllRanges();
+    s.addRange(range);
+    document.dispatchEvent(new Event("mouseup"));
+    vi.advanceTimersByTime(20);
+    inTool("blog-annot-btn").click();
+  }
+  async function send(css: string, n: number, words = "this one") {
+    selectIn(css, n);
+    type(words);
+    inTool("blog-annot-send-one").click();
+    await settle();
+    return sent[sent.length - 1].text.split("\n");
+  }
+  const ROW = (user: string) =>
+    `<tr id="user-${user}" class="c-${user}" data-user="${user}"><td title="${user}">open</td>\n<td>today</td></tr>`;
+
+  it("tells the same words apart where all around them is the same too", async () => {
+    document.body.innerHTML = `<main><table><tbody>${["ann", "bob", "cy"].map(ROW).join("\n")}</tbody></table></main>`;
+    w.annotateTransport = transport();
+    loadAnnotate();
+    expect(await send("td:first-child", 1)).toEqual([
+      '"open" — this one',
+      'Place: tr:nth-of-type(2) > td:nth-of-type(1), match 2 of 3, after "open today", before "today open today"',
+    ]);
+    const [, last] = await send("td:first-child", 2);
+    expect(last).toContain("tr:nth-of-type(3) > td:nth-of-type(1), match 3 of 3");
+    expect(JSON.stringify(sent)).not.toMatch(/ann|bob|cy|user/);
+  });
+
+  it("names the nearest element that holds a selection across several", async () => {
+    document.body.innerHTML = "<main><p>One.</p></main><aside><p>Two <b>bold</b> three.</p><p>Four.</p></aside>";
+    w.annotateTransport = transport();
+    loadAnnotate();
+    const range = document.createRange();
+    range.setStart(document.querySelector("aside p")?.firstChild as Text, 0);
+    range.setEnd(document.querySelector("aside b")?.firstChild as Text, 4);
+    vi.spyOn(window.getSelection() as Selection, "getRangeAt").mockReturnValue(range);
+    const [, place] = await send("aside b", 0);
+    const css = place.replace(/^Place: ([^,"]+?), .*$/, "$1");
+    expect([...document.querySelectorAll(css)]).toEqual([document.querySelector("aside p")]);
+  });
+
+  it("gives way when the comment itself is as long as the chat takes", async () => {
+    w.annotateTransport = transport();
+    loadAnnotate();
+    const lines = await send("main p", 1, "x".repeat(3960));
+    expect(lines).toHaveLength(1);
   });
 });

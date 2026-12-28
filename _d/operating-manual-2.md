@@ -17,7 +17,7 @@ I've learned what I like, how I want to spend my energy, and how I want to be th
   - [On goals, aspiration and systems](#on-goals-aspiration-and-systems)
   - [On Rituals](#on-rituals)
   - [Anchors and Clips: Why Climbers Don’t Plummet to Their Death](#anchors-and-clips-why-climbers-dont-plummet-to-their-death)
-- [Calendar - 2024 H2](#calendar---2024-h2)
+- [Calendar](#calendar)
 - [Morning Routine](#morning-routine)
   - [Daily Affirmations](#daily-affirmations)
   - [Weekend morning routine](#weekend-morning-routine)
@@ -30,13 +30,8 @@ I've learned what I like, how I want to spend my energy, and how I want to be th
   - [Post work Kryptonite](#post-work-kryptonite)
 - [My Super Powers](#my-super-powers)
   - [Relationships](#relationships)
-  - [Technical Depth and Breadth](#technical-depth-and-breadth)
-  - [Technical Best Practice](#technical-best-practice)
-  - [Ability to sanity test all tech stuff](#ability-to-sanity-test-all-tech-stuff)
+  - [Technical](#technical)
 - [My Kryptonite](#my-kryptonite)
-  - [Bean counting](#bean-counting)
-  - [Committing and describing relative to ideal, not relative to reality](#committing-and-describing-relative-to-ideal-not-relative-to-reality)
-  - [Underestimating technical complexity](#underestimating-technical-complexity)
 - [Health and Habits](#health-and-habits)
   - [Physical](#physical)
   - [Emotional](#emotional)
@@ -63,17 +58,10 @@ I've learned what I like, how I want to spend my energy, and how I want to be th
     - [Diet and Weight](#diet-and-weight)
   - [Financial Security](#financial-security)
     - [The point of money](#the-point-of-money)
-    - [What would I do for less money](#what-would-i-do-for-less-money)
-    - [Making more vs spending more](#making-more-vs-spending-more)
 - [Career](#career)
-- [Archive](#archive)
-  - [Calendar - 2023 Q3](#calendar---2023-q3)
-  - [Calendar - 2022](#calendar---2022)
 
 <!-- vim-markdown-toc-end -->
 <!-- prettier-ignore-end -->
-
-TODO: Split this post into How Igor Ticks, and igor
 
 ## Some philosophy and fortune cookies
 
@@ -115,37 +103,9 @@ Too many people build habits like free soloists—no backup, no safety. It’s �
 
 Real habit-building is like climbing with anchors. Expect you’ll miss a few days, lose motivation, get busy. So you build in habit anchors—small, strategic commitments that keep you from falling all the way off the wall. What are your anchors and clips
 
-## Calendar - 2024 H2
+## Calendar
 
 As a younger man I hated calendars and structure. I still don't love them, but I have limited decision making/discipline energy/capability per day, and when I'm out of that energy, I just vegetate. So TL;DR: figure out what you want, and schedule it. Then don't think about it.
-
-My new calendar
-
-| Day | Early AM    | Evening       |
-| --- | ----------- | ------------- |
-| M   | 5am Trainer | Free          |
-| T   | Off         | Free          |
-| W   | 6am Trainer | Free          |
-| Th  | Self Gym    | Magic w/Clive |
-| F   | 1H Swings   | Movie Night   |
-| Sa  | [l31](l31)  | Free          |
-| Su  | [l32](l32)  | Free          |
-
-<div/>
-
-- l31
-- 2H Swings
-- Coffee Shop Writing
-
-<div/>
-
-- l32
-- Stretching/Free Gym
-- Coffee Shop
-- Weekly Journal
-- Family Blog Post
-
-<div/>
 
 ## Morning Routine
 
@@ -226,35 +186,21 @@ My discipline is strong in the morning, but by the time I get home from work, I'
 
 {%include summarize-page.html src="/strengths" %}
 
-**Activator** - People who are especially talented in the Activator theme can
-make things happen by turning thoughts into action. They are
-often impatient.
-
-**Communication** - People who are especially talented in the Communication
-theme generally find it easy to put their thoughts into words.
-They are good conversationalists and presenters.
-
-**Restorative** - People who are especially talented in the Restorative theme are
-adept at dealing with problems. They are good at figuring out
-what is wrong and resolving it.
-
 ### Relationships
 
 - Investing time in relationships always pays out. It can feel expensive, but it's always worth it.
 
-### Technical Depth and Breadth
+### Technical
 
-### Technical Best Practice
-
-### Ability to sanity test all tech stuff
+- Technical depth and breadth
+- Technical best practice
+- Ability to sanity test all tech stuff
 
 ## My Kryptonite
 
-### Bean counting
-
-### Committing and describing relative to ideal, not relative to reality
-
-### Underestimating technical complexity
+- Bean counting
+- Committing and describing relative to ideal, not relative to reality
+- Underestimating technical complexity
 
 ## Health and Habits
 
@@ -378,76 +324,6 @@ When it comes to family, like all things, it's easy to confuse hours for quality
 
 Money isn't just to make piles; it's to enable you to do stuff. Stuff does not equal stuff you don't use; stuff is actually often experiences. And most of the best stuff you can't buy. Yup, it's doing and it's with whom you are doing it.
 
-#### What would I do for less money
-
-If you wouldn't take a job for a pay cut, you probably shouldn't take the job.
-
-#### Making more vs spending more
-
-See [Parkinson's law](/parkinson), which applies to both time and money.
-
-{%include summarize-page.html src="/parkinson" %}
-
 ## Career
 
 See the [manager book appendix](/manager-book-appendix#igors-career)
-
-## Archive
-
-### Calendar - 2023 Q3
-
-My new calendar
-
-| Day | Early AM  | Evening       |
-| --- | --------- | ------------- |
-| M   | 2H Swings | Free          |
-| T   | Trainer   | Zach Date     |
-| W   | 1H Swings | Improv        |
-| Th  | 2H Swings | Magic w/Clive |
-| F   | 1H Swings | Movie Night   |
-| Sa  | [l1](l1)  | Free          |
-| Su  | [l2](l2)  | Free          |
-
-<div/>
-
-- l1
-- Trainer
-- Coffee Shop Writing
-
-<div/>
-
-- l2
-- Stretching/Free Gym
-- Coffee Shop
-- Weekly Journal
-- Family Blog Post
-
-### Calendar - 2022
-
-As a younger man I hated calendars and structure. I still don't love them, but I have limited decision making/discipline energy/capability per day, and when I'm out of that energy, I just vegetate. So TL;DR: figure out what you want, and schedule it. Then don't think about it.
-
-My new calendar
-
-| Day | Early AM         | Evening       |
-| --- | ---------------- | ------------- |
-| M   | Crazy Early Work | Free          |
-| T   | Trainer          | Zach Date     |
-| W   | Stair Climber    | Amelia Date   |
-| Th  | Self Gym         | Magic w/Clive |
-| F   | Run              | Movie Night   |
-| Sa  | [l21](l21)       | Free          |
-| Su  | [l22](l22)       | Free          |
-
-<div/>
-
-- l21
-- Trainer
-- Coffee Shop Writing
-
-<div/>
-
-- l22
-- Stretching/Free Gym
-- Coffee Shop
-- Weekly Journal
-- Family Blog Post
