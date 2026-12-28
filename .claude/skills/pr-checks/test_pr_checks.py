@@ -304,6 +304,36 @@ class JevVerdictTest(unittest.TestCase):
         self.assertEqual(doubled, {})
         self.assertIn("error", meta)
 
+    def test_no_zero_retention_route_skips_jev_and_runs_the_rest(self):
+        gone = jev.Judgment(
+            error=f"no zero-retention route for {jev.MODEL} (404)", no_route=True
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "_d" / "x.md"
+            path.parent.mkdir()
+            path.write_text("---\ntitle: T\npermalink: /t\n---\n\nProse.\n")
+            with mock.patch.object(jev, "judge", return_value=gone):
+                checks, meta = pc.run_file(
+                    path,
+                    Path("_d/x.md"),
+                    Path(tmp),
+                    {},
+                    {},
+                    pc.Check("rebased", status=pc.PASS),
+                    "sk",
+                    jev_blocking=True,
+                    use_jev=True,
+                )
+        for key in pc.JEV_KEYS:
+            self.assertEqual(checks[key].status, pc.NA)
+            self.assertEqual(checks[key].detail, "no zero-retention route, skipped")
+        self.assertEqual(checks["front-matter"].status, pc.FAIL)  # no tags
+        self.assertEqual(checks["opening"].status, pc.PASS)
+        self.assertIn(
+            "Jev: skipped — no zero-retention route",
+            pc.render(Path("_d/x.md"), checks, meta),
+        )
+
 
 class DoubledVerdictTest(unittest.TestCase):
     """Jev's second opinion never changes what blocks."""

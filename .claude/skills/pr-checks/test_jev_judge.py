@@ -5,6 +5,8 @@ cd .claude/skills/pr-checks && python3 -m unittest -v
 
 from __future__ import annotations
 
+import io
+import json
 import tempfile
 import unittest
 import urllib.error
@@ -68,6 +70,60 @@ class ApiKeyTest(unittest.TestCase):
             "os.environ", {"SECRET_BOX": "/nope/missing.json"}, clear=True
         ):
             self.assertIsNone(jev.api_key())
+
+
+def http_error(code: int, message: str) -> urllib.error.HTTPError:
+    body = json.dumps({"error": {"message": message, "code": code}}).encode()
+    return urllib.error.HTTPError(jev.URL, code, "nope", None, io.BytesIO(body))
+
+
+class ZeroRetentionTest(unittest.TestCase):
+    """Mocked at urlopen, so these see the bytes that would go out."""
+
+    def test_every_request_carries_the_zero_retention_fields(self):
+        judged = fake_response()
+        judged["answers"] |= {k: {"noul": 0.05} for k in jev.DOUBLED_KEYS}
+        document = "## a\n" + "x " * 20_000 + "\n## b\n" + "y " * 20_000
+        # The first attempt fails, so the retry is covered too.
+        busy = http_error(502, "busy")
+        self.addCleanup(busy.close)
+        replies = [busy] + [io.BytesIO(json.dumps(judged).encode()) for _ in range(4)]
+        with (
+            mock.patch.object(jev.urllib.request, "urlopen", side_effect=replies) as up,
+            mock.patch.object(jev.time, "sleep"),
+        ):
+            result = jev.judge(document, "sk", document=document)
+        self.assertIsNone(result.error)
+        self.assertEqual(up.call_count, 5)
+        for call in up.call_args_list:
+            sent = json.loads(call.args[0].data)
+            self.assertEqual(
+                sent["provider"],
+                {
+                    "zdr": True,
+                    "data_collection": "deny",
+                    "only": ["typesafe/zdr"],
+                    "allow_fallbacks": False,
+                },
+            )
+
+    def test_no_route_is_named_and_not_retried(self):
+        gone = http_error(404, "No allowed providers are available")
+        with mock.patch.object(jev.urllib.request, "urlopen", side_effect=gone) as up:
+            result = jev.judge("Prose.", "sk", document="doc")
+        up.assert_called_once()
+        self.assertTrue(result.no_route)
+        self.assertEqual(result.scores, {})
+        self.assertIn(f"no zero-retention route for {jev.MODEL}", result.error or "")
+        self.assertIn("No allowed providers", result.error or "")
+
+    def test_other_failures_are_not_called_no_route(self):
+        with mock.patch.object(
+            jev.urllib.request, "urlopen", side_effect=http_error(401, "bad key")
+        ):
+            result = jev.judge("Prose.", "sk")
+        self.assertFalse(result.no_route)
+        self.assertIsNotNone(result.error)
 
 
 class JudgeTest(unittest.TestCase):

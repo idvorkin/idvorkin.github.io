@@ -162,7 +162,9 @@ Measured against the endpoint: it rejects anything over ~32,768 input tokens wit
 
 The key is read from `OPENROUTER_API_KEY`; failing that, from the `OPEN_ROUTER_KEY` field of the JSON file named by `$SECRET_BOX`. With neither available the three Jev checks print ⚪ with a "no key, skipped" note, the structural checks still run, and the exit code is unaffected. The same is true if the call fails or times out. The key is never printed.
 
-**Point this only at content destined for the public blog.** The post body is sent to a third party. TypeSafe states it does not train on inputs, but publishes no retention period and offers no zero-data-retention mode. Blog posts are already public, which is what makes this use fine; a journal entry or a work document would not be.
+Every request asks OpenRouter for zero data retention and no training, and allows only the `typesafe/zdr` route with no fallback (`PROVIDER` in `jev_judge.py`). If that route goes away for this model version, the endpoint answers 404, the three Jev checks print ⚪ with "no zero-retention route", and the structural checks still run. [OpenRouter's public list](https://openrouter.ai/api/v1/endpoints/zdr) shows which versions have one; `jev-1.13` did in December 2026.
+
+**Point this only at content destined for the public blog.** The post body is still sent to a third party, and zero retention is that party's promise, not something this script can check. Blog posts end up public, which is what makes this use fine; a journal entry would not be.
 
 ## The no-mistakes gate
 
@@ -183,4 +185,4 @@ It exits 0 when the branch changes no posts, so code-only PRs pass untouched. Ga
 cd .claude/skills/pr-checks && python3 -m unittest -v
 ```
 
-71 cases across `test_pr_checks.py` (code checks, verdict mapping, grid) and `test_jev_judge.py` (client, chunking, key lookup, doubled questions). Stdlib only, no network — the Jev responses are mocked. `just fast-test` does not run Python tests in this repo (it runs vitest), which is why this is a hand-run suite, same as `.claude/skills/toc/test_toc.py`.
+75 cases across `test_pr_checks.py` (code checks, verdict mapping, grid) and `test_jev_judge.py` (client, chunking, key lookup, doubled questions). Stdlib only, no network — the Jev responses are mocked. `just fast-test` does not run Python tests in this repo (it runs vitest), which is why this is a hand-run suite, same as `.claude/skills/toc/test_toc.py`.
