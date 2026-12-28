@@ -403,6 +403,37 @@ describe("annotateTransport", () => {
       expect(copies()[0].textContent).toBe("Copy");
     });
 
+    it("is on a question card too, for the whole answer and not only its opening", async () => {
+      closedRoot();
+      const whole = "The short one.\n\n- one\n- **two**";
+      const card = { id: "q1", title: "Which?", state: "answered", says: "Answered", rows: ["q1", "a1"], answer: "a1" };
+      const t = transport();
+      t.read = vi.fn(() =>
+        Promise.resolve({
+          ok: true,
+          messages: [
+            { id: "q1", who: "igor", text: "Which?" },
+            { id: "a1", who: "larry", text: whole },
+          ],
+          cards: [card],
+        }),
+      );
+      w.annotateTransport = t;
+      loadAnnotate();
+      await api().chat.open();
+      (inTool("blog-annot-chat-text") as HTMLTextAreaElement).value = "a question"; // reading begins with a send
+      api().chat.send();
+      await vi.advanceTimersByTimeAsync(5000);
+      const answer = inTool("blog-annot-chat").querySelector(".baq-answer");
+      expect(answer?.textContent).toBe("The short one.");
+      copies()[0].click();
+      await settle();
+      expect(written).toEqual([whole]);
+      inTool("blog-annot-chat").querySelector<HTMLElement>(".baq-more")?.click();
+      expect(copies()).toHaveLength(1);
+      expect(inTool("blog-annot-chat").querySelectorAll(".bac-msg li")).toHaveLength(2);
+    });
+
     it("says so when the page allows no copying, and puts the words in no text box", async () => {
       closedRoot();
       w.annotateTransport = transport();
