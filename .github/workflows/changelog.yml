@@ -330,7 +330,7 @@ jobs:
             # it — every run 2026-09-28 .. 2026-11-16 died this way. Name the
             # secret and the fix so the red build says who has to act.
             if [[ "$ERR" == *"Failed to authenticate"* || "$ERR" == *"OAuth"* ]]; then
-              FIX='CLAUDE_CODE_OAUTH_TOKEN is revoked or expired. Repo owner: run `claude setup-token` locally, then `gh secret set CLAUDE_CODE_OAUTH_TOKEN -R idvorkin/idvorkin.github.io`, then re-run via workflow_dispatch. claude.yml and claude-code-review.yml use the same secret.'
+              FIX='CLAUDE_CODE_OAUTH_TOKEN is revoked or expired. Repo owner: run `claude setup-token` locally, then `gh secret set CLAUDE_CODE_OAUTH_TOKEN -R idvorkin/idvorkin.github.io`, then re-run via workflow_dispatch. claude.yml uses the same secret.'
               echo "::error::${FIX}"
               printf '\n### Fix\n\n%s\n' "$FIX" >> "$GITHUB_STEP_SUMMARY"
             fi
@@ -413,9 +413,8 @@ jobs:
             `idvorkin` and `idvorkin-ai-tools` public repos and writes themed
             entries based on actual content diffs.
 
-            **Note**: PRs opened by `github-actions[bot]` don't trigger the
-            `claude-code-review` workflow. Review manually or comment `@claude`
-            to invoke it.
+            **Note**: Claude does not review this PR on its own. Review manually
+            or comment `@claude`.
 
             🤖 Generated with [Claude Code](https://claude.com/claude-code)
           labels: |
