@@ -78,10 +78,9 @@
                    words stays in the page. With a shadow root, keys and clicks
                    in the tool stop there, so they are not the page's shortcuts
                    (a page that listens in the capture phase still sees them).
-                   Its text can't be selected: a selection is the page's to read
-                   even in a closed root; an answer in Chat has Copy instead.
-                   The text boxes can't be guarded so: a page set on it can read
-                   a box that has the focus.
+                   Its text selects and copies as any text does, so a page can
+                   read what is selected in it, even in a closed root, and a
+                   text box that has the focus.
   blogAnnotate.close()   takes everything away: parts, styles, listeners, timers.
                    What was typed is kept first and is there when this file runs
                    again. {ok: true}, or {error} and still open when the words
@@ -230,9 +229,10 @@
   comments are unchanged by it. Larry's messages render their Markdown and
   URLs in Igor's render as links (built as nodes, never innerHTML). After the first send on a brand-new thread the
   panel re-reads it from the start, so the Cockpit's page-details opener
-  sits above that message. Copy puts the message and the page URL on the
-  clipboard, for a reader without Larry (Send needs a Cockpit; a reader is
-  never prompted for one). The poll never gives up: a failure backs off
+  sits above that message. Copy, beside Send, puts the message and the page
+  URL on the clipboard. It shows only without a Cockpit, or while the last try
+  failed to reach it, when it is the one way on (a reader is never prompted for
+  an address). The poll never gives up: a failure backs off
   (4 s doubling to 60 s) and keeps trying, and the tab coming back, a
   back-forward-cache restore, the network coming back or "Try again" polls
   at once. The error line says what failed (network refused, timeout or
@@ -253,9 +253,11 @@
   the box once nothing else is in it. The words come from the
   Cockpit's one dictation client, `<Cockpit>/assets/textbox.js`
   (`TextBox.prepare` and `dictate`, its story 429), loaded on the first Talk and fed the
-  recording's own microphone. Where it can't be had, or its relay drops, the
-  box says so, the recording goes on, and with no words to look over Stop
-  sends it, as it did before there was a box.
+  recording's own microphone. The recording starts when the microphone opens and
+  waits for none of that: the words join when they can, and what was said before
+  is played to them through a delay line. Where the client can't be had, or its
+  relay drops, the box says so, the recording goes on, and with no words to look
+  over Stop sends it, as it did before there was a box.
   The block under the pointer gets a faint red outline meanwhile. One POST
   to `<Cockpit>/point-review` carries the recording (base64) and the
   pointer trace on the recorder's clock: each sample is ms since the
@@ -265,8 +267,8 @@
   transcribes it with word timings, pins each word to what was under the
   pointer when it was said, and posts one message on the page's thread
   (the chat panel's). `text` is the box when Send was pressed, and those are
-  the words it pins; `text_whole: false` says the live words stopped early, so
-  the recording is what was said. Mic and pointer listeners exist only while
+  the words it pins; `text_whole: false` says the live words began too late or
+  stopped early, so the recording is what was said. Mic and pointer listeners exist only while
   recording; Comments off mid-recording stops the mic and sends nothing: the
   recording waits in the box, there when Comments come back. A failed send
   keeps it too (same id, so a duplicate wakes nobody), until the page reloads. There is no gist
@@ -448,9 +450,6 @@
   if (ROOT) {
     home = document.createElement("div");
     if (SHADOW) {
-      // A closed root does not hide a selection: getSelection().toString()
-      // hands the page its text, and the page can make one itself.
-      home.style.webkitUserSelect = home.style.userSelect = "none";
       // A press between the controls keeps the focus, and so the keys, here.
       home.tabIndex = -1;
       home.style.outline = "none";
@@ -1076,7 +1075,10 @@
   // pointer is over, since the Cockpit only ever sees the trace.
   var TALK_MAX_MS = 5 * 60 * 1000; // a recording stops itself here
   var TALK_TIMEOUT_MS = 90000; // the Cockpit transcribes before it answers
-  var TALK_WORDS_MS = 2500; // the dictation client has this long to load
+  // The live words may join this long after the recording began and still be
+  // played all of it, which leaves them that far behind his voice.
+  var TALK_BEHIND_MS = 2500;
+  var TALK_LEAD_MS = 100; // the client's own start, once asked to listen
   var TALK_QUIET_MS = 3000; // this long with no sound at all is worth saying
   var TALK_GAIN = 4.2; // loudness to bar width, as the Cockpit's meters
   var TALK_MOVE_MS = 250; // a move on the same word is kept this often
@@ -1695,7 +1697,10 @@
     // A page's own scripts may add its header after this one runs.
     if (document.readyState !== "complete")
       on(window, "load", placeBar);
-    setTimeout(placeBar, 1500);
+    var again = setTimeout(placeBar, 1500);
+    undo.push(function () {
+      clearTimeout(again);
+    });
     byId("blog-annot-toggle").onclick = toggleClick;
     renderBar();
   }
@@ -2095,6 +2100,10 @@
     ];
 
     var css = [
+      // Said outright: a page, or a loader's own element around the tool, can
+      // turn selection off for all it holds.
+      ":is(#blog-annot-pill,#blog-annot-talkbox,#blog-annot-modal,#blog-annot-chat,#blog-annot-pop){",
+      "-webkit-user-select:text;user-select:text}",
       "#blog-annot-btn{position:absolute;z-index:99999;display:none;",
       "padding:6px 12px;min-height:0;font:600 14px/1.2 system-ui,sans-serif;",
       "color:var(--annot-accent-fg,#fff);",
@@ -2305,7 +2314,7 @@
       "#blog-annot-chat-connect{align-self:flex-start;margin:0 12px 6px;",
       "padding:6px 12px;border:0;border-radius:8px;background:var(--annot-accent,#0b5ed7);color:var(--annot-accent-fg,#fff);",
       "font:600 13px/1.2 system-ui,sans-serif;cursor:pointer}",
-      "#blog-annot-chat-connect[hidden]{display:none}",
+      ":is(#blog-annot-chat-connect,#blog-annot-chat-copy)[hidden]{display:none}",
       "#blog-annot-chat .bac-row{display:flex;gap:6px;padding:8px 12px;",
       "border-top:1px solid #dee2e6}",
       "#blog-annot-chat textarea{flex:1;min-width:0;resize:none;padding:6px 8px;",
@@ -2316,7 +2325,6 @@
       "#blog-annot-chat .bac-row button:disabled{opacity:.5;cursor:default}",
       "#blog-annot-chat #blog-annot-chat-copy{background:#495057}",
       "#blog-annot-chat :is(.bac-msg,.baq-answer) a{color:inherit;text-decoration:underline}",
-      "#blog-annot-chat .bac-copy{display:block;margin:6px 0 0;padding:4px 8px;border:1px solid currentColor;border-radius:6px;background:none;color:inherit;font:600 12px/1.2 system-ui,sans-serif;cursor:pointer;opacity:.75}",
       // The page's own styles for these must not leak in.
       "#blog-annot-chat :is(.bac-msg,.baq-answer) :is(p,ul,ol,li,blockquote,pre){margin:0;font-size:inherit;line-height:inherit;color:inherit;max-width:none}",
       "#blog-annot-chat :is(.bac-msg,.baq-answer)>:is(p,ul,ol,blockquote,pre)+*{margin-top:8px}",
@@ -4752,9 +4760,12 @@
     // Connect shows with no Cockpit, and comes back when the saved one stops
     // answering (igor2-88g.1652): otherwise a stale address leaves only a red
     // dot and no way to pair. Never on the tailnet, where the Cockpit is this host.
+    // Copy beside Send comes and goes with it, there too: with Larry out of
+    // reach it is the only way to send the words on.
     function offerConnect(on) {
-      if (SAME_HOST) return;
-      ["blog-annot-connect", "blog-annot-chat-connect"].forEach(function (id) {
+      var ways = ["blog-annot-chat-copy"];
+      if (!SAME_HOST) ways.push("blog-annot-connect", "blog-annot-chat-connect");
+      ways.forEach(function (id) {
         var el = byId(id);
         if (el) el.hidden = !(on || !LARRY);
       });
@@ -4992,7 +5003,7 @@
       '<button type="button" id="blog-annot-chat-connect" hidden>Connect to Larry</button>' +
       '<div class="baq-about" hidden><span></span><button type="button" class="baq-link">New question</button></div>' +
       '<div class="bac-row"><textarea id="blog-annot-chat-text" rows="2"></textarea>' +
-      '<button type="button" id="blog-annot-chat-copy">Copy</button>' +
+      '<button type="button" id="blog-annot-chat-copy" hidden>Copy</button>' +
       '<button type="button" id="blog-annot-chat-send">Send</button></div>';
     if (!THREAD) put(chatPanel);
     var chatLog = chatPanel.querySelector("#blog-annot-chat-log");
@@ -5302,42 +5313,9 @@
     function chatFill(el, m, state) {
       el.setAttribute("data-who", m.who === "larry" ? "larry" : "igor");
       chatSetText(el, String(m.text || ""), m.who === "larry");
-      if (TRANSPORT && m.who === "larry") chatCopy(el, String(m.text || ""));
       if (state) el.setAttribute("data-state", state);
       else el.removeAttribute("data-state");
       chatMark(el, m.receipt);
-    }
-
-    // A loader's answers can't be selected, so each has Copy. Only by the
-    // clipboard call: copyText's fallback puts the words in a text box with the
-    // focus, which the page can read.
-    function chatCopy(el, text) {
-      var b = chatNode("button", el);
-      var back = null;
-      b.type = "button";
-      b.className = "bac-copy";
-      b.textContent = "Copy";
-      function say(what) {
-        clearTimeout(back);
-        b.textContent = what;
-        back = setTimeout(function () {
-          b.textContent = "Copy";
-        }, 2500);
-      }
-      b.addEventListener("click", function () {
-        Promise.resolve()
-          .then(function () {
-            return navigator.clipboard.writeText(text);
-          })
-          .then(
-            function () {
-              say("Copied");
-            },
-            function () {
-              say("This page allows no copying");
-            }
-          );
-      });
     }
 
     // An attribute, drawn by CSS: chatSetText empties the bubble's children.
@@ -5537,7 +5515,6 @@
         });
       } else if (answer) {
         chatSetText(chatDiv(el, "baq-answer baq-clip"), first, true);
-        if (TRANSPORT) chatCopy(el, answer.text); // the whole of it, under the short one
       } else if (!c.answer && c.state !== "sent") {
         chatDiv(el, "baq-doing", c.doing || "Larry has it");
       }
@@ -6135,13 +6112,14 @@
       if (rec) talkBox.setAttribute("data-rec", "");
       else talkBox.removeAttribute("data-rec");
       talkPart("bar").hidden = !rec;
-      talkTa.hidden = !it.live;
-      talkPart("stop").hidden = !rec || (!it.live && !TALK);
+      var coming = rec && it.coming;
+      talkTa.hidden = !it.live && !coming;
+      talkPart("stop").hidden = !rec || (!it.live && !coming && !TALK);
       talkPart("stop").disabled = talkSending;
       var sure = Date.now() < talkSure;
       setWords(talkPart("discard"), sure ? "Really discard?" : "Discard", sure);
       talkPart("discard").disabled = talkSending;
-      talkTa.readOnly = talkSending; // what is typed now would not go with it
+      talkTa.readOnly = talkSending || coming; // what is typed now would not go with it
       setWords(talkPart("send"), rec ? "Stop and send" : "Send", !rec);
       talkPart("send").title = rec ? "Stop and send" : "Send";
       // every word deleted is for Discard, not a send of the words he deleted
@@ -6271,7 +6249,7 @@
     // the first Talk. A script here can read what this one can, so it comes
     // only from the page's own host or the Cockpit published in this file,
     // never from another address a link could have saved. Resolves when it can
-    // hear through `ctx`, so the box opens on the first word and not after it.
+    // hear through `ctx`, however long that takes: the recording does not wait.
     var talkScript = null;
     function talkWords(ctx) {
       function client() {
@@ -6295,21 +6273,18 @@
           el.src = LARRY + "/assets/textbox.js";
           document.head.appendChild(el);
         });
-      return Promise.race([
-        Promise.resolve(window.TextBox ? client() : talkScript).then(
-          function (box) {
-            return (
-              box &&
-              box.prepare(ctx).then(function () {
-                return box;
-              })
-            );
-          }
-        ),
-        new Promise(function (done) {
-          setTimeout(done, TALK_WORDS_MS, null);
-        }),
-      ]);
+      return Promise.resolve(window.TextBox ? client() : talkScript)
+        .then(function (box) {
+          return (
+            box &&
+            box.prepare(ctx).then(function () {
+              return box;
+            })
+          );
+        })
+        .catch(function () {
+          return null;
+        });
     }
 
     // The bar: how loud the mic is, off the recording's own stream.
@@ -6357,56 +6332,132 @@
       }, 80);
     }
 
-    // Live words into the box, off the same microphone. They end once, by
-    // Stop or by failing; the recording is under neither's control.
-    function talkDictate(mine, box) {
+    // The same microphone through a delay line, which remembers what was said
+    // before the live words could listen. Null without the parts for one.
+    function talkLine(mine) {
+      try {
+        var from = mine.ctx.createMediaStreamSource(mine.stream);
+        var mic = mine.ctx.createGain();
+        var line = mine.ctx.createDelay(TALK_BEHIND_MS / 1000);
+        var to = mine.ctx.createMediaStreamDestination();
+        from.connect(mic);
+        mic.connect(line);
+        line.connect(to);
+        return {
+          stream: to.stream,
+          behind: function (ms) {
+            line.delayTime.value = ms / 1000;
+          },
+          // Hears no more, and plays out what it has. Muted, never
+          // disconnected: Chromium then drops all that is still on the line.
+          end: function () {
+            mic.gain.value = 0;
+          },
+          close: function () {
+            from.disconnect();
+            line.disconnect();
+          },
+        };
+      } catch (e) {
+        return null;
+      }
+    }
+
+    // Live words into the box, off the same microphone, from when `words`
+    // (talkWords) is ready. They end once, by Stop or by failing; the recording
+    // is under neither's control. Words said before they join are played to
+    // them late; when that can't be done the box is never called whole.
+    function talkDictate(mine, words) {
       function say(text) {
         mine.said = text;
         if (!mine.quiet) talkSay(text);
       }
-      var noWords =
-        "Recording. The words can't show up live here; they are written from the recording when you send it.";
+      function noWords() {
+        mine.live = false;
+        say(
+          "Recording. The words can't show up live here; they are written from the recording when you send it."
+        );
+        talkPaint();
+      }
+      var over;
       mine.wordsDone = new Promise(function (done) {
-        if (!box) return done();
+        over = done;
+      });
+      mine.coming = true;
+      var began = performance.now();
+      var line = mine.ctx && talkLine(mine);
+      mine.stopWords = function () {
+        if (line) line.close(); // Stop came before the words did
+        over();
+      };
+      // words that were ready before the microphone join in this same turn
+      var atOnce = true;
+      setTimeout(function () {
+        atOnce = false;
+      }, 0);
+      setTimeout(function () {
+        if (mine.coming && !mine.stopping)
+          say("Recording. The live words are late; the recording has all you say.");
+      }, TALK_BEHIND_MS);
+      say(
+        talkOut.some(function (o) {
+          return o.failed;
+        })
+          ? TALK_KEPT
+          : "Listening. Point at things as you talk."
+      );
+      words.then(function (box) {
+        var behind = performance.now() - began + TALK_LEAD_MS;
+        var late = !atOnce && !!line && behind <= TALK_BEHIND_MS;
+        if (mine.stopping) return;
+        mine.coming = false;
+        if (line && !(box && late)) line.close();
+        if (!box) {
+          noWords();
+          return over();
+        }
+        if (late) line.behind(behind);
+        mine.missed = !atOnce && !late;
         mine.live = true;
         talkPaint(); // the box must be showing to be written in
-        say(
-          talkOut.some(function (o) {
-            return o.failed;
-          })
-            ? TALK_KEPT
-            : "Listening. Point at things as you talk."
-        );
+        if (mine.missed)
+          say("Listening. What you said until now is only in the recording.");
         var on = box.dictate(talkTa, {
-          stream: mine.stream,
+          stream: late ? line.stream : mine.stream,
           ctx: mine.ctx,
           client: "Page talk",
           done: function (end) {
             // it can also stop by itself (the screen locked), and then what
             // is said after that is only in the recording
-            mine.whole = !!end.whole && !!mine.stopping;
+            mine.whole = !!end.whole && !!mine.stopping && !mine.missed;
             mine.heard = !!talkTa.value.trim();
             if (!mine.whole && !mine.heard) mine.live = false;
-            if (!mine.stopping)
-              say(
-                mine.live
-                  ? "The live words stopped. Still recording, and the recording has all of it."
-                  : noWords
-              );
+            if (!mine.stopping) {
+              if (!mine.live) noWords();
+              else
+                say(
+                  "The live words stopped. Still recording, and the recording has all of it."
+                );
+            }
+            if (late) line.close();
             talkPaint();
-            done();
+            over();
           },
         });
         if (!on) {
-          mine.live = false;
-          done();
-        } else
-          mine.stopWords = function () {
-            var now = box.dictating && box.dictating(talkTa);
-            if (now) box.stop();
-          };
+          if (late) line.close();
+          noWords();
+          return over();
+        }
+        function stop() {
+          if (box.dictating && box.dictating(talkTa)) box.stop();
+        }
+        mine.stopWords = function () {
+          if (!late) return stop();
+          line.end();
+          setTimeout(stop, behind); // his last words are still on the line
+        };
       });
-      if (!mine.live) say(noWords);
     }
 
     // The words in the box, for as long as the recording has not gone.
@@ -6443,18 +6494,18 @@
       } catch (e) {
         /* no Web Audio: no bar and no live words */
       }
-      return Promise.all([
+      var words = talkWords(ctx);
+      return Promise.resolve(
         TALK
           ? Promise.resolve().then(function () {
               return TALK.open();
             })
           : last
             ? last.stream
-            : navigator.mediaDevices.getUserMedia({ audio: true }),
-        talkWords(ctx),
-      ]).then(
-        function (got) {
-          var stream = got[0]; // of a loader: its recorder, which owns one
+            : navigator.mediaDevices.getUserMedia({ audio: true })
+      ).then(
+        // `stream` of a loader: its recorder, which owns one
+        function (stream) {
           if (!live || !talk || !talk.starting) {
             // Comments went off while the mic prompt was up
             talkMicOff(stream);
@@ -6480,8 +6531,10 @@
             x: null,
             y: null,
             p: "",
+            coming: false, // words may still go into the box
             live: false, // words are going, or went, into the box
             whole: false, // and all of them did
+            missed: false, // what was said before they came is not among them
             send: false, // Send was pressed: no look at the words first
             next: false, // "Send + next" was: this one goes, another starts
             page: CHAT_PAGE, // where it began, should the page change
@@ -6506,7 +6559,7 @@
           mine.timer = setTimeout(talkStop, TALK_MAX_MS);
           talkTa.value = "";
           talkPart("clock").textContent = "0:00";
-          talkDictate(mine, got[1]);
+          talkDictate(mine, words);
           talkMeter(mine);
           talkRender("rec");
           talkTick = setInterval(function () {
@@ -6583,7 +6636,7 @@
       clearTimeout(mine.timer);
       clearInterval(talkTick);
       clearInterval(mine.meter);
-      if (mine.stopWords) mine.stopWords();
+      mine.stopWords();
       function micOff() {
         talkMicOff(mine.stream);
       }
@@ -6642,10 +6695,11 @@
           talkHandOver();
           return talkStart(mine);
         }
-        // no words to look over: Stop sends, as Send does. Not on a loader's
-        // page, where nothing goes before a press of Send.
-        if (!mine.cancelled && (mine.send || (!mine.live && !TALK)))
-          return talkSend();
+        // no words to look over: Stop sends, as Send does. Not where the box
+        // had promised words, and not on a loader's page, where nothing goes
+        // before a press of Send.
+        var toldNone = !mine.live && !mine.coming && !mine.missed && !TALK;
+        if (!mine.cancelled && (mine.send || toldNone)) return talkSend();
         talkSay(
           !mine.live
             ? "Recorded, not sent."

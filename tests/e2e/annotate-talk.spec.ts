@@ -1,4 +1,4 @@
-// ABOUTME: Real-browser check of Talk at phone width, with Chromium's fake microphone (a beep): the box opens in the
+// ABOUTME: Real-browser check of Talk at phone width, with a stand-in microphone (a tone): the box opens in the
 // ABOUTME: pill's place, the bar moves, words land as they come, and an edited send carries text, audio and pointing.
 
 import { readFileSync } from "node:fs";
@@ -11,8 +11,6 @@ test.describe.configure({ timeout: 90_000 }); // a phone-width page and a real r
 test.use({
   viewport: { width: 390, height: 844 },
   actionTimeout: 20_000,
-  permissions: ["microphone"],
-  launchOptions: { args: ["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream"] },
 });
 
 // The Cockpit's dictation client: the real one when TEXTBOX_JS names it, else a stand-in that opens the same relay.
@@ -39,14 +37,67 @@ const CLIENT = process.env.TEXTBOX_JS
   };
 })();`;
 
-type Sent = { text?: string; text_whole?: boolean; audio: string; trace: unknown[]; targets: { quote: string }[] };
+// One that can listen a second after the microphone opens, then writes how many ms of sound it was played.
+const SLOW_EAR = `(() => {
+  let own, box, node, ms = 0;
+  const tap = "registerProcessor('ear', class extends AudioWorkletProcessor { process([i]) { " +
+    "if (i[0]) this.port.postMessage(i[0].some((x) => Math.abs(x) > 0.05) ? i[0].length / sampleRate * 1000 : 0); return true; } })";
+  window.TextBox = {
+    dictating: (f) => (own && f === box ? {} : null),
+    prepare: async (ctx) => {
+      await ctx.audioWorklet.addModule("data:text/javascript," + encodeURIComponent(tap));
+      await micOpen;
+      await new Promise((r) => setTimeout(r, 1000));
+    },
+    stop: () => {
+      node.disconnect(); node.port.onmessage = null;
+      box.value = String(Math.round(ms));
+      const o = own; own = null; o.done({ note: "", whole: true });
+    },
+    dictate: (f, o) => {
+      own = o; box = f; node = new AudioWorkletNode(o.ctx, "ear");
+      node.port.onmessage = (e) => { ms += e.data; };
+      o.ctx.createMediaStreamSource(o.stream).connect(node).connect(o.ctx.destination);
+      return true;
+    },
+  };
+})();`;
 
-async function cockpit(page: Page, relay: "up" | "drops" | "none") {
+type Sent = {
+  text?: string;
+  text_whole?: boolean;
+  audio: string;
+  duration_ms: number;
+  trace: unknown[];
+  targets: { quote: string }[];
+};
+
+// An unbroken tone, so that ms of sound is ms heard. Not Chromium's own stand-in: with that, Chromium still asks the
+// computer's real input device for its settings, and on a busy Mac that can hang.
+const microphone = () => {
+  let opened = () => {};
+  const micOpen = new Promise<void>((done) => {
+    opened = done;
+  });
+  Object.assign(window, { micOpen });
+  navigator.mediaDevices.getUserMedia = async () => {
+    const ctx = new AudioContext();
+    const mic = ctx.createMediaStreamDestination();
+    const tone = ctx.createOscillator();
+    tone.connect(mic);
+    tone.start();
+    opened();
+    return mic.stream;
+  };
+};
+
+async function cockpit(page: Page, relay: "up" | "drops" | "none", client = CLIENT) {
+  await page.addInitScript(microphone);
   const sent: Sent[] = [];
   const cors = { "Access-Control-Allow-Origin": "*" };
   await page.route("https://localhost/**", (r) => r.fulfill({ status: 503, headers: cors, body: "" }));
   await page.route("https://localhost/assets/textbox.js", (r) =>
-    relay === "none" ? r.abort() : r.fulfill({ contentType: "text/javascript", headers: cors, body: CLIENT }),
+    relay === "none" ? r.abort() : r.fulfill({ contentType: "text/javascript", headers: cors, body: client }),
   );
   await page.route("https://localhost/point-review", (r) => {
     if (r.request().method() === "OPTIONS")
@@ -103,6 +154,20 @@ test("live words, a moving bar, an edit, then Send", async ({ page }, info) => {
   expect(sent[0].audio.length).toBeGreaterThan(500);
   expect(sent[0].targets.length).toBeGreaterThan(0);
   expect((await para.textContent())?.replace(/\s+/g, " ").trim()).toContain(sent[0].targets[0].quote.slice(0, 30));
+});
+
+// Asked for 2026-12-28: recording waits for nothing but the microphone, and no word is lost by that.
+test("it records while the live words load, and they are played all of it", async ({ page }) => {
+  const sent = await cockpit(page, "up", SLOW_EAR);
+  await expect(page.locator("#blog-annot-talkbox .bat-bar")).toBeVisible();
+  await expect(text(page)).toHaveAttribute("readonly", ""); // recording, and the words not here yet
+  await expect(text(page)).not.toHaveAttribute("readonly", "");
+  await page.waitForTimeout(1000);
+  await button(page, "send").click();
+  await expect(page.locator("#blog-annot-talkbox")).toBeHidden();
+  expect(sent[0].text_whole).toBeUndefined();
+  const missed = sent[0].duration_ms - Number(sent[0].text);
+  expect(Math.abs(missed)).toBeLessThan(400); // it came a second late
 });
 
 test("a relay that drops half way: it says so, and the whole recording is sent", async ({ page }, info) => {

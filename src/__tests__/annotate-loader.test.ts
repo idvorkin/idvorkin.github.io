@@ -364,92 +364,18 @@ describe("annotateTransport", () => {
     });
   });
 
-  describe("Copy on an answer", () => {
-    const TEXT = "Use **this**:\n\n- one\n- `two`";
-    const copies = () => Array.from(inTool("blog-annot-chat").querySelectorAll<HTMLElement>(".bac-copy"));
-    let written: string[];
-    let had: PropertyDescriptor | undefined;
-    const clipboard = (value: unknown) => Object.defineProperty(navigator, "clipboard", { value, configurable: true });
-    beforeEach(() => {
-      written = [];
-      had = Object.getOwnPropertyDescriptor(navigator, "clipboard");
-      clipboard({ writeText: (text: string) => Promise.resolve(void written.push(text)) });
-    });
-    afterEach(() => {
-      if (had) Object.defineProperty(navigator, "clipboard", had);
-      else Reflect.deleteProperty(navigator, "clipboard");
-    });
-    async function answered() {
-      await api().chat.open();
-      (inTool("blog-annot-chat-text") as HTMLTextAreaElement).value = "a question";
-      thread = [{ id: "answer-0001", who: "larry", text: TEXT }];
-      api().chat.send();
-      await vi.advanceTimersByTimeAsync(5000);
-    }
-
-    it("copies the answer as it was written, and only answers have it", async () => {
-      closedRoot();
-      w.annotateTransport = transport();
-      loadAnnotate();
-      await answered();
-      expect(inTool("blog-annot-chat").querySelectorAll(".bac-msg").length).toBeGreaterThan(1);
-      expect(copies()).toHaveLength(1);
-      expect(copies()[0].closest(".bac-msg")?.getAttribute("data-who")).toBe("larry");
-      copies()[0].click();
-      await settle();
-      expect(written).toEqual([TEXT]);
-      expect(copies()[0].textContent).toBe("Copied");
-      await vi.advanceTimersByTimeAsync(3000);
-      expect(copies()[0].textContent).toBe("Copy");
-    });
-
-    it("is on a question card too, for the whole answer and not only its opening", async () => {
-      closedRoot();
-      const whole = "The short one.\n\n- one\n- **two**";
-      const card = { id: "q1", title: "Which?", state: "answered", says: "Answered", rows: ["q1", "a1"], answer: "a1" };
-      const t = transport();
-      t.read = vi.fn(() =>
-        Promise.resolve({
-          ok: true,
-          messages: [
-            { id: "q1", who: "igor", text: "Which?" },
-            { id: "a1", who: "larry", text: whole },
-          ],
-          cards: [card],
-        }),
-      );
-      w.annotateTransport = t;
-      loadAnnotate();
-      await api().chat.open();
-      (inTool("blog-annot-chat-text") as HTMLTextAreaElement).value = "a question"; // reading begins with a send
-      api().chat.send();
-      await vi.advanceTimersByTimeAsync(5000);
-      const answer = inTool("blog-annot-chat").querySelector(".baq-answer");
-      expect(answer?.textContent).toBe("The short one.");
-      copies()[0].click();
-      await settle();
-      expect(written).toEqual([whole]);
-      inTool("blog-annot-chat").querySelector<HTMLElement>(".baq-more")?.click();
-      expect(copies()).toHaveLength(1);
-      expect(inTool("blog-annot-chat").querySelectorAll(".bac-msg li")).toHaveLength(2);
-    });
-
-    it("says so when the page allows no copying, and puts the words in no text box", async () => {
-      closedRoot();
-      w.annotateTransport = transport();
-      loadAnnotate();
-      await answered();
-      const exec = vi.fn();
-      (document as any).execCommand = exec;
-      for (const value of [undefined, { writeText: () => Promise.reject(new Error("no")) }]) {
-        clipboard(value);
-        copies()[0].click();
-        await settle();
-        expect(copies()[0].textContent).toBe("This page allows no copying");
-      }
-      expect(exec).not.toHaveBeenCalled();
-      Reflect.deleteProperty(document, "execCommand");
-    });
+  // Asked for 2026-12-28: no Copy beside Send while Larry is connected.
+  it("shows Copy beside Send only while the way to Larry fails", async () => {
+    const t = transport();
+    w.annotateTransport = t;
+    loadAnnotate();
+    await api().chat.open();
+    expect(inTool("blog-annot-chat-copy").hidden).toBe(true);
+    (inTool("blog-annot-chat-text") as HTMLTextAreaElement).value = "hello";
+    api().chat.send();
+    t.read.mockRejectedValue(new Error("the helper stopped"));
+    await vi.advanceTimersByTimeAsync(5000);
+    expect(inTool("blog-annot-chat-copy").hidden).toBe(false);
   });
 
   it("shows a failed read's own words, with no address and no Details", async () => {

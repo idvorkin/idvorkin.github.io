@@ -497,8 +497,27 @@ describe("Chat panel: links, a new thread's opener, and a reader without Larry",
     await api().chat.open();
     expect(prompted).not.toHaveBeenCalled();
     expect((document.getElementById("blog-annot-chat-send") as HTMLButtonElement).disabled).toBe(true);
-    expect(document.getElementById("blog-annot-chat-copy")).not.toBeNull();
+    expect(document.getElementById("blog-annot-chat-copy")?.hidden).toBe(false);
     expect(document.getElementById("blog-annot-chat-status")?.textContent).toContain("Copy and send it to Igor");
     expect(calls).toHaveLength(0);
+  });
+
+  // Asked for 2026-12-28: no Copy beside Send while Larry is connected.
+  it("shows Copy beside Send only while Larry can't be reached", async () => {
+    let up = true;
+    stubFetch(() => {
+      if (!up) throw new TypeError("Failed to fetch");
+      return json({ ok: true, state: "idle", messages: [], receipts: {} });
+    });
+    boot(TAILNET);
+    const copy = document.getElementById("blog-annot-chat-copy") as HTMLElement;
+    await api().chat.open();
+    expect(copy.hidden).toBe(true);
+    up = false;
+    await api().chat.poll();
+    expect(copy.hidden).toBe(false);
+    up = true;
+    await api().chat.poll();
+    expect(copy.hidden).toBe(true);
   });
 });
