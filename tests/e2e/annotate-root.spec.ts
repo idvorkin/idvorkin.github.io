@@ -1,4 +1,4 @@
-// ABOUTME: The comment tool in a closed shadow root, on a page with a strict policy that tries to read and hear it:
+// ABOUTME: The comment tool in a closed shadow root, on a page with a strict policy that tries to hear it:
 // ABOUTME: see FOR A LOADER THAT IS NOT A PAGE in assets/js/annotate.js. A real browser's selection, focus and wheel.
 
 import { readFileSync } from "node:fs";
@@ -25,11 +25,25 @@ async function open(page: Page) {
   await page.evaluate((src) => {
     const w = window as any;
     const host = document.createElement("div");
+    // as the browser helper's own element is
+    host.style.setProperty("user-select", "none", "important");
     document.documentElement.appendChild(host);
     w.annotateRoot = w.root = host.attachShadow({ mode: "closed" });
+    let cards: unknown;
+    w.asCards = async () => {
+      cards = [{ id: "q1", title: "Which?", state: "answered", says: "Answered", rows: ["q1", "l1"], answer: "l1" }];
+      await w.blogAnnotate.chat.poll();
+    };
     w.annotateTransport = {
       send: async (m: { id: string }) => ({ ok: true, messages: [{ id: m.id }] }),
-      read: async () => ({ ok: true, messages: [{ id: "l1", who: "larry", text: "the private answer" }] }),
+      read: async () => ({
+        ok: true,
+        messages: [
+          { id: "q1", who: "igor", text: "Which?" },
+          { id: "l1", who: "larry", text: "the private answer" },
+        ],
+        cards,
+      }),
     };
     const run = document.createElement("script");
     run.nonce = "n";
@@ -44,21 +58,38 @@ const center = (page: Page, selector: string) =>
     return [r.x + r.width / 2, r.y + r.height / 2] as const;
   }, selector);
 
-test("the page can't read an answer through a selection", async ({ page }) => {
+// Asked for 2026-12-28: the tool's text selects and copies the normal way, with no Copy button on an answer.
+test("an answer selects and copies with the mouse and the keys, as any text does", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await open(page);
-  const got = await page.evaluate(async () => {
+  await page.evaluate(async () => {
     const w = window as any;
     await w.blogAnnotate.chat.open();
     w.root.querySelector("#blog-annot-chat-text").value = "hello";
     await w.blogAnnotate.chat.send();
     await w.blogAnnotate.chat.poll();
-    const s = getSelection() as any;
-    s.collapse(document.documentElement, document.documentElement.childNodes.length);
-    s.modify("extend", "backward", "documentboundary");
-    return { shown: w.root.querySelector("#blog-annot-chat-log").textContent, read: String(s) };
   });
-  expect(got.shown).toContain("the private answer");
-  expect(got.read).not.toContain("the private answer");
+  for (const answer of [".bac-msg[data-who=larry]", ".baq-answer"]) {
+    if (answer === ".baq-answer") await page.evaluate(() => (window as any).asCards());
+    const [left, right, y] = await page.evaluate((s) => {
+      const el = (window as any).root.querySelector(s);
+      const words = document.createRange();
+      words.selectNodeContents(el);
+      const r = words.getClientRects()[0];
+      return [r.left, r.right, r.top + r.height / 2];
+    }, answer);
+    await page.mouse.move(left + 1, y);
+    await page.mouse.down();
+    await page.mouse.move(right + 4, y, { steps: 5 });
+    await page.mouse.up();
+    await page.keyboard.press("ControlOrMeta+c");
+    await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe("the private answer");
+    await page.waitForTimeout(500); // past the wait after which selected words get their Comment bubble
+    expect(await page.evaluate(() => (window as any).root.querySelector("#blog-annot-btn").style.display)).not.toBe(
+      "block",
+    );
+    await page.evaluate(() => navigator.clipboard.writeText(""));
+  }
 });
 
 test("a press beside the note's controls keeps the keys, and wheel and drops, from the page", async ({ page }) => {

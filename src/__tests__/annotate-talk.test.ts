@@ -110,9 +110,9 @@ describe("Talk while pointing", () => {
   });
 
   afterEach(() => {
+    api()?.close();
     vi.unstubAllGlobals();
     localStorage.clear();
-    (window as any).blogAnnotate = undefined;
     document.documentElement.classList.remove("blog-annot-off");
     document.head.innerHTML = "";
     document.body.innerHTML = "";
@@ -335,15 +335,35 @@ class FakeWords {
   };
 }
 
+class FakeLine {
+  delayTime = { value: 0 };
+  gain = { value: 1 }; // of the microphone into it
+  stream = new FakeStream();
+  connect() {}
+  disconnect() {}
+}
+
 class FakeAudio {
   static level = 0;
+  static lines: FakeLine[] = [];
   state = "running";
   closed = 0;
+  // The delay line, what feeds it and the stream that comes out of it, as one.
+  createGain() {
+    FakeAudio.lines.push(new FakeLine());
+    return FakeAudio.lines[FakeAudio.lines.length - 1];
+  }
+  createDelay() {
+    return FakeAudio.lines[FakeAudio.lines.length - 1];
+  }
+  createMediaStreamDestination() {
+    return FakeAudio.lines[FakeAudio.lines.length - 1];
+  }
   createAnalyser() {
     return { fftSize: 0, getFloatTimeDomainData: (b: Float32Array) => b.fill(FakeAudio.level) };
   }
   createMediaStreamSource() {
-    return { connect: () => {} };
+    return { connect: () => {}, disconnect: () => {} };
   }
   close() {
     this.closed++;
@@ -359,10 +379,17 @@ describe("Talk with live words", () => {
   const text = () => byId("blog-annot-talk-text") as HTMLTextAreaElement;
   const part = (name: string) => box().querySelector(`.bat-${name}`) as HTMLButtonElement;
   const bodies = () => posts(calls).map((c) => JSON.parse(String(c.init?.body)));
+  // Every Talk after a page's first: the client is loaded, so it is ready to
+  // listen before the microphone opens.
+  const micAfterWords = async () => {
+    for (let n = 0; n < 20; n++) await null;
+    return stream;
+  };
 
   beforeEach(() => {
     localStorage.clear();
     FakeAudio.level = 0;
+    FakeAudio.lines = [];
     FakeRecorder.made = [];
     words = new FakeWords();
     stream = new FakeStream();
@@ -372,7 +399,7 @@ describe("Talk with live words", () => {
     vi.stubGlobal("TextBox", words);
     Object.defineProperty(navigator, "mediaDevices", {
       configurable: true,
-      value: { getUserMedia: vi.fn(async () => stream) },
+      value: { getUserMedia: vi.fn(micAfterWords) },
     });
     calls = stubFetch((url) => (url.endsWith("/point-review") ? answer() : json({ state: "idle" })));
     boot();
@@ -380,14 +407,95 @@ describe("Talk with live words", () => {
 
   afterEach(() => {
     vi.useRealTimers();
+    api()?.close();
     vi.unstubAllGlobals();
     localStorage.clear();
-    (window as any).blogAnnotate = undefined;
     document.documentElement.classList.remove("blog-annot-off");
     document.head.innerHTML = "";
     document.body.innerHTML = "";
     window.location.hostname = "localhost";
     window.location.pathname = "/";
+  });
+
+  // Asked for 2026-12-28: the wait between pressing Talk and the recording was
+  // long, so nothing but the microphone holds it up.
+  describe("before the words can listen", () => {
+    let ready: () => void;
+    const joined = async () => {
+      ready();
+      for (let n = 0; n < 20; n++) await null;
+    };
+    beforeEach(async () => {
+      vi.useFakeTimers();
+      words.prepare = vi.fn(
+        () =>
+          new Promise<void>((done) => {
+            ready = done;
+          }),
+      );
+      await api().talk.start();
+    });
+
+    it("it records from the moment the microphone opens", () => {
+      expect(FakeRecorder.made.map((r) => r.state)).toEqual(["recording"]);
+      expect(words.own).toBeNull();
+      expect(box().hidden).toBe(false);
+      expect(part("said").textContent).toContain("Listening");
+      expect(text().hidden).toBe(false);
+      expect(text().readOnly).toBe(true); // nothing typed would be sent
+    });
+
+    it("the words hear what was said before they came, and all of the end", async () => {
+      vi.advanceTimersByTime(700);
+      await joined();
+      const line = FakeAudio.lines[0];
+      expect(words.own.stream).toBe(line.stream);
+      expect(line.delayTime.value).toBeGreaterThanOrEqual(0.7);
+      expect(line.delayTime.value).toBeLessThan(1);
+      expect(text().readOnly).toBe(false);
+      words.hear("One two");
+      words.tail = "One two three";
+      part("send").click();
+      expect(line.gain.value).toBe(0); // nothing said after Stop
+      await vi.advanceTimersByTimeAsync(650);
+      expect(words.own).not.toBeNull(); // the last 0.7 s is still being played
+      expect(bodies()).toHaveLength(0);
+      await vi.waitFor(() => expect(posts(calls)).toHaveLength(1));
+      expect(bodies().map((b) => [b.text, b.text_whole])).toEqual([["One two three", undefined]]);
+    });
+
+    it("words that come too late to hear it all are never called whole", async () => {
+      vi.advanceTimersByTime(3000);
+      expect(part("said").textContent).toContain("The live words are late");
+      await joined();
+      expect(words.own.stream).toBe(stream);
+      expect(part("said").textContent).toContain("only in the recording");
+      words.hear("The second half");
+      vi.useRealTimers();
+      part("stop").click();
+      await flush();
+      expect(part("said").textContent).toContain("Some of what you said isn't here");
+      part("send").click();
+      await flush();
+      expect(bodies()[0]).toMatchObject({ text: "The second half", text_whole: false });
+      expect(atob(bodies()[0].audio)).toBe("webm-bytes");
+    });
+
+    it("Stop keeps the recording for Send, and words that come after it open nothing", async () => {
+      vi.useRealTimers();
+      part("stop").click();
+      await flush();
+      await joined();
+      expect(words.own).toBeNull();
+      expect(stream.stopped).toBe(1);
+      expect(posts(calls)).toHaveLength(0);
+      expect(part("said").textContent).toBe("Recorded, not sent.");
+      part("send").click();
+      await flush();
+      expect(bodies()).toHaveLength(1);
+      expect(bodies()[0].text).toBeUndefined();
+      expect(atob(bodies()[0].audio)).toBe("webm-bytes");
+    });
   });
 
   it("shows the words as they come, and sends them only on Send, as edited", async () => {
@@ -634,10 +742,10 @@ describe("where the dictation code may come from", () => {
     });
   });
   afterEach(() => {
+    api()?.close();
     vi.restoreAllMocks();
     vi.unstubAllGlobals();
     localStorage.clear();
-    (window as any).blogAnnotate = undefined;
     document.head.innerHTML = "";
     document.body.innerHTML = "";
     window.location.hostname = "localhost";
@@ -663,7 +771,7 @@ describe("where the dictation code may come from", () => {
 
 describe("pointTrace", () => {
   afterEach(() => {
-    (window as any).blogAnnotate = undefined;
+    api()?.close();
     document.body.innerHTML = "";
   });
 
