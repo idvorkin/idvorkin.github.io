@@ -19,6 +19,15 @@ from pathlib import Path
 URL = "https://openrouter.ai/api/alpha/decisions"
 MODEL = "typesafe/jev-1.13"
 
+# Zero data retention, no training, this one route and no other. With no such
+# route the endpoint answers 404 and Jev is skipped; never loosen this.
+PROVIDER = {
+    "zdr": True,
+    "data_collection": "deny",
+    "only": ["typesafe/zdr"],
+    "allow_fallbacks": False,
+}
+
 # Endpoint rejects over ~32_768 input tokens (ok at 121_500 chars, fails at 124_031).
 MAX_CHARS = 60_000
 
@@ -205,6 +214,7 @@ class Judgment:
     cost_usd: float = 0.0
     latency_s: float = 0.0
     error: str | None = None
+    no_route: bool = False  # nobody serves MODEL under PROVIDER
 
     def fails(self, key: str) -> bool:
         value = self.scores.get(key, self.nouls.get(key))
@@ -232,7 +242,14 @@ def ask(state: str, questions: dict, key: str, timeout: int = 60) -> dict:
 
     The endpoint hands back a transient 5xx often enough to be worth one retry.
     """
-    body = json.dumps({"model": MODEL, "state": state, "questions": questions}).encode()
+    body = json.dumps(
+        {
+            "model": MODEL,
+            "state": state,
+            "questions": questions,
+            "provider": PROVIDER,
+        }
+    ).encode()
     req = urllib.request.Request(
         URL,
         data=body,
@@ -292,6 +309,9 @@ def _run(state: str, questions: dict, key: str, out: Judgment) -> list[dict] | N
         except (urllib.error.URLError, TimeoutError, ValueError) as exc:
             detail = getattr(exc, "read", lambda: b"")()[:200].decode(errors="replace")
             out.error = f"{type(exc).__name__}: {exc} {detail}".strip()
+            if isinstance(exc, urllib.error.HTTPError) and exc.code == 404:
+                out.no_route = True
+                out.error = f"no zero-retention route for {MODEL} ({out.error})"
             return None
         answers.append(response["answers"])
         out.calls += 1

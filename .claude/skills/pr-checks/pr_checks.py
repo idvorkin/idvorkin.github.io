@@ -403,8 +403,9 @@ def jev_checks(
 
     result = jev.judge(post.body, key, document=document_state(post, rel))
     if not result.scores:
+        why = "no zero-retention route" if result.no_route else "Jev call failed"
         for check in checks.values():
-            check.status, check.detail = NA, "Jev call failed, skipped"
+            check.status, check.detail = NA, f"{why}, skipped"
         return checks, {}, {"error": result.error}
 
     meta = {
