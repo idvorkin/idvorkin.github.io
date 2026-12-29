@@ -12,7 +12,7 @@
 # The checkout does not need zola/ in it: this toolchain builds whatever SRC
 # points at. Stop with Ctrl-C or `kill <pid>` (the server goes with it).
 # Restart it after editing zola/*.py: the running process has them loaded.
-# The loop itself is watch.py (inotify, page cache, live reload).
+# The loop itself is watch.py (inotify or kqueue, page cache, live reload).
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
 SRC=$(cd "${1:-$HERE/..}" && pwd)
