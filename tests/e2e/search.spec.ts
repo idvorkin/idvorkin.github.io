@@ -55,7 +55,7 @@ test("the home page lists posts, folds Featured and searches", async ({ page }) 
     await expect(refresh).toBeVisible();
   });
 
-  await test.step("the Collapse link has the colour of the links beside the other headings", async () => {
+  await test.step("the Collapse link has the color of the links beside the other headings", async () => {
     const [collapse, ...others] = await page
       .locator(".section-header .action-link")
       .evaluateAll((links) => links.map((link) => getComputedStyle(link).color));
