@@ -217,7 +217,7 @@ describe("annotate.html in the diff view", () => {
     expect(buffer()).toHaveLength(2);
     expect(document.querySelectorAll("#blog-annot-btn")).toHaveLength(1);
     expect(document.querySelectorAll("#blog-annot-pill")).toHaveLength(1);
-    expect(document.getElementById("blog-annot-count")?.textContent).toBe("Review (2)");
+    expect(document.getElementById("blog-annot-more-count")?.textContent).toBe("2 not sent");
     // Diff off: the note taken in the diff still resolves on the page, context and all.
     const text = (() => {
       const r = document.createRange();

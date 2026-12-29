@@ -30,6 +30,7 @@ test.describe("annotate connection check", () => {
       }),
     );
     await openWithSaved(page, baseURL, SAVED);
+    await page.locator("#blog-annot-more").click();
     await page.locator("#blog-annot-check").click();
     const lines = page.locator("#blog-annot-check-list li");
     await expect(lines).toHaveCount(7);
@@ -43,6 +44,7 @@ test.describe("annotate connection check", () => {
     const bogus = "https://nobody.bogus-tail.ts.net";
     await page.route(`${bogus}/**`, (r) => r.abort("namenotresolved"));
     await openWithSaved(page, baseURL, bogus);
+    await page.locator("#blog-annot-more").click();
     await page.locator("#blog-annot-check").click();
     const lines = page.locator("#blog-annot-check-list li");
     await expect(lines).toHaveCount(7);

@@ -128,7 +128,7 @@ test.describe("annotate double-click", () => {
     await page.keyboard.type(", cut the middle");
     await page.keyboard.press("Control+Enter");
     expect(await notes(page)).toEqual([expect.objectContaining({ quote, comment: "too long, cut the middle" })]);
-    await expect(page.locator("#blog-annot-count")).toHaveText("Review (1)");
+    await expect(page.locator("#blog-annot-more-count")).toHaveText("1 not sent");
   });
 
   test("with no selection a saved note is left alone and a word is selected", async ({ page }) => {

@@ -1,5 +1,5 @@
-// ABOUTME: Real-browser check of the comment bar on a phone: three 44 px icons in one row, one of them filled, More
-// ABOUTME: holding the rest, and nothing sticking out at 320 or 390 px, with text at 200% too.
+// ABOUTME: Real-browser check of the comment bar: one 48 px icon at any width with Larry connected, over a menu that
+// ABOUTME: fits at 320 px and with text at 200%; without a connection, icons on a phone and words on a wide screen.
 
 import { type Page, expect as baseExpect, test } from "./base-test";
 
@@ -14,7 +14,8 @@ test.use({
 const BAR = "#blog-annot-pill";
 const BOX = "#blog-annot-talkbox";
 
-async function open(page: Page, width: number, scheme: "light" | "dark" = "light") {
+// On localhost the tool takes https://localhost for the Cockpit; on any other host it knows of none.
+async function open(page: Page, width: number, { scheme = "light" as "light" | "dark", connected = true } = {}) {
   await page.setViewportSize({ width, height: 844 });
   await page.emulateMedia({ colorScheme: scheme });
   const cors = { "Access-Control-Allow-Origin": "*" };
@@ -30,8 +31,10 @@ async function open(page: Page, width: number, scheme: "light" | "dark" = "light
     );
   });
   await page.goto("/eulogy?annotate=1");
-  await expect(page.locator("#blog-annot-talk")).toBeVisible();
+  if (!connected) await page.goto(page.url().replace("localhost", "127.0.0.1"));
+  await expect(page.locator(BAR)).toBeVisible();
 }
+const openMenu = (page: Page) => page.locator("#blog-annot-more").click();
 
 // What a person can tap in `root`, with its fill.
 const buttons = (page: Page, root: string) =>
@@ -73,33 +76,55 @@ async function fits(page: Page, root: string, width: number) {
   return all;
 }
 
-for (const width of [320, 390])
-  test(`one row of icons at ${width} px, Talk the one filled, the rest in More`, async ({ page }) => {
+// Source: the request of 2026-12-29 that a connected bar not waste space: Chat and Talk one icon, the connection a dot.
+for (const width of [320, 390, 1280])
+  test(`with Larry connected, one icon in the corner at ${width} px, and the rest in a menu that fits`, async ({
+    page,
+  }) => {
     await open(page, width);
-    const row = await fits(page, BAR, width);
-    expect(row.map((b) => b.name)).toEqual(["More, 1 comment not sent", "Chat", "Talk"]);
-    expect(new Set(row.map((b) => b.top)).size).toBe(1);
-    expect(row.filter((b) => b.filled).map((b) => b.name)).toEqual(["Talk"]);
+    const dot = page.locator("#blog-annot-larry-dot");
+    await expect(dot).toHaveCSS("background-color", "rgb(47, 158, 68)");
+    await expect(page.locator("#blog-annot-badge")).toHaveText("1");
+    const [icon, ...others] = await fits(page, BAR, width);
+    expect(others).toEqual([]);
+    expect([icon.width, icon.height, icon.filled]).toEqual([48, 48, true]);
+    expect(await page.locator(BAR).evaluate((bar) => bar.getBoundingClientRect().width)).toBe(48);
+    expect(width - icon.right).toBeLessThanOrEqual(40);
 
-    await page.locator("#blog-annot-more").click();
-    const all = await fits(page, BAR, width);
-    expect(all).toHaveLength(6);
-    expect(all.filter((b) => b.filled)).toHaveLength(1);
-    await expect(page.locator("#blog-annot-send")).toHaveText("Send 1 comment");
-    await expect(page.locator("#blog-annot-check")).toContainText("Larry: idle, ready");
+    await openMenu(page);
+    const menu = (await fits(page, "#blog-annot-rest", width)).map((b) => b.name);
+    expect(menu).toEqual(["Larry: idle, ready", "Comments1 not sent", "Chat", "Talk"]);
+    const talk = await page.locator("#blog-annot-talk").boundingBox();
+    expect((talk?.y || 0) + (talk?.height || 0)).toBeLessThanOrEqual(icon.top);
     await bigText(page);
     await fits(page, BAR, width);
 
     await page.locator("#blog-annot-open").click();
     await expect(page.locator("#blog-annot-list")).toContainText("a cactus");
-    await expect(page.locator("#blog-annot-send")).toBeHidden();
+    await expect(page.locator("#blog-annot-rest")).toBeHidden();
   });
+
+test("with Larry out of reach, the dot is red with a ! and the menu says so and offers the check", async ({ page }) => {
+  await open(page, 390);
+  await page.route("https://localhost/larry/status", (r) => r.abort());
+  await page.evaluate(() => (window as any).blogAnnotate.refreshLarry());
+  const mark = await page
+    .locator("#blog-annot-larry-dot")
+    .evaluate((dot) => [getComputedStyle(dot).backgroundColor, getComputedStyle(dot, "::before").content]);
+  expect(mark).toEqual(["rgb(201, 42, 42)", '"!"']);
+  await openMenu(page);
+  await fits(page, BAR, 390);
+  await expect(page.locator("#blog-annot-check")).toContainText("unreachable");
+  await page.locator("#blog-annot-check").getByText("Check connection").click();
+  await expect(page.locator("#blog-annot-check-list")).toBeVisible();
+});
 
 for (const scheme of ["light", "dark"] as const)
   test(`talking in ${scheme}: Send + next is the one filled button, and Discard is red enough to read`, async ({
     page,
   }) => {
-    await open(page, 390, scheme);
+    await open(page, 390, { scheme });
+    await openMenu(page);
     await page.locator("#blog-annot-talk").click();
     await expect(page.locator(`${BOX} .bat-next`)).toBeVisible();
     const row = await fits(page, `${BOX} .bat-row`, 390);
@@ -139,22 +164,42 @@ for (const scheme of ["light", "dark"] as const)
     await fits(page, BOX, 320);
   });
 
-test("a wide screen has it all in the bar, in words, with no More", async ({ page }) => {
-  await open(page, 1280);
+// Source: the same request: a visitor without a connection sees no more than before it.
+test("without a connection a phone has More and Chat in one row, and the rest in More", async ({ page }) => {
+  await open(page, 390, { connected: false });
+  const row = await fits(page, BAR, 390);
+  expect(row.map((b) => b.name)).toEqual(["More, 1 comment not sent", "Chat"]);
+  expect(new Set(row.map((b) => b.top)).size).toBe(1);
+  await openMenu(page);
+  expect(await fits(page, "#blog-annot-rest", 390)).toHaveLength(4);
+  await expect(page.locator("#blog-annot-send")).toHaveText("Send 1 comment");
+  await expect(page.locator("#blog-annot-connect")).toBeVisible();
+});
+
+test("without a connection a wide screen has it all in the bar, in words, with no More", async ({ page }) => {
+  await open(page, 1280, { connected: false });
   await expect(page.locator("#blog-annot-more")).toBeHidden();
   const row = await fits(page, BAR, 1280);
   expect(row).toHaveLength(5);
   expect(new Set(row.map((b) => b.top)).size).toBe(1);
-  expect(row.filter((b) => b.filled).map((b) => b.name)).toEqual(["Talk"]);
   await expect(page.locator("#blog-annot-count")).toHaveText("Review (1)");
 });
 
-test("the keyboard shows an icon's name", async ({ page }) => {
+test("by keyboard the icon shows its name, Enter opens the menu, Tab goes into it and Escape leaves it", async ({
+  page,
+}) => {
   await open(page, 390);
-  await page.locator("#blog-annot-more").focus();
+  await expect(page.locator("#blog-annot-larry-dot")).toHaveAttribute("data-state", "idle");
+  const more = page.locator("#blog-annot-more");
+  const named = () => more.evaluate((b) => getComputedStyle(b, "::after").content);
+  await page.keyboard.press("Tab"); // so that focus counts as the keyboard's
+  await more.focus();
+  expect(await named()).toBe('"Chat and Talk, 1 comment not sent, Larry: idle, ready"');
+  await page.keyboard.press("Enter");
+  expect(await named()).toBe("none"); // the menu is where the name would be
   await page.keyboard.press("Tab");
-  const name = await page
-    .locator("#blog-annot-chat-toggle")
-    .evaluate((b) => [document.activeElement === b, getComputedStyle(b, "::after").content]);
-  expect(name).toEqual([true, '"Chat"']);
+  await expect(page.locator("#blog-annot-check")).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(more).toBeFocused();
+  await expect(page.locator("#blog-annot-rest")).toBeHidden();
 });

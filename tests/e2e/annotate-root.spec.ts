@@ -143,3 +143,25 @@ test("a press beside the note's controls keeps the keys, and wheel and drops, fr
   await page.waitForTimeout(100);
   expect(await page.evaluate(() => (window as any).heard)).toEqual([]);
 });
+
+// Source: the request of 2026-12-29: through the plugin too, one icon with a health dot, and Chat inside it.
+test("the bar there is one icon, whose menu holds Larry's state and Chat", async ({ page }) => {
+  await open(page);
+  const seen = () =>
+    page.evaluate(() => {
+      const root = (window as any).root as ShadowRoot;
+      const bar = root.querySelector("#blog-annot-pill") as HTMLElement;
+      const { width, height } = bar.getBoundingClientRect();
+      const shown = [...bar.querySelectorAll<HTMLElement>("#blog-annot-rest button")].filter((b) => b.offsetWidth);
+      return { size: [width, height], menu: shown.map((b) => b.textContent) };
+    });
+  await expect.poll(seen).toEqual({ size: [48, 48], menu: [] });
+  await page.mouse.click(...(await center(page, "#blog-annot-more")));
+  expect(await seen()).toEqual({ size: [48, 48], menu: ["Larry: not tried yet", "Chat"] });
+  await page.mouse.click(...(await center(page, "#blog-annot-chat-toggle")));
+  await page.keyboard.type("hello");
+  await page.keyboard.press("Enter");
+  await expect.poll(() => page.evaluate(() => (window as any).sent)).toEqual(["hello"]);
+  await page.mouse.click(...(await center(page, "#blog-annot-more")));
+  expect((await seen()).menu).toEqual(["Larry: connected", "Close chat"]);
+});

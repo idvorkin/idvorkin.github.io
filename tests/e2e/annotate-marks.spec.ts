@@ -5,7 +5,8 @@ import { type Page, expect, test } from "./base-test";
 const bubbles = (page: Page) => page.locator("#blog-annot-marks .bam");
 const bubbleOn = (page: Page, words: string) => page.getByRole("button", { name: `comment on: ${words}` });
 const popup = (page: Page) => page.getByRole("dialog", { name: "Your comment" });
-const review = (page: Page) => page.locator("#blog-annot-count");
+// how many wait to be sent, as the bar's menu puts it
+const waiting = (page: Page) => page.locator("#blog-annot-more-count");
 
 // The words with the comments' highlight ("blog-annot"), or that of an open or a sent one.
 const highlighted = (page: Page, name = "blog-annot") =>
@@ -85,7 +86,7 @@ test("a comment on a post is shown, kept, changed and deleted", async ({ page })
     await popup(page).getByRole("button", { name: "Delete" }).click();
     await expect(bubbles(page)).toHaveCount(0);
     expect(await highlighted(page)).toEqual([]);
-    await expect(review(page)).toHaveText("Review (0)");
+    await expect(waiting(page)).toHaveText("");
   });
 });
 
@@ -194,12 +195,13 @@ test("comments stay with their words on a 360 px screen", async ({ page }) => {
       route.fulfill({ headers: { "access-control-allow-origin": "*" }, json: { ok: true } }),
     );
     await page.locator("#blog-annot-more").click();
-    await page.locator("#blog-annot-send").click();
+    await page.locator("#blog-annot-open").click();
+    await page.locator("#blog-annot-send-all").click();
     await expect(page.locator("#blog-annot-marks .bam[data-sent]")).toHaveCount(5);
     await bubbleOn(page, "the shed").click();
     await expect(popup(page).getByRole("button")).toHaveText(["Close"]);
     await page.reload({ waitUntil: "domcontentloaded" });
-    await expect(review(page)).toHaveText("Review (0)");
+    await expect(waiting(page)).toHaveText("");
     await expect(bubbles(page)).toHaveCount(0);
   });
 });

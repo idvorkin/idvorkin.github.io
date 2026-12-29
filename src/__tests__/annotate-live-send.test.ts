@@ -407,7 +407,7 @@ describe("Send to Larry from the live site with a saved Cockpit", () => {
     expect(posts.map((p) => p.page_url)).toEqual([`${LIVE}/foo`, `${LIVE}/bar`]);
     expect(calls.some((c) => c.url.startsWith("https://api.github.com/gists"))).toBe(false);
     expect(buffer()).toEqual([]);
-    expect(document.getElementById("blog-annot-send")?.textContent).toBe("Sent ✓");
+    expect(document.getElementById("blog-annot-report")?.textContent).toBe("Sent ✓");
   });
 
   it("ignores a saved value that fails validation", () => {

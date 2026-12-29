@@ -75,7 +75,12 @@ const readComments = async (page: Page) => {
   await page.locator("#blog-annot-more").click();
   await page.locator("#blog-annot-open").click();
 };
-const openChat = (page: Page) => page.locator("#blog-annot-chat-toggle").click();
+const openChat = async (page: Page) => {
+  await page.locator("#blog-annot-more").click();
+  await page.locator("#blog-annot-chat-toggle").click();
+};
+// what waits here, as the bar's menu puts it
+const waiting = (page: Page) => page.locator("#blog-annot-more-count");
 const full = (page: Page) =>
   page.evaluate(() => {
     Storage.prototype.setItem = () => {
@@ -89,14 +94,14 @@ test("a half-written note is there after a reload, at its own spot on its own pa
   await openBox(page);
   await note(page).pressSequentially("too stro");
   await page.reload();
-  await expect(page.locator("#blog-annot-count")).toContainText("Unfinished (1)");
+  await expect(waiting(page)).toHaveText("1 unfinished");
   await openBox(page, "b");
   await expect(note(page)).toHaveValue("");
   await page.locator("#blog-annot-cancel").click();
   await openBox(page);
   await expect(note(page)).toHaveValue("too stro");
   await page.goto(`${url}two`);
-  await expect(page.locator("#blog-annot-count")).toHaveText("Review (0)");
+  await expect(waiting(page)).toHaveText("");
 });
 
 test("a tap outside the box keeps the note; Review opens it again, and sending ends the draft", async ({
@@ -113,7 +118,7 @@ test("a tap outside the box keeps the note; Review opens it again, and sending e
   await page.locator("[data-draft]").first().click();
   await expect(note(page)).toHaveValue("half a thought");
   await page.locator("#blog-annot-send-one").click();
-  await expect(page.locator("#blog-annot-count")).toHaveText("Review (0)");
+  await expect(waiting(page)).toHaveText("");
   expect(cockpit.posts.map((p) => p.body.annotations[0].note)).toEqual(["half a thought"]);
   await page.reload();
   await openBox(page);
@@ -245,13 +250,19 @@ test("Unfinished, Not sent and their buttons fit a phone", async ({ page, baseUR
   await chat(page).fill("a message that waits");
   await chat(page).press("Enter");
   await expect(unsent(page)).toContainText("Not sent");
+  await expect(page.locator("#blog-annot-report")).toBeVisible();
+  const uncovered = await chat(page).evaluate((box) => {
+    const { x, y, width, height } = box.getBoundingClientRect();
+    return document.elementFromPoint(x + width / 2, y + height / 2) === box;
+  });
+  expect(uncovered, "the chat box, while the bar says how a send went").toBe(true);
   await page.screenshot({ path: info.outputPath("chat.png") });
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   cockpit.mode = "up";
   await page.locator("#blog-annot-chat-close").click();
   await readComments(page);
   await page.locator("[data-retry]").click();
-  await expect(page.locator("#blog-annot-count")).toHaveText("Review (0) · Unfinished (1)");
+  await expect(waiting(page)).toHaveText("1 unfinished");
   expect(new Set(cockpit.posts.filter((p) => p.path === "/blog-review").map((p) => p.body.id)).size).toBe(1);
   cockpit.mode = "down";
   await openChat(page);

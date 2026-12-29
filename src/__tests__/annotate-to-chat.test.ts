@@ -97,7 +97,7 @@ describe("The note box", () => {
       expect.objectContaining({ quote: "The quick brown fox.", note: "too strong", intent: "note" }),
     ]);
     expect(buffer()).toEqual([]);
-    expect(el("blog-annot-send").textContent).toBe("Sent to chat ✓");
+    expect(el("blog-annot-report").textContent).toBe("Sent to chat ✓");
   });
 
   it("a note sent while another is on its way goes after it; one deleted meanwhile does not", async () => {
@@ -136,7 +136,7 @@ describe("The note box", () => {
     el("blog-annot-send-one").click();
     await flush();
     expect(buffer()).toMatchObject([{ comment: "too strong" }]);
-    expect(el("blog-annot-send").textContent).toMatch(/Chat unreachable: saved in your comments/);
+    expect(el("blog-annot-report").textContent).toMatch(/Chat unreachable: saved in your comments/);
     expect(el("blog-annot-connect").hidden).toBe(false);
     up = true;
     await api().refreshLarry();

@@ -47,7 +47,7 @@ test.describe("annotate composer Enter-Enter send", () => {
     await page.keyboard.press("Enter");
     await expect(page.locator("#blog-annot-modal")).toBeHidden();
     expect(await notes(page)).toEqual([expect.objectContaining({ comment: "too wordy", toChat: true })]);
-    await expect(page.locator("#blog-annot-count")).toHaveText("Review (1)");
+    await expect(page.locator("#blog-annot-more-count")).toHaveText("1 not sent");
   });
 
   test("slow Enters stay line breaks", async ({ page }) => {

@@ -75,6 +75,13 @@ class StrongRef {
 const keepNote = (text: string, quote = "quick brown fox") => {
   expect(api().comments.add({ quote, note: text })).toMatchObject({ ok: true });
 };
+// The comments here that are not sent, as the bar's menu puts it, and their Send.
+const waiting = () => inTool("blog-annot-more-count").textContent;
+const sendKept = () => {
+  inTool("blog-annot-open").click();
+  inTool("blog-annot-send-all").click();
+};
+const larry = () => [inTool("blog-annot-larry-dot").dataset.state, inTool("blog-annot-larry-says").textContent];
 const press = (init: KeyboardEventInit, at: EventTarget = note()) =>
   at.dispatchEvent(new KeyboardEvent("keydown", { bubbles: true, cancelable: true, composed: true, ...init }));
 
@@ -151,12 +158,12 @@ class LoaderRecorder {
 }
 
 describe("annotateTransport", () => {
-  it("turns Comments on with no toggle, pairing, Check or Talk, and asks nobody anything", async () => {
+  it("turns Comments on with no toggle, pairing or Talk, and asks nobody anything", async () => {
     w.annotateTransport = transport();
     loadAnnotate();
     await vi.advanceTimersByTimeAsync(180_000);
     expect(api().enabled()).toBe(true);
-    for (const id of ["toggle", "bar", "connect", "check", "talk", "talkbox", "larry-dot"])
+    for (const id of ["toggle", "bar", "connect", "talk", "talkbox"])
       expect(document.getElementById(`blog-annot-${id}`), id).toBeNull();
     expect(document.getElementById("blog-annot-chat-toggle")).not.toBeNull();
     expect([fetched, sent, reads]).toEqual([[], [], []]);
@@ -183,8 +190,8 @@ describe("annotateTransport", () => {
       '"jumps" — too fast\nPlace: p:nth-of-type(1), after "The quick brown fox", before ". Another line here."',
     );
     // the one kept before still waits for its own Send
-    expect(inTool("blog-annot-count").textContent).toBe("Review (1) · Unfinished (1)");
-    inTool("blog-annot-send").click();
+    expect(waiting()).toBe("1 not sent, 1 unfinished");
+    sendKept();
     await vi.advanceTimersByTimeAsync(10);
     expect(sent[1].text).toBe(`"quick brown fox" — why this one?${FOX_PLACE}`);
     expect(fetched).toEqual([]);
@@ -249,7 +256,7 @@ describe("annotateTransport", () => {
     type("hello");
     inTool("blog-annot-send-one").click();
     await settle();
-    expect(inTool("blog-annot-send").textContent).toContain("the helper is not running");
+    expect(inTool("blog-annot-report").textContent).toContain("the helper is not running");
     api().chat.open();
     await vi.advanceTimersByTimeAsync(120_000);
     expect(sent).toHaveLength(1);
@@ -271,7 +278,7 @@ describe("annotateTransport", () => {
       type("x");
       inTool("blog-annot-send-one").click();
       await vi.advanceTimersByTimeAsync(wait);
-      return inTool("blog-annot-send").textContent;
+      return inTool("blog-annot-report").textContent;
     };
     expect(await why(() => undefined)).toContain("there was no answer");
     expect(await why(() => Promise.resolve({ ok: false, error: "not on this site" }))).toContain("not on this site");
@@ -281,6 +288,45 @@ describe("annotateTransport", () => {
       }),
     ).toContain("broken");
     expect(await why(() => new Promise(() => {}), 20_000)).toContain("Sending it again is safe");
+  });
+
+  // Source: the request of 2026-12-29 that the connection show as a health dot, through the browser helper too.
+  it("without a way to ask, says how the last send went, and nothing before the first", async () => {
+    w.annotateTransport = transport();
+    loadAnnotate();
+    await vi.advanceTimersByTimeAsync(120_000);
+    expect(larry()).toEqual(["untried", "Larry: not tried yet"]);
+    expect((inTool("blog-annot-check") as HTMLButtonElement).disabled).toBe(true);
+    keepNote("first");
+    await api().comments.send();
+    expect(larry()).toEqual(["idle", "Larry: connected"]);
+    sendWith = () => Promise.reject(new Error("the helper is not running"));
+    keepNote("second");
+    await api().comments.send();
+    expect(larry()).toEqual(["down", "Larry: the last try failed (the helper is not running)"]);
+  });
+
+  it("asks the loader's status each minute and on a tap, and tells it nothing about the page", async () => {
+    let now = async (): Promise<unknown> => ({ state: "busy", queued: 2 });
+    const status = vi.fn(() => now());
+    w.annotateTransport = transport({ status });
+    loadAnnotate();
+    await settle();
+    expect(larry()).toEqual(["busy", "Larry: busy, 2 queued"]);
+    now = async () => {
+      throw new Error("the helper is not running");
+    };
+    await vi.advanceTimersByTimeAsync(60_000);
+    expect(larry()).toEqual(["down", "Larry: the last try failed (the helper is not running)"]);
+    now = async () => ({ state: "idle" });
+    inTool("blog-annot-more").click();
+    inTool("blog-annot-check").click();
+    await settle();
+    expect(larry()).toEqual(["idle", "Larry: idle, ready"]);
+    expect(inTool("blog-annot-more").getAttribute("aria-expanded")).toBe("true"); // to read what it says now
+    expect(status).toHaveBeenCalledTimes(3);
+    expect(status.mock.calls.flat().filter((given) => given !== undefined)).toEqual([]);
+    expect([fetched, sent, reads]).toEqual([[], [], []]);
   });
 
   it("reads nothing for a page nothing was sent from, then shows the answers", async () => {
@@ -498,18 +544,18 @@ describe("annotateTransport", () => {
     };
     keepNote("on one");
     await moveTo("two");
-    expect(inTool("blog-annot-count").textContent).toBe("Review (0)");
+    expect(waiting()).toBe("");
     keepNote("on two");
-    expect(inTool("blog-annot-count").textContent).toBe("Review (1)");
+    expect(waiting()).toBe("1 not sent");
     inTool("blog-annot-open").click();
     expect(inTool("blog-annot-list").textContent).toContain("on two");
     expect(inTool("blog-annot-list").textContent).not.toContain("on one");
     inTool("blog-annot-close").click();
-    inTool("blog-annot-send").click();
+    sendKept();
     await settle();
     expect(sent.map((m) => m.text)).toEqual([`"quick brown fox" — on two${FOX_PLACE}`]);
     await moveTo("one");
-    expect(inTool("blog-annot-count").textContent).toBe("Review (1)");
+    expect(waiting()).toBe("1 not sent");
   });
 
   it("one storage for several sites keeps each site's comments and drafts apart", async () => {
@@ -526,15 +572,14 @@ describe("annotateTransport", () => {
     select();
     type("half typed on news");
     goTo("other.example");
-    expect(inTool("blog-annot-count").textContent).toBe("Review (0)");
+    expect(waiting()).toBe("");
     select();
     expect(note().value).toBe("");
     inTool("blog-annot-cancel").click();
-    inTool("blog-annot-send").click();
-    await settle();
+    await api().comments.send();
     expect(sent).toEqual([]);
     goTo("news.example");
-    expect(inTool("blog-annot-count").textContent).toBe("Review (1) · Unfinished (1)");
+    expect(waiting()).toBe("1 not sent, 1 unfinished");
     select();
     expect(note().value).toBe("half typed on news");
   });
@@ -708,7 +753,7 @@ describe("close()", () => {
     expect(api().close()).toEqual({ ok: true });
 
     loadAnnotate();
-    expect(inTool("blog-annot-count").textContent).toBe("Review (1) · Unfinished (1)");
+    expect(waiting()).toBe("1 not sent, 1 unfinished");
     expect((inTool("blog-annot-chat-text") as HTMLTextAreaElement).value).toBe("a chat draft");
     select();
     expect(note().value).toBe("being typed");
@@ -779,7 +824,7 @@ describe("close()", () => {
     land({ ok: true });
     await settle();
     loadAnnotate();
-    expect(inTool("blog-annot-count").textContent).toBe("Review (0)");
+    expect(waiting()).toBe("");
     expect(sent).toHaveLength(1);
   });
 
