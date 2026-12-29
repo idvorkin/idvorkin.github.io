@@ -52,7 +52,9 @@ def site(tmp_path: Path) -> Path:
     return s
 
 
-def build(site: Path, strict: bool = True) -> tuple[int, str, Path]:
+def build(
+    site: Path, strict: bool = True, config: str = "_config.yml"
+) -> tuple[int, str, Path]:
     out = site.parent / "out"
     env = {
         **os.environ,
@@ -62,7 +64,7 @@ def build(site: Path, strict: bool = True) -> tuple[int, str, Path]:
         "ZOLA": ZOLA,
         "TZ": "UTC",
         "STRICT": "1" if strict else "",
-        "JEKYLL_CONFIG": "_config.yml",
+        "JEKYLL_CONFIG": config,
     }
     Path(env["WORK"]).mkdir(exist_ok=True)
     r = subprocess.run(
@@ -132,6 +134,31 @@ def test_a_page_may_repeat_its_own_address(site: Path) -> None:
     page(site, "_d/two.md", "permalink: /two\nredirect_from: [/two, /old, /old/]")
     code, err, _ = build(site)
     assert code == 0, err
+
+
+def test_scratch_folders_stay_out_of_just_build(site: Path) -> None:
+    """AGENTS.md has every agent clone chop-conventions into repo_tmp/ and keep
+    copies of posts in tmp/. Under the configs `just build` uses, the clone's
+    agent files and a copied permalink each stopped the build."""
+    for name in ("_config.yml", "_config_ci.yml"):
+        shutil.copy(HERE.parent / name, site / name)
+    clone = "repo_tmp/chop-conventions"
+    write(
+        site,
+        f"{clone}/claude-agents/pr-feedback-resolver.md",
+        "---\nname: pr-feedback-resolver\ndescription: Use this agent when you "
+        "need to systematically address PR feedback. Examples: <example>Context: "
+        "User has received feedback.</example>\nmodel: sonnet\n---\n\nbody\n",
+    )
+    write(site, f"{clone}/dev-inner-loop/a_readme_first.md", "Instructions\n")
+    (site / "tmp").mkdir()
+    shutil.copy(site / "_d/one.md", site / "tmp/one-backup.md")
+    write(site, "tmp/plan.md", "Plan\n")
+    code, err, out = build(site, config="_config.yml,_config_ci.yml")
+    assert code == 0, err
+    assert (out / "one.html").exists()
+    assert not (out / "repo_tmp").exists()
+    assert not (out / "tmp").exists()
 
 
 def test_sitemap_lists_real_pages_only(site: Path) -> None:

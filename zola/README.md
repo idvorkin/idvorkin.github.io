@@ -64,6 +64,9 @@ A difference that Jekyll gets wrong and Zola gets right goes in
 - One address claimed twice (two permalinks, or a `redirect_from` another page
   has) stops a `STRICT=1` build: the deploy and `just build`. A preview warns.
 - `sitemap: false` keeps a page out of `sitemap.xml`.
+- `tmp/` and `repo_tmp/`, a checkout's scratch files and clones, stay out of the
+  site. Both `_config.yml` and `_config_ci.yml` list them: the second list
+  replaces the first.
 
 `uv run --with pytest pytest zola/test_build_guards.py` checks these, the sitemap
 and the feed. `uv run --with pytest pytest zola/test_watch.py` checks the preview
