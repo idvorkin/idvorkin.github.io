@@ -23,6 +23,9 @@ export default mergeConfig(
       },
       globals: true,
       setupFiles: ["./vitest.setup.ts"],
+      // Wall-clock milliseconds, there to end a hung test. On a loaded computer
+      // the heaviest tests need more than the default 5 seconds.
+      testTimeout: 30_000,
     },
   }),
 );

@@ -20,8 +20,8 @@ describe("FeaturedCollapseManager", () => {
       </div>
     `;
 
-    button = document.getElementById("featured-collapse-btn")!;
-    content = document.getElementById("featured-results")!;
+    button = document.getElementById("featured-collapse-btn") as HTMLElement;
+    content = document.getElementById("featured-results") as HTMLElement;
     manager = new FeaturedCollapseManager();
   });
 

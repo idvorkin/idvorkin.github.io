@@ -110,6 +110,7 @@ describe("Talk while pointing", () => {
   });
 
   afterEach(() => {
+    vi.useRealTimers();
     api()?.close();
     vi.unstubAllGlobals();
     localStorage.clear();
@@ -147,14 +148,20 @@ describe("Talk while pointing", () => {
     const calls = stubFetch((url) =>
       url.endsWith("/point-review") ? json({ ok: true, thread: "t-1", segments: 2 }) : json({ state: "idle" }),
     );
+    vi.useFakeTimers({ toFake: ["performance"] }); // the events' clock
     boot();
+    vi.advanceTimersByTime(1000); // the page is open for a while first: the trace counts from the recorder's start
     await api().talk.start();
     expect(getUserMedia).toHaveBeenCalledWith({ audio: true });
     expect(talkBtn().getAttribute("data-state")).toBe("rec");
+    vi.advanceTimersByTime(100);
     point("fox", "pointermove", "pen");
     expect(byId("fox").classList.contains("blog-annot-pointing")).toBe(true);
-    point("fox", "pointermove", "pen"); // same block, same word, at once: dropped
+    vi.advanceTimersByTime(100);
+    point("fox", "pointermove", "pen"); // same block, same word, within TALK_MOVE_MS: dropped
+    vi.advanceTimersByTime(100);
     point("chart", "pointerdown", "pen", { buttons: 1 });
+    vi.advanceTimersByTime(100);
     point("deep", "pointermove", "touch");
     talkBtn().click(); // Stop
     await flush();
@@ -186,9 +193,7 @@ describe("Talk while pointing", () => {
       ["down", "pen", 1],
       ["move", "touch", 2],
     ]);
-    const ts = body.trace.map((s: any) => s.t);
-    expect(ts.every((t: number) => t >= 0 && t < 5000)).toBe(true);
-    expect([...ts].sort((a, b) => a - b)).toEqual(ts);
+    expect(body.trace.map((s: any) => s.t)).toEqual([100, 300, 400]);
     expect(talkBtn().textContent).toBe("✓ Sent");
   });
 
@@ -688,6 +693,7 @@ describe("Talk with live words", () => {
   });
 
   it("Discard asks once, then stops the mic and forgets it", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] }); // the second press comes in time, however busy the computer
     await api().talk.start();
     words.hear("Never mind");
     part("discard").click();

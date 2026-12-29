@@ -17,7 +17,7 @@ const textarea = () => document.getElementById("blog-annot-text") as HTMLTextAre
 const modalOpen = () => (document.getElementById("blog-annot-modal") as HTMLElement).style.display === "flex";
 
 beforeAll(() => {
-  vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+  vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout", "Date"] });
   localStorage.clear();
   localStorage.setItem("blogAnnotate", "1");
   window.scrollTo = vi.fn() as typeof window.scrollTo;

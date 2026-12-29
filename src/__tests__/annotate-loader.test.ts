@@ -790,14 +790,10 @@ describe("annotateTransport.talk", () => {
   const press = (name: string) => (box().querySelector(`.bat-${name}`) as HTMLButtonElement).click();
   // FileReader answers in real time, which the fake timers do not hold: until Talk is no longer busy
   const landed = async () => {
-    const until = vi.getRealSystemTime() + 4000;
     do {
       await new Promise((r) => setImmediate(r));
       await settle();
-    } while (
-      (api().talk.state()?.stopping || button().getAttribute("data-state") === "sending") &&
-      vi.getRealSystemTime() < until
-    );
+    } while (api().talk.state()?.stopping || button().getAttribute("data-state") === "sending");
   };
 
   beforeEach(() => {
