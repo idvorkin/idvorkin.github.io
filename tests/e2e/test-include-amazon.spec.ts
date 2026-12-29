@@ -42,7 +42,8 @@ test("the Amazon include links every product with its own ASIN and the affiliate
 
 test("the keyboards post has its warning, three keyboards and two photos", async ({ page }) => {
   test.setTimeout(90_000);
-  await openWithout(page, "/keyboard", (host) => host !== "localhost" && !host.endsWith("amazon.com"));
+  const needed = ["localhost", "m.media-amazon.com", "images-na.ssl-images-amazon.com"];
+  await openWithout(page, "/keyboard", (host) => !needed.includes(host));
 
   await test.step("it shows a warning that starts with CRITICAL", async () => {
     await expect(page.locator(".alert-warning").filter({ visible: true })).toHaveText(/^\s*CRITICAL/);
