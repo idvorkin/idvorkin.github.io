@@ -52,8 +52,8 @@ On the way out, a diff is good and a smart Markdown render is better. Better sti
 <figcaption style="font-size:0.9em;margin-top:6px">The rich diff: new words green, cut words struck through. Adding <code>?diff=1</code> to a preview link opens it.</figcaption>
 </figure>
 <figure style="margin:0;flex:1 1 220px;max-width:300px">
-<a href="/images/blog-workflow/preview-select-comment.webp" class="glightbox" data-gallery="post-images"><img src="/images/blog-workflow/preview-select-comment.webp" alt="The note composer open over the diff: the selected words 'the AI-native one' quoted on top, a box asking 'What about this line?', seven intent chips, and a ticked 'Send straight to chat'" style="max-width:300px;width:100%;border-radius:10px" /></a>
-<figcaption style="font-size:0.9em;margin-top:6px">A comment: I select a line, tap Comment, and say what's wrong. Send to Larry ships the notes.</figcaption>
+<a href="/images/blog-workflow/preview-select-comment.webp" class="glightbox" data-gallery="post-images"><img src="/images/blog-workflow/preview-select-comment.webp" alt="The comment box open over the diff: the selected words 'the AI-native one' quoted on top, a box asking 'What about this line?', and one Send button" style="max-width:300px;width:100%;border-radius:10px" /></a>
+<figcaption style="font-size:0.9em;margin-top:6px">A comment: I select a line, tap Comment, and say what's wrong. Send ships it to Larry.</figcaption>
 </figure>
 <figure style="margin:0;flex:1 1 220px;max-width:300px">
 <a href="/images/blog-workflow/preview-chat.webp" class="glightbox" data-gallery="post-images"><img src="/images/blog-workflow/preview-chat.webp" alt="The same preview with the chat panel open at the bottom right, titled 'Larry, this page', with a box reading 'Talk to Larry about this page'" style="max-width:300px;width:100%;border-radius:10px" /></a>
