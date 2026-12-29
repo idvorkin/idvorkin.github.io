@@ -20,7 +20,7 @@ Jev is an AI that only judges. I ask it a yes-or-no question, and I get back a n
 
 {% include blob_image_float_right.html src="blog/raccoon-jev-verdict.webp" alt="The felt raccoon in a DID IT SHOW? t-shirt holding up the king of hearts, next to a small felt owl in a judge's wig holding up a paddle that says 0.1" %}
 
-[Jev](https://docs.typesafe.ai/introduction) is a decision model from TypeSafe. So far it's good at both of those, and not good enough yet at others.
+[Jev](https://docs.typesafe.ai/introduction) is a decision model from TypeSafe. So far it's good at both of those jobs, and not good enough yet at others.
 
 <!-- prettier-ignore-start -->
 <!-- vim-markdown-toc-start -->
@@ -40,7 +40,7 @@ Jev is an AI that only judges. I ask it a yes-or-no question, and I get back a n
 
 They're two different tools, but not two different species. Jev [starts from a pretrained language model](https://docs.typesafe.ai/introduction/machine-learning-primer) and reads plain English like one. The difference is what it was trained to give back: a decision and how likely it is to be right, instead of text. An LLM [can judge too](/ai-testing#llm-as-judge). It just has to write its verdict down.
 
-Jev isn't the only decision model: OpenAI has a [Decisions API](https://developers.openai.com/api/docs/guides/decisions), and Google has [Gemini Decision](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/). TypeSafe's CTO says ["Jev is just a classifier"](https://x.com/EGafni/status/2123880920142975355), and classifiers are old. What's new is how little work it takes to get one. For my [card detector](/side-quests#magic-monitor-card-detection) I had to train a model. For the card question I wrote a sentence.
+Jev isn't the only decision model: OpenAI has a [Decisions API](https://developers.openai.com/api/docs/guides/decisions), and Google has [Gemini Decision](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/). TypeSafe's CTO says ["Jev is just a classifier"](https://x.com/EGafni/status/2123880920142975355), and classifiers are old. What's new is how little work it takes to get one. For my [card detector](/side-quests#magic-monitor-card-detection) I had to train a model. To catch a card that shows, I wrote a sentence.
 
 ## Did the card flash?
 
