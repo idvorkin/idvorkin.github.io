@@ -69,6 +69,9 @@ The same trick works at the front door. Todd Dailey asked it "is a person in thi
 
 ## Where else is Jev enough?
 
+- **Does this paragraph sound like AI?** [Sniff Test](https://github.com/DanRWilloughby/snifftest) checks a draft against your own rules. Code counts what can be counted, like long dashes. Jev gets one paragraph at a time and judges the rest, like a last sentence that only says it all again.
+- **Is the crowd bored yet?** Someone made [an audience of 100 personalities](https://x.com/legitamit/status/2100713197502173373) to practice talking to. Each one asks Jev for itself whether it's bored of you yet, every time you speak. They say a round costs less than a cent.
+- **What did you point at?** Say "make this red" while pointing at a drawing, and [Jev Canvas](https://github.com/gaborishka/jev-canvas) picks what "this" is, the action and the place. "What do you want for lunch" it leaves alone.
 - **Did I make all my points?** [Intelliprompter](https://docs.typesafe.ai/cookbooks/intelliprompter) is a teleprompter that listens and ticks off your points as you cover them. It's one small question per point, "how much of this have they covered?", asked again as you talk.
 - **Which helper should hear this?** I talk to AI on calls, and some sentences belong with a different helper. The list of helpers is fixed, so it's a pick. It isn't good enough yet: over two calls on December 26, 2026, it caught 27 of the 42 sentences that should have gone over, and sent 10 of 73 that shouldn't have. On the second call it caught 3 of 10, and a plain word list beat it with 5 and no false alarms.
 - **Was that answer a mistake?** Does what the AI just told me match what it looked up? This one is weak so far. On ten old calls it flagged 11 answers, and only 4 were real mistakes (December 26, 2026).
