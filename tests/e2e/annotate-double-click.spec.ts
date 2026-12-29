@@ -110,7 +110,6 @@ test.describe("annotate double-click", () => {
   async function saveNoteOnParagraph(page: Page): Promise<string> {
     const quote = await selectParagraph(page, 0);
     await page.locator("#blog-annot-btn").click();
-    await page.locator('#blog-annot-intents button[data-intent="cut"]').click();
     await page.keyboard.type("too long");
     await page.keyboard.press("Control+Enter");
     await expect(page.locator("#blog-annot-modal")).toBeHidden();
@@ -118,7 +117,7 @@ test.describe("annotate double-click", () => {
     return quote;
   }
 
-  test("inside a selection over a saved note it opens that note to edit, and Save replaces it", async ({ page }) => {
+  test("inside a selection over a saved note it opens that note to edit, and Send replaces it", async ({ page }) => {
     const quote = await saveNoteOnParagraph(page);
     await selectParagraph(page, 0);
     await expect(page.locator("#blog-annot-btn")).toBeVisible();
@@ -126,13 +125,9 @@ test.describe("annotate double-click", () => {
     await page.mouse.dblclick(at.x, at.y);
     await expect(page.locator("#blog-annot-text")).toHaveValue("too long");
     await expect(page.locator("#blog-annot-text")).toBeFocused();
-    await expect(page.locator('#blog-annot-intents button[data-intent="cut"]')).toHaveAttribute("aria-pressed", "true");
-    await expect(page.locator("#blog-annot-card .blog-annot-hint")).toContainText("Editing saved note");
     await page.keyboard.type(", cut the middle");
     await page.keyboard.press("Control+Enter");
-    expect(await notes(page)).toEqual([
-      expect.objectContaining({ quote, comment: "too long, cut the middle", intent: "cut" }),
-    ]);
+    expect(await notes(page)).toEqual([expect.objectContaining({ quote, comment: "too long, cut the middle" })]);
     await expect(page.locator("#blog-annot-count")).toHaveText("Review (1)");
   });
 

@@ -178,7 +178,6 @@ describe("Send to Larry", () => {
       if (url.endsWith("/blog-review")) posts.push(JSON.parse(String(init?.body)));
       return json({ ok: true, state: "idle" });
     });
-    localStorage.setItem("blogAnnotateToChat", "0");
     boot(TAILNET);
     const holder = document.getElementById("content-holder") as HTMLElement;
     holder.innerHTML =
@@ -192,8 +191,8 @@ describe("Send to Larry", () => {
     vi.advanceTimersByTime(20);
     (document.getElementById("blog-annot-btn") as HTMLElement).click();
     (document.getElementById("blog-annot-text") as HTMLTextAreaElement).value = "cut";
-    (document.getElementById("blog-annot-save") as HTMLElement).click();
-    await api().sendToLarry();
+    (document.getElementById("blog-annot-send-one") as HTMLElement).click();
+    await vi.advanceTimersByTimeAsync(0);
     expect(posts[0].annotations).toEqual([
       expect.objectContaining({ quote: "Rest well.", selector: "li:nth-of-type(2)", match: 3, matches: 3 }),
     ]);

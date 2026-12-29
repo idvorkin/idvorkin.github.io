@@ -158,10 +158,10 @@ describe("a page with its own thread", () => {
     $(id).dispatchEvent(new MouseEvent("click", { bubbles: true }));
   };
   const bubbleShown = () => $("blog-annot-btn").style.display === "block";
-  const saveNote = async (text: string) => {
+  const sendNote = async (text: string) => {
     $("blog-annot-btn").click();
     ($("blog-annot-text") as HTMLTextAreaElement).value = text;
-    $("blog-annot-save").click();
+    $("blog-annot-send-one").click();
     await settle();
   };
 
@@ -194,7 +194,7 @@ describe("a page with its own thread", () => {
       expect($(id)).toBeNull();
     expect($("blog-annot-pill").hidden).toBe(true);
     tap("line");
-    await saveNote("it was 10:10");
+    await sendNote("it was 10:10");
     await vi.advanceTimersByTimeAsync(120000);
     $("blog-annot-open").click();
     expect($("blog-annot-gist")).toBeNull();
@@ -208,7 +208,7 @@ describe("a page with its own thread", () => {
     bootThread();
     tap("stop");
     expect(bubbleShown()).toBe(true);
-    await saveNote("wrong hotel");
+    await sendNote("wrong hotel");
     expect(onBox).toHaveBeenCalledOnce();
     expect(send.mock.calls[0][0]).toEqual({
       id: expect.stringMatching(/^blog-[0-9a-f]{8}$/),
@@ -233,7 +233,7 @@ describe("a page with its own thread", () => {
     bootThread();
     api().offer({ kind: "map", quote: "Map at 1, 2" }, 5, 5);
     expect(bubbleShown()).toBe(true);
-    await saveNote("here");
+    await sendNote("here");
     expect(send.mock.calls[0][0]).toMatchObject({ kind: "map", quote: "Map at 1, 2" });
     const mark = document.querySelector("#blog-annot-marks .bam");
     expect(mark?.getAttribute("aria-label")).toBe("Sent comment on: Map at 1, 2");
@@ -245,7 +245,7 @@ describe("a page with its own thread", () => {
     });
     bootThread();
     tap("line");
-    await saveNote("again");
+    await sendNote("again");
     expect(buffer()).toHaveLength(1);
     expect($("blog-annot-send").textContent).toBe("Not sent (the day is still loading): saved in your comments");
     expect($("blog-annot-pill").hidden).toBe(false);
@@ -410,10 +410,14 @@ describe("a page that changes in place, with the Cockpit's chat", () => {
     api().offer({ kind: "text", quote: "The first page." }, 5, 5);
     $("blog-annot-btn").click();
     await turnTo("/two", "The second page.");
-    ($("blog-annot-tochat") as HTMLInputElement).checked = false;
     ($("blog-annot-text") as HTMLTextAreaElement).value = "started on one";
-    $("blog-annot-save").click();
-    expect(buffer()).toMatchObject([{ permalink: "/one", title: "Page /one", comment: "started on one" }]);
+    $("blog-annot-send-one").click();
+    await settle();
+    expect(fetched.find((f) => f.url.endsWith("/blog-review"))?.body).toMatchObject({
+      page_url: expect.stringMatching(/\/one$/),
+      title: "Page /one",
+      annotations: [{ note: "started on one" }],
+    });
   });
 
   it("with gist: false offers no gist and asks for no token, even with one saved", async () => {

@@ -82,11 +82,11 @@ describe("a note's retry", () => {
     up = false;
     openBox();
     type("blog-annot-text", "first");
-    $("blog-annot-save").click();
+    $("blog-annot-send-one").click();
     await settle();
     openBox(1);
     type("blog-annot-text", "second");
-    $("blog-annot-save").click();
+    $("blog-annot-send-one").click();
     await settle();
     boot();
     up = true;
@@ -101,7 +101,7 @@ describe("a note's retry", () => {
     up = false;
     openBox();
     type("blog-annot-text", "first");
-    $("blog-annot-save").click();
+    $("blog-annot-send-one").click();
     await settle();
     const [{ id }] = api().comments.list();
     api().comments.edit(id, { note: "better" });
@@ -135,9 +135,9 @@ it("an upload takes only the notes it carried, as they were", async () => {
   expect(buffer().map((n: any) => n.comment)).toEqual(["one, better", "three"]);
 });
 
-it("an unfinished edit is kept beside the saved note", async () => {
+it("an unfinished edit is kept beside the saved note, and Send sends it under the note's id", async () => {
   boot();
-  localStorage.setItem("blogAnnotateToChat", "0");
+  up = false;
   const { id } = api().comments.add({ quote: "quick brown", note: "cut" });
   const edit = () => {
     api().comments.show(id);
@@ -151,7 +151,9 @@ it("an unfinished edit is kept beside the saved note", async () => {
   expect(api().comments.list()).toMatchObject([{ note: "cut" }]);
   edit();
   expect($("blog-annot-text").value).toBe("cut both");
-  $("blog-annot-save").click();
+  $("blog-annot-send-one").click();
+  await settle();
+  expect(reviews()[0].annotations).toMatchObject([{ id, note: "cut both" }]);
   expect(api().comments.list()).toMatchObject([{ id, note: "cut both" }]);
   edit();
   expect($("blog-annot-text").value).toBe("cut both");
@@ -163,7 +165,6 @@ it("an unfinished edit is kept beside the saved note", async () => {
 
 it("a failed Send does not take over a box being written in", async () => {
   boot({ gist: false });
-  localStorage.setItem("blogAnnotateToChat", "0");
   api().comments.add({ quote: "Another line", note: "waits" });
   up = false;
   const sent = api().sendToLarry();
@@ -174,7 +175,7 @@ it("a failed Send does not take over a box being written in", async () => {
   expect($("blog-annot-send").textContent).toContain("Not sent");
 });
 
-it("Save pressed while dictating waits for the last words", async () => {
+it("Send pressed while dictating waits for the last words", async () => {
   let go: (() => void) | null = null;
   let on = true;
   const box = {
@@ -190,7 +191,7 @@ it("Save pressed while dictating waits for the last words", async () => {
   boot();
   openBox();
   type("blog-annot-text", "the last");
-  $("blog-annot-save").click();
+  $("blog-annot-send-one").click();
   expect(buffer()).toEqual([]);
   type("blog-annot-text", "the last words");
   on = false;

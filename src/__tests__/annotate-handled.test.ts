@@ -171,7 +171,7 @@ describe("what became of a comment", () => {
     expect(handled()).toMatchObject([{ outcome: { what: "cut for real" } }]);
   });
 
-  it("opens a handled one that is edited, under the same id", async () => {
+  it("sends a handled one that is edited, under the same id, as a new message", async () => {
     boot();
     const a = add("quick brown", "cut");
     states = { [a]: { state: "handled", ts: at(4), what: "cut" } };
@@ -180,11 +180,15 @@ describe("what became of a comment", () => {
     $("blog-annot-open").click();
     press("Edit");
     ($("blog-annot-text") as HTMLTextAreaElement).value = "no, the other one";
-    press("Save");
-    expect(api().comments.list()).toMatchObject([{ id: a, note: "no, the other one" }]);
+    press("Send");
     expect(handled()).toEqual([]);
+    await settle();
+    expect(posts("/blog-review").map((c) => c.body.annotations)).toMatchObject([
+      [{ id: a, note: "no, the other one", reopened: at(4) }],
+    ]);
+    // the closing it undoes does not fold it again
     await toFront();
-    expect(open()).toHaveLength(1);
+    expect(sent()).toMatchObject([{ comment: "no, the other one" }]);
   });
 
   it("keeps open one edited after it was handled, before the page knew", async () => {
@@ -214,8 +218,9 @@ describe("what became of a comment", () => {
     states = { [a]: { state: "handled", ts: at(4), what: "cut" } };
     await toFront();
     expect(handled()).toHaveLength(1);
-    press("Save");
-    expect(api().comments.list()).toMatchObject([{ id: a, note: "cut more" }]);
+    press("Send");
+    await settle();
+    expect(posts("/blog-review")[0].body.annotations).toMatchObject([{ id: a, note: "cut more" }]);
   });
 
   it("follows Larry when he reopens one or words it anew", async () => {
@@ -239,7 +244,7 @@ describe("what became of a comment", () => {
     api().offer({ quote: "quick brown" }, 5, 5);
     $("blog-annot-btn").click();
     ($("blog-annot-text") as HTMLTextAreaElement).value = "to the chat";
-    press("Save");
+    press("Send");
     await settle();
     expect(open()).toMatchObject([{ toChat: true }]);
     const a = api().comments.list()[0].id;

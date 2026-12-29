@@ -347,7 +347,7 @@ describe("Send to Larry from the live site", () => {
       setTimeout(() => {
         (document.getElementById("blog-annot-btn") as HTMLElement).click();
         (document.getElementById("blog-annot-text") as HTMLTextAreaElement).value = "hm";
-        (document.getElementById("blog-annot-save") as HTMLElement).click();
+        (document.getElementById("blog-annot-send-one") as HTMLElement).click();
         expect(buffer()[0]).toMatchObject({ source: "_d/foo.md", comment: "hm", permalink: "/foo" });
         done();
       }, 30),

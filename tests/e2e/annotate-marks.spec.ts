@@ -48,9 +48,8 @@ test("a comment on a post is shown, kept, changed and deleted", async ({ page })
     await page.mouse.move(to.x, to.y, { steps: 3 });
     await page.mouse.up();
     await page.locator("#blog-annot-btn").click();
-    await page.getByLabel("Send straight to chat").uncheck();
     await page.locator("#blog-annot-text").fill(note);
-    await page.locator("#blog-annot-save").click();
+    await page.locator("#blog-annot-send-one").click();
     await expect(bubbles(page)).toHaveCount(1);
     await expect(bubbleOn(page, words)).toBeVisible();
     expect(await highlighted(page)).toEqual([words]);
@@ -68,19 +67,17 @@ test("a comment on a post is shown, kept, changed and deleted", async ({ page })
     await expect(bubbleOn(page, words)).toBeFocused();
   });
 
-  await test.step("by keyboard: Enter opens it, Tab and Enter edit it, and the bubble shows the new words and kind", async () => {
+  await test.step("by keyboard: Enter opens it, Tab and Enter edit it, and the bubble shows the new words, not sent yet", async () => {
     await page.keyboard.press("Enter");
     await expect(popup(page)).toBeFocused();
     await page.keyboard.press("Tab");
     await page.keyboard.press("Enter");
     await expect(page.locator("#blog-annot-text")).toHaveValue(note);
-    await expect(page.getByLabel("Send straight to chat")).toHaveCount(0);
     await page.locator("#blog-annot-text").fill("name the bike");
-    await page.getByRole("button", { name: "fix", exact: true }).click();
-    await page.locator("#blog-annot-save").click();
+    await page.locator("#blog-annot-send-one").click();
     await bubbleOn(page, words).click();
     await expect(popup(page).locator("p")).toHaveText("name the bike");
-    await expect(popup(page).locator("span")).toHaveText("fix");
+    await expect(popup(page).locator("span")).toHaveText("not sent"); // the Cockpit is away
   });
 
   await test.step("Delete, confirmed, takes bubble and highlight away", async () => {

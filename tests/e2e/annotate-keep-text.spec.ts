@@ -88,7 +88,6 @@ test("a half-written note is there after a reload, at its own spot on its own pa
   await page.goto(`${url}one`);
   await openBox(page);
   await note(page).pressSequentially("too stro");
-  await page.locator('[data-intent="fix"]').click();
   await page.reload();
   await expect(page.locator("#blog-annot-count")).toContainText("Unfinished (1)");
   await openBox(page, "b");
@@ -96,12 +95,11 @@ test("a half-written note is there after a reload, at its own spot on its own pa
   await page.locator("#blog-annot-cancel").click();
   await openBox(page);
   await expect(note(page)).toHaveValue("too stro");
-  await expect(page.locator('[data-intent="fix"]')).toHaveAttribute("aria-pressed", "true");
   await page.goto(`${url}two`);
   await expect(page.locator("#blog-annot-count")).toHaveText("Review (0)");
 });
 
-test("a tap outside the box keeps the note; Review opens it again, and saving ends the draft", async ({
+test("a tap outside the box keeps the note; Review opens it again, and sending ends the draft", async ({
   page,
   baseURL,
 }) => {
@@ -114,7 +112,7 @@ test("a tap outside the box keeps the note; Review opens it again, and saving en
   await readComments(page);
   await page.locator("[data-draft]").first().click();
   await expect(note(page)).toHaveValue("half a thought");
-  await page.locator("#blog-annot-save").click();
+  await page.locator("#blog-annot-send-one").click();
   await expect(page.locator("#blog-annot-count")).toHaveText("Review (0)");
   expect(cockpit.posts.map((p) => p.body.annotations[0].note)).toEqual(["half a thought"]);
   await page.reload();
@@ -122,7 +120,7 @@ test("a tap outside the box keeps the note; Review opens it again, and saving en
   await expect(note(page)).toHaveValue("");
 });
 
-test("with storage full, Save keeps the box and the words, and closing it does too", async ({ page, baseURL }) => {
+test("with storage full, Send keeps the box and the words, and closing it does too", async ({ page, baseURL }) => {
   const { url } = await serve(page.context(), baseURL);
   await page.goto(`${url}one`);
   const dialogs: string[] = [];
@@ -133,9 +131,9 @@ test("with storage full, Save keeps the box and the words, and closing it does t
   await full(page);
   await openBox(page);
   await note(page).pressSequentially("precious");
-  await page.locator("#blog-annot-save").click();
+  await page.locator("#blog-annot-send-one").click();
   await expect(note(page)).toHaveValue("precious");
-  await expect(page.locator("#blog-annot-said")).toContainText("Not saved");
+  await expect(page.locator("#blog-annot-said")).toContainText("Not sent");
   await page.locator("#blog-annot-cancel").click();
   await openBox(page);
   await expect(note(page)).toHaveValue("precious");
@@ -235,7 +233,7 @@ test("Unfinished, Not sent and their buttons fit a phone", async ({ page, baseUR
   cockpit.mode = "down";
   await openBox(page);
   await note(page).fill("a note that waits");
-  await page.locator("#blog-annot-save").click();
+  await page.locator("#blog-annot-send-one").click();
   await openBox(page, "b");
   await note(page).fill("half a note");
   await page.locator("#blog-annot-cancel").click();

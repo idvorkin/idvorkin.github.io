@@ -71,6 +71,13 @@ class StrongRef {
   }
 }
 
+// A comment kept on the page and not sent, as a tool adds one.
+const keepNote = (text: string, quote = "quick brown fox") => {
+  expect(api().comments.add({ quote, note: text })).toMatchObject({ ok: true });
+};
+const press = (init: KeyboardEventInit, at: EventTarget = note()) =>
+  at.dispatchEvent(new KeyboardEvent("keydown", { bubbles: true, cancelable: true, composed: true, ...init }));
+
 beforeEach(() => {
   vi.stubGlobal("WeakRef", StrongRef);
   vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout", "setInterval", "clearInterval", "Date"] });
@@ -155,13 +162,13 @@ describe("annotateTransport", () => {
     expect([fetched, sent, reads]).toEqual([[], [], []]);
   });
 
-  it("saves without sending, and Send sends the quote, the note, the title and the address only", async () => {
+  it("sends nothing before Send, and then the quote, the note, the title and the address only", async () => {
     w.annotateTransport = transport();
     loadAnnotate();
+    keepNote("why this one?");
     select();
-    expect(inTool("blog-annot-tochat")).toBeNull();
-    type("why this one?");
-    inTool("blog-annot-save").click();
+    type("half a thought");
+    press({ key: "Escape" });
     await vi.advanceTimersByTimeAsync(120_000);
     expect(sent).toEqual([]);
 
@@ -175,24 +182,54 @@ describe("annotateTransport", () => {
     expect(sent[0].text).toBe(
       '"jumps" — too fast\nPlace: p:nth-of-type(1), after "The quick brown fox", before ". Another line here."',
     );
-    // the one saved before still waits for its own Send
-    expect(inTool("blog-annot-count").textContent).toBe("Review (1)");
+    // the one kept before still waits for its own Send
+    expect(inTool("blog-annot-count").textContent).toBe("Review (1) · Unfinished (1)");
     inTool("blog-annot-send").click();
     await vi.advanceTimersByTimeAsync(10);
     expect(sent[1].text).toBe(`"quick brown fox" — why this one?${FOX_PLACE}`);
     expect(fetched).toEqual([]);
   });
 
-  it("Enter twice saves, and does not send", async () => {
+  // Source: the request of 2026-12-29 that Enter twice sends, and the extension's rule that a page can't press Send.
+  it("two quick presses of Enter send; line breaks the page or a paste puts in the box do not", async () => {
+    closedRoot();
     w.annotateTransport = transport();
     loadAnnotate();
     select();
     type("said aloud");
+    type("said aloud\n");
+    type("said aloud\n\n");
+    type("said aloud\n\nand more\n\n");
+    type("said aloud");
+    press({ key: "Enter" });
+    type("said aloud\n");
+    type("said aloud\n\n"); // one press, and a line break of the page's own
+    press({ key: "Enter", ctrlKey: true }, document.body); // made by the page
+    await settle();
+    expect(sent).toEqual([]);
+    expect(note().value).toBe("said aloud\n\n");
+
+    vi.advanceTimersByTime(1000);
+    type("said aloud");
+    press({ key: "Enter" });
+    type("said aloud\n");
+    vi.advanceTimersByTime(200);
+    press({ key: "Enter" });
     type("said aloud\n\n");
     await settle();
+    expect(sent.map((m) => m.text)).toEqual([`"quick brown fox" — said aloud${FOX_PLACE}`]);
     expect(note()).toBeNull();
-    expect(inTool("blog-annot-count").textContent).toBe("Review (1)");
-    expect(sent).toEqual([]);
+  });
+
+  it("Ctrl+Enter in the box sends", async () => {
+    closedRoot();
+    w.annotateTransport = transport();
+    loadAnnotate();
+    select();
+    type("by the keys");
+    press({ key: "Enter", ctrlKey: true });
+    await settle();
+    expect(sent.map((m) => m.text)).toEqual([`"quick brown fox" — by the keys${FOX_PLACE}`]);
   });
 
   it("an empty note is not sent", () => {
@@ -409,7 +446,7 @@ describe("annotateTransport", () => {
     select();
     type("private words");
     expect([...held.values()].join()).toContain("private words");
-    inTool("blog-annot-save").click();
+    inTool("blog-annot-send-one").click();
     expect(held.get("blogAnnotateBuffer")).toContain("private words");
     expect(localStorage.length).toBe(0);
   });
@@ -453,22 +490,16 @@ describe("annotateTransport", () => {
     let v = "one";
     w.annotateTransport = transport();
     loadAnnotate({ page: () => ({ permalink: `/watch?v=${v}`, title: v }) });
-    const save = (text: string) => {
-      select();
-      type(text);
-      inTool("blog-annot-save").click();
-      vi.advanceTimersByTime(5);
-    };
     // as a video site does: a new address, and new content under it
     const moveTo = async (next: string) => {
       v = next;
       document.querySelector("main")?.appendChild(document.createElement("p"));
       await vi.advanceTimersByTimeAsync(400);
     };
-    save("on one");
+    keepNote("on one");
     await moveTo("two");
     expect(inTool("blog-annot-count").textContent).toBe("Review (0)");
-    save("on two");
+    keepNote("on two");
     expect(inTool("blog-annot-count").textContent).toBe("Review (1)");
     inTool("blog-annot-open").click();
     expect(inTool("blog-annot-list").textContent).toContain("on two");
@@ -491,9 +522,7 @@ describe("annotateTransport", () => {
       loadAnnotate();
     };
     goTo("news.example");
-    select("jumps");
-    type("saved on news");
-    inTool("blog-annot-save").click();
+    keepNote("kept on news", "jumps");
     select();
     type("half typed on news");
     goTo("other.example");
@@ -667,24 +696,22 @@ describe("close()", () => {
     }
   });
 
-  it("keeps a note being typed, a saved one and a chat draft for the next opening", async () => {
+  it("keeps a note being typed, one not sent and a chat draft for the next opening", async () => {
     w.annotateTransport = transport();
     loadAnnotate();
-    select("jumps");
-    type("saved");
-    inTool("blog-annot-save").click();
+    keepNote("not sent", "jumps");
     api().chat.open();
     (inTool("blog-annot-chat-text") as HTMLTextAreaElement).value = "a chat draft";
     select();
     // dictation may put words in the box with no event at all
-    note().value = "not sent yet";
+    note().value = "being typed";
     expect(api().close()).toEqual({ ok: true });
 
     loadAnnotate();
     expect(inTool("blog-annot-count").textContent).toBe("Review (1) · Unfinished (1)");
     expect((inTool("blog-annot-chat-text") as HTMLTextAreaElement).value).toBe("a chat draft");
     select();
-    expect(note().value).toBe("not sent yet");
+    expect(note().value).toBe("being typed");
     expect(sent).toEqual([]);
   });
 
@@ -756,13 +783,13 @@ describe("close()", () => {
     expect(sent).toHaveLength(1);
   });
 
-  it("on a page that brought the tool itself, leaves its saved on and notes", () => {
+  it("on a page that brought the tool itself, leaves its Comments setting and notes", () => {
     localStorage.setItem("blogAnnotate", "1");
     localStorage.setItem("blogAnnotateToggleSeen", "1");
     loadAnnotate();
     select();
     type("mine");
-    inTool("blog-annot-save").click();
+    inTool("blog-annot-send-one").click();
     expect(api().close()).toEqual({ ok: true });
     expect(localStorage.getItem("blogAnnotate")).toBe("1");
     expect(localStorage.getItem("blogAnnotateBuffer")).toContain("mine");
