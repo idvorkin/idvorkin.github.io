@@ -3113,7 +3113,8 @@
     };
 
     // Images loading, sections folding, the diff view and rotation all
-    // change a size; another tab changes the buffer.
+    // change a size; another tab changes the buffer. A <details> can fold
+    // without one, as in a column of a fixed height, but always says so.
     var drawQueued = false;
     function drawSoon() {
       if (drawQueued) return;
@@ -3176,6 +3177,7 @@
       stopWatching(changes);
     }
     on(window, "resize", drawSoon);
+    on(document, "toggle", drawSoon, true); // it does not bubble
     on(window, "storage", function (e) {
       if (e.key === SENT_KEY && GIVEN.keepSent) sentHere = loadNotes(SENT_KEY);
       if ([BUF_KEY, SENT_KEY, HANDLED_KEY].indexOf(e.key) >= 0) refreshPill();
@@ -3269,18 +3271,39 @@
         );
       });
 
+    // Having a box does not mean it shows: Chromium keeps the boxes of all that
+    // is in a closed <details>.
+    function shows(el) {
+      return !el.checkVisibility || el.checkVisibility();
+    }
+    function textShows(text) {
+      var el = text.parentElement;
+      // checkVisibility says no for these, though their text shows
+      while (window.getComputedStyle(el).display === "contents")
+        el = el.parentElement;
+      // Text straight in a closed <details> is hidden, the element itself is not.
+      return !el.matches("details:not([open])") && shows(el);
+    }
+    // The boxes of the quote up to its last words that show.
+    function shownRects(page, range) {
+      var last = page.pieces
+        .filter(function (p) {
+          return range.intersectsNode(p.node) && textShows(p.node);
+        })
+        .pop();
+      if (!last || !range.getClientRects) return [];
+      var shown = range.cloneRange();
+      if (last.node !== range.endContainer) shown.setEndAfter(last.node);
+      return shown.getClientRects();
+    }
+
     // Where a note is on the page now: {range, rects}, or null. A note on a
     // whole element is found by its kind and quote; one whose quote is no
     // element's (a point on a map) goes on the [data-comment-area] of its kind.
     function locate(page, a) {
       if (!a.kind) {
         var range = findQuote(page, a);
-        return (
-          range && {
-            range: range,
-            rects: range.getClientRects ? range.getClientRects() : [],
-          }
-        );
+        return range && { range: range, rects: shownRects(page, range) };
       }
       var el = null;
       if (GIVEN.targets)
@@ -3301,7 +3324,10 @@
       return (
         el && {
           range: inside,
-          rects: el.getClientRects().length ? [el.getBoundingClientRect()] : [],
+          rects:
+            el.getClientRects().length && shows(el)
+              ? [el.getBoundingClientRect()]
+              : [],
         }
       );
     }
