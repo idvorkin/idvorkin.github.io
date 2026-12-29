@@ -123,32 +123,28 @@ describe("double-click inside the selection", () => {
     expect(modalOpen()).toBe(true);
     expect(document.querySelector("#blog-annot-card blockquote")?.textContent).toBe(SENTENCE);
     expect(textarea()?.value).toBe("");
-    expect(document.querySelector("#blog-annot-card .blog-annot-hint")?.textContent).not.toContain("Editing");
   });
 
-  it("on a spot with a saved note, opens that note with its comment and intent", () => {
+  it("on a spot with a saved note, opens that note with its comment", () => {
     caretOffset = SENTENCE.indexOf("fox");
     doubleClick();
     expect(modalOpen()).toBe(true);
     expect(document.querySelector("#blog-annot-card blockquote")?.textContent).toBe("brown fox");
     expect(textarea()?.value).toBe("tighten");
-    expect(document.querySelector('button[data-intent="cut"]')?.getAttribute("aria-pressed")).toBe("true");
-    expect(document.querySelector("#blog-annot-card .blog-annot-hint")?.textContent).toContain("Editing saved note");
   });
 
-  it("Save on a saved note changes it in place and keeps its id", () => {
+  it("Send on a saved note changes it in place and keeps its id and kind", () => {
     caretOffset = SENTENCE.indexOf("brown");
     doubleClick();
     (textarea() as HTMLTextAreaElement).value = "tighten, then cut";
-    (document.querySelector('button[data-intent="rewrite"]') as HTMLElement).click();
-    (document.getElementById("blog-annot-save") as HTMLElement).click();
+    (document.getElementById("blog-annot-send-one") as HTMLElement).click();
     const list = buffer();
     expect(list).toHaveLength(1);
     expect(list[0]).toMatchObject({
       quote: "brown fox",
       prefix: "The quick ",
       comment: "tighten, then cut",
-      intent: "rewrite",
+      intent: "cut",
     });
     // its id (blogAnnotate.comments) is made from ts and quote
     expect(list[0].ts).toBe("2026-11-14T10:00:00.000Z");

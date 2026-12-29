@@ -26,6 +26,8 @@ A tool that reads the page (the Edge bridge) takes them from
 ]
 ```
 
+`intent` is `note` unless a tool gave another: the comment box asks for no kind.
+
 It lists the page's open comments: not the sent ones, and not the ones Larry
 has closed as far as the page knows (it asks only while Comments are on).
 
@@ -54,16 +56,16 @@ its id. A sent one shows its id at the end of its line in the chat:
 
 ## The states
 
-| State   | Set by                             | On the page                                         |
-| ------- | ---------------------------------- | --------------------------------------------------- |
-| open    | Igor                               | marked, and counted on More                         |
-| sent    | Send                               | grey mark until a reload; under "Sent (n)"          |
-| handled | Larry's command                    | under "Handled (n)" with his line, out of the count |
-| wont    | Larry's command                    | the same, reading "Won't do"                        |
-| open    | Igor's Reopen or edit, or `reopen` | back in the count, waiting for Send                 |
+| State   | Set by                                         | On the page                                         |
+| ------- | ---------------------------------------------- | --------------------------------------------------- |
+| open    | a Send that did not get through, or a tool     | marked, and counted on More                         |
+| sent    | Send in the comment box, at once, or the bar's | grey mark until a reload; under "Sent (n)"          |
+| handled | Larry's command                                | under "Handled (n)" with his line, out of the count |
+| wont    | Larry's command                                | the same, reading "Won't do"                        |
+| open    | Igor's Reopen, or `reopen`                     | back in the count, waiting for Send                 |
 
-A comment edited after Larry closed it stays open. The tool never deletes one
-by itself.
+Igor's edit of a handled one sends it again, under the same id. One a tool edits
+after Larry closed it stays open. The tool never deletes one by itself.
 
 ## The wire
 
@@ -102,15 +104,15 @@ file's header has the shapes, under FOR A LOADER THAT IS NOT A PAGE.
 Such a tool sends each comment as a chat message on the page's thread:
 
 ```
-[fix] "the exact words" — what Igor said
+"the exact words" — what Igor said
 Place: main > p:nth-of-type(3), match 2 of 2, after "words before", before "words after"
 ```
 
-The last line says where the words were: tag names and counts only, never an
-id, a class or another attribute. `match` is there when the page has the words
-more than once. "Send straight to chat" on the blog writes the same line, and
-`/blog-review` carries it as `selector`, `match` and `matches` on each
-annotation.
+A kind other than `note`, which only a tool gives, goes first:
+`[fix] "the exact words"`. The last line says where the words were: tag names
+and counts only, never an id, a class or another attribute. `match` is there
+when the page has the words more than once. The blog's `/blog-review` carries
+the place as `selector`, `match` and `matches` on each annotation.
 
 It never asks for the states above, so Larry can't close its comments by id.
 

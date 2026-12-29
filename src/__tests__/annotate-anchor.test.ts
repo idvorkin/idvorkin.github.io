@@ -161,21 +161,23 @@ describe("annotate.html in the diff view", () => {
     await vi.advanceTimersByTimeAsync(20);
     (document.getElementById("blog-annot-btn") as HTMLElement).click();
     (document.getElementById("blog-annot-text") as HTMLTextAreaElement).value = comment;
-    (document.getElementById("blog-annot-save") as HTMLElement).click();
+    (document.getElementById("blog-annot-send-one") as HTMLElement).click();
   }
 
   beforeAll(() => {
     vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
     localStorage.clear();
     localStorage.setItem("blogAnnotate", "1");
-    localStorage.setItem("blogAnnotateToChat", "0"); // keep notes on the Review list to read them back
     window.location.pathname = "/foo";
     window.scrollTo = vi.fn() as typeof window.scrollTo;
     window.scrollBy = vi.fn() as typeof window.scrollBy;
     Element.prototype.scrollIntoView = vi.fn();
     vi.stubGlobal(
       "fetch",
-      vi.fn(async (url: string) => (url === "/foo" ? html(page(NEW)) : html(page(OLD)))),
+      // no Cockpit answers, so the notes stay on the Review list to be read back
+      vi.fn(async (url: string) =>
+        url.endsWith("/blog-review") ? html("", 503) : html(page(url === "/foo" ? NEW : OLD)),
+      ),
     );
     document.body.innerHTML = `<div id="blog-annot-meta" data-permalink="/foo/" hidden></div><div id="content-holder">${NEW}</div>`;
     loadAnnotate();

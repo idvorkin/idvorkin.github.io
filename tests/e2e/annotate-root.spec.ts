@@ -34,8 +34,12 @@ async function open(page: Page) {
       cards = [{ id: "q1", title: "Which?", state: "answered", says: "Answered", rows: ["q1", "l1"], answer: "l1" }];
       await w.blogAnnotate.chat.poll();
     };
+    w.sent = [];
     w.annotateTransport = {
-      send: async (m: { id: string }) => ({ ok: true, messages: [{ id: m.id }] }),
+      send: async (m: { id: string; text: string }) => {
+        w.sent.push(m.text.split("\n")[0]);
+        return { ok: true, messages: [{ id: m.id }] };
+      },
       read: async () => ({
         ok: true,
         messages: [
@@ -92,13 +96,40 @@ test("an answer selects and copies with the mouse and the keys, as any text does
   }
 });
 
-test("a press beside the note's controls keeps the keys, and wheel and drops, from the page", async ({ page }) => {
-  await open(page);
+async function openNote(page: Page) {
   await page.locator("main p").dblclick({ position: { x: 60, y: 8 } });
   await expect
     .poll(() => page.evaluate(() => (window as any).root.querySelector("#blog-annot-btn").style.display))
     .toBe("block");
   await page.mouse.click(...(await center(page, "#blog-annot-btn")));
+}
+
+// Source: the request of 2026-12-29 that Enter twice sends, and the extension's rule that a page can't press Send.
+test("a page can write in the note box but not make it send; two presses of Enter do", async ({ page }) => {
+  await open(page);
+  await openNote(page);
+  await page.keyboard.type("mine");
+  await page.evaluate(() => {
+    const write = (text: string) => document.execCommand("insertText", false, text);
+    write("\n");
+    write("\n");
+    write("x\n\n");
+    for (const at of [document, document.activeElement as Element])
+      at.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", ctrlKey: true, bubbles: true }));
+  });
+  const box = () => page.evaluate(() => (window as any).root.querySelector("#blog-annot-text")?.value);
+  expect(await box()).toBe("mine\n\nx\n\n");
+  expect(await page.evaluate(() => (window as any).sent)).toEqual([]);
+  await page.keyboard.type("y");
+  await page.keyboard.press("Enter");
+  await page.keyboard.press("Enter");
+  await expect.poll(() => page.evaluate(() => (window as any).sent.length)).toBe(1);
+  expect(await box()).toBeUndefined();
+});
+
+test("a press beside the note's controls keeps the keys, and wheel and drops, from the page", async ({ page }) => {
+  await open(page);
+  await openNote(page);
   await page.mouse.click(...(await center(page, "#blog-annot-card blockquote")));
   await page.keyboard.press("j");
   await page.mouse.wheel(0, 40);

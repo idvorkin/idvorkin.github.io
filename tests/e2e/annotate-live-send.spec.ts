@@ -1,5 +1,5 @@
 // ABOUTME: Real-browser check of the annotate tool off the tailnet: the open-PR badge for a page an open PR
-// ABOUTME: changes, and Send writing one secret gist per page (GitHub is mocked; nothing real is created).
+// ABOUTME: changes, and the note box's Send writing a secret gist (GitHub is mocked; nothing real is created).
 
 import { type Page, expect, test } from "./base-test";
 
@@ -64,8 +64,7 @@ test.describe("annotate on the live site", () => {
     });
     await page.locator("#blog-annot-btn").click();
     await page.locator("#blog-annot-text").fill("tighten");
-    await page.locator("#blog-annot-save").click();
-    await page.locator("#blog-annot-send").click();
+    await page.locator("#blog-annot-send-one").click();
     await expect(page.locator("#blog-annot-send")).toHaveText("Sent ✓");
     await expect(page.locator("#blog-annot-count")).toHaveText("Review (0)");
     expect(gists).toHaveLength(1);

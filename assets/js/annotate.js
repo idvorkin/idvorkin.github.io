@@ -52,10 +52,11 @@
                    then never fetches. Comments are on, and there is no toggle,
                    address, pairing, token, gist, Check or open PRs, and Talk
                    only with `talk` (below).
-                   Nothing goes to `send` before a press of Send, and `read` is
-                   called only for a page something was sent from: the note box
-                   has Send beside Save, and no "straight to chat". In the chat
-                   box Enter and Send send, and two trailing newlines do not.
+                   Nothing goes to `send` before the reader sends it, and `read`
+                   is called only for a page something was sent from. The page
+                   can put line breaks into a box here, so they never send: in
+                   the note box two presses of Enter do, in the chat box one.
+                   A note that did not go is not sent again by itself.
                    Such a tool shares the site's localStorage with the page, so
                    notes and drafts never go there: they go to the transport's
                    `storage` (getItem, setItem, removeItem, key, length), or
@@ -116,13 +117,15 @@
   Banner  : "💬 Comments" in the local dev banner toggles it live (no reload)
 
   Once enabled: select text -> a small "Comment" bubble appears near the
-  selection -> tap it (or press Enter) -> type a note -> pick an intent -> Save
-  (or Cmd/Ctrl+Enter; Escape cancels). Notes buffer in localStorage.
-  Enter-Enter also saves, for hands-free dictation: at the END of a
+  selection -> tap it (or press Enter) -> type a note -> Send (or
+  Cmd/Ctrl+Enter). The box is the quote, the text and Send. Escape and a click
+  outside close it and keep the words; so does the × a touch screen gets. A
+  note is kept in localStorage before it goes, and leaves once it is delivered.
+  Enter-Enter also sends, for hands-free dictation: at the END of a
   non-empty note, a second trailing newline within ENTER_SAVE_MS (400 ms) of
   the first, or one change that appends two or more trailing newlines,
-  trims the trailing whitespace and saves with the selected intent. Slow
-  Enters and Enters mid-text stay line breaks (see noteEnterStep).
+  trims the trailing whitespace and sends. Slow Enters and Enters mid-text
+  stay line breaks (see noteEnterStep).
   ON THE PAGE: while Comments are on, each waiting note's quote is highlighted
   with a 💬 after it; click it (or Tab to it and press Enter) for the note,
   Edit and Delete. A sent note's mark stays, greyed, until the page is
@@ -156,7 +159,7 @@
   snapshotted then; the second press within DOUBLE_PRESS_MS and
   DOUBLE_PRESS_PX (see isDoublePress) opens it and suppresses the word
   select. If the double-clicked spot already carries a saved, not-yet-sent
-  note on this page, that note opens for editing instead (Save replaces it).
+  note on this page, that note opens for editing instead (Send replaces it).
   With no selection, a double-click keeps the browser's word select.
   "Read comments" lists them, and there the batch goes to a SECRET gist
   (description `blog-review: <permalink>`) or to the clipboard.
@@ -171,11 +174,9 @@
   everything is in the bar, with words. A page with its own `thread` has no
   More: Read comments and Send are the whole bar.
 
-  INTENT: one tap, seven choices (fix / cut / rewrite / expand / check /
-  question / note), default `note`. Phone annotation produces terse comments
-  and "this is wordy" is ambiguous between cut, rewrite, and idle observation.
-  One tap is the right cost; freeform per-note agent instructions are
-  deliberately NOT offered, because prose turns annotating into prompt-writing.
+  INTENT: the kind of a note (fix / cut / rewrite / expand / check / question /
+  note). The box gives none, so a note is a "note", and that one is never
+  shown. A tool can still give a kind (FOR TOOLS), and older notes have one.
 
   PAGE VERSION: recorded per annotation so a stale anchor is detectable later.
   What this site actually exposes was checked before writing this (2026-08):
@@ -293,9 +294,9 @@
   the Cockpit takes once) and Edit. A note tried in a batch is tried again in
   that batch, for the same reason. Where the browser refuses to store, the
   words last while the page is open: the box says so, and leaving asks first.
-  Dictation's late words go where the box's text went, and a Save or Send
-  pressed while the Cockpit's text box is listening waits for them. Not kept:
-  a Talk recording, which is too big; its words are, for the chat box.
+  Dictation's late words go where the box's text went, and a Send pressed while
+  the Cockpit's text box is listening waits for them. Not kept: a Talk
+  recording, which is too big; its words are, for the chat box.
 
   SECURITY: the GitHub PAT lives ONLY in this browser's localStorage under
   `blogAnnotateToken`. It is never committed, never sent anywhere except
@@ -395,7 +396,6 @@
   var SENT_KEY = "blogAnnotateSent"; // sent notes Larry has not closed
   var HANDLED_KEY = "blogAnnotateHandled"; // the ones he has, with his line
   var COCKPIT_KEY = "blogLarryCockpit"; // saved Cockpit origin, off-tailnet
-  var TO_CHAT_KEY = "blogAnnotateToChat"; // "0": notes wait on the Review list
   // The Cockpit Connect pairs with, published with Igor's OK (2026-11-22,
   // Cockpit story 196): pairing is only a challenge and a number. Only a click on
   // Connect sends to it; Send and Chat use the saved address alone.
@@ -436,7 +436,7 @@
   var GISTS = !OWN_WAY && GIVEN.gist !== false;
   var TRANSPORT_TIMEOUT_MS = 20000;
   var SENT_FROM_KEY = "blogAnnotateSentFrom:"; // + page: something was sent
-  var ENTER_SAVE_MS = 400; // two trailing Enters this close together save the note
+  var ENTER_SAVE_MS = 400; // two trailing Enters this close together send the note
   var DOUBLE_PRESS_MS = 500; // two presses this close in time and space are a double-click
   var DOUBLE_PRESS_PX = 24;
 
@@ -571,7 +571,7 @@
     );
   }
 
-  // One tap, seven choices. Keep in sync with INTENTS in scripts/blog_review.py.
+  // See INTENT. Keep in sync with INTENTS in scripts/blog_review.py.
   var INTENTS = [
     "fix",
     "cut",
@@ -583,10 +583,10 @@
   ];
   var DEFAULT_INTENT = "note";
 
-  // Enter-Enter save rule, decided from the textarea's value before and
-  // after one input event (not keydown: dictation and phone keyboards
-  // often send no usable Enter key). `lastAt` is when the previous event
-  // appended a lone trailing newline, or null. A change counts only when
+  // Enter-Enter send rule (`save` in its answer), decided from the textarea's
+  // value before and after one input event (not keydown: dictation and phone
+  // keyboards often send no usable Enter key). `lastAt` is when the previous
+  // event appended a lone trailing newline, or null. A change counts only when
   // it appends to the old value with the caret at the end; its trailing
   // whitespace run gives the number of Enters it added.
   function noteEnterStep(prev, next, caretAtEnd, lastAt, now) {
@@ -2251,22 +2251,18 @@
       "font:14px/1.4 system-ui,sans-serif;border:1px solid #ced4da;",
       "border-radius:8px;box-sizing:border-box;",
       "background:var(--annot-bg,#fff);color:var(--annot-fg,#111)}",
-      "#blog-annot-intents{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}",
-      "#blog-annot-intents button{padding:7px 12px;border:1px solid #ced4da;",
-      "border-radius:14px;background:var(--annot-bg,#f8f9fa);color:var(--annot-fg,#495057);",
-      "font:600 13px/1.2 system-ui,sans-serif;cursor:pointer;",
-      "touch-action:manipulation}",
-      "#blog-annot-intents button[aria-pressed='true']{background:var(--annot-accent,#0b5ed7);",
-      "border-color:var(--annot-accent,#0b5ed7);color:var(--annot-accent-fg,#fff)}",
       "#blog-annot-card .blog-annot-row{display:flex;gap:8px;justify-content:flex-end;",
       "margin-top:10px;flex-wrap:wrap;align-items:center}",
-      "#blog-annot-card .blog-annot-hint{margin-right:auto;font-size:12px;color:#868e96}",
-      "#blog-annot-tochat-row{display:flex;gap:6px;align-items:center;margin-top:10px}",
-      "#blog-annot-tochat{width:auto;min-height:0;margin:0;padding:0}",
       "#blog-annot-card button{padding:8px 14px;border:0;border-radius:8px;",
       "font:600 13px/1.2 system-ui,sans-serif;cursor:pointer}",
       "#blog-annot-card .blog-annot-primary{background:var(--annot-accent,#0b5ed7);color:var(--annot-accent-fg,#fff)}",
       "#blog-annot-card .blog-annot-ghost{background:var(--annot-soft,#e9ecef);color:var(--annot-fg,#212529)}",
+      // The note box is the quote, the words and Send. Its × is for a finger,
+      // which has no Escape and little room beside the card.
+      "#blog-annot-card #blog-annot-cancel{display:none}",
+      "@media (any-pointer:coarse){#blog-annot-card #blog-annot-send-one{min-height:44px;padding:8px 24px}",
+      "#blog-annot-card #blog-annot-cancel{display:block;float:right;width:44px;height:44px;",
+      "margin:-12px -12px 0 4px;padding:0;background:none;color:inherit;font-size:24px;line-height:44px}}",
       "#blog-annot-card button:disabled{opacity:.45;cursor:default}",
       "#blog-annot-list{margin:10px 0 0;padding:0;list-style:none;",
       "font-size:13px}",
@@ -2600,9 +2596,9 @@
     }
 
     // Keyboard submit/cancel for the composer. Registered once on document so
-    // it fires no matter which control has focus (textarea, an intent chip, or
-    // nothing); `composerKeys` is non-null only while the composer is open, so
-    // this is inert the rest of the time.
+    // it fires no matter which control has focus (textarea, Send, or nothing);
+    // `composerKeys` is non-null only while the composer is open, so this is
+    // inert the rest of the time.
     var composerKeys = null;
     var IS_MAC = /Mac|iPhone|iPad|iPod/.test(navigator.platform || "");
     listen("keydown", function (e) {
@@ -2615,9 +2611,14 @@
       var isEnter = e.key === "Enter" || e.keyCode === 13;
       // Cmd+Enter on mac, Ctrl+Enter elsewhere. Accept either on both — a
       // Bluetooth keyboard on an iPad can report whichever it likes.
-      if (isEnter && (e.metaKey || e.ctrlKey)) {
+      // With a transport only from inside the box, where the page can't make one.
+      if (
+        isEnter &&
+        (e.metaKey || e.ctrlKey) &&
+        (!TRANSPORT || card.contains(e.target))
+      ) {
         e.preventDefault();
-        composerKeys.save();
+        composerKeys.send();
       }
     });
 
@@ -2633,6 +2634,7 @@
     // On a page with its own thread the pill shows only while it has something
     // to say: notes waiting, or how a send went.
     var sending = false;
+    var underWay = Promise.resolve(); // the send `sending` is about, or the last one
     var sendBtn = byId("blog-annot-send");
     var labelTimer = null;
     var report = ""; // how a send went, for a moment
@@ -2951,9 +2953,12 @@
       var row = document.createElement("div");
       row.className = "bap-row";
       var kind = document.createElement("span");
-      kind.textContent =
-        (a.intent || DEFAULT_INTENT) +
-        (sent ? " · sent" : a.batch && !sending ? " · not sent" : "");
+      kind.textContent = [
+        kindOf(a),
+        sent ? "sent" : a.batch && !sending ? "not sent" : "",
+      ]
+        .filter(Boolean)
+        .join(" · ");
       row.appendChild(kind);
       function action(label, run) {
         var b = document.createElement("button");
@@ -3470,15 +3475,28 @@
       return entry;
     }
 
-    // What the note box just saved: saved first, so a failed send leaves it on
-    // the Review list. `notes`, or every note waiting for the chat.
-    function sendSaved(notes) {
-      (notes ? sendToChat(notes) : flushToCockpit()).then(function (ok) {
+    // Sends the note its box just kept, so a failed send leaves it on the Review
+    // list. One sent while another is on its way waits for its turn. With no
+    // Cockpit it goes the way the bar's Send does.
+    function sendKept(a) {
+      if (sending)
+        return underWay.then(function () {
+          return sendKept(a);
+        });
+      // read again: it may have been edited, deleted or sent while it waited
+      var now = loadBuffer().filter(function (b) {
+        return noteKey(b) === noteKey(a);
+      });
+      if (!live || !now.length) return Promise.resolve();
+      if (!LARRY)
+        return sendToLarry(false, function (b) {
+          return b.toChat;
+        });
+      return (TRANSPORT ? sendToChat(now) : flushToCockpit()).then(function (ok) {
         if (ok) return;
         sendLabel(
-          (OWN_WAY
-            ? "Not sent (" + (sendBtn.title || "another send is under way") + ")"
-            : "Chat unreachable") + ": saved in your comments",
+          (OWN_WAY ? "Not sent (" + sendBtn.title + ")" : "Chat unreachable") +
+            ": saved in your comments",
           4000
         );
       });
@@ -3507,73 +3525,42 @@
                 ].join("|")
               ));
       var draft = kept(key);
-      var before = (edit && edit.intent) || DEFAULT_INTENT;
-      var intent = (draft || { intent: before }).intent;
-      if (INTENTS.indexOf(intent) < 0) intent = DEFAULT_INTENT;
-      var chips = INTENTS.map(function (name) {
-        return (
-          '<button type="button" data-intent="' +
-          name +
-          '" aria-pressed="' +
-          (name === intent ? "true" : "false") +
-          '">' +
-          name +
-          "</button>"
-        );
-      }).join("");
+      // The box gives none; one kept with a kind keeps it.
+      var intent = (edit && edit.intent) || DEFAULT_INTENT;
 
       showModal(
-        "<blockquote>" +
+        '<button type="button" id="blog-annot-cancel" aria-label="Close">×</button>' +
+          "<blockquote>" +
           escapeHtml(sel_info.quote) +
           "</blockquote>" +
           '<textarea id="blog-annot-text" placeholder="What about this line?"></textarea>' +
           '<div id="blog-annot-said" role="status"></div>' +
-          '<div id="blog-annot-intents">' +
-          chips +
-          "</div>" +
-          (LARRY && !edit && !TRANSPORT
-            ? '<label id="blog-annot-tochat-row" class="blog-annot-hint">' +
-              '<input type="checkbox" id="blog-annot-tochat"' +
-              (lsGet(TO_CHAT_KEY) === "0" ? "" : " checked") +
-              "> Send straight to chat</label>"
-            : "") +
           '<div class="blog-annot-row">' +
-          '<span class="blog-annot-hint">' +
-          (edit ? "Editing saved note · " : "") +
+          '<button type="button" class="blog-annot-primary" id="blog-annot-send-one" title="' +
           (IS_MAC ? "⌘" : "Ctrl") +
-          "+Enter or Enter twice saves · Esc closes, words kept</span>" +
-          '<button type="button" class="blog-annot-ghost" id="blog-annot-cancel">Close</button>' +
-          '<button type="button" class="blog-annot-' +
-          (TRANSPORT ? "ghost" : "primary") +
-          '" id="blog-annot-save">Save</button>' +
-          (TRANSPORT
-            ? '<button type="button" class="blog-annot-primary" id="blog-annot-send-one">Send</button>'
-            : "") +
+          '+Enter, or Enter twice">Send</button>' +
           "</div>"
       );
 
       var ta = byId("blog-annot-text");
       var said = byId("blog-annot-said");
       ta.value = draft ? draft.text : (edit && edit.comment) || "";
-      if (draft) said.textContent = "Unfinished from before, not saved yet.";
+      if (draft) said.textContent = "Unfinished from before, not sent yet.";
       var saved = false;
       rememberNote = function () {
         if (saved) return; // late words of a note that has gone
         var text = ta.value;
-        var nothing = edit
-          ? text === (edit.comment || "") && intent === before
-          : !text.trim();
+        var nothing = edit ? text === (edit.comment || "") : !text.trim();
         if (nothing) {
           keep(key, null);
           draft = null;
-        } else if (!draft || draft.text !== text || draft.intent !== intent) {
+        } else if (!draft || draft.text !== text) {
           draft = {
             permalink: on.permalink,
             origin: TRANSPORT ? ORIGIN : undefined,
             sel: sel_info,
             edit: edit ? noteKey(edit) : "",
             text: text,
-            intent: intent,
           };
           said.textContent = keep(key, draft) ? "" : NO_ROOM;
         }
@@ -3584,32 +3571,7 @@
       });
       if (GIVEN.onBox) GIVEN.onBox(card); // before the focus: a wrap would blur it
       ta.focus();
-      var toChatBox = byId("blog-annot-tochat");
-      if (toChatBox)
-        toChatBox.onchange = function () {
-          lsSet(TO_CHAT_KEY, toChatBox.checked ? "1" : "0");
-        };
       ta.setSelectionRange(ta.value.length, ta.value.length);
-
-      var chipBox = byId("blog-annot-intents");
-      chipBox.addEventListener("click", function (e) {
-        var hit = e.target.closest
-          ? e.target.closest("button[data-intent]")
-          : null;
-        if (!hit) return;
-        e.preventDefault();
-        intent = hit.getAttribute("data-intent");
-        var all = chipBox.querySelectorAll("button[data-intent]");
-        for (var i = 0; i < all.length; i++) {
-          all[i].setAttribute(
-            "aria-pressed",
-            all[i] === hit ? "true" : "false"
-          );
-        }
-        rememberNote();
-        // Keep typing where the thumb left off.
-        ta.focus();
-      });
 
       function finish() {
         saved = true;
@@ -3619,73 +3581,67 @@
       }
       // The words are only here: the box stays until they are somewhere else.
       function notSaved() {
-        sendNow = false;
         said.textContent =
-          "Not saved: this browser's storage is full or blocked. Your words " +
-          "are still here. Copy them, or make room and press Save again.";
+          "Not sent: this browser's storage is full or blocked. Your words " +
+          "are still here. Copy them, or make room and press Send again.";
       }
 
-      var sendNow = false; // the box's own Send, only with a transport
-      function save() {
-        if (saved || waitsForWords(ta, save)) return;
-        var closed =
-          edit &&
-          !OWN_WAY &&
-          loadNotes(HANDLED_KEY).filter(function (a) {
-            return noteKey(a) === noteKey(edit);
-          })[0];
-        if (closed) {
-          return reopenByHand(closed, { comment: ta.value, intent: intent })
-            ? finish()
-            : notSaved();
+      // Kept first, then sent, so what goes wrong on the way loses no word.
+      function send() {
+        if (saved || waitsForWords(ta, send)) return;
+        if (!ta.value.trim()) {
+          said.textContent = "Nothing to send yet: write a comment first.";
+          return ta.focus();
         }
+        function isIt(b) {
+          return edit && noteKey(b) === noteKey(edit);
+        }
+        var closed = !OWN_WAY && loadNotes(HANDLED_KEY).filter(isIt)[0];
+        if (
+          closed &&
+          !reopenByHand(closed, { comment: ta.value, intent: intent })
+        )
+          return notSaved();
         var list = loadBuffer();
-        var old =
-          edit &&
-          !sending &&
-          list.filter(function (a) {
-            return noteKey(a) === noteKey(edit);
-          })[0];
-        if (old) {
-          old.comment = ta.value;
-          old.intent = intent;
-          old.edited = new Date().toISOString();
-          delete old.batch;
-          if (!saveBuffer(list, true)) return notSaved();
-          finish();
-          if (sendNow) sendSaved([old]);
-          return;
+        var a = (closed || !sending) && list.filter(isIt)[0];
+        if (a) {
+          a.comment = ta.value;
+          a.edited = new Date().toISOString();
+          delete a.batch;
+        } else {
+          // An edited note that was sent meanwhile goes on as a new one.
+          a = noteFrom(sel_info, ta.value, intent, on);
+          list.push(a);
         }
-        // An edited note that was sent meanwhile goes on as a new one.
-        var entry = noteFrom(sel_info, ta.value, intent, on);
-        if (toChatBox && toChatBox.checked) entry.toChat = true;
-        list.push(entry);
+        // A transport sends nothing by itself, so this is not left for later.
+        if (!TRANSPORT) a.toChat = true;
         if (!saveBuffer(list, true)) return notSaved();
         finish();
-        if (sendNow) sendSaved([entry]);
-        else if (entry.toChat) sendSaved();
+        sendKept(a);
         var s = window.getSelection();
         if (s && s.removeAllRanges) s.removeAllRanges();
       }
 
       byId("blog-annot-cancel").onclick = hideModal;
-      byId("blog-annot-save").onclick = save;
-      var sendOne = byId("blog-annot-send-one");
-      if (sendOne)
-        sendOne.onclick = function () {
-          if (!ta.value.trim()) {
-            said.textContent = "Nothing to send yet: write a comment first.";
-            return ta.focus();
-          }
-          sendNow = true;
-          save();
-        };
-      composerKeys = { save: save, cancel: hideModal };
+      byId("blog-annot-send-one").onclick = send;
+      composerKeys = { send: send, cancel: hideModal };
 
       var prevText = ta.value;
       var lastEnterAt = null;
+      // With a transport only two presses of the key count: the page can put
+      // line breaks in this box (execCommand), and must not be able to send.
+      var lastPress = null;
+      var pressedTwice = !TRANSPORT;
+      if (TRANSPORT)
+        ta.addEventListener("keydown", function (e) {
+          var enter = e.key === "Enter" && !e.repeat && !e.isComposing;
+          var now = Date.now();
+          pressedTwice =
+            enter && lastPress !== null && now - lastPress <= ENTER_SAVE_MS;
+          lastPress = enter ? now : null;
+        });
       // Composing input (phone keyboards, some dictation) is judged too: it
-      // can only trigger a save by appending trailing newlines.
+      // can only trigger a send by appending trailing newlines.
       ta.addEventListener("input", function (e) {
         var next = ta.value;
         // a paste or a drop that ends in a blank line is text, not Enter-Enter
@@ -3705,9 +3661,9 @@
         );
         prevText = next;
         lastEnterAt = step.lastAt;
-        if (step.save) {
+        if (step.save && pressedTwice) {
           ta.value = next.replace(/\s+$/, "");
-          save();
+          send();
         }
       });
     }
@@ -3760,9 +3716,9 @@
             return (
               i +
               1 +
-              ". [" +
-              (a.intent || DEFAULT_INTENT) +
-              '] "' +
+              ". " +
+              kindTag(a) +
+              '"' +
               a.quote +
               '"' +
               (a.comment ? "\n   " + a.comment : "")
@@ -3872,9 +3828,8 @@
               return (
                 "<li><b>" +
                 (i + 1) +
-                ".</b> [" +
-                escapeHtml(a.intent || DEFAULT_INTENT) +
-                "] " +
+                ".</b> " +
+                escapeHtml(kindTag(a)) +
                 escapeHtml(a.quote.slice(0, 90)) +
                 (a.quote.length > 90 ? "…" : "") +
                 "<br><i>" +
@@ -3921,7 +3876,9 @@
       card.querySelectorAll("[data-retry]").forEach(function (b) {
         b.onclick = function () {
           hideModal();
-          sendToLarry(false, true);
+          sendToLarry(false, function (a) {
+            return a.batch;
+          });
         };
       });
       done.forEach(function (a) {
@@ -4094,13 +4051,11 @@
     }
 
     // `quiet` (FOR TOOLS): no prompt and no card; resolves to
-    // {ok, count} or {error}. `again`: only the notes tried before.
-    function sendToLarry(quiet, again) {
+    // {ok, count} or {error}. `only(note)`: which of the notes go, else all.
+    function sendToLarry(quiet, only) {
       if (sending)
         return Promise.resolve({ error: "a send is already under way" });
-      var list = toSend().filter(function (a) {
-        return !again || a.batch;
-      });
+      var list = only ? toSend().filter(only) : toSend();
       if (!list.length) {
         sendLabel("Nothing to send", 1500);
         return Promise.resolve({ error: "there are no comments to send" });
@@ -4179,7 +4134,7 @@
       var sent = [];
       var failed = [];
       var errors = [];
-      return markTried(list)
+      underWay = markTried(list)
         .reduce(function (chain, batch) {
           return chain.then(function () {
             return deliver(batch)
@@ -4228,22 +4183,27 @@
             "). Your notes are kept: " +
             (GISTS ? "upload a gist or copy them instead." : "send them again later.");
         });
+      return underWay;
     }
 
     function noteKey(a) {
       return a.ts + "|" + a.quote;
     }
+    // The kind as people read it: nothing when it is the default.
+    function kindOf(a) {
+      return a.intent && a.intent !== DEFAULT_INTENT ? a.intent : "";
+    }
+    function kindTag(a) {
+      return kindOf(a) && "[" + kindOf(a) + "] ";
+    }
 
     // NOTES GO STRAIGHT TO CHAT (Igor 2026-11-22: "If there's no chat, it
     // should just save to the list. Otherwise it should go straight to
-    // chat", then "that check box and default checked"): with a Cockpit the
-    // note box has "Send straight to chat", checked unless this browser
-    // unticked it (TO_CHAT_KEY). A ticked note is saved with toChat and
-    // posted at once to the page's thread, the one the chat panel shows; an
-    // unticked one waits on the Review list for Send to Larry, as before.
-    // A toChat note that could not go stays listed and goes when the
-    // Cockpit answers again (status or chat poll). Quiet: no gist, no card,
-    // no prompt.
+    // chat"): a note sent from its box is kept with toChat and posted at once
+    // to the page's thread, the one the chat panel shows. One that could not
+    // go stays listed and goes when the Cockpit answers again (status or chat
+    // poll). Quiet: no gist, no card, no prompt. A note without toChat (added
+    // by a tool, reopened) waits for Send to Larry.
     function flushToCockpit() {
       if (!LARRY || sending || !live) return Promise.resolve(false);
       var list = loadBuffer().filter(function (a) {
@@ -4261,7 +4221,7 @@
       var sent = [];
       var ok = true;
       var why = ""; // on the button's tooltip
-      return markTried(list)
+      underWay = markTried(list)
         .reduce(function (chain, batch) {
           return chain.then(function () {
             return deliverToCockpit(batch).then(
@@ -4293,6 +4253,7 @@
           if (!chatPanel.hidden) chatPoll();
           return true;
         });
+      return underWay;
     }
     api.flushToCockpit = flushToCockpit;
 
@@ -4364,11 +4325,10 @@
     // Cockpit takes 4000 characters, so a long quote gives way to the note, and
     // the place to both.
     function noteText(a) {
-      var intent = a.intent || DEFAULT_INTENT;
       var quote = String(a.quote || "").replace(/\s+/g, " ").trim();
       if (quote.length > 1500) quote = quote.slice(0, 1500) + "…";
       var text =
-        (intent === DEFAULT_INTENT ? "" : "[" + intent + "] ") +
+        kindTag(a) +
         '"' +
         quote +
         '"' +

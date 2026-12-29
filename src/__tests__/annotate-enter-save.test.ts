@@ -1,4 +1,4 @@
-// ABOUTME: Two quick Enters (or one change appending two newlines) at the end of a non-empty annotate note save it.
+// ABOUTME: Two quick Enters (or one change appending two newlines) at the end of a non-empty annotate note send it.
 // ABOUTME: Tests the pure rule exposed by the real assets/js/annotate.js, then the composer wiring end to end.
 
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
@@ -9,7 +9,7 @@ type Api = {
   ENTER_SAVE_MS: number;
   noteEnterStep: (prev: string, next: string, caretAtEnd: boolean, lastAt: number | null, now: number) => Step;
 };
-type Note = { comment: string; intent: string };
+type Note = { comment: string; toChat?: boolean };
 
 const api = () => (window as unknown as { blogAnnotate: Api }).blogAnnotate;
 const buffer = (): Note[] => JSON.parse(localStorage.getItem("blogAnnotateBuffer") || "[]");
@@ -110,16 +110,16 @@ describe("the composer", () => {
     openComposer();
   });
 
-  it("two quick trailing Enters save the trimmed note with the chosen intent", () => {
-    (document.querySelector('button[data-intent="cut"]') as HTMLElement).click();
+  // The Cockpit is away here, so a note that was sent is kept, marked as one to send.
+  it("two quick trailing Enters send the trimmed note", () => {
     type("too wordy");
     type("too wordy\n");
     type("too wordy\n\n");
-    expect(buffer()).toEqual([expect.objectContaining({ comment: "too wordy", intent: "cut" })]);
+    expect(buffer()).toEqual([expect.objectContaining({ comment: "too wordy", toChat: true })]);
     expect(modalOpen()).toBe(false);
   });
 
-  it("one dictated change ending in two newlines saves once", () => {
+  it("one dictated change ending in two newlines sends once", () => {
     type("tighten this\n\n");
     expect(buffer()).toHaveLength(1);
     expect(buffer()[0].comment).toBe("tighten this");
