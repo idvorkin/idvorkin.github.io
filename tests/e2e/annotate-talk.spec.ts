@@ -1,232 +1,213 @@
-// ABOUTME: Real-browser check of Talk at phone width, with a stand-in microphone (a tone): the box opens in the
-// ABOUTME: pill's place, the bar moves, words land as they come, and an edited send carries text, audio and pointing.
-
-import { readFileSync } from "node:fs";
-import { type Page, expect as baseExpect, test } from "./base-test";
+// ABOUTME: Talk on a phone with a real recorder and real sound: what is recorded, heard, shown and sent, from pressing
+// ABOUTME: Talk to Send. The microphone is a tone and the dictation client a stand-in: no device, no Cockpit.
+import { expect as baseExpect, test } from "./base-test";
 
 const expect = baseExpect.configure({ timeout: 20_000 });
+test.use({ actionTimeout: 20_000, viewport: { width: 390, height: 844 } });
 
-test.describe.configure({ timeout: 90_000 }); // a phone-width page and a real recorder on a busy box
-
-test.use({
-  viewport: { width: 390, height: 844 },
-  actionTimeout: 20_000,
-});
-
-// The Cockpit's dictation client: the real one when TEXTBOX_JS names it, else a stand-in that opens the same relay.
-const CLIENT = process.env.TEXTBOX_JS
-  ? readFileSync(process.env.TEXTBOX_JS, "utf8")
-  : `(() => {
-  let own, box, ws;
-  const end = (whole) => { const o = own; own = null; ws.onclose = null; ws.close(); o.done({ note: "", whole }); };
-  window.TextBox = {
-    dictating: (f) => (own && f === box ? {} : null),
-    prepare: async () => {},
-    stop: () => ws.send('{"type":"stt_stop"}'),
-    dictate: (f, o) => {
-      own = o; box = f; ws = new WebSocket("wss://localhost/bridge");
-      ws.onopen = () => ws.send('{"type":"stt_start"}');
-      ws.onclose = () => own && end(false);
-      ws.onmessage = (e) => {
-        const d = JSON.parse(e.data);
-        if (d.type === "stt_partial" || d.type === "stt_final") f.value = d.text;
-        if (d.type === "stt_closed") end(true);
-      };
-      return true;
-    },
-  };
-})();`;
-
-// One that can listen a second after the microphone opens, then writes how many ms of sound it was played.
-const SLOW_EAR = `(() => {
-  let own, box, node, ms = 0;
-  const tap = "registerProcessor('ear', class extends AudioWorkletProcessor { process([i]) { " +
-    "if (i[0]) this.port.postMessage(i[0].some((x) => Math.abs(x) > 0.05) ? i[0].length / sampleRate * 1000 : 0); return true; } })";
-  window.TextBox = {
-    dictating: (f) => (own && f === box ? {} : null),
-    prepare: async (ctx) => {
-      await ctx.audioWorklet.addModule("data:text/javascript," + encodeURIComponent(tap));
-      await micOpen;
-      await new Promise((r) => setTimeout(r, 1000));
-    },
-    stop: () => {
-      node.disconnect(); node.port.onmessage = null;
-      box.value = String(Math.round(ms));
-      const o = own; own = null; o.done({ note: "", whole: true });
-    },
-    dictate: (f, o) => {
-      own = o; box = f; node = new AudioWorkletNode(o.ctx, "ear");
-      node.port.onmessage = (e) => { ms += e.data; };
-      o.ctx.createMediaStreamSource(o.stream).connect(node).connect(o.ctx.destination);
-      return true;
-    },
-  };
-})();`;
-
-type Sent = {
-  text?: string;
-  text_whole?: boolean;
-  audio: string;
-  duration_ms: number;
-  trace: unknown[];
-  targets: { quote: string }[];
-};
-
-// An unbroken tone, so that ms of sound is ms heard. Not Chromium's own stand-in: with that, Chromium still asks the
-// computer's real input device for its settings, and on a busy Mac that can hang.
-const microphone = () => {
-  let opened = () => {};
-  const micOpen = new Promise<void>((done) => {
-    opened = done;
-  });
-  Object.assign(window, { micOpen });
+/**
+ * Runs in the page before its scripts. A microphone is a tone that starts at 500 Hz and rises 400 Hz a second, so the
+ * pitch at the start of a recording says how long the microphone had been open. It sways in loudness, for the sound bar.
+ */
+function fakeMicrophone() {
   navigator.mediaDevices.getUserMedia = async () => {
-    const ctx = new AudioContext();
-    const mic = ctx.createMediaStreamDestination();
+    const ctx = new AudioContext({ sinkId: { type: "none" } } as AudioContextOptions);
+    await ctx.resume();
     const tone = ctx.createOscillator();
-    tone.connect(mic);
+    tone.frequency.setValueAtTime(500, ctx.currentTime);
+    tone.frequency.linearRampToValueAtTime(500 + 400 * 30, ctx.currentTime + 30);
+    const loudness = ctx.createGain();
+    loudness.gain.value = 0.2;
+    const sway = ctx.createOscillator();
+    sway.frequency.value = 1.7;
+    const depth = ctx.createGain();
+    depth.gain.value = 0.1;
+    sway.connect(depth).connect(loudness.gain);
+    const microphone = ctx.createMediaStreamDestination();
+    tone.connect(loudness).connect(microphone);
     tone.start();
-    opened();
-    return mic.stream;
+    sway.start();
+    return microphone.stream;
   };
-};
-
-async function cockpit(page: Page, relay: "up" | "drops" | "none", client = CLIENT) {
-  await page.addInitScript(microphone);
-  const sent: Sent[] = [];
-  const cors = { "Access-Control-Allow-Origin": "*" };
-  await page.route("https://localhost/**", (r) => r.fulfill({ status: 503, headers: cors, body: "" }));
-  await page.route("https://localhost/assets/textbox.js", (r) =>
-    relay === "none" ? r.abort() : r.fulfill({ contentType: "text/javascript", headers: cors, body: client }),
-  );
-  await page.route("https://localhost/point-review", (r) => {
-    if (r.request().method() === "OPTIONS")
-      return r.fulfill({ status: 204, headers: { ...cors, "Access-Control-Allow-Headers": "Content-Type" } });
-    sent.push(r.request().postDataJSON());
-    return r.fulfill({ headers: cors, json: { ok: true, text_used: true } });
-  });
-  await page.route("https://api.github.com/**", (r) => r.abort());
-  await page.routeWebSocket("wss://localhost/bridge", (ws) => {
-    const tell = (type: string, text?: string) => ws.send(JSON.stringify({ type: `stt_${type}`, text }));
-    ws.onMessage((m) => {
-      if (typeof m !== "string") return;
-      if (m.includes("stt_start")) {
-        tell("ready");
-        setTimeout(() => tell("partial", "make this"), 200);
-        if (relay === "drops") setTimeout(() => ws.close(), 600);
-      }
-      if (m.includes("stt_stop")) {
-        tell("final", "Make this shorter.");
-        tell("closed");
-      }
-    });
-  });
-  await page.goto("/eulogy?annotate=1");
-  await page.locator("#blog-annot-talk").click();
-  return sent;
+  // For a recording: seconds the microphone had been open at its first sound, and its length in seconds.
+  (window as any).listenTo = async (recording: Blob) => {
+    const sound = await new OfflineAudioContext(1, 1, 48000).decodeAudioData(await recording.arrayBuffer());
+    const samples = sound.getChannelData(0);
+    const first = samples.findIndex((v) => Math.abs(v) > 0.05);
+    if (first < 0) throw new Error("the recording is silent");
+    const twentieth = samples.subarray(first, first + 2400);
+    const waves = twentieth.filter((v, i) => v >= 0 && twentieth[i - 1] < 0).length;
+    return { openFor: (waves * 20 - 500) / 400, length: sound.duration };
+  };
 }
 
-const text = (page: Page) => page.locator("#blog-annot-talk-text");
-const said = (page: Page) => page.locator("#blog-annot-talkbox .bat-said");
-const button = (page: Page, name: string) => page.locator(`#blog-annot-talkbox .bat-${name}`);
+/** Served as the Cockpit's dictation client: ready a second late, it keeps what it hears and shows the words in `says`. */
+function dictationClient() {
+  const w = window as any;
+  const says = [
+    { live: "make this", last: "Make this shorter." },
+    { live: "and this", last: "And this too." },
+    { live: "the first half" }, // its relay stops half way
+  ];
+  const ready = new Promise((resolve) => setTimeout(resolve, 1000));
+  let now: { box: unknown; recorder: MediaRecorder } | null = null;
+  w.heard = [];
+  w.TextBox = {
+    prepare: () => ready,
+    dictate(box: HTMLTextAreaElement, { stream, done }: { stream: MediaStream; done: (end: object) => void }) {
+      const { live, last } = says.shift() as { live: string; last?: string };
+      const recorder = new MediaRecorder(stream);
+      const parts: Blob[] = [];
+      recorder.ondataavailable = (e) => {
+        parts.push(e.data);
+        box.value = box.value || live;
+        if (!last) w.TextBox.stop();
+      };
+      recorder.onstop = () => {
+        w.heard.push(new Blob(parts));
+        box.value = last || live;
+        done({ whole: !!last });
+      };
+      recorder.start(200);
+      now = { box, recorder };
+      return true;
+    },
+    dictating: (box: unknown) => now?.box === box,
+    stop() {
+      now?.recorder.stop();
+      now = null;
+    },
+  };
+}
 
-test("live words, a moving bar, an edit, then Send", async ({ page }, info) => {
-  const sent = await cockpit(page, "up");
-  await expect(text(page)).toHaveValue("make this");
-  await expect(page.locator("#blog-annot-pill")).toBeHidden();
-  const bar = page.locator("#blog-annot-talkbox .bat-level i");
-  await expect.poll(() => bar.evaluate((e) => Number.parseFloat((e as HTMLElement).style.width))).toBeGreaterThan(3);
-  const fits = await page.locator("#blog-annot-talkbox").boundingBox();
-  expect(fits && fits.x >= 0 && fits.x + fits.width <= 390 && fits.y > 844 / 2).toBe(true);
-  const para = page.locator("#content-holder p").first();
-  await para.hover();
-  await page.screenshot({ path: info.outputPath("talking.png") });
-  await button(page, "stop").click();
-  await expect(text(page)).toHaveValue("Make this shorter.");
-  await expect(said(page)).toHaveText("Fix anything, then Send.");
-  expect(sent).toHaveLength(0);
-  await text(page).fill("Make this much shorter.");
-  await page.screenshot({ path: info.outputPath("editing.png") });
-  await button(page, "send").click();
-  await expect(page.locator("#blog-annot-talkbox")).toBeHidden();
-  expect(sent).toHaveLength(1);
-  expect(sent[0].text).toBe("Make this much shorter.");
-  expect(sent[0].audio.length).toBeGreaterThan(500);
-  expect(sent[0].targets.length).toBeGreaterThan(0);
-  expect((await para.textContent())?.replace(/\s+/g, " ").trim()).toContain(sent[0].targets[0].quote.slice(0, 30));
-});
+test("Talk records from the press on, shows the words, and sends both", async ({ page }) => {
+  test.setTimeout(120_000);
+  const sent: any[] = [];
+  let client = "";
+  // On localhost the tool takes https://localhost for the Cockpit.
+  await page.route(
+    (url) => url.protocol === "https:",
+    (route) => {
+      const { origin, pathname } = new URL(route.request().url());
+      const headers = { "access-control-allow-origin": "*" };
+      if (origin === "https://localhost" && pathname === "/point-review") {
+        sent.push(route.request().postDataJSON());
+        return route.fulfill({ headers, json: { ok: true, text_used: true } });
+      }
+      if (origin === "https://localhost" && pathname === "/assets/textbox.js" && client)
+        return route.fulfill({ headers, contentType: "text/javascript", body: client });
+      return route.abort();
+    },
+  );
+  await page.addInitScript(fakeMicrophone);
 
-// Asked for 2026-12-28: recording waits for nothing but the microphone, and no word is lost by that.
-test("it records while the live words load, and they are played all of it", async ({ page }) => {
-  const sent = await cockpit(page, "up", SLOW_EAR);
-  await expect(page.locator("#blog-annot-talkbox .bat-bar")).toBeVisible();
-  await expect(text(page)).toHaveAttribute("readonly", ""); // recording, and the words not here yet
-  await expect(text(page)).not.toHaveAttribute("readonly", "");
-  await page.waitForTimeout(1000);
-  await button(page, "send").click();
-  await expect(page.locator("#blog-annot-talkbox")).toBeHidden();
-  expect(sent[0].text_whole).toBeUndefined();
-  const missed = sent[0].duration_ms - Number(sent[0].text);
-  expect(Math.abs(missed)).toBeLessThan(400); // it came a second late
-});
+  const talk = page.locator("#blog-annot-talk");
+  const box = page.locator("#blog-annot-talkbox");
+  const words = page.getByLabel("Your words");
+  const status = box.getByRole("status");
+  const press = (name: string) => box.getByRole("button", { name, exact: true }).click();
+  const loudness = () => box.locator(".bat-level i").evaluate((bar) => Number.parseInt(bar.style.width) || 0);
+  const expectBarToMove = async () => {
+    const before = await loudness();
+    await expect.poll(async () => (await loudness()) || before, { intervals: [100] }).not.toBe(before);
+  };
+  const recording = (audio: string): Promise<{ openFor: number; length: number }> =>
+    page.evaluate(
+      async (base64) => (window as any).listenTo(await (await fetch(`data:audio/webm;base64,${base64}`)).blob()),
+      audio,
+    );
+  const heard = (n: number): Promise<{ openFor: number; length: number }> =>
+    page.evaluate((i) => (window as any).listenTo((window as any).heard[i]), n);
 
-test("a relay that drops half way: it says so, and the whole recording is sent", async ({ page }, info) => {
-  const sent = await cockpit(page, "drops");
-  await expect(said(page)).toContainText("The live words stopped");
-  await page.screenshot({ path: info.outputPath("stopped-early.png") });
-  await page.waitForTimeout(500);
-  await button(page, "send").click();
-  await expect(page.locator("#blog-annot-talkbox")).toBeHidden();
-  expect(sent[0]).toMatchObject({ text: "make this", text_whole: false });
-  expect(sent[0].audio.length).toBeGreaterThan(500);
-});
-
-test("no dictation client: it records, the bar still moves, and Stop sends", async ({ page }, info) => {
-  const sent = await cockpit(page, "none");
-  await expect(said(page)).toContainText("can't show up live");
-  await expect(text(page)).toBeHidden();
-  const bar = page.locator("#blog-annot-talkbox .bat-level i");
-  await expect.poll(() => bar.evaluate((e) => Number.parseFloat((e as HTMLElement).style.width))).toBeGreaterThan(3);
-  await page.screenshot({ path: info.outputPath("no-live-words.png") });
-  await button(page, "send").click();
-  await expect(page.locator("#blog-annot-talkbox")).toBeHidden();
-  expect(sent).toHaveLength(1);
-  expect(sent[0].text).toBeUndefined();
-  expect(sent[0].audio.length).toBeGreaterThan(500);
-});
-
-test("Send + next sends, and the next one hears words on the same microphone", async ({ page }, info) => {
-  const sent = await cockpit(page, "up");
-  await expect(text(page)).toHaveValue("make this");
-  // Its buttons fit a small phone, asking about Discard too.
-  await page.setViewportSize({ width: 320, height: 700 });
-  await button(page, "discard").click();
-  await expect(button(page, "discard")).toHaveText("Really discard?");
-  await page.screenshot({ path: info.outputPath("small.png") });
-  const out = await page.locator("#blog-annot-talkbox .bat-row").evaluate((row) => {
-    const r = row.getBoundingClientRect();
-    return [...row.querySelectorAll("button")].filter((b) => {
-      const q = b.getBoundingClientRect();
-      return (
-        q.width && (q.left < r.left - 1 || q.right > r.right + 1 || q.height < 44 || b.scrollWidth > b.clientWidth)
-      );
-    }).length;
+  await test.step("without a dictation client it says so, and sends the recording alone", async () => {
+    await page.goto("/eulogy?annotate=1");
+    await talk.click();
+    await expect(status).toContainText("The words can't show up live here");
+    await expect(words).toBeHidden();
+    await expectBarToMove();
+    await press("Stop and send");
+    await expect(box).toBeHidden();
+    expect(sent).toHaveLength(1);
+    expect(sent[0]).not.toHaveProperty("text");
+    expect((await recording(sent[0].audio)).openFor).toBeLessThan(0.4);
   });
-  expect(out).toBe(0);
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.locator("#content-holder p").first().hover();
-  await page.waitForTimeout(600); // something to hear
-  await button(page, "next").click();
-  await expect.poll(() => sent.length).toBe(1);
-  // The box stays open, is empty, and fills with the next words.
-  await expect(text(page)).toHaveValue("make this");
-  await expect(page.locator("#blog-annot-talkbox .bat-bar")).toBeVisible();
-  const bar = page.locator("#blog-annot-talkbox .bat-level i");
-  await expect.poll(() => bar.evaluate((e) => Number.parseFloat((e as HTMLElement).style.width))).toBeGreaterThan(3);
-  await page.waitForTimeout(600);
-  await page.screenshot({ path: info.outputPath("next.png") });
-  await button(page, "send").click();
-  await expect(page.locator("#blog-annot-talkbox")).toBeHidden();
-  expect(sent.map((s) => s.text)).toEqual(["Make this shorter.", "Make this shorter."]);
-  for (const s of sent) expect(s.audio.length).toBeGreaterThan(500);
+
+  await test.step("the box takes the bar's place in the lower half of the screen, and words come live", async () => {
+    client = `(${dictationClient})()`;
+    await talk.click();
+    await expect(box).toBeVisible();
+    await expect(page.locator("#blog-annot-pill")).toBeHidden();
+    const { left, right, top, bottom } = await box.evaluate((el) => el.getBoundingClientRect().toJSON());
+    expect(left).toBeGreaterThanOrEqual(0);
+    expect(right).toBeLessThanOrEqual(390);
+    expect(top).toBeGreaterThanOrEqual(422);
+    expect(bottom).toBeLessThanOrEqual(844);
+    await expectBarToMove();
+    await expect(words).toHaveValue("make this");
+  });
+
+  await test.step("Send + next sends them, empties the box and hears the next words", async () => {
+    await press("Send + next");
+    await expect(words).toHaveValue("and this");
+    await expectBarToMove();
+    await expect.poll(() => sent.length).toBe(2);
+    expect(sent[1].text).toBe("Make this shorter.");
+  });
+
+  await test.step("the recording starts with the microphone, and words that come later hear all of it", async () => {
+    expect((await recording(sent[1].audio)).openFor).toBeLessThan(0.4);
+    expect((await heard(0)).openFor).toBeLessThan(0.4);
+    expect(sent[1]).not.toHaveProperty("text_whole");
+  });
+
+  await test.step("the buttons fit a 320 px screen, also while asking to discard", async () => {
+    await page.setViewportSize({ width: 320, height: 844 });
+    const expectOneRow = async (names: string[]) => {
+      const row = await box.locator(".bat-row button").evaluateAll((buttons) =>
+        buttons.map((b) => {
+          const { top, left, right, height } = b.getBoundingClientRect();
+          const cut = b.scrollWidth > b.clientWidth || b.scrollHeight > b.clientHeight;
+          return { name: b.textContent, top, height, inside: left >= 0 && right <= 320, cut };
+        }),
+      );
+      expect(row).toEqual(names.map((name) => ({ name, top: row[0].top, height: 44, inside: true, cut: false })));
+    };
+    await expectOneRow(["Discard", "Stop and send", "Send + next"]);
+    await press("Discard");
+    await expectOneRow(["Really discard?", "Stop and send", "Send + next"]);
+  });
+
+  await test.step("Stop shows the final words and sends nothing yet", async () => {
+    await page.getByText("Wearing a silly hat").hover({ position: { x: 5, y: 5 } });
+    await press("Stop");
+    await expect(status).toHaveText("Fix anything, then Send.");
+    await expect(words).toHaveValue("And this too.");
+    expect(sent).toHaveLength(2);
+  });
+
+  await test.step("Send sends the words as edited, what was pointed at, and what the same microphone heard", async () => {
+    await words.fill("Make the title shorter.");
+    await press("Send");
+    await expect(box).toBeHidden();
+    expect(sent).toHaveLength(3);
+    expect(sent[2].text).toBe("Make the title shorter.");
+    expect(sent[2].audio.length).toBeGreaterThan(500);
+    expect(sent[2].targets).toContainEqual(
+      expect.objectContaining({ tag: "p", quote: expect.stringMatching(/^Wearing a silly hat/) }),
+    );
+    expect((await recording(sent[2].audio)).openFor).toBeGreaterThan(1);
+  });
+
+  await test.step("live words that stop half way are said to, and go with the whole recording, marked as a part", async () => {
+    await talk.click();
+    await expect(status).toContainText("The live words stopped");
+    await expectBarToMove();
+    await press("Stop and send");
+    await expect(box).toBeHidden();
+    expect(sent).toHaveLength(4);
+    expect(sent[3]).toMatchObject({ text: "the first half", text_whole: false });
+    const all = await recording(sent[3].audio);
+    expect(all.openFor).toBeLessThan(0.4);
+    expect(all.length).toBeGreaterThan((await heard(2)).length);
+  });
 });
