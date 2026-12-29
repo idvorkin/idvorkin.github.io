@@ -14,13 +14,13 @@ INSTRUCTIONS FOR CLAUDE — do not render
 - Every number here is from a small test and carries its date. Re-check before changing one.
 -->
 
-Jev is an AI that only judges. I ask it a yes-or-no question, and I get back a number from 0 to 1 instead of words. Does this comment need me? 0.1, probably not. Did a card show in my magic practice? 0.9, probably yes.
+Jev is an AI that only judges. I ask it a yes-or-no question, and I get back a number from 0 to 1 instead of words. Does this comment need me? Say it gives 0.1: probably not. Did a card show in my magic practice? Say 0.9: probably yes.
 
 {% include ai-slop.html percent="90" %}
 
 {% include blob_image_float_right.html src="blog/raccoon-jev-verdict.webp" alt="The felt raccoon in a DID IT SHOW? t-shirt holding up the king of hearts, next to a small felt owl in a judge's wig holding up a paddle that says 0.1" %}
 
-[Jev](https://docs.typesafe.ai/introduction) is a decision model from TypeSafe. So far it's good at both of those jobs, and not good enough yet at others.
+[Jev](https://docs.typesafe.ai/introduction) is a decision model from TypeSafe: a model built to pick an answer and put a number on how sure it is. So far it's good at both of those jobs, and not good enough yet at others.
 
 <!-- prettier-ignore-start -->
 <!-- vim-markdown-toc-start -->
