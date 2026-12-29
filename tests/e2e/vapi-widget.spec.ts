@@ -1,85 +1,36 @@
+// ABOUTME: Tony's chat widget on /tesla: its script and its settings, as the page's HTML has them.
+// ABOUTME: Vapi's script itself is dropped: it would start a chat client, and prove nothing of the page.
 import { expect, test } from "./base-test";
 
-// The script tag and the widget's attributes are in the page's own HTML, so "domcontentloaded" is wait enough.
-// "load" and "networkidle" also wait for the live widget and other outside files, and time out when one stalls.
-test.describe("Vapi Widget on Tesla Page", () => {
-  test("should load Vapi widget script and render widget element", async ({ page }) => {
-    // Go to the tesla page
-    await page.goto("/tesla", { waitUntil: "domcontentloaded" });
+test("/tesla has Tony's chat widget, with his settings, under its heading", async ({ page }) => {
+  await page.route(
+    (url) => url.hostname !== "localhost",
+    (route) => route.abort(),
+  );
+  await page.goto("/tesla", { waitUntil: "domcontentloaded" });
 
-    // Log console messages for debugging
-    page.on("console", (msg) => {
-      if (msg.text().includes("vapi") || msg.text().includes("widget")) {
-        console.log("🎙️ Console:", msg.text());
-      }
-    });
-
-    // Check if the Vapi script is loaded
-    const hasVapiScript = await page.evaluate(() => {
-      const scripts = Array.from(document.scripts);
-      return scripts.some((script) => script.src.includes("@vapi-ai/client-sdk-react"));
-    });
-
-    console.log(`Vapi script loaded: ${hasVapiScript}`);
-    expect(hasVapiScript).toBe(true);
-
-    // Check if the vapi-widget custom element exists in the DOM
-    const vapiWidget = page.locator("vapi-widget");
-    const widgetCount = await vapiWidget.count();
-    console.log(`Vapi widget elements found: ${widgetCount}`);
-    expect(widgetCount).toBeGreaterThan(0);
-
-    // Verify widget has the expected attributes
-    const publicKey = await vapiWidget.getAttribute("public-key");
-    const assistantId = await vapiWidget.getAttribute("assistant-id");
-    const mode = await vapiWidget.getAttribute("mode");
-    const theme = await vapiWidget.getAttribute("theme");
-    const mainLabel = await vapiWidget.getAttribute("main-label");
-
-    console.log("Widget attributes:");
-    console.log(`  - public-key: ${publicKey ? "✓ present" : "✗ missing"}`);
-    console.log(`  - assistant-id: ${assistantId ? "✓ present" : "✗ missing"}`);
-    console.log(`  - mode: ${mode}`);
-    console.log(`  - theme: ${theme}`);
-    console.log(`  - main-label: ${mainLabel}`);
-
-    expect(publicKey).toBe("49b277de-d508-4062-bec2-503e40915be4");
-    expect(assistantId).toBe("f5fe3b31-0ff6-4395-bc08-bc8ebbbf48a6");
-    expect(mode).toBe("chat");
-    expect(theme).toBe("dark");
-    expect(mainLabel).toBe("Talk to Tony");
-  });
-
-  test("verify widget has correct styling attributes", async ({ page }) => {
-    await page.goto("/tesla", { waitUntil: "domcontentloaded" });
-
-    const vapiWidget = page.locator("vapi-widget");
-
-    // Check color attributes
-    const baseColor = await vapiWidget.getAttribute("base-color");
-    const accentColor = await vapiWidget.getAttribute("accent-color");
-
-    console.log("Widget styling:");
-    console.log(`  - base-color: ${baseColor}`);
-    console.log(`  - accent-color: ${accentColor}`);
-
-    expect(baseColor).toBe("#2c2c2c");
-    expect(accentColor).toBe("#c0392b");
-  });
-
-  test("verify widget appears in Talk to Tony section", async ({ page }) => {
-    await page.goto("/tesla", { waitUntil: "domcontentloaded" });
-
-    // Check that the section header exists
-    const tonyHeader = page.locator("h3:has-text('Talk to Tony')");
-    const headerExists = (await tonyHeader.count()) > 0;
-    console.log(`"Talk to Tony" header found: ${headerExists}`);
-    expect(headerExists).toBe(true);
-
-    // Check that widget is near the header
-    const widgetNearHeader = page.locator("h3:has-text('Talk to Tony') ~ vapi-widget");
-    const widgetFound = (await widgetNearHeader.count()) > 0;
-    console.log(`Widget found after "Talk to Tony" header: ${widgetFound}`);
-    expect(widgetFound).toBe(true);
+  const found = await page.evaluate(() => ({
+    scripts: [...document.scripts].map((script) => script.src).filter((src) => src.includes("vapi")),
+    widgets: [...document.querySelectorAll("vapi-widget")].map((widget) =>
+      Object.fromEntries([...widget.attributes].map(({ name, value }) => [name, value])),
+    ),
+    outline: [...document.querySelectorAll("h1, h2, h3, vapi-widget")]
+      .map((element) => (element.matches("vapi-widget") ? "the widget" : element.textContent?.trim()))
+      .join(" > "),
+  }));
+  expect(found).toEqual({
+    scripts: [expect.stringContaining("@vapi-ai/client-sdk-react")],
+    widgets: [
+      {
+        "public-key": "49b277de-d508-4062-bec2-503e40915be4",
+        "assistant-id": "f5fe3b31-0ff6-4395-bc08-bc8ebbbf48a6",
+        mode: "chat",
+        theme: "dark",
+        "main-label": "Talk to Tony",
+        "base-color": "#2c2c2c",
+        "accent-color": "#c0392b",
+      },
+    ],
+    outline: expect.stringMatching(/ > Talk to Tony[^>]* > the widget/),
   });
 });
