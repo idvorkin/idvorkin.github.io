@@ -3,6 +3,7 @@
 import { expect, test } from "./base-test";
 
 test("/graph#eulogy shows the eulogy in its panel, also after Center and Collapse", async ({ page }) => {
+  test.setTimeout(90_000);
   await page.route(
     (url) => !["localhost", "code.jquery.com", "unpkg.com"].includes(url.hostname),
     (route) => route.abort(),

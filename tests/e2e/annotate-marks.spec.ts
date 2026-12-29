@@ -24,7 +24,7 @@ test("a comment on a post is shown, kept, changed and deleted", async ({ page })
   const note = "<b>needs</b> an example";
 
   await test.step("selected words get a bubble and a highlight, and the post itself stays as it was", async () => {
-    await page.goto("/eulogy?annotate=1");
+    await page.goto("/eulogy?annotate=1", { waitUntil: "domcontentloaded" });
     const post = page.locator("#content-holder");
     const before = await post.innerHTML();
     const [from, to] = await post.evaluate((root, quote) => {
@@ -58,7 +58,7 @@ test("a comment on a post is shown, kept, changed and deleted", async ({ page })
   });
 
   await test.step("after a reload its bubble shows it as plain text, and Escape goes back to the bubble", async () => {
-    await page.reload();
+    await page.reload({ waitUntil: "domcontentloaded" });
     await bubbleOn(page, words).click();
     await expect(popup(page).locator("p")).toHaveText(note);
     await expect(popup(page).locator("b")).toHaveCount(0);
@@ -136,7 +136,7 @@ test("comments stay with their words on a 360 px screen", async ({ page }) => {
 
   await test.step("only words that are on this page have a bubble", async () => {
     await page.setViewportSize({ width: 360, height: 740 });
-    await page.goto("/marks");
+    await page.goto("/marks", { waitUntil: "domcontentloaded" });
     await expect.poll(names).toEqual(labels);
   });
 
@@ -201,7 +201,7 @@ test("comments stay with their words on a 360 px screen", async ({ page }) => {
     await expect(page.locator("#blog-annot-marks .bam[data-sent]")).toHaveCount(5);
     await bubbleOn(page, "the shed").click();
     await expect(popup(page).getByRole("button")).toHaveText(["Close"]);
-    await page.reload();
+    await page.reload({ waitUntil: "domcontentloaded" });
     await expect(review(page)).toHaveText("Review (0)");
     await expect(bubbles(page)).toHaveCount(0);
   });

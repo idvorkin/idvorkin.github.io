@@ -1,9 +1,12 @@
 // ABOUTME: The home page as a reader uses it: its three lists, folding Featured, searching, and the ways to a post.
 // ABOUTME: Runs with the real search index; how a query is matched and ranked is in search.test.ts.
-import { expect, test } from "./base-test";
+import { expect as baseExpect, test } from "./base-test";
+
+// Every step waits for a real search or a page load, which a full processor can hold up for longer than the usual 5 s.
+const expect = baseExpect.configure({ timeout: 20_000 });
 
 test("the home page lists posts, folds Featured and searches", async ({ page }) => {
-  test.setTimeout(90000);
+  test.setTimeout(90_000);
   // The page needs jQuery; nothing else from other sites matters here.
   await page.context().route(
     (url) => !["localhost", "code.jquery.com"].includes(url.hostname),

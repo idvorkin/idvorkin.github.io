@@ -20,12 +20,16 @@ test("p opens the same address on the live site, and there leads back to the tab
   // No server runs on the second port: every page of all three sites is answered below.
   const [first, second] = [baseURL as string, "http://localhost:4998"];
   const here = "/caring/deeply?x=1&y=two#section";
-  const siteScript = context.request.get(`${first}/assets/js/index.js`);
-  await context.route("**/*", async (route) => {
+  // Fetched once: eight pages are opened below, and each would wait for two other sites.
+  const [siteScript, jquery, mousetrap] = await Promise.all(
+    [`${first}/assets/js/index.js`, JQUERY, MOUSETRAP].map((script) => context.request.get(script)),
+  );
+  await context.route("**/*", (route) => {
     const { href, pathname } = new URL(route.request().url());
     if (route.request().isNavigationRequest()) return route.fulfill({ contentType: "text/html", body: TINY_PAGE });
-    if (pathname === "/assets/js/index.js") return route.fulfill({ response: await siteScript });
-    return href === JQUERY || href === MOUSETRAP ? route.continue() : route.abort();
+    if (pathname === "/assets/js/index.js") return route.fulfill({ response: siteScript });
+    if (href === JQUERY) return route.fulfill({ response: jquery });
+    return href === MOUSETRAP ? route.fulfill({ response: mousetrap }) : route.abort();
   });
   const tabs = { first: await context.newPage(), second: await context.newPage(), byHand: await context.newPage() };
 
@@ -57,6 +61,7 @@ test("p opens the same address on the live site, and there leads back to the tab
 test("p typed in the search box is a letter, and anywhere else on the page it leaves for the live site", async ({
   page,
 }) => {
+  test.setTimeout(90_000);
   await page.route(/^https:\/\/(?!code\.jquery|cdnjs\.cloudflare\.com\/ajax\/libs\/mousetrap)/, (route) =>
     route.request().isNavigationRequest() ? route.fulfill({ contentType: "text/html", body: "" }) : route.abort(),
   );

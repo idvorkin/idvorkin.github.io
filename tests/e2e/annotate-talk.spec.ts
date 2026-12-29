@@ -29,15 +29,21 @@ function fakeMicrophone() {
     sway.start();
     return microphone.stream;
   };
-  // For a recording: seconds the microphone had been open at its first sound, and its length in seconds.
+  // For a recording: seconds the microphone had been open at the earliest sound in it, and its length in seconds.
+  // Not at its first sound: words that come late may catch a moment of live sound before they are played the rest.
   (window as any).listenTo = async (recording: Blob) => {
     const sound = await new OfflineAudioContext(1, 1, 48000).decodeAudioData(await recording.arrayBuffer());
     const samples = sound.getChannelData(0);
-    const first = samples.findIndex((v) => Math.abs(v) > 0.05);
-    if (first < 0) throw new Error("the recording is silent");
-    const twentieth = samples.subarray(first, first + 2400);
-    const waves = twentieth.filter((v, i) => v >= 0 && twentieth[i - 1] < 0).length;
-    return { openFor: (waves * 20 - 500) / 400, length: sound.duration };
+    const loud = (from: number) => samples.subarray(from, from + 480).some((v) => Math.abs(v) > 0.05);
+    const openFor: number[] = [];
+    for (let at = 0; at + 2400 <= samples.length; at += 480) {
+      if (![0, 480, 960, 1440, 1920].every((part) => loud(at + part))) continue; // a silence in it has no pitch
+      const twentieth = samples.subarray(at, at + 2400);
+      const waves = twentieth.filter((v, i) => v >= 0 && twentieth[i - 1] < 0).length;
+      openFor.push((waves * 20 - 500) / 400);
+    }
+    if (!openFor.length) throw new Error("the recording is silent");
+    return { openFor: Math.min(...openFor), length: sound.duration };
   };
 }
 
@@ -120,7 +126,7 @@ test("Talk records from the press on, shows the words, and sends both", async ({
     page.evaluate((i) => (window as any).listenTo((window as any).heard[i]), n);
 
   await test.step("without a dictation client it says so, and sends the recording alone", async () => {
-    await page.goto("/eulogy?annotate=1");
+    await page.goto("/eulogy?annotate=1", { waitUntil: "domcontentloaded" });
     await talk.click();
     await expect(status).toContainText("The words can't show up live here");
     await expect(words).toBeHidden();

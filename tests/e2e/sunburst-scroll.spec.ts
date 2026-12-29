@@ -2,7 +2,8 @@
 // ABOUTME: Real chart, real scrolling. Which label means which heading, and when a correction stops, is in vitest.
 import { type Page, expect, test } from "./base-test";
 
-/** A correction may still be to come while the page stands 40 px off, so this waits for the end of it. */
+/** A correction may still be to come while the page stands 40 px off, so this waits for the end of it.
+ *  The page corrects itself for up to 12 s after a slow load (MAX_LIFETIME_MS in src/scroll-to-hash.ts). */
 async function expectAtTheTop(page: Page, id: string) {
   const distance = () =>
     page.locator(id).evaluate(async (heading) => {
@@ -10,7 +11,7 @@ async function expectAtTheTop(page: Page, id: string) {
       await new Promise((resolve) => setTimeout(resolve, 100));
       return scrollY === before ? Math.abs(heading.getBoundingClientRect().top) : Number.POSITIVE_INFINITY;
     });
-  await expect.poll(distance).toBeLessThanOrEqual(2);
+  await expect.poll(distance, { timeout: 15_000 }).toBeLessThanOrEqual(2);
 }
 
 /** Opens a link to a section and waits for what grows above it after the browser's own jump. */

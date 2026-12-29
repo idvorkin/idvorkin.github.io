@@ -22,6 +22,8 @@ async function openDen(page: Page) {
     shows: async ([counter, src]: string[]) => {
       await expect(viewer.locator(".den-lightbox__counter")).toHaveText(counter);
       await expect(picture).toHaveAttribute("src", src);
+      // The next picture has its address before it has loaded, and only then takes the old one's place.
+      await expect(picture).toHaveClass(/\bis-current\b/);
     },
     /** A point on the picture: how far across it, halfway down. */
     pointOn: async () => {
