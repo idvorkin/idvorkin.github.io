@@ -319,6 +319,7 @@ jekyll_config = idvorkin_github_io_config()
 EXCLUDED_BACKLINK_SOURCES = frozenset(
     {
         "/changelog",
+        "/subjects",
     }
 )
 

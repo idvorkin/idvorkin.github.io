@@ -1,0 +1,135 @@
+{% comment %} Every subject with its posts beside its explainers. Data:
+_data/subjects.yml; titles come from the posts themselves. A post in no subject
+is listed at the end, so nothing goes missing. Each id sits inside its details,
+because browsers open a closed details for a link to something inside it. Used
+by: _d/subjects.md {% endcomment %} {%- assign map = site.data.subjects -%}
+{%- assign docs = site.d | concat: site.posts | concat: site.td -%}
+{%- assign loose = site.pages -%}
+<style>
+  .sm-key,
+  .sm-row {
+    display: grid;
+    grid-template-columns: minmax(0, 13em) 1fr 1fr;
+    gap: 0.75em;
+    align-items: center;
+  }
+  .sm-key {
+    padding: 0 0.5em;
+    opacity: 0.8;
+  }
+  .sm-key span {
+    font-size: 0.85em;
+  }
+  .sm details {
+    border-top: 1px solid rgba(128, 128, 128, 0.35);
+  }
+  .sm summary {
+    cursor: pointer;
+    list-style: none;
+    padding: 0.45em 0.5em;
+  }
+  .sm summary::-webkit-details-marker {
+    display: none;
+  }
+  .sm summary:hover,
+  .sm details[open] > summary {
+    background: rgba(128, 128, 128, 0.12);
+  }
+  .sm-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+  }
+  .sm-bar i {
+    height: 0.8em;
+    border-radius: 2px;
+    background: #4a78b5;
+  }
+  .sm-bar.sm-ex i {
+    background: #c47a1c;
+  }
+  .sm-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5em;
+    padding: 0.5em 0.5em 1em;
+    scroll-margin-top: 5em;
+  }
+  .sm-cols ul {
+    padding-left: 1.2em;
+    margin: 0;
+  }
+  .sm-cols p {
+    margin: 0 0 0.3em;
+    font-weight: 600;
+  }
+  @media (max-width: 575px) {
+    .sm-key,
+    .sm-row {
+      grid-template-columns: minmax(0, 9em) 1fr 1fr;
+      gap: 0.4em;
+    }
+    .sm-cols {
+      grid-template-columns: 1fr;
+      gap: 1em;
+    }
+  }
+</style>
+<div class="sm">
+  {%- for group in map.groups %}
+  <h2 id="{{ group.name | downcase | replace: " ", "-" }}">{{ group.name }}</h2>
+  <div class="sm-key">
+    <span></span><span>Posts</span><span>Explainers</span>
+  </div>
+  {%- for s in group.subjects %} {%- assign np = s.posts | size -%} {%- assign
+  ne = s.explainers | size %}
+  <details>
+    <summary>
+      <span class="sm-row">
+        <span>{{ s.name }}</span>
+        <span class="sm-bar"
+          ><i style="width: {{ np | times: 1.2 }}%"></i>{{ np }}</span
+        >
+        <span class="sm-bar sm-ex"
+          ><i style="width: {{ ne | times: 1.2 }}%"></i>{{ ne }}</span
+        >
+      </span>
+    </summary>
+    <div class="sm-cols" id="{{ s.id }}">
+      <div>
+        <p>Posts</p>
+        <ul>
+          {%- for doc in docs %}{% if s.posts contains doc.url %}
+          <li><a href="{{ doc.url }}">{{ doc.title }}</a></li>
+          {%- endif %}{% endfor %} {%- for doc in loose %}{% if s.posts contains
+          doc.url %}
+          <li><a href="{{ doc.url }}">{{ doc.title }}</a></li>
+          {%- endif %}{% endfor %}
+        </ul>
+      </div>
+      <div>
+        <p>Explainers</p>
+        <ul>
+          {%- for x in s.explainers %}
+          <li><a href="{{ x.url }}">{{ x.name }}</a></li>
+          {%- else %}
+          <li>None yet</li>
+          {%- endfor %}
+        </ul>
+      </div>
+    </div>
+  </details>
+  {%- endfor %} {%- endfor %} {%- capture unsorted %}{% for doc in docs %}{%
+  assign known = false %}{% if map.site_pages contains doc.url %}{% assign known
+  = true %}{% endif %}{% for group in map.groups %}{% for s in group.subjects
+  %}{% if s.posts contains doc.url %}{% assign known = true %}{% endif %}{%
+  endfor %}{% endfor %}{% unless known %}
+  <li><a href="{{ doc.url }}">{{ doc.title }}</a></li>
+  {% endunless %}{% endfor %}{% endcapture -%} {%- assign rest = unsorted |
+  strip -%} {%- if rest != "" %}
+  <h2 id="not-sorted-yet">Not sorted yet</h2>
+  <ul>
+    {{ rest }}
+  </ul>
+  {%- endif %}
+</div>

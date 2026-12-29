@@ -118,6 +118,8 @@ Because the input is a prompt which gets auto completed, prompt generation is hu
 
 ## Tech
 
+To see what's inside, [Let's build GPT, mapped](https://idvorkin-ai-tools.github.io/build-gpt-field-map/) walks through Karpathy writing a small one from an empty file.
+
 ### GPT3 vs GPT2
 
 - Fine tuning is done via passing in a prompt.

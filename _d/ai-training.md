@@ -135,9 +135,11 @@ Not training, but it's where the model you actually run comes from. Serving _is_
 
 ## See how it works
 
-For the concepts — how a neural network actually learns, then how a transformer turns that into language — nothing beats 3Blue1Brown's [neural networks series](https://www.3blue1brown.com/topics/neural-networks). Start with gradient descent and backprop (that _is_ training), then the [transformers and GPT chapters](https://www.youtube.com/watch?v=wjZofJX0v4M).
+For the concepts — how a neural network actually learns, then how a transformer turns that into language — nothing beats 3Blue1Brown's [neural networks series](https://www.3blue1brown.com/topics/neural-networks). Start with gradient descent and backprop (that _is_ training), then the [transformers and GPT chapters](https://www.youtube.com/watch?v=wjZofJX0v4M). His entropy videos explain the score every language model is trained on; I [mapped them](https://idvorkin-ai-tools.github.io/3b1b-entropy-field-map/) page by page.
 
 For the mechanics, Brendan Bycroft's [LLM visualization](https://bbycroft.net/llm) walks a single token through every layer of a GPT model in 3D — embeddings, attention, the lot.
+
+To build the whole thing yourself, Stanford's CS336 goes from tokenizer to alignment. [My map of it](https://idvorkin-ai-tools.github.io/cs336-field-map/) has an explainer for each of the seventeen lectures.
 
 And for post-training specifically, [How to Train Your Goblin](https://goblins.mchen.workers.dev/) (mchen and Will Brown, on Prime Intellect) is a playful scroll-through of RL — it retraces how GPT picked up its accidental "goblin" tic by deliberately RL-training models to overuse the word, hidden trigger reward and all. A concrete look at reward hacking and how RL differs from SFT, with the code and training runs open.
 

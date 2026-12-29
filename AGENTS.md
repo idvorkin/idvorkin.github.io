@@ -208,9 +208,10 @@ Search `_d/`, `_td/`, and `_posts/` for the topic first. Technical content that 
 
 ### Standalone explainer site vs blog post
 
-**Standalone site** (new repo under `idvorkin-ai-tools`, `.nojekyll`, GitHub Pages — see `~/gits/dolt-explainer`, `~/gits/monitor-explainer`, `~/gits/chroma-key-explainer`): reproducible comparisons, interactive widgets, embedded harness scripts, side-by-side evidence matrices.
+For a new page, go by whose it is. Pages that already exist stay where they are.
 
-**Blog post** (`_d/*.md`): narrative, conceptual content, curated pointers, personal reflection.
+- **Blog post** (`_d/*.md`): Igor's view, story or way of working. Put its permalink under one subject in `_data/subjects.yml`, which draws `/subjects`.
+- **Explainer** (standalone site: new repo under `idvorkin-ai-tools`, `.nojekyll`, GitHub Pages — see `~/gits/dolt-explainer`, `~/gits/monitor-explainer`, `~/gits/chroma-key-explainer`): how a thing works, what someone else thinks, or a test with its results. A post always links to it; add it under the same subject.
 
 If a draft wants to embed a runnable `harness.sh` or a results matrix regenerated from scripts, pivot to a site repo before writing prose. Link to it from `_d/explainers.md`.
 

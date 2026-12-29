@@ -44,7 +44,7 @@ Want to plaster a huge smile on someone's face with 10 cents of material and 20 
 
 ### It's all about joy
 
-Balloons are a fantastic vehicle for generating joy. A 10-second dog will make any kids under 8 thrilled. More complex balloons are required for older kids; need to spend some time studying that.
+Balloons are a fantastic vehicle for generating joy. A 10-second dog will make any kids under 8 thrilled. More complex balloons are required for older kids; need to spend some time studying that. If you have a Quest 3 headset, you can [play with a balloon dog in your room](https://idvorkin-ai-tools.github.io/balloon-dog/).
 
 {%include summarize-page.html src="/joy" %}
 

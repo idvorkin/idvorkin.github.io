@@ -185,7 +185,7 @@ This diagram perfectly captures the evolution I've lived through. Let me break d
 
 Most of my prompts are spoken. I talk to the agents the way I'd talk to an engineer at a whiteboard: half-formed thoughts, "actually wait, try this instead," trailing off mid-sentence. Transcription quality barely matters, because the receiver is smart enough to respond to my intent instead of my mangled words. Voice is also why the couch, the treadmill, and the car are all places I code.
 
-At home it's [Wispr Flow](https://wisprflow.ai/) and a lapel mic, which turned out to matter more than the software. The mic and the ring I use as a remote for it are in [Custom hardware for voice](/ai-cockpit#custom-hardware-for-voice). Why voice changes how you think, not just how you type, is in [You Need to Use Voice](/ai-operator#you-need-to-use-voice).
+At home it's [Wispr Flow](https://wisprflow.ai/) and a lapel mic, which turned out to matter more than the software. You can hear why in [When AirPods eat your words](https://idvorkin-ai-tools.github.io/airpods-mic-explainer/): same app, same me, two mics. The mic and the ring I use as a remote for it are in [Custom hardware for voice](/ai-cockpit#custom-hardware-for-voice). Why voice changes how you think, not just how you type, is in [You Need to Use Voice](/ai-operator#you-need-to-use-voice).
 
 ## Notes from the Trenches
 
@@ -411,7 +411,7 @@ I read [Simon Willison](https://simonwillison.net/) religiously. So much content
 
 ### Kun Chen
 
-Half the gates and meters in my loop are [Kun Chen's](https://github.com/kunchenguid) tools: [no-mistakes](https://github.com/kunchenguid/no-mistakes) for the review gate, [quota-axi](https://github.com/kunchenguid/quota-axi) for the quota windows, [lavish-axi](https://github.com/kunchenguid/lavish-axi) for the review boards. He builds for the problem I have this week, which is the best kind of person to follow.
+Half the gates and meters in my loop are [Kun Chen's](https://github.com/kunchenguid) tools: [no-mistakes](https://github.com/kunchenguid/no-mistakes) for the review gate, [quota-axi](https://github.com/kunchenguid/quota-axi) for the quota windows, [lavish-axi](https://github.com/kunchenguid/lavish-axi) for the review boards. He builds for the problem I have this week, which is the best kind of person to follow. The rest of his tools, and the thinking behind them, are in [Kun Chen, mapped](https://idvorkin-ai-tools.github.io/kun-field-map/).
 
 ### Twitter
 

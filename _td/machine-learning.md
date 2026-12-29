@@ -496,6 +496,8 @@ Check out [prophet](https://towardsml.com/2018/05/23/time-series-forecasting-the
 
 A laymen's introduction to neural networks and deep learning. What's interesting here is that many of the steps of model selection and training is "semi random". This [post](https://ahgamut.github.io/2020/11/20/netpicking-1/) Does a great job discussing how to assess models using semi-random model creation.
 
+To see one learn by hand, work through [micrograd, mapped](https://idvorkin-ai-tools.github.io/micrograd-field-map/), my guide to Karpathy building a tiny neural network from an empty notebook.
+
 {% include youtube.html src="BR9h47Jtqyw" %}
 
 ### CNN: Convolutional Neural Networks

@@ -45,6 +45,7 @@ Failures are a great opportunity to learn. Use [COEs](/coe)
 - Fear is the mind killer
 - Fear of failure is brought to you by the [resistance](/resistance)
 - Fear is not the enemy. Paralysis is the enemy.
+- "It is not the critic who counts" - Teddy Roosevelt; [the whole speech, mapped](https://idvorkin-ai-tools.github.io/man-in-the-arena/)
 
 ### Failure is Data not Disaster
 

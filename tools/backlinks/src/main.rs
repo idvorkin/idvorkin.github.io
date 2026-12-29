@@ -364,7 +364,7 @@ impl LinkBuilder {
                 self.redirects.insert(url, to);
             }
             Parsed::Page(page) => {
-                if page.url != "/changelog" {
+                if page.url != "/changelog" && page.url != "/subjects" {
                     for link in &page.outgoing_links {
                         let clean = link.split('#').next().unwrap().to_string();
                         self.incoming_links.entry(clean).or_default().push(page.url.clone());

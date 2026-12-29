@@ -546,4 +546,6 @@ Wow — as a college student in Canada in 1998, I was living on $1,063 per month
 
 [Visualizing the worlds money](https://www.visualcapitalist.com/all-of-the-worlds-money-and-markets-in-one-visualization-2020/)
 
+What money is, told with animals: [The hierarchy of money](https://idvorkin-ai-tools.github.io/hierarchy-of-money-field-map/), my drawn version of Gregory Gundersen's story.
+
 For the standard-deduction + 0% LTCG interaction, see the [taxes post](/taxes#standard-deduction--0-ltcg).

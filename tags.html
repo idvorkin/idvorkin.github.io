@@ -5,6 +5,10 @@ permalink: /tags
 description: "An archive of posts sorted by tag."
 ---
 
+<p>
+  Too many tags? <a href="/subjects">The same posts in 16 subjects</a>.
+</p>
+
 <!-- Capture all tags from the site -->
 {% capture all_tags %} {% for collection in site.collections %} {% for doc in
 collection.docs %} {% for tag in doc.tags %},{{tag}}, {% endfor %} {% endfor %}

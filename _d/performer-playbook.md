@@ -100,7 +100,7 @@ None of this is my invention. I reverse-engineered it from shows that worked, th
 
 ## Where This Comes From
 
-This is the tactical half of [Smiles, Joy and Wonder](/joy), where I work out what joy even is and why I chase it. The playbook is the _how_; [joy](/joy) is the _why_.
+This is the tactical half of [Smiles, Joy and Wonder](/joy), where I work out what joy even is and why I chase it. The playbook is the _how_; [joy](/joy) is the _why_. Where the crafts themselves came from, magic to balloon twisting, is in [The performer's world](https://idvorkin-ai-tools.github.io/scandinavia-2026/explainers/index.html#performers).
 
 - [Joy](/joy) — the bigger theory: joy versus pleasure, why safety has to come first, why kids are the best audience.
 - [Happy](/happy) — happiness versus pleasure, and where the peak-end idea and "enjoyment = pleasure + people + memory" get worked out further.

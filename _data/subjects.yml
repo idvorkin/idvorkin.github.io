@@ -1,0 +1,622 @@
+# The blog's subjects, for /subjects (_includes/subject-map.html).
+# A page has one subject: put a new post's permalink under it, or /subjects lists
+# the post as not sorted yet. The explainer list uses the same names.
+
+site_pages: # pages that run the site, left off the map
+  - /build-stats
+  - /changelog
+  - /debug
+  - /graph
+  - /random
+  - /recent
+  - /subjects
+  - /test-auto-sunburst
+  - /timeoff-next
+  - /toc
+  - /d/debug_toc
+  - /d/index
+  - /td/index
+
+groups:
+  - name: AI
+    subjects:
+      - id: ai-safety
+        name: "AI safety"
+        posts:
+          - /ai-security
+          - /ai-welfare
+          - /privacy-filter
+          - /model-welfare-sideways
+        explainers:
+          - name: "The Front Door"
+            url: https://idvorkin-ai-tools.github.io/safety.html
+          - name: "Capability versus alignment"
+            url: https://idvorkin-ai-tools.github.io/bridge-capability-alignment.html
+          - name: "A study plan for AI safety"
+            url: https://idvorkin-ai-tools.github.io/front-door/study-plan.html
+          - name: "2026 papers on AI safety"
+            url: https://idvorkin-ai-tools.github.io/ai-papers-2026-field-map/safety.html
+          - name: "BlueDot’s Technical AI Safety course"
+            url: https://idvorkin-ai-tools.github.io/technical-ai-safety-field-map/
+          - name: "Being right is not enough"
+            url: https://idvorkin-ai-tools.github.io/being-right-is-not-enough/
+          - name: "Claude’s constitution"
+            url: https://idvorkin-ai-tools.github.io/claude-constitution-field-map/
+          - name: "Four pictures for Claude’s constitution"
+            url: https://idvorkin-ai-tools.github.io/constitution-analogies/
+          - name: "OpenAI’s Model Spec"
+            url: https://idvorkin-ai-tools.github.io/model-spec-field-map/
+          - name: "Instruction hierarchy"
+            url: https://idvorkin-ai-tools.github.io/instruction-hierarchy-field-map/
+          - name: "Red teaming models"
+            url: https://idvorkin-ai-tools.github.io/red-teaming-ramp-up/
+          - name: "HarmBench"
+            url: https://idvorkin-ai-tools.github.io/harmbench-field-map/
+          - name: "Preparedness reports compared"
+            url: https://idvorkin-ai-tools.github.io/bridge-preparedness-reports.html
+          - name: "Misalignment"
+            url: https://idvorkin-ai-tools.github.io/misalignment-field-map/
+          - name: "Structural risk"
+            url: https://idvorkin-ai-tools.github.io/structural-risk-field-map/
+          - name: "Ablations and “uncensored” models"
+            url: https://idvorkin-ai-tools.github.io/bridge-ablations.html
+          - name: "The pain axis"
+            url: https://idvorkin-ai-tools.github.io/pain-axis-field-map/
+          - name: "Agentic privacy"
+            url: https://idvorkin-ai-tools.github.io/agentic-privacy-field-map/
+          - name: "When an assistant remembers you"
+            url: https://idvorkin-ai-tools.github.io/agentic-privacy-field-map/guide/bridge.html
+      - id: how-ai-models-work
+        name: "How AI models work"
+        posts:
+          - /ai-inference
+          - /gpt
+          - /ml
+          - /ai-post-training-agents
+          - /ai-post-training
+          - /recommend
+          - /ai-paper
+          - /nlp
+          - /td/stats
+          - /ai-training
+        explainers:
+          - name: "micrograd, a tiny neural network"
+            url: https://idvorkin-ai-tools.github.io/micrograd-field-map/
+          - name: "Entropy"
+            url: https://idvorkin-ai-tools.github.io/3b1b-entropy-field-map/
+          - name: "Let’s build GPT"
+            url: https://idvorkin-ai-tools.github.io/build-gpt-field-map/
+          - name: "CS336: language modeling from scratch"
+            url: https://idvorkin-ai-tools.github.io/cs336-field-map/
+      - id: testing-ai
+        name: "Testing AI"
+        posts:
+          - /ai-eval-tools
+          - /ai-testing
+          - /jev
+          - /hill-climbing
+          - /subjective-evals
+          - /ai-speed-vs-thinking
+        explainers:
+          - name: "LLM judges"
+            url: https://idvorkin-ai-tools.github.io/llm-judges-field-map/
+          - name: "Hamel Husain on evals"
+            url: https://idvorkin-ai-tools.github.io/hamel-evals-field-map/
+          - name: "2026 papers on testing AI"
+            url: https://idvorkin-ai-tools.github.io/ai-papers-2026-field-map/evals.html
+          - name: "Chroma-key hill-climbing"
+            url: https://idvorkin-ai-tools.github.io/chroma-key-explainer/
+          - name: "When AirPods eat your words"
+            url: https://idvorkin-ai-tools.github.io/airpods-mic-explainer/
+          - name: "Whose voice is that?"
+            url: https://idvorkin-ai-tools.github.io/voice-fingerprint-field-map/
+      - id: building-with-ai-agents
+        name: "Building with AI agents"
+        posts:
+          - /ai-developer
+          - /ai-native-vocab
+          - /ai-orchestrator
+          - /browsers-for-machines
+          - /creating-at-the-speed-of-thought
+          - /motto
+          - /gas-city
+          - /token-management
+          - /ai-coding-by-language
+          - /ai-journal
+          - /ios-agents
+          - /how-igor-chops
+          - /ai-subscriptions
+          - /blog-editing-workflow
+          - /gas-city-home
+          - /ai-cockpit
+          - /ai-operator
+          - /chop-history
+          - /chop
+          - /gas-city-rig
+          - /dark-factory
+          - /vibing
+          - /wally
+          - /whats-left
+          - /ai-yegge-comics
+        explainers:
+          - name: "Thorsten Ball"
+            url: https://idvorkin-ai-tools.github.io/thorsten-ball-field-map/
+          - name: "Kun Chen"
+            url: https://idvorkin-ai-tools.github.io/kun-field-map/
+          - name: "Steve Yegge"
+            url: https://idvorkin-ai-tools.github.io/yegge-field-map/
+          - name: "Beads and Git sync"
+            url: https://idvorkin-ai-tools.github.io/dolt-explainer/
+      - id: living-with-ai
+        name: "Living with AI"
+        posts:
+          - /ai-art
+          - /ai-second-brain
+          - /ai-bm
+          - /ai-faq
+          - /ai-feed
+          - /ai-image
+          - /ai-quotes
+          - /ai-relationships
+          - /ai
+          - /chow
+          - /claw
+          - /humans-are-underrated
+          - /hyper-personal
+          - /ai-bestie
+          - /igors-claws
+          - /larry
+          - /ai-interests-map
+          - /ai-policy
+          - /larry-cockpit
+          - /the-den-styles
+          - /the-den
+          - /interaction-model
+          - /raccoon-history
+          - /ai-optimism
+          - /vibe-novice
+          - /genai-talk
+        explainers:
+          - name: "AI and the good life"
+            url: https://idvorkin-ai-tools.github.io/ai-and-the-good-life/
+          - name: "AI for flourishing"
+            url: https://idvorkin-ai-tools.github.io/flourishing-field-map/
+          - name: "How long since AI?"
+            url: https://idvorkin-how-long-since-ai.surge.sh/
+          - name: "Posts that explain themselves"
+            url: https://idvorkin-ai-tools.github.io/posts-that-explain-themselves/
+          - name: "Gutter model playground"
+            url: https://idvorkin-ai-tools.github.io/gutter-model-playground/
+          - name: "Larry voice catalog"
+            url: https://idvorkin-ai-tools.github.io/larry-voice-samples/
+  - name: Life
+    subjects:
+      - id: mind-and-feelings
+        name: "Mind and feelings"
+        posts:
+          - /act
+          - /act-made-simple
+          - /affirmations
+          - /affirmations-igor-only
+          - /anger
+          - /anxiety-management
+          - /anxiety
+          - /appreciate
+          - /maybe
+          - /mind-at-work
+          - /build-life-you-want
+          - /caring
+          - /caring-vs-mattering
+          - /process-journal
+          - /depression
+          - /fit-in-my-head
+          - /emotional-health
+          - /emotions
+          - /addiction
+          - /fail
+          - /enemy
+          - /grateful
+          - /happy
+          - /thinking-about-suicide
+          - /insecure
+          - /curious
+          - /suicide
+          - /mania
+          - /mind-monsters
+          - /mood
+          - /d/2016-02-03-positive-computing-survey
+          - /psychic-shadows
+          - /psychic-weight
+          - /siy
+          - /reflect-tool
+          - /shame
+          - /sleight-of-mouth
+          - /joy
+          - /staying-afloat
+          - /pride
+          - /self-ego
+          - /mental-pain
+          - /words-we-dont-have
+          - /touching
+          - /regrets
+          - /voices
+        explainers:
+          - name: "Trying to measure happiness"
+            url: https://idvorkin-ai-tools.github.io/happiness-field-map/
+          - name: "Rating a feeling: 1 to 5 or 1 to 10?"
+            url: https://idvorkin-ai-tools.github.io/measuring-explainer/
+          - name: "Flourishing"
+            url: https://idvorkin-ai-tools.github.io/human-flourishing-explainer/
+          - name: "Arthur Brooks"
+            url: https://idvorkin-ai-tools.github.io/arthur-brooks-field-map/
+          - name: "The science of awe"
+            url: https://idvorkin-ai-tools.github.io/scandinavia-2026/explainers/science-of-awe.html
+          - name: "Flow"
+            url: https://idvorkin-ai-tools.github.io/scandinavia-2026/explainers/flow-state.html
+          - name: "Staying afloat"
+            url: /staying-afloat
+      - id: meaning-faith-and-aging
+        name: "Meaning, faith and aging"
+        posts:
+          - /japanese-wisdoms
+          - /awareness
+          - /chasing-daylight
+          - /fortune-cookies
+          - /greek-orthodox
+          - /eulogy
+          - /e1
+          - /last-year
+          - /weeks
+          - /negative-mitzvahs
+          - /death
+          - /positive-mitzvahs
+          - /religion
+          - /retire
+          - /spiritual-health
+          - /stoicism
+          - /mitzvahs
+          - /chapters
+          - /bucket-list
+          - /mortality-software
+          - /sublime
+          - /walking-with-god
+          - /42
+          - /elder
+        explainers:
+          - name: "The Man in the Arena"
+            url: https://idvorkin-ai-tools.github.io/man-in-the-arena/
+          - name: "Compassion and emptiness"
+            url: https://idvorkin-ai-tools.github.io/compassion-emptiness-field-map/
+          - name: "Religion evolution explorer"
+            url: https://religion-evolution-explorer.surge.sh/
+          - name: "Your first Baptist service"
+            url: https://idvorkin-ai-tools.github.io/baptist-explainer/
+      - id: habits-and-decisions
+        name: "Habits and decisions"
+        posts:
+          - /7h-concepts
+          - /activation
+          - /agency
+          - /d/habits
+          - /balance
+          - /end-in-mind
+          - /be-proactive
+          - /energy
+          - /synergize
+          - /overload
+          - /decisive
+          - /desire-paths
+          - /frog
+          - /essentialism
+          - /first-things-first
+          - /gtd
+          - /goals
+          - /time-allocation
+          - /structure
+          - /energy-abundance
+          - /life-as-business
+          - /manipulating-attention
+          - /outsourcing
+          - /parkinson
+          - /planning
+          - /productive
+          - /random-idea
+          - /resistance
+          - /first-understand
+          - /7-habits
+          - /sharpen-the-saw
+          - /switch
+          - /4dx
+          - /dip
+          - /Immutable-Laws-Of-Hard
+          - /new-skills
+          - /upstream
+          - /time-traveler
+          - /win-win
+          - /idle
+        explainers:
+          - name: "Activation-energy games"
+            url: https://activation-energy-game.surge.sh
+      - id: body-and-health
+        name: "Body and health"
+        posts:
+          - /back-pain
+          - /bike
+          - /breath
+          - /blueprint
+          - /cardio
+          - /diet
+          - /bike-tesla-identity
+          - /kayak
+          - /sleep
+          - /kettlebell
+          - /knee-pain
+          - /brompton-toys
+          - /physical-health
+          - /physical-pain
+          - /pistol-squat
+          - /slow
+          - /shoulder-pain
+          - /warm
+          - /tech-health-toys
+          - /health
+          - /terzepatide
+          - /insomnia
+        explainers:
+          - name: "Give a tired voice a straw"
+            url: https://idvorkin-ai-tools.github.io/voice-care-explainer/
+      - id: family-and-people
+        name: "Family and people"
+        posts:
+          - /class-act
+          - /amelia
+          - /partner-trouble
+          - /moments
+          - /human-meetings
+          - /negotiate
+          - /get-to-yes-with-yourself
+          - /like-switch
+          - /lonely
+          - /groupchat
+          - /tribe
+          - /prompts
+          - /advice
+          - /emotional-lives
+          - /tori
+          - /untangled
+          - /welcome-to-holland
+        explainers: []
+      - id: money
+        name: "Money"
+        posts:
+          - /defi
+          - /micro-economics
+          - /money
+          - /stock-concentration
+          - /taxes
+          - /trusts
+        explainers:
+          - name: "The hierarchy of money"
+            url: https://idvorkin-ai-tools.github.io/hierarchy-of-money-field-map/
+          - name: "Sell now or sell later"
+            url: https://idvorkin-ai-tools.github.io/cap-gains-explainer/
+      - id: my-life-and-trips
+        name: "My life and trips"
+        posts:
+          - /timeoff-2020-03
+          - /timeoff-2023-11
+          - /bc
+          - /books-that-defined-me
+          - /day-in-the-life
+          - /timeoff
+          - /life-journal
+          - /y24
+          - /y25
+          - /y26
+          - /operating-manual
+          - /irl
+          - /packing
+          - /covid
+          - /seattle
+          - /todo_enjoy
+          - /timeoff-2023-04
+          - /timeoff-2023-08
+          - /timeoff-2024-08
+          - /timeoff-2025-08
+          - /timeoff-2022-07
+          - /timeoff-2026-07
+          - /timeoff-2022-02
+          - /timeoff-2024-02
+          - /timeoff-2022-11
+          - /timeoff-2024-04
+          - /timeoff-2021-11
+          - /timeoff-2020-12
+          - /timeoff-2021-12
+          - /timeoff-2022-12
+          - /d/2017-07-22-vacationphotos
+          - /about
+          - /spirit-animal
+        explainers:
+          - name: "Scandinavia 2026"
+            url: https://idvorkin-ai-tools.github.io/scandinavia-2026/
+  - name: Work and world
+    subjects:
+      - id: work-and-leading
+        name: "Work and leading"
+        posts:
+          - /advertising
+          - /40yo
+          - /ai-hiring
+          - /ai-native-onboarding
+          - /interviewsarehard
+          - /being-a-great-manager
+          - /product
+          - /bmy
+          - /Canadian-Spotting
+          - /comp
+          - /coaching
+          - /d/2016-7-14-Customer-Service
+          - /toysfortots
+          - /manager-book
+          - /sustainable-work
+          - /coe
+          - /manager-book-appendix
+          - /em-to-ic
+          - /The-Genesis-Node
+          - /moments-at-work
+          - /job
+          - /strengths
+          - /amazon
+          - /meta
+          - /strategy
+          - /d/apollo
+          - /job-hunt-stress
+          - /remote-work
+          - /work-satisfaction
+          - /save-the-soup
+          - /save-the-souse
+          - /d/2016-2-15-Seth-Godin-Notes
+          - /cache
+          - /sleeping-bag-sacrifices
+          - /staysmallstaysmall
+          - /d/2016-05-09-lost-interview
+          - /delegate
+          - /software-leadership-roles
+          - /laws-of-power
+          - /ai-native-manager
+          - /90days
+          - /gap-year
+          - /the-recruiter-does-not-think-you-are-hot
+          - /smile
+          - /sell
+          - /d/management_interviews
+          - /22
+          - /what-makes-a-leader
+          - /why-is-no-one-referring
+          - /gap-year-igor
+        explainers:
+          - name: "Where did your job title come from?"
+            url: https://idvorkin-ai-tools.github.io/sw-job-title-family-tree-explainer/
+      - id: software-and-tools
+        name: "Software and tools"
+        posts:
+          - /d/2016-8-1-Twelve-Tech-Forces
+          - /google-photos
+          - /td/dump_imessage_history
+          - /td/back_ref
+          - /brython
+          - /apple-bugs
+          - /asciinema
+          - /ast-grep
+          - /ar
+          - /d/2017-11-04-clean-architecture
+          - /td/cloud-first-applications
+          - /td/data-systems
+          - /roblox-dev
+          - /docker
+          - /enable
+          - /grammerly
+          - /td/streaks
+          - /td/hack-web
+          - /osx
+          - /tools
+          - /vim
+          - /vlc
+          - /ios-accessibility
+          - /td/ios
+          - /td/ios-nomad
+          - /jekyll-to-zola
+          - /keyboard
+          - /learn-code
+          - /td/alexa-skill
+          - /td/linqpad_from_redshift
+          - /td/minecraft
+          - /modal
+          - /mosh
+          - /mac-enabling-environment
+          - /iphone-security
+          - /neovim
+          - /pandas
+          - /pet-projects
+          - /mermaid
+          - /td/private_web_site
+          - /quip
+          - /td/ring-video-download
+          - /screencast
+          - /td/better-security-design
+          - /side-quests
+          - /td/slow_zsh
+          - /d/2018-02-10-you-do-want-your-favorite-app-to-be-a-service
+          - /design
+          - /d/2017-09-10-software-rot
+          - /td/sqlalchemy-redshift
+          - /td/fix_ssh
+          - /sicp
+          - /system-design
+          - /tech-rituals
+          - /testing
+          - /cert-error
+          - /adblocker-trojan
+          - /tesla
+          - /td/usbtech
+          - /vim-for-writing
+          - /td/virtual-desktops
+          - /snjb
+          - /bugs-gone
+          - /td/windbg
+        explainers:
+          - name: "Monitor size explainer"
+            url: https://monitor-explorer.surge.sh/
+      - id: making-and-performing
+        name: "Making and performing"
+        posts:
+          - /balloon
+          - /build-bubble-bike
+          - /content-audience
+          - /content-creation
+          - /monetize
+          - /viz
+          - /explainers
+          - /comedy
+          - /write-book
+          - /jimmy-carr
+          - /made-to-stick
+          - /magic
+          - /podcast
+          - /smilebox
+          - /storytelling
+          - /performer-playbook
+          - /produce-consume
+          - /td/visual-vocabulary
+          - /hobby
+          - /writing
+        explainers:
+          - name: "3D printing"
+            url: https://idvorkin-ai-tools.github.io/3d-printing-field-map/
+          - name: "3D printing filaments"
+            url: https://idvorkin-ai-tools.github.io/filament-field-map/
+          - name: "The performer’s world"
+            url: https://idvorkin-ai-tools.github.io/scandinavia-2026/explainers/index.html#performers
+          - name: "Quack Track"
+            url: https://idvorkin-ai-tools.github.io/quack-track/
+          - name: "Larry’s carols on the pier"
+            url: https://idvorkin-ai-tools.github.io/larry-carols-on-the-pier/
+          - name: "Balloon dog in your room (Quest 3)"
+            url: https://idvorkin-ai-tools.github.io/balloon-dog/
+          - name: "Raccoon face (camera toy)"
+            url: https://idvorkin-ai-tools.github.io/raccoon-face/
+          - name: "Garfield High crest in 3D"
+            url: https://idvorkin-ai-tools.github.io/garfield-crest/
+      - id: how-the-world-works
+        name: "How the world works"
+        posts:
+          - /taas
+        explainers:
+          - name: "Robert Moses atlas"
+            url: https://idvorkin-ai-tools.github.io/robert-moses-atlas/
+          - name: "Rails, ropes and rack"
+            url: https://idvorkin-ai-tools.github.io/guideway-field-map/
+          - name: "Quantum computing"
+            url: https://idvorkin-ai-tools.github.io/quantum-computing-field-map/
+          - name: "How the Nordics work"
+            url: https://idvorkin-ai-tools.github.io/scandinavia-2026/explainers/index.html#nordics
