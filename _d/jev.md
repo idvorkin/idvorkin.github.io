@@ -14,36 +14,24 @@ INSTRUCTIONS FOR CLAUDE — do not render
 - Every number here is from a small test and carries its date. Re-check before changing one.
 -->
 
-I practice a card change over and over, and the whole time one card has to stay hidden. Did it show? It's hard to tell while I'm busy doing the move. So I'm trying a model that looks at the video a frame at a time and answers one question: can you see any of the hidden card? It gives me back a number between 0 and 1.
+Jev is an AI that only judges. I ask it a yes-or-no question, and I get back a number from 0 to 1 instead of words. Does this comment need me? 0.1, probably not. Did a card show in my magic practice? 0.9, probably yes.
 
 {% include ai-slop.html percent="90" %}
 
 {% include blob_image_float_right.html src="blog/raccoon-jev-verdict.webp" alt="The felt raccoon in a DID IT SHOW? t-shirt holding up the king of hearts, next to a small felt owl in a judge's wig holding up a paddle that says 0.1" %}
 
-Magicians call that a flash. The model is [Jev](https://docs.typesafe.ai/introduction), from TypeSafe. It can't tell me why I flashed or what to practice next. All it does is judge, and for this that's all I need.
+[Jev](https://docs.typesafe.ai/introduction) is a decision model from TypeSafe. So far it's good at both of those, and not good enough yet at others.
 
 <!-- prettier-ignore-start -->
 <!-- vim-markdown-toc-start -->
 
-- [Did the card flash?](#did-the-card-flash)
 - [Two kinds of intelligence](#two-kinds-of-intelligence)
+- [Did the card flash?](#did-the-card-flash)
 - [Where else is a judge enough?](#where-else-is-a-judge-enough)
 - [When not to use it](#when-not-to-use-it)
 
 <!-- vim-markdown-toc-end -->
 <!-- prettier-ignore-end -->
-
-## Did the card flash?
-
-I tried it on December 26, 2026, on 38 frames from four of my practice moves:
-
-- **Card changes: 20 of 20 frames right.** I fixed the question and the cut-off before seeing any of these scores.
-- **A different move: 15 of 16 right.** This is the weaker result, because I picked the question and the cut-off after trying them on those same frames. Two more frames were too unclear to count.
-- **Speed and cost:** about 0.3 seconds a frame, and about 1.4 cents for a minute of video at 4 frames a second. That's at [half price through December 31](https://docs.typesafe.ai/models), so double it after.
-
-It missed the frame where only an edge was showing. A flash shorter than a quarter of a second can fall between frames. It can also cry wolf: when I painted the hidden card out of four frames, one of them still came back as a flash. And this was saved frames, not live practice. TypeSafe itself says [images aren't ready for production](https://docs.typesafe.ai/images) yet.
-
-The same trick works at the front door. Todd Dailey asked it "is a person in this frame?" and [it found 23 of 23 people](https://x.com/twid/status/2110540947834769746) on their doorbell camera, where their old setup found 14 (their numbers, October 2026).
 
 ## Two kinds of intelligence
 
@@ -52,7 +40,21 @@ The same trick works at the front door. Todd Dailey asked it "is a person in thi
 
 They're two different tools, but not two different species. Jev [starts from a pretrained language model](https://docs.typesafe.ai/introduction/machine-learning-primer) and reads plain English like one. The difference is what it was trained to give back: a decision and how likely it is to be right, instead of text. An LLM [can judge too](/ai-testing#llm-as-judge). It just has to write its verdict down.
 
-TypeSafe's CTO says ["Jev is just a classifier"](https://x.com/EGafni/status/2123880920142975355), and classifiers are old. What's new is how little work it takes to get one. For my [card detector](/side-quests#magic-monitor-card-detection) I had to train a model. For this I wrote a sentence. Jev isn't the only one either: OpenAI has [decision models](https://developers.openai.com/api/docs/guides/decisions) too.
+Jev isn't the only decision model: OpenAI has a [Decisions API](https://developers.openai.com/api/docs/guides/decisions), and Google has [Gemini Decision](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/). TypeSafe's CTO says ["Jev is just a classifier"](https://x.com/EGafni/status/2123880920142975355), and classifiers are old. What's new is how little work it takes to get one. For my [card detector](/side-quests#magic-monitor-card-detection) I had to train a model. For the card question I wrote a sentence.
+
+## Did the card flash?
+
+I practice a card change over and over, and the whole time one card has to stay hidden. If it shows, magicians call that a flash, and it's hard to tell while I'm busy doing the move. So I'm trying Jev on the video, a frame at a time: can you see any of the hidden card?
+
+I tested it on December 26, 2026, on 38 frames from four of my practice moves:
+
+- **Card changes: 20 of 20 frames right.** I fixed the question and the cut-off before seeing any of these scores.
+- **A different move: 15 of 16 right.** This is the weaker result, because I picked the question and the cut-off after trying them on those same frames. Two more frames were too unclear to count.
+- **Speed and cost:** about 0.3 seconds a frame, and about 1.4 cents for a minute of video at 4 frames a second. That's at [half price through December 31](https://docs.typesafe.ai/models), so double it after.
+
+It missed the frame where only an edge was showing. A flash shorter than a quarter of a second can fall between frames. It can also cry wolf: when I painted the hidden card out of four frames, one of them still came back as a flash. And this was saved frames, not live practice. TypeSafe itself says [images aren't ready for production](https://docs.typesafe.ai/images) yet.
+
+The same trick works at the front door. Todd Dailey asked it "is a person in this frame?" and [it found 23 of 23 people](https://x.com/twid/status/2110540947834769746) on their doorbell camera, where their old setup found 14 (their numbers, October 2026).
 
 ## Where else is a judge enough?
 
