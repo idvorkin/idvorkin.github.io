@@ -1,4 +1,4 @@
-// ABOUTME: Compares two counts of one screen and words the result as a merge card's caption.
+// ABOUTME: Compares two counts of one screen and words the result as a pull request's caption.
 // ABOUTME: Also shapes the pictures into the entries a change story's `views` field takes.
 
 // Digits are blanked, so a clock or a counter that ticked between two pictures is not a changed piece.

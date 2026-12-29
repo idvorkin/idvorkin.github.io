@@ -1,4 +1,4 @@
-// ABOUTME: Checks how two counts of one screen become a merge card's caption and views.
+// ABOUTME: Checks how two counts of one screen become a pull request's caption and views.
 // ABOUTME: The counts are real readings of the comment bar and comment box; the browser half is tests/e2e/screen-count.spec.ts.
 
 import { describe, expect, it } from "vitest";

@@ -1,5 +1,5 @@
 // ABOUTME: Draws the blog's comment bar and comment box at two commits, on made-up data, and counts both.
-// ABOUTME: Writes the pictures, count.json and views.json (the merge card's views, captioned with the count).
+// ABOUTME: Writes the pictures, count.json and views.json (a change story's views, captioned with the count).
 
 import { execFileSync } from "node:child_process";
 import { mkdirSync, realpathSync, rmSync, writeFileSync } from "node:fs";
