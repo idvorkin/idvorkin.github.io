@@ -1,5 +1,6 @@
 // ABOUTME: Comments drawn on the page: the bubble beside the commented words, their highlight, and what a bubble opens.
-// ABOUTME: Once on a real post, by hand; the rest on a small page of its own at 360 px. Nothing reaches a Cockpit.
+// ABOUTME: Once on a real post, by hand; the rest on small pages of their own. Nothing reaches a Cockpit.
+import type { Locator } from "@playwright/test";
 import { type Page, expect, test } from "./base-test";
 
 const bubbles = (page: Page) => page.locator("#blog-annot-marks .bam");
@@ -204,4 +205,60 @@ test("comments stay with their words on a 360 px screen", async ({ page }) => {
     await expect(waiting(page)).toHaveText("");
     await expect(bubbles(page)).toHaveCount(0);
   });
+});
+
+// For a bug: closing a section left its comment's bubble on the page, beside nothing.
+test("closing a <details> takes the bubbles of its words along, and opening it brings them back", async ({ page }) => {
+  const across = "get in Ask at the farm";
+  const notes = [
+    { quote: "the spare key" },
+    { quote: "under the blue pot" },
+    { quote: "the garden gate", kind: "picture" },
+    { quote: across },
+    { quote: "behind you" },
+  ];
+  await page.addInitScript(
+    (buffer) => {
+      localStorage.setItem("blogAnnotate", "1");
+      localStorage.setItem("blogAnnotateBuffer", JSON.stringify(buffer));
+      (window as any).blogAnnotateSettings = { targets: "[data-comment]" };
+    },
+    notes.map((note, i) => ({
+      permalink: "/folds",
+      prefix: "",
+      suffix: "",
+      intent: "note",
+      ts: `t${i}`,
+      comment: "is this still so?",
+      ...note,
+    })),
+  );
+  await page.route("**/folds", (route) =>
+    route.fulfill({
+      contentType: "text/html",
+      body: `<!doctype html><meta charset="utf-8"><title>Folds</title>
+        <main style="padding:60px 20px;height:400px">
+        <details open>
+        <summary>How to get in</summary>
+        <p style="margin-top:80px">Ask at the farm. They keep the spare key.</p>
+        It may also be under the blue pot.
+        <p data-comment="picture" data-quote="the garden gate">A drawing</p>
+        </details>
+        <p>Close the gate <span style="display:contents">behind you</span>.</p>
+        </main><script src="/assets/js/annotate.js"></script>`,
+    }),
+  );
+  const names = () => bubbles(page).evaluateAll((all) => all.map((b) => b.getAttribute("aria-label")).sort());
+  const labels = notes.map((note) => `Comment on: ${note.quote}`).sort();
+  const summary = page.locator("summary");
+  await page.goto("/folds", { waitUntil: "domcontentloaded" });
+  await expect.poll(names).toEqual(labels);
+
+  await summary.click();
+  await expect.poll(names).toEqual(["Comment on: behind you", `Comment on: ${across}`]);
+  const top = (part: Locator) => part.evaluate((el) => el.getBoundingClientRect().top);
+  expect(Math.abs((await top(bubbleOn(page, across))) - (await top(summary)))).toBeLessThan(20); // by the words that still show
+
+  await summary.click();
+  await expect.poll(names).toEqual(labels);
 });
