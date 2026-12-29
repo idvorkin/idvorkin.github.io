@@ -69,6 +69,9 @@ test.describe("on an iPhone", () => {
       await touch("touchStart", [at(from)]);
       await touch("touchMove", [at((from + to) / 2)]);
       await touch("touchMove", [at(to)]);
+      // Lifted at full speed, the finger leaves Chromium gliding for up to two seconds, and outside a Mac the next tap
+      // only stops the glide: the Share button would get no click.
+      await page.waitForTimeout(150);
       await touch("touchEnd", []);
     };
 
