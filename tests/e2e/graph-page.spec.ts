@@ -1,56 +1,29 @@
+// ABOUTME: /graph#eulogy with the real force-graph library: the panel above the graph, and the buttons under it.
+// ABOUTME: What each button does to the graph is in vitest; here a mouse can get at them.
 import { expect, test } from "./base-test";
 
-test.describe("Graph page functionality", () => {
-  test.beforeEach(async ({ page }) => {
-    // Set up console log capture for debugging
-    page.on("console", (msg) => {
-      console.log(`PAGE LOG: ${msg.text()}`);
+test("/graph#eulogy shows the eulogy in its panel, also after Center and Collapse", async ({ page }) => {
+  await page.route(
+    (url) => !["localhost", "code.jquery.com", "unpkg.com"].includes(url.hostname),
+    (route) => route.abort(),
+  );
+  await page.goto("/graph#eulogy", { waitUntil: "domcontentloaded" });
+  const panel = page.locator("#detail");
+  const expectTheEulogy = async () => {
+    await expect(panel.getByRole("link", { name: "Eulogy" })).toHaveAttribute("href", "/eulogy");
+    await expect(panel).toContainText("Wearing a silly hat");
+    await expect(panel).toBeVisible();
+  };
+
+  await test.step("the graph is drawn, and the panel has the eulogy's link and description", async () => {
+    await expect(page.locator("#graph canvas")).toBeVisible();
+    await expectTheEulogy();
+  });
+
+  for (const name of ["Center", "Collapse"]) {
+    await test.step(`${name} can be clicked, and the panel is still there`, async () => {
+      await page.getByRole("button", { name, exact: true }).click();
+      await expectTheEulogy();
     });
-
-    // Navigate directly to the graph page with eulogy node specified in the hash
-    await page.goto("/graph#eulogy");
-
-    // Wait for the graph to initialize
-    await page.waitForTimeout(2000);
-  });
-
-  // Test that controls are clickable
-  test("Graph controls are clickable", async ({ page }) => {
-    // Try clicking the center button
-    await page.locator("#center_control").click();
-
-    // Try clicking the collapse button
-    await page.locator("#collapse_control").click();
-
-    // Check that the page is still responsive
-    await expect(page.locator("#detail")).toBeVisible();
-  });
-
-  // Test that the detail panel contains eulogy content
-  test("Detail panel shows eulogy content", async ({ page }) => {
-    // Get detail panel content
-    const detailPanel = page.locator("#detail");
-    await expect(detailPanel).toBeVisible({ timeout: 10000 });
-    const detailText = (await detailPanel.textContent()) || "";
-
-    // If the detail panel has been properly initialized, it should contain eulogy content
-    // Check for common phrases in the eulogy
-    const eulogyPatterns = [
-      /igor.*eulogy/i,
-      /wearing a silly hat/i,
-      /trusty folding bike/i,
-      /began with the end in mind/i,
-    ];
-
-    // Check if at least one of the patterns matches
-    const hasEulogyContent = eulogyPatterns.some((pattern) => pattern.test(detailText));
-    expect(hasEulogyContent).toBeTruthy();
-
-    // Also verify there are links in the eulogy content
-    const linkElements = page.locator("#detail a");
-    const linkCount = await linkElements.count();
-
-    // We expect the eulogy to have at least some links
-    expect(linkCount).toBeGreaterThan(0);
-  });
+  }
 });
