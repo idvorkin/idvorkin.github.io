@@ -1,124 +1,78 @@
-// ABOUTME: E2E for the "p" key: test -> prod -> back across two local test origins on different ports.
-// ABOUTME: Prod (https://idvork.in) is mocked by route interception; the real site is never requested.
-import http from "node:http";
-import type { AddressInfo } from "node:net";
-import type { BrowserContext, Page } from "@playwright/test";
-import { expect, test } from "./base-test";
+// ABOUTME: The "p" key between the test sites and the live site: every tab finds its own way back.
+// ABOUTME: The live site is always a stand-in answered here, with the served site's own script; nothing reaches the real one.
+import { type Page, expect, test } from "./base-test";
 
-const SERVER_PORT = process.env.SERVER_PORT || "4000";
-// Origin A is the Playwright-managed Jekyll server; origin B is a second server on another port that
-// proxies to it, so both serve the same site but are distinct origins with separate storage.
-const ORIGIN_A = `http://localhost:${SERVER_PORT}`;
-const PROD = "https://idvork.in";
-const PAGE = "/caring";
-const SUFFIX = "?x=1#the-anchor";
+const LIVE = "https://idvork.in";
+const JQUERY = "https://code.jquery.com/jquery-3.4.1.min.js";
+const MOUSETRAP = "https://cdnjs.cloudflare.com/ajax/libs/mousetrap/1.6.3/mousetrap.min.js";
+const TINY_PAGE = `<!doctype html><title>Stand-in</title><body><p>Any post</p>
+  <script src="${JQUERY}"></script><script src="${MOUSETRAP}"></script><script type="module" src="/assets/js/index.js"></script>`;
 
-let serverB: http.Server;
-let ORIGIN_B: string;
-
-test.beforeAll(async () => {
-  serverB = http.createServer((req, res) => {
-    const upstream = http.request(
-      {
-        host: "127.0.0.1",
-        port: Number(SERVER_PORT),
-        path: req.url,
-        method: req.method,
-        headers: { ...req.headers, host: `localhost:${SERVER_PORT}` },
-      },
-      (up) => {
-        res.writeHead(up.statusCode ?? 502, up.headers);
-        up.pipe(res);
-      },
-    );
-    upstream.on("error", () => {
-      res.writeHead(502);
-      res.end();
-    });
-    req.pipe(upstream);
-  });
-  await new Promise<void>((resolve) => serverB.listen(0, "127.0.0.1", resolve));
-  ORIGIN_B = `http://127.0.0.1:${(serverB.address() as AddressInfo).port}`;
-});
-
-test.afterAll(async () => {
-  await new Promise<void>((resolve) => serverB.close(() => resolve()));
-});
-
-/** Serve every https://idvork.in request from origin A, so "prod" is the same site under the prod hostname. */
-async function mockProd(context: BrowserContext) {
-  await context.route(/^https:\/\/idvork\.in\//, async (route) => {
-    const u = new URL(route.request().url());
-    const response = await context.request.get(`${ORIGIN_A}${u.pathname}${u.search}`);
-    await route.fulfill({ response });
-  });
-}
-
-/** Key bindings register after the load event; main.ts marks the body once they exist. */
-async function pressP(page: Page) {
-  await page.waitForFunction(() => document.body.dataset.shortcuts === "ready");
+const pressP = async (page: Page) => {
+  await page.locator("body[data-shortcuts=ready]").waitFor();
   await page.keyboard.press("p");
-}
+};
 
-async function expectUrl(page: Page, url: string) {
-  await page.waitForURL(url);
-  expect(page.url()).toBe(url);
-}
+test("p opens the same address on the live site, and there leads back to the tab's own test site", async ({
+  context,
+  baseURL,
+}) => {
+  // No server runs on the second port: every page of all three sites is answered below.
+  const [first, second] = [baseURL as string, "http://localhost:4998"];
+  const here = "/caring/deeply?x=1&y=two#section";
+  const siteScript = context.request.get(`${first}/assets/js/index.js`);
+  await context.route("**/*", async (route) => {
+    const { href, pathname } = new URL(route.request().url());
+    if (route.request().isNavigationRequest()) return route.fulfill({ contentType: "text/html", body: TINY_PAGE });
+    if (pathname === "/assets/js/index.js") return route.fulfill({ response: await siteScript });
+    return href === JQUERY || href === MOUSETRAP ? route.continue() : route.abort();
+  });
+  const tabs = { first: await context.newPage(), second: await context.newPage(), byHand: await context.newPage() };
 
-test.describe("'p' swaps prod and test", () => {
-  test.beforeEach(async ({ context }) => {
-    await mockProd(context);
+  await test.step("from either test site p keeps path, query and hash, and leaves nothing of ours in the address", async () => {
+    for (const [tab, site] of [
+      [tabs.first, first],
+      [tabs.second, second],
+    ] as const) {
+      await tab.goto(`${site}${here}`, { waitUntil: "commit" });
+      await pressP(tab);
+      await expect(tab).toHaveURL(`${LIVE}${here}`);
+    }
   });
 
-  // The page keeps fetching after the last assertion (back-links.json, the
-  // preview's reload poll); a mocked fetch still in flight at teardown would
-  // otherwise fail the test with "Target page, context or browser has been closed".
-  test.afterEach(async ({ context }) => {
-    await context.unrouteAll({ behavior: "ignoreErrors" });
+  await test.step("a live tab opened by hand goes to the test site used last", async () => {
+    await tabs.byHand.goto(`${LIVE}/toc`, { waitUntil: "commit" });
+    await pressP(tabs.byHand);
+    await expect(tabs.byHand).toHaveURL(`${second}/toc`);
   });
 
-  test("a second test origin on another port returns to itself, not to the first one", async ({ page }) => {
-    await page.goto(`${ORIGIN_A}${PAGE}`);
-    await pressP(page);
-    await expectUrl(page, `${PROD}${PAGE}`);
-    await pressP(page);
-    await expectUrl(page, `${ORIGIN_A}${PAGE}`);
-
-    await page.goto(`${ORIGIN_B}${PAGE}${SUFFIX}`);
-    await pressP(page);
-    await expectUrl(page, `${PROD}${PAGE}${SUFFIX}`);
-    await pressP(page);
-    await expectUrl(page, `${ORIGIN_B}${PAGE}${SUFFIX}`);
-
-    // A fresh prod tab with no handoff falls back to the last test origin used.
-    await page.goto(`${PROD}${PAGE}`);
-    await pressP(page);
-    await expectUrl(page, `${ORIGIN_B}${PAGE}`);
+  await test.step("the two live tabs each go back to the test site they came from", async () => {
+    await pressP(tabs.first);
+    await expect(tabs.first).toHaveURL(`${first}${here}`);
+    await pressP(tabs.second);
+    await expect(tabs.second).toHaveURL(`${second}${here}`);
   });
+});
 
-  test("two prod tabs opened from two test servers each go back to their own", async ({ context, page }) => {
-    const tabA = page;
-    await tabA.goto(`${ORIGIN_A}${PAGE}`);
-    await pressP(tabA);
-    await expectUrl(tabA, `${PROD}${PAGE}`);
-
-    const tabB = await context.newPage();
-    await tabB.goto(`${ORIGIN_B}${PAGE}`);
-    await pressP(tabB);
-    await expectUrl(tabB, `${PROD}${PAGE}`);
-
-    await pressP(tabA);
-    await expectUrl(tabA, `${ORIGIN_A}${PAGE}`);
-    await pressP(tabB);
-    await expectUrl(tabB, `${ORIGIN_B}${PAGE}`);
+test("p typed in the search box is a letter, and anywhere else on the page it leaves for the live site", async ({
+  page,
+}) => {
+  await page.route(/^https:\/\/(?!code\.jquery|cdnjs\.cloudflare\.com\/ajax\/libs\/mousetrap)/, (route) =>
+    route.request().isNavigationRequest() ? route.fulfill({ contentType: "text/html", body: "" }) : route.abort(),
+  );
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  await page.locator("body[data-shortcuts=ready]").waitFor();
+  const search = page.getByPlaceholder("Search Igor's Blog");
+  await search.focus();
+  await page.evaluate(() => {
+    (window as any).navigation.addEventListener("navigate", () => {
+      document.body.dataset.leaving = "yes";
+    });
   });
-
-  test("typing 'p' in the search box does not swap", async ({ page }) => {
-    await page.goto(`${ORIGIN_A}/`);
-    await page.waitForLoadState("load");
-    await page.locator("#search-input").click();
-    await page.keyboard.type("p");
-    await page.waitForTimeout(500);
-    expect(new URL(page.url()).origin).toBe(ORIGIN_A);
-  });
+  await page.keyboard.press("p");
+  const box = await search.evaluate((input: HTMLInputElement) => [input.value, document.body.dataset.leaving]);
+  expect(box).toEqual(["p", undefined]);
+  await search.blur();
+  await page.keyboard.press("p");
+  await expect(page).toHaveURL(/^https:\/\/idvork\.in\//);
 });
