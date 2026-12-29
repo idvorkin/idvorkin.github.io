@@ -39,15 +39,15 @@ function note(permalink: string, quote: string, comment: string, origin: string)
 
 const buffer = () => JSON.parse(localStorage.getItem("blogAnnotateBuffer") || "[]");
 const dot = () => document.getElementById("blog-annot-larry-dot") as HTMLElement | null;
+const says = () => document.getElementById("blog-annot-larry-says")?.textContent;
 const api = () => (window as any).blogAnnotate;
 
-function boot(hostname: string, port = "8445") {
+function boot(hostname: string, port = "8445", aliases = "[]") {
   window.location.hostname = hostname;
   window.location.port = port;
   window.location.pathname = "/foo";
-  document.body.innerHTML =
-    '<div id="blog-annot-meta" data-permalink="/foo" data-title="Foo" data-site-url="https://blog.example" hidden></div>' +
-    '<div id="content-holder"><p>The quick brown fox.</p></div>';
+  document.body.innerHTML = `<div id="blog-annot-meta" data-permalink="/foo" data-title="Foo" data-site-url="https://blog.example" data-aliases='${aliases}' hidden></div>
+    <div id="content-holder"><p>The quick brown fox.</p></div>`;
   localStorage.setItem("blogAnnotate", "1");
   loadAnnotate();
 }
@@ -87,7 +87,6 @@ describe("Send to Larry", () => {
   it("asks the Cockpit on the same hostname, https, default port, and colors the dot", async () => {
     const calls = stubFetch(() => json({ ok: true, state: "idle", queued: 0 }));
     boot(TAILNET);
-    expect(document.getElementById("blog-annot-send")?.textContent).toBe("Send to Larry");
     await api().refreshLarry();
     expect(calls[0].url).toBe(`https://${TAILNET}/larry/status`);
     expect(dot()?.getAttribute("data-state")).toBe("idle");
@@ -99,33 +98,46 @@ describe("Send to Larry", () => {
     boot(TAILNET);
     await api().refreshLarry();
     expect(dot()?.getAttribute("data-state")).toBe("busy");
-    expect(dot()?.title).toBe("Larry: busy, 3 queued");
+    expect(says()).toBe("Larry: busy, 3 queued");
 
     reply = () => json({ state: "down", why: "no agent pane" });
     await api().refreshLarry();
     expect(dot()?.getAttribute("data-state")).toBe("down");
-    expect(dot()?.title).toBe("Larry: down (no agent pane)");
+    expect(says()).toBe("Larry: down (no agent pane)");
 
     reply = () => Promise.reject(new TypeError("Failed to fetch"));
     await api().refreshLarry();
     expect(dot()?.getAttribute("data-state")).toBe("down");
-    expect(dot()?.title).toContain("not on the tailnet");
+    expect(says()).toContain("not on the tailnet");
   });
 
-  it("puts a Send on the pill next to Read comments that greys out with no notes", async () => {
-    stubFetch(() => json({ ok: true, state: "idle" }));
-    boot(TAILNET);
-    const send = document.getElementById("blog-annot-send") as HTMLButtonElement;
-    expect(document.getElementById("blog-annot-open")?.previousElementSibling).toBe(send);
-    expect(document.getElementById("blog-annot-check")?.contains(dot())).toBe(true);
-    expect(send.disabled).toBe(true);
+  // Source: the request of 2026-12-29 that the note box be the way to send, and no comment kept here be lost.
+  it("has no Send in the bar; the comments card offers one, but not while a send is on its way", async () => {
+    let land = () => {};
+    stubFetch(async (url) => {
+      if (url.endsWith("/blog-review"))
+        await new Promise<void>((done) => {
+          land = done;
+        });
+      return json({ ok: true, state: "idle" });
+    });
     localStorage.setItem("blogAnnotateBuffer", JSON.stringify([note("/foo", "a", "x", `http://${TAILNET}:8445`)]));
-    document.head.innerHTML = "";
     boot(TAILNET);
-    const live = document.getElementById("blog-annot-send") as HTMLButtonElement;
-    expect(live.disabled).toBe(false);
-    await api().sendToLarry();
-    expect(live.disabled).toBe(true);
+    const card = () => document.getElementById("blog-annot-open")?.click();
+    const all = () => document.getElementById("blog-annot-send-all");
+    expect(document.getElementById("blog-annot-send")).toBeNull();
+    card();
+    expect(all()?.textContent).toBe("Send 1 comment");
+    const sent = api().sendToLarry();
+    api().comments.add({ quote: "fox", note: "added by a tool meanwhile" });
+    card();
+    expect(all()).toBeNull();
+    await vi.advanceTimersByTimeAsync(0);
+    land();
+    await sent;
+    expect(buffer()).toMatchObject([{ comment: "added by a tool meanwhile" }]);
+    card();
+    expect(all()?.textContent).toBe("Send 1 comment");
   });
 
   it("works on localhost too", async () => {
@@ -167,8 +179,8 @@ describe("Send to Larry", () => {
     expect(posts[1].page_url).toBe(`${origin}/bar`);
     expect(posts[1].id).not.toBe(posts[0].id);
     expect(buffer()).toEqual([]);
-    expect(document.getElementById("blog-annot-count")?.textContent).toBe("Review (0)");
-    expect(document.getElementById("blog-annot-send")?.textContent).toBe("Sent ✓");
+    expect(document.getElementById("blog-annot-badge")?.hidden).toBe(true);
+    expect(document.getElementById("blog-annot-report")?.textContent).toBe("Sent ✓");
   });
 
   // Source: the request that a comment names its element, so that repeated words can be told apart, here too.
@@ -206,9 +218,7 @@ describe("Send to Larry", () => {
       if (url.endsWith("/blog-review")) posts.push(JSON.parse(String(init?.body)));
       return json({ ok: true, state: "idle" });
     });
-    boot(TAILNET);
-    (document.getElementById("blog-annot-meta") as HTMLElement).dataset.aliases = '["/old"]';
-    loadAnnotate();
+    boot(TAILNET, "8445", '["/old"]');
     localStorage.setItem(
       "blogAnnotateBuffer",
       JSON.stringify([note("/foo", "brown fox", "a", origin), note("/bar", "other page", "b", origin)]),

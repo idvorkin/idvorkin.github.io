@@ -50,8 +50,8 @@
                    error} says nothing was taken; with `unknown: true`, as with
                    a rejection, that it may have been. The tool
                    then never fetches. Comments are on, and there is no toggle,
-                   address, pairing, token, gist, Check or open PRs, and Talk
-                   only with `talk` (below).
+                   address, pairing, token, gist, Check card or open PRs, and
+                   Talk only with `talk` (below).
                    Nothing goes to `send` before the reader sends it, and `read`
                    is called only for a page something was sent from. The page
                    can put line breaks into a box here, so they never send: in
@@ -63,6 +63,12 @@
                    without one stay in memory, on the transport object.
                    #blog-annot-meta is not read: it would be the page's word.
                    A page whose query names it needs the `page` setting.
+    annotateTransport.status()   a promise of what GET /larry/status answers
+                   ({state, why?, queued?}), for the bar's health dot. It is
+                   asked once a minute and on a tap of Larry's row, on every
+                   page the tool is on, so it is given nothing: no address, no
+                   title. Without it the dot says how the last send or read
+                   went, and is grey before the first.
     annotateTransport.talk   {open(), send(body)}: Talk, with a microphone that
                    is the loader's, so the site is never granted one. `open`
                    resolves to a recorder for one recording, shaped as a
@@ -101,7 +107,7 @@
   when the reader clicks Connect or Check.
 
   OWNER vs READER. The setup prompts (Cockpit address, GitHub token), the
-  `#larry-cockpit=` fragment, the status dot and the open-PR badge are the
+  `#larry-cockpit=` fragment, the health dot and the open-PR badge are the
   owner's alone. A browser is the owner's once ?annotate=1 or the shortcut
   has been used there (localStorage `blogAnnotateOwner`), or it has a saved
   token or Cockpit address, or it is on localhost or the tailnet, or it
@@ -151,7 +157,7 @@
                                          page are what Larry closes one with
     add({quote, note, intent?})          turns Comments on; saves, never sends
     edit(id, {note}), remove(id), show(id)
-    send() -> Promise {ok, count}        what Send to Larry does
+    send() -> Promise {ok, count}        all of them, as SEND TO LARRY says
     chat() -> Promise {messages: [{author, time, text}]}
   Double-click (or double-tap) INSIDE the selection while the bubble shows
   opens the note box for that selection, same as tapping the bubble. The
@@ -161,18 +167,31 @@
   select. If the double-clicked spot already carries a saved, not-yet-sent
   note on this page, that note opens for editing instead (Send replaces it).
   With no selection, a double-click keeps the browser's word select.
-  "Read comments" lists them, and there the batch goes to a SECRET gist
+  The bar's "Read comments" ("Comments" once Larry is connected) opens the
+  comments card, the list of them. There the batch goes to a SECRET gist
   (description `blog-review: <permalink>`) or to the clipboard.
 
-  THE BAR (Apple's guidelines, blog-qt4x): "the pill" in these notes. On a phone
-  (PHONE) it is three 44 px icons, More, Chat and Talk, with Talk the one
-  filled. More opens a menu above it with the rest as icon and words; its badge
-  is the number of comments to send, or "!" when Larry is out of reach. An icon
-  shows its name while held (which does nothing else) or focused from the
-  keyboard, and spells out what it can't say alone ("Chat · draft", "Retry
-  talk"). How a send went shows for a moment above the bar. On a wide screen
-  everything is in the bar, with words. A page with its own `thread` has no
-  More: Read comments and Send are the whole bar.
+  THE BAR (Apple's guidelines, blog-qt4x): "the pill" in these notes. It has
+  three shapes.
+  CONNECTED (Igor 2026-12-29, "so I don't waste so much space"): once Larry's
+  address is known, or through a loader's transport, it is one 48 px icon at
+  any width. Its health dot is green when Larry is idle, amber when busy, grey
+  when that is not known, and red with a "!" when he can't be reached; its
+  badge is how many comments and chat messages are not sent. A tap opens a menu
+  above it: Larry's state in words, which opens the Check card, then Chat and
+  Talk. "Connect to Larry" joins them while he can't be reached, open PRs when
+  there are any, and "Comments" while any here is not sent, unfinished or
+  handled. The note box is the way to send, so there is no Send: a comment that
+  waits here (reopened, or added by a tool) goes from the comments card.
+  NOT CONNECTED, on a phone (PHONE), it is two 44 px icons, More and Chat. More
+  opens a menu above it with the rest as icon and words; its badge is the number
+  of comments to send. On a wide screen everything is in the bar, with words.
+  A page with its own `thread` has neither More nor the one icon: Read comments
+  and Send are the whole bar.
+  An icon shows its name while held (which does nothing else) or focused from
+  the keyboard, and spells out what it can't say alone ("Chat · draft", "Retry
+  talk"). How a send or Talk went shows for a moment beside the one icon, or
+  above the two.
 
   INTENT: the kind of a note (fix / cut / rewrite / expand / check / question /
   note). The box gives none, so a note is a "note", and that one is never
@@ -287,7 +306,7 @@
   NOTHING TYPED IS LOST. What is in the note box, the chat box and Talk's box
   is kept as it is typed, by page and by spot (the quote, or the note being
   edited), so a reload, a tap outside the box, Escape or another page never
-  costs a word. The same spot opens with it again, and Read comments lists it under
+  costs a word. The same spot opens with it again, and the comments card lists it under
   "Unfinished". It ends when it is saved, sent, discarded or emptied. A chat
   message is stored with its id before it goes and leaves only once the Cockpit
   has it; until then its bubble says "Not sent", with Retry (the same id, which
@@ -313,8 +332,9 @@
 
   Larry reads the batches back with scripts/blog_review.py.
 
-  SEND TO LARRY: the pill has a Send button ("Send 2 comments") beside Read
-  comments, greyed out while nothing is buffered or a send is in flight; on a
+  SEND TO LARRY: Send in the note box, "Send 2 comments" on the comments card
+  once Larry is connected, and until then the pill's Send button, greyed out
+  while nothing is buffered or a send is in flight; on a
   phone it is then left out. Send groups
   the buffer into one batch per page and clears only the batches that were
   delivered; on any failure the buffer stays and the review card opens with
@@ -323,10 +343,10 @@
     * Tailnet host (`location.hostname` ends in `.ts.net`) or localhost: to
       the Cockpit on the SAME hostname over https at the default port
       (`/blog-review`); no host is written here. Only these hosts get the
-      status dot (`/larry/status`): green when Larry is idle, amber when
-      busy, red when down or unreachable (off the tailnet).
+      health dot (`/larry/status`) without a saved address: red is down or
+      unreachable (off the tailnet).
     * Anywhere else (idvork.in) with a saved Cockpit address: the same POST
-      and status dot, against the origin in localStorage `blogLarryCockpit`
+      and health dot, against the origin in localStorage `blogLarryCockpit`
       (that Cockpit must allow CORS from this site, plus the
       Private-Network preflight). The address is saved once, either by the
       prompt on the first Send or by opening any page with the fragment
@@ -2060,6 +2080,7 @@
     var ICONS = {
       more: '<g fill="currentColor"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></g>',
       chat: '<path d="M4 5h16v12h-9l-5 4v-4H4z"/>',
+      larry: '<path d="M4 4h16v13h-9l-5 4v-4H4zM8.5 9.5v2M12 7.5v6M15.5 9.5v2"/>',
       mic: '<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/>',
       send: '<path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/>',
       again: '<path d="M20 12a8 8 0 1 1-2.3-5.7L20 8.5M20 3v5.5h-5.5"/>',
@@ -2096,7 +2117,13 @@
     // Where a .ba-ico is only its icon: [at-rule and brace, selector]
     var ICON_ONLY = [
       [PHONE + "{", "#blog-annot-pill .ba-ico"],
+      ["", "#blog-annot-pill.ba-one .ba-ico"],
       ["", "#blog-annot-talkbox .ba-ico"],
+    ];
+    // Where the bar is icons with a menu above: [at-rule and brace, selector]
+    var MENU = [
+      [PHONE + "{", "#blog-annot-pill"],
+      ["", "#blog-annot-pill.ba-one"],
     ];
 
     var css = [
@@ -2130,10 +2157,8 @@
       "#blog-annot-pill button:active,#blog-annot-talkbox button:active{filter:brightness(.8)}",
       ":is(#blog-annot-pill,#blog-annot-talkbox) button:focus-visible{",
       "outline:3px solid #74c0fc;outline-offset:2px}",
-      "#blog-annot-pill :is(#blog-annot-talk,.ba-main:enabled){",
+      "#blog-annot-pill .ba-main:enabled{",
       "background:var(--annot-accent,#0b5ed7);color:var(--annot-accent-fg,#fff)}",
-      "#blog-annot-pill #blog-annot-talk[data-state='rec']{background:#e03131}",
-      "#blog-annot-pill #blog-annot-talk[data-state='retry']{background:#f59f00;color:#212529}",
       "#blog-annot-pill small,#blog-annot-pill #blog-annot-more{display:none}",
       ".ba-svg{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;",
       "stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}",
@@ -2142,7 +2167,6 @@
       "#blog-annot-badge{position:absolute;top:-4px;right:-4px;min-width:18px;box-sizing:border-box;",
       "padding:0 4px;border-radius:9px;font-size:12px;line-height:18px;text-align:center;",
       "background:#fff;color:#212529}",
-      "#blog-annot-badge[data-bad]{background:#c92a2a;color:#fff}",
       "#blog-annot-report{display:none}",
       // A button that is only an icon keeps its name for a screen reader, and
       // shows it while held or focused from the keyboard.
@@ -2156,37 +2180,65 @@
           at[1] +
           ":not([data-say]){padding:0!important;width:44px;flex:none}" +
           at[1] +
-          ":not([data-say]):is(.ba-named,:focus-visible)::after{content:attr(aria-label);" +
+          ":not([data-say],[aria-expanded='true']):is(.ba-named,:focus-visible)::after{content:attr(aria-label);" +
           "position:absolute;bottom:calc(100% + 8px);right:0;padding:6px 10px;border-radius:8px;" +
-          "background:#212529;color:#fff;font:600 13px/18px system-ui,sans-serif;white-space:nowrap;" +
+          "width:max-content;max-width:calc(100vw - 48px);box-sizing:border-box;text-align:left;" +
+          "background:#212529;color:#fff;font:600 13px/18px system-ui,sans-serif;" +
           "box-shadow:0 0 0 1px rgba(255,255,255,.3),0 2px 8px rgba(0,0,0,.35);pointer-events:none}" +
           (at[0] ? "}" : "")
         );
       }).join(""),
-      // On a phone: More, Chat and Talk as icons, and the rest in a menu above.
-      PHONE + "{",
-      "#blog-annot-pill #blog-annot-more{display:flex}",
-      "#blog-annot-pill .ba-ico:not(#blog-annot-talk){background:none}",
-      "#blog-annot-count{display:none}",
-      "#blog-annot-pill #blog-annot-send:disabled{display:none}",
-      "#blog-annot-pill.ba-menu #blog-annot-rest,#blog-annot-report:not(:empty){",
-      "position:absolute;right:0;bottom:calc(100% + 8px);width:max-content;",
-      "max-width:calc(100vw - 32px);box-sizing:border-box;background:#212529;color:#fff;",
-      "border-radius:16px;box-shadow:0 2px 10px rgba(0,0,0,.35)}",
-      "#blog-annot-report:not(:empty){display:block;padding:12px 16px;overflow-wrap:anywhere}",
-      "#blog-annot-pill:has(#blog-annot-more[aria-expanded='true']) #blog-annot-report,",
-      "#blog-annot-pill:not(.ba-menu):has(#blog-annot-send:enabled) #blog-annot-report{display:none}",
-      "#blog-annot-pill.ba-menu #blog-annot-rest{display:none;min-width:240px;padding:8px;",
-      "flex-direction:column;max-height:calc(100vh - 160px);overflow:auto}",
-      "#blog-annot-pill:has(#blog-annot-more[aria-expanded='true']) #blog-annot-rest{display:flex}",
-      "#blog-annot-pill.ba-menu #blog-annot-rest>:not(#blog-annot-count,#blog-annot-send:disabled){",
-      "display:flex;align-items:center;justify-content:flex-start;gap:12px;flex:none;",
-      "min-height:44px;padding:4px 12px;border-radius:8px;background:none;text-align:left}",
-      "#blog-annot-pill.ba-menu #blog-annot-rest #blog-annot-prs{order:0}",
-      "#blog-annot-pill.ba-menu #blog-annot-rest .ba-svg{display:block}",
-      "#blog-annot-pill small{display:block;font-size:13px;line-height:18px;font-weight:400;color:#ced4da}",
-      "#blog-annot-pill small:empty{display:none}",
-      "}",
+      // On a phone: More and Chat as icons, and the rest in a menu above.
+      // With Larry connected: one icon at any width, and everything in the menu.
+      MENU.map(function (at) {
+        var bar = at[1];
+        var open = bar + ":has(#blog-annot-more[aria-expanded='true'])";
+        var menu = bar + ".ba-menu #blog-annot-rest";
+        return (
+          at[0] +
+          bar + " #blog-annot-more{display:flex}" +
+          bar + " .ba-ico{background:none}" +
+          bar + " #blog-annot-count{display:none}" +
+          bar + " #blog-annot-send:disabled{display:none}" +
+          menu + "," + bar + " #blog-annot-report:not(:empty){" +
+          "position:absolute;right:0;bottom:calc(100% + 8px);width:max-content;" +
+          "max-width:calc(100vw - 32px);box-sizing:border-box;background:#212529;color:#fff;" +
+          "border-radius:16px;box-shadow:0 2px 10px rgba(0,0,0,.35)}" +
+          bar + " #blog-annot-report:not(:empty){display:block;padding:12px 16px;overflow-wrap:anywhere}" +
+          open + " #blog-annot-report," +
+          bar + ":not(.ba-menu):has(#blog-annot-send:enabled) #blog-annot-report{display:none}" +
+          menu + "{display:none;min-width:240px;padding:8px;" +
+          "flex-direction:column;max-height:calc(100vh - 160px);overflow:auto}" +
+          open + " #blog-annot-rest{display:flex}" +
+          menu + ">:not(#blog-annot-count,#blog-annot-send:disabled){" +
+          "display:flex;align-items:center;justify-content:flex-start;gap:12px;flex:none;" +
+          "min-height:44px;padding:4px 12px;border-radius:8px;background:none;text-align:left}" +
+          menu + " #blog-annot-prs{order:0}" +
+          menu + " .ba-svg{display:block}" +
+          bar + " small{display:block;font-size:13px;line-height:18px;font-weight:400;color:#ced4da}" +
+          bar + " small:empty{display:none}" +
+          (at[0] ? "}" : "")
+        );
+      }).join(""),
+      // The one icon. Its menu goes over an open chat panel.
+      "#blog-annot-pill.ba-one{padding:0;background:none;z-index:100000}",
+      "#blog-annot-pill.ba-one #blog-annot-more.ba-ico{width:48px;height:48px;border-radius:24px;",
+      "background:var(--annot-accent,#0b5ed7)}",
+      "#blog-annot-pill.ba-one #blog-annot-check:disabled{opacity:1}",
+      // Beside the icon, as above it is an open chat panel's text box.
+      "#blog-annot-pill.ba-one #blog-annot-report:not(:empty){right:calc(100% + 8px);bottom:0;",
+      "display:flex;align-items:center;min-height:48px;padding:4px 16px;max-width:calc(100vw - 100px)}",
+      // Larry's state: a color, and a "!" when he can't be reached. It fills an
+      // icon's place at the start of its row.
+      ".ba-health{flex:none;box-sizing:border-box;width:12px;height:12px;margin:0 6px;border-radius:50%;",
+      "background:#868e96}",
+      ".ba-health[data-state='idle']{background:#2f9e44}",
+      ".ba-health[data-state='busy']{background:#f59f00}",
+      ".ba-health[data-state='down']{background:#c92a2a;width:20px;height:20px;margin:0 2px;",
+      "font:700 14px/20px system-ui,sans-serif;color:#fff;text-align:center}",
+      ".ba-health[data-state='down']::before{content:'!'}",
+      "#blog-annot-larry-dot{position:absolute;right:-1px;bottom:-1px;margin:0!important;",
+      "box-shadow:0 0 0 2px #fff}",
       "@media (prefers-color-scheme:dark){#blog-annot-pill,#blog-annot-pill.ba-menu #blog-annot-rest,",
       "#blog-annot-report{outline:1px solid #495057}}",
       "#blog-annot-talkbox{position:fixed;right:14px;bottom:14px;z-index:99999;",
@@ -2232,11 +2284,6 @@
       "color:color-mix(in srgb,#e03131 65%,var(--annot-fg,#e9ecef))}}",
       ".blog-annot-pointing{outline:2px solid rgba(224,49,49,.55)!important;",
       "outline-offset:3px;border-radius:2px}",
-      "#blog-annot-larry-dot{flex:none;width:10px;height:10px;border-radius:50%;",
-      "background:#868e96;display:inline-block}",
-      "#blog-annot-larry-dot[data-state='idle']{background:#2f9e44}",
-      "#blog-annot-larry-dot[data-state='busy']{background:#f59f00}",
-      "#blog-annot-larry-dot[data-state='down']{background:#e03131}",
       "#blog-annot-modal{position:fixed;inset:0;z-index:100000;display:none;",
       "align-items:center;justify-content:center;background:rgba(0,0,0,.45);",
       "padding:16px}",
@@ -2429,16 +2476,11 @@
       '<button type="button" id="blog-annot-open">' +
       icon("list") +
       '<span>Read comments<small id="blog-annot-more-count"></small></span></button>' +
-      (OWN_WAY
+      (THREAD
         ? ""
         : '<button type="button" id="blog-annot-check" title="See if this page can reach Larry">' +
           icon("check") +
-          "<span>Check connection" +
-          (LARRY
-            ? '<small id="blog-annot-larry-says">Larry: checking…</small></span>' +
-              '<span id="blog-annot-larry-dot" data-state="unknown" title="Larry: checking…"></span>'
-            : "</span>") +
-          "</button>") +
+          "<span>Check connection</span></button>") +
       (SAME_HOST
         ? ""
         : '<button type="button" id="blog-annot-connect"' +
@@ -2470,6 +2512,8 @@
     put(pill);
 
     // More opens the rest above the bar; anything else tapped closes it.
+    var sendBtn = byId("blog-annot-send");
+    var reportEl = byId("blog-annot-report");
     var moreBtn = byId("blog-annot-more");
     function setMore(open) {
       if (moreBtn) moreBtn.setAttribute("aria-expanded", open ? "true" : "false");
@@ -2484,6 +2528,7 @@
       badge.hidden = true;
       moreBtn.appendChild(badge);
       pill.addEventListener("click", function (e) {
+        if (e.target.closest("[data-stay]")) return;
         setMore(moreBtn.contains(e.target) && !moreOpen());
       });
       listen("pointerdown", function (e) {
@@ -2495,22 +2540,92 @@
         moreBtn.focus();
       });
     }
-    // What More holds that should not wait for a tap: comments to send, or
-    // Larry out of reach.
-    var larryDown = false;
+    // With Larry connected the bar is one icon, and More's menu holds the rest:
+    // his state, Chat, Talk and, only when there are any, the kept comments.
+    // Once, as a page that has found him does not lose him again.
+    var countEl = byId("blog-annot-count");
+    var openBtn = byId("blog-annot-open");
+    var checkBtn = byId("blog-annot-check");
+    var folded = false;
+    var larrySays = ""; // his state in words
+    function fold() {
+      if (folded || THREAD || !LARRY) return;
+      folded = true;
+      pill.classList.add("ba-one");
+      var rest = byId("blog-annot-rest");
+      // the note box sends, and the count is on the icon
+      sendBtn.remove();
+      countEl.remove();
+      pill.insertBefore(moreBtn, rest); // Tab goes on from it into the menu
+      moreBtn.querySelector(".ba-svg").outerHTML = icon("larry");
+      moreBtn.insertAdjacentHTML(
+        "beforeend",
+        '<span id="blog-annot-larry-dot" class="ba-health" aria-hidden="true"></span>'
+      );
+      checkBtn.innerHTML =
+        '<span class="ba-health" aria-hidden="true"></span>' +
+        '<span><span id="blog-annot-larry-says"></span><small></small></span>';
+      openBtn.querySelector("span").firstChild.data = "Comments";
+      rest.appendChild(openBtn);
+      ["blog-annot-chat-toggle", "blog-annot-talk"].forEach(function (id) {
+        var b = byId(id);
+        if (!b) return;
+        b.classList.remove("ba-ico"); // it has its words here
+        rest.appendChild(b);
+      });
+      // A transport has no check card: a tap asks it again, if it can say.
+      if (TRANSPORT && !TRANSPORT.status) checkBtn.disabled = true;
+      else if (TRANSPORT) checkBtn.setAttribute("data-stay", "");
+      setDot(TRANSPORT && !TRANSPORT.status ? "untried" : "unknown");
+    }
+    var LARRY_TITLES = {
+      unknown: "Larry: checking…",
+      untried: "Larry: not tried yet",
+      idle: "Larry: idle, ready",
+      busy: "Larry: busy",
+      down: "Larry: down",
+      unreachable: "Larry: unreachable (not on the tailnet?)",
+      answered: "Larry: connected",
+      failed: "Larry: the last try failed",
+    };
+    function setDot(state, status) {
+      if (!folded) return;
+      var down = ["down", "unreachable", "failed"].indexOf(state) >= 0;
+      larrySays = LARRY_TITLES[state] || "Larry: " + state;
+      if (state === "busy" && status && status.queued)
+        larrySays += ", " + status.queued + " queued";
+      if (down && status && status.why) larrySays += " (" + status.why + ")";
+      pill.querySelectorAll(".ba-health").forEach(function (dot) {
+        dot.setAttribute(
+          "data-state",
+          down ? "down" : state === "answered" ? "idle" : state
+        );
+      });
+      byId("blog-annot-larry-says").textContent = larrySays;
+      checkBtn.querySelector("small").textContent =
+        down && !checkBtn.disabled ? "Check connection" : "";
+      paintMore();
+    }
+    // On the icon: how much is not sent. In its name: that, and Larry's state.
+    var chatLeft = 0; // chat messages not sent
     function paintMore() {
       if (!moreBtn) return;
       var n = toSend().length;
-      badge.textContent = larryDown ? "!" : n;
-      badge.hidden = !larryDown && !n;
-      if (larryDown) badge.setAttribute("data-bad", "");
-      else badge.removeAttribute("data-bad");
-      moreBtn.setAttribute(
-        "aria-label",
-        "More" +
-          (n ? ", " + n + (n === 1 ? " comment" : " comments") + " not sent" : "") +
-          (larryDown ? ", can't reach Larry" : "")
-      );
+      badge.textContent = n + chatLeft;
+      badge.hidden = !(n + chatLeft);
+      var talkBtn = byId("blog-annot-talk");
+      var name = [
+        folded ? (talkBtn && !talkBtn.hidden ? "Chat and Talk" : "Chat") : "More",
+        n ? n + (n === 1 ? " comment" : " comments") + " not sent" : "",
+        chatLeft
+          ? chatLeft + (chatLeft === 1 ? " message" : " messages") + " not sent"
+          : "",
+        folded ? larrySays : "",
+      ]
+        .filter(Boolean)
+        .join(", ");
+      moreBtn.setAttribute("aria-label", name);
+      if (folded) moreBtn.title = name;
     }
 
     // Holding an icon shows its name and does nothing else.
@@ -2635,7 +2750,6 @@
     // to say: notes waiting, or how a send went.
     var sending = false;
     var underWay = Promise.resolve(); // the send `sending` is about, or the last one
-    var sendBtn = byId("blog-annot-send");
     var labelTimer = null;
     var report = ""; // how a send went, for a moment
     function sendLabel(text, ms) {
@@ -2649,26 +2763,29 @@
       pill.hidden =
         !!THREAD && !text && !loadBuffer().length && !drafts().length;
     }
-    // On a phone Send is in the menu, so the report shows above the bar too.
+    // On a phone Send is in the menu, and once Larry is connected there is none,
+    // so the report shows outside the bar too.
     function paintSend() {
       var n = toSend().length;
       sendBtn.querySelector(".ba-w").textContent =
         report ||
         (n ? "Send " + n + (n === 1 ? " comment" : " comments") : "Send to Larry");
-      byId("blog-annot-report").textContent = report;
+      reportEl.textContent = report;
     }
     function countNotes() {
       var n = toSend().length;
       var half = drafts().length;
       var done = OWN_WAY ? 0 : loadNotes(HANDLED_KEY).filter(onPage).length;
       if (THREAD && (n || half)) pill.hidden = false;
-      byId("blog-annot-count").textContent =
+      countEl.textContent =
         "Review (" +
         n +
         ")" +
         (half ? " · Unfinished (" + half + ")" : "") +
         (done ? " · Handled (" + done + ")" : "");
+      if (folded) openBtn.hidden = !(n || half || done);
       byId("blog-annot-more-count").textContent = [
+        folded && n ? n + " not sent" : "",
         half ? half + " unfinished" : "",
         done ? done + " handled" : "",
       ]
@@ -3180,6 +3297,7 @@
       if (e.key === SENT_KEY && GIVEN.keepSent) sentHere = loadNotes(SENT_KEY);
       if ([BUF_KEY, SENT_KEY, HANDLED_KEY].indexOf(e.key) >= 0) refreshPill();
     });
+    fold();
     sendLabel();
     refreshPill();
 
@@ -3729,7 +3847,7 @@
         .join("\n\n");
     }
 
-    byId("blog-annot-open").onclick = openReview;
+    openBtn.onclick = openReview;
 
     // A closed list on the Review card: the page's sent notes, or its handled
     // ones with Larry's line and the way back.
@@ -3846,6 +3964,19 @@
             })
             .join("")
         : "<li>Nothing captured yet.</li>";
+      // Those that were never tried (reopened, or added by a tool) go from here
+      // when the bar has no Send. One that was tried has its Retry.
+      var all =
+        folded &&
+        !sending &&
+        list.some(function (a) {
+          return !a.batch;
+        })
+          ? '<button type="button" class="blog-annot-primary" id="blog-annot-send-all">Send ' +
+            list.length +
+            (list.length === 1 ? " comment" : " comments") +
+            "</button>"
+          : "";
 
       showModal(
         "<b>Comments (" +
@@ -3863,9 +3994,12 @@
             ? '<button type="button" class="blog-annot-ghost" id="blog-annot-copy">Copy to clipboard</button>'
             : '<button type="button" class="blog-annot-primary" id="blog-annot-copy">Copy for Igor</button>') +
           (GISTS && (OWNER || lsGet(TOKEN_KEY))
-            ? '<button type="button" class="blog-annot-primary" id="blog-annot-gist">Upload to gist</button>'
+            ? '<button type="button" class="blog-annot-' +
+              (all ? "ghost" : "primary") +
+              '" id="blog-annot-gist">Upload to gist</button>'
             : "") +
           '<button type="button" class="blog-annot-ghost" id="blog-annot-close">Close</button>' +
+          all +
           "</div>" +
           '<div id="blog-annot-note"></div>'
       );
@@ -3873,6 +4007,11 @@
       var note = byId("blog-annot-note");
       byId("blog-annot-close").onclick = hideModal;
       wireDrafts(half);
+      if (all)
+        byId("blog-annot-send-all").onclick = function () {
+          hideModal();
+          sendToLarry();
+        };
       card.querySelectorAll("[data-retry]").forEach(function (b) {
         b.onclick = function () {
           hideModal();
@@ -3927,31 +4066,9 @@
     }
 
     // ------------------------------------------------------ send to Larry
-    var LARRY_TITLES = {
-      idle: "Larry: idle, ready",
-      busy: "Larry: busy",
-      down: "Larry: down",
-      unreachable: "Larry: unreachable (not on the tailnet?)",
-    };
-
-    function setDot(state, status) {
-      var dot = byId("blog-annot-larry-dot");
-      if (!dot) return;
-      dot.setAttribute("data-state", state === "unreachable" ? "down" : state);
-      var t = LARRY_TITLES[state] || "Larry: " + state;
-      if (state === "busy" && status && status.queued)
-        t += ", " + status.queued + " queued";
-      if (state === "down" && status && status.why)
-        t += " (" + status.why + ")";
-      dot.title = t;
-      byId("blog-annot-larry-says").textContent = t;
-      larryDown = dot.getAttribute("data-state") === "down";
-      paintMore();
-    }
-
     function refreshLarry() {
       if (!LARRY || !live) return Promise.resolve();
-      if (TRANSPORT) return Promise.resolve(); // nothing before a Send
+      if (TRANSPORT) return askTransport();
       if (THREAD) return flushToCockpit();
       askStates();
       return fetch(LARRY + "/larry/status", { cache: "no-store" })
@@ -3969,6 +4086,35 @@
           setDot("unreachable");
           offerConnect(true);
         });
+    }
+
+    // How its link to Larry is, from a loader that can say. It is told nothing.
+    function askTransport() {
+      if (!TRANSPORT.status) return Promise.resolve();
+      return carried("status").then(
+        function (s) {
+          setDot(s.state || "answered", s);
+        },
+        function () {} // carried has said so
+      );
+    }
+
+    // Larry's address is known: at the start, or once it was typed.
+    function watchLarry() {
+      refreshLarry();
+      var again = setInterval(refreshLarry, 60000);
+      undo.push(function () {
+        clearInterval(again);
+      });
+      api.refreshLarry = refreshLarry;
+    }
+    function useCockpit(origin) {
+      saveCockpit(origin);
+      LARRY = origin;
+      fold();
+      talkRender();
+      countNotes();
+      watchLarry();
     }
 
     // One POST per page: the buffer can span pages, and each review lands on
@@ -4089,9 +4235,7 @@
               "Not a Cockpit address, so nothing was sent. Your notes are kept.";
             return Promise.resolve();
           }
-          saveCockpit(origin);
-          LARRY = origin;
-          talkRender();
+          useCockpit(origin);
         }
       }
       // Gists only off the tailnet, and only once the Cockpit fails: the
@@ -4203,7 +4347,7 @@
     // to the page's thread, the one the chat panel shows. One that could not
     // go stays listed and goes when the Cockpit answers again (status or chat
     // poll). Quiet: no gist, no card, no prompt. A note without toChat (added
-    // by a tool, reopened) waits for Send to Larry.
+    // by a tool, reopened) waits for the reader's own Send.
     function flushToCockpit() {
       if (!LARRY || sending || !live) return Promise.resolve(false);
       var list = loadBuffer().filter(function (a) {
@@ -4526,14 +4670,7 @@
         );
       },
     };
-    if (LARRY) {
-      refreshLarry();
-      var again = setInterval(refreshLarry, 60000);
-      undo.push(function () {
-        clearInterval(again);
-      });
-      api.refreshLarry = refreshLarry;
-    }
+    if (LARRY) watchLarry();
 
     // ------------------------------------------------------------- connect
     // Pairing (Cockpit story 196): the page asks the Cockpit for a challenge
@@ -4669,7 +4806,7 @@
             if (r.status === 200 && r.body.ok) {
               saveCockpit(base);
               lsSet(OWNER_KEY, "1");
-              // Reload so the status dot, Send and an open chat all pick it up.
+              // Reload so the health dot, Send and an open chat all pick it up.
               window.location.reload();
               return;
             }
@@ -4855,7 +4992,13 @@
         return result;
       });
     }
-    if (!OWN_WAY) byId("blog-annot-check").onclick = checkOpen;
+    if (checkBtn)
+      checkBtn.onclick = TRANSPORT
+        ? function () {
+            setDot("unknown");
+            askTransport();
+          }
+        : checkOpen;
     if (!TRANSPORT) api.check = checkOpen;
 
     // The page as the chat names it (see CHAT PANEL): the permalink
@@ -4913,7 +5056,7 @@
     // the error line. Each poll is capped at CHAT_POLL_GUARD_MS whether or
     // not its fetch ever settles, and only the newest round reschedules,
     // so a hung request can't stall or double the loop. The next success
-    // clears the error line and re-reads the status dot.
+    // clears the error line and re-reads the health dot.
     var CHAT_POLL_MS = 4000;
     var CHAT_POLL_MAX_MS = 60000;
     var CHAT_POLL_GUARD_MS = COCKPIT_TIMEOUT_MS + 4000;
@@ -5077,7 +5220,8 @@
     function sentFrom(page) {
       return !!kept(SENT_FROM_KEY + page);
     }
-    // One call of the transport, failing as chatFetch does.
+    // One call of the transport, failing as chatFetch does. How it went is what
+    // the dot says of a loader's link to Larry.
     function carried(name, what) {
       return new Promise(function (done, fail) {
         function no(message, refused) {
@@ -5085,6 +5229,7 @@
           e.kind = "transport";
           e.refused = !!refused;
           e.detail = message;
+          setDot("failed", { why: message });
           fail(e);
         }
         var timer = setTimeout(function () {
@@ -5104,7 +5249,10 @@
           .then(
             function (out) {
               clearTimeout(timer);
-              if (out && out.ok !== false) return done(out);
+              if (out && out.ok !== false) {
+                setDot("answered");
+                return done(out);
+              }
               no(
                 (out && out.error) || "there was no answer",
                 out && !out.unknown
@@ -5711,9 +5859,7 @@
           )
         );
         if (origin) {
-          saveCockpit(origin);
-          LARRY = origin;
-          talkRender();
+          useCockpit(origin);
         }
       }
       followPage();
@@ -5817,9 +5963,11 @@
             : "";
       setWords(
         byId("blog-annot-chat-toggle"),
-        "Chat" + state,
+        folded && !chatPanel.hidden ? "Close chat" : "Chat" + state,
         !!state
       );
+      chatLeft = folded ? list.length : 0;
+      paintMore();
     }
     function chatUnsentRow(into, m) {
       var row = chatDiv(into, "bac-unsent", "Not sent");
@@ -6087,7 +6235,8 @@
         talkSending || (!rec && it.live && it.whole && it.heard && !talkTa.value.trim());
     }
 
-    function talkRender(state, label) {
+    var talkTold = ""; // what it last put beside the folded bar's icon
+    function talkRender(state, label, why) {
       if (!talkBtn) return;
       talkBtn.hidden = !TALK_OK || !LARRY;
       state =
@@ -6113,6 +6262,13 @@
         }[state];
       setWords(talkBtn, words, words !== "Talk");
       talkPaint();
+      if (!folded) return;
+      paintMore(); // Talk may have come or gone
+      // Its button is in the closed menu, so what it says shows beside the icon.
+      var tell = words === "Talk" || !talkBox.hidden ? "" : why || words;
+      if (tell === talkTold) return;
+      if (tell || report === talkTold) sendLabel(tell);
+      talkTold = tell;
     }
 
     function talkMime() {
@@ -6534,8 +6690,8 @@
         function (err) {
           if (ctx) ctx.close();
           talk = null;
-          talkRender("idle", "No mic");
           talkBtn.title = "Mic not available: " + ((err && err.message) || err);
+          talkRender("idle", "No mic", talkBtn.title);
           setTimeout(function () {
             talkRender();
           }, 3000);

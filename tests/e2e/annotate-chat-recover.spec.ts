@@ -37,6 +37,7 @@ test("the chat recovers after the Cockpit comes back, without a reload", async (
   const loads: string[] = [];
   page.on("load", () => loads.push(page.url()));
 
+  await page.locator("#blog-annot-more").click();
   await page.locator("#blog-annot-chat-toggle").click();
   const status = page.locator("#blog-annot-chat-status");
   await expect(status).toContainText("Can't reach Larry: network refused");

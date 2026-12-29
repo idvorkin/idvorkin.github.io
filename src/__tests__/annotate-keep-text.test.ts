@@ -172,7 +172,7 @@ it("a failed Send does not take over a box being written in", async () => {
   type("blog-annot-text", "in the middle of");
   await sent;
   expect($("blog-annot-text").value).toBe("in the middle of");
-  expect($("blog-annot-send").textContent).toContain("Not sent");
+  expect($("blog-annot-report").textContent).toContain("Not sent");
 });
 
 it("Send pressed while dictating waits for the last words", async () => {

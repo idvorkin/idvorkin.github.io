@@ -195,6 +195,7 @@ describe("Talk while pointing", () => {
     ]);
     expect(body.trace.map((s: any) => s.t)).toEqual([100, 300, 400]);
     expect(talkBtn().textContent).toBe("✓ Sent");
+    expect(byId("blog-annot-report").textContent).toBe("✓ Sent"); // its button is in the closed menu
   });
 
   it("records the word under the point, from the caret at that point", async () => {
@@ -308,6 +309,7 @@ describe("Talk while pointing", () => {
     await api().talk.start();
     expect(talkBtn().textContent).toBe("No mic");
     expect(talkBtn().title).toContain("Permission denied");
+    expect(byId("blog-annot-report").textContent).toBe("Mic not available: Permission denied");
     expect(api().talk.state()).toBeNull();
     expect(posts(calls)).toHaveLength(0);
   });

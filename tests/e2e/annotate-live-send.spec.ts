@@ -39,13 +39,16 @@ test.describe("annotate on the live site", () => {
   test("comment mode shows the open PR that changes this page", async ({ page }) => {
     await mockGithub(page, [SOURCE]);
     await page.goto(`${POST}?annotate=1`);
+    await page.locator("#blog-annot-more").click();
+    await expect(page.locator("#blog-annot-prs")).toBeVisible();
     await expect(page.locator("#blog-annot-prs")).toHaveText("This page has 1 open PR: #4242");
   });
 
   test("no badge when no open PR changes this page", async ({ page }) => {
     await mockGithub(page, ["_d/elsewhere.md"]);
     await page.goto(`${POST}?annotate=1`);
-    await expect(page.locator("#blog-annot-send")).toBeVisible();
+    await page.locator("#blog-annot-more").click();
+    await expect(page.locator("#blog-annot-chat-toggle")).toBeVisible();
     await expect(page.locator("#blog-annot-prs")).toBeHidden();
   });
 

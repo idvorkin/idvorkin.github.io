@@ -56,13 +56,16 @@ its id. A sent one shows its id at the end of its line in the chat:
 
 ## The states
 
-| State   | Set by                                         | On the page                                         |
-| ------- | ---------------------------------------------- | --------------------------------------------------- |
-| open    | a Send that did not get through, or a tool     | marked, and counted on More                         |
-| sent    | Send in the comment box, at once, or the bar's | grey mark until a reload; under "Sent (n)"          |
-| handled | Larry's command                                | under "Handled (n)" with his line, out of the count |
-| wont    | Larry's command                                | the same, reading "Won't do"                        |
-| open    | Igor's Reopen, or `reopen`                     | back in the count, waiting for Send                 |
+| State   | Set by                                     | On the page                                         |
+| ------- | ------------------------------------------ | --------------------------------------------------- |
+| open    | a Send that did not get through, or a tool | marked, and counted on the bar's icon               |
+| sent    | Send in the comment box, or on Comments    | grey mark until a reload; under "Sent (n)"          |
+| handled | Larry's command                            | under "Handled (n)" with his line, out of the count |
+| wont    | Larry's command                            | the same, reading "Won't do"                        |
+| open    | Igor's Reopen, or `reopen`                 | back in the count; Send on Comments sends it        |
+
+Comments is in the menu of the bar's icon while any comment here is not sent,
+unfinished or handled. Before Larry is connected the bar has its own Send.
 
 Igor's edit of a handled one sends it again, under the same id. One a tool edits
 after Larry closed it stays open. The tool never deletes one by itself.
@@ -115,6 +118,11 @@ when the page has the words more than once. The blog's `/blog-review` carries
 the place as `selector`, `match` and `matches` on each annotation.
 
 It never asks for the states above, so Larry can't close its comments by id.
+
+The bar's health dot is live only when the loader brings
+`annotateTransport.status()`, which answers what `GET /larry/status` does. It
+runs on every page the tool is on, so it is told nothing about the page. Without
+it the dot is grey until something is sent, then says how the last try went.
 
 It has no Talk unless the loader brings `annotateTransport.talk`: a microphone
 of its own, so that no site is granted one, and a way to post to

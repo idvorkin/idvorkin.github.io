@@ -14,7 +14,7 @@ const kept = (key: string) => JSON.parse(localStorage.getItem(key) || "[]");
 const open = () => kept("blogAnnotateBuffer");
 const sent = () => kept("blogAnnotateSent");
 const handled = () => kept("blogAnnotateHandled");
-const count = () => $("blog-annot-count").textContent;
+const count = () => $("blog-annot-more-count").textContent;
 const settle = () => vi.advanceTimersByTimeAsync(0);
 const fold = (label: string) =>
   [...document.querySelectorAll(".blog-annot-fold")].find((f) =>
@@ -111,7 +111,7 @@ describe("what became of a comment", () => {
     expect(asks()[0].url).toBe(
       `https://${TAILNET}/page-comments?page=${encodeURIComponent(PAGE)}&alias=${encodeURIComponent("/old-foo")}`,
     );
-    expect(count()).toBe("Review (1) · Handled (1)");
+    expect(count()).toBe("1 not sent, 1 handled");
     expect(api().comments.list()).toMatchObject([{ id: b }]);
     expect(document.querySelectorAll("#blog-annot-marks .bam")).toHaveLength(1);
     $("blog-annot-open").click();
@@ -122,7 +122,7 @@ describe("what became of a comment", () => {
     down = true;
     boot();
     await settle();
-    expect(count()).toBe("Review (1) · Handled (1)");
+    expect(count()).toBe("1 not sent, 1 handled");
   });
 
   it("folds one that was sent, after a reload too, and says when Larry won't do it", async () => {
@@ -137,7 +137,7 @@ describe("what became of a comment", () => {
     boot();
     await settle();
     expect(sent()).toEqual([]);
-    expect(count()).toBe("Review (0) · Handled (1)");
+    expect(count()).toBe("1 handled");
     $("blog-annot-open").click();
     expect(fold("Handled")?.textContent).toContain("Won't do: the fox stays");
   });
@@ -151,7 +151,7 @@ describe("what became of a comment", () => {
     await toFront();
     $("blog-annot-open").click();
     press("Reopen");
-    expect(count()).toBe("Review (1)");
+    expect(count()).toBe("1 not sent");
     expect(fold("Handled")).toBeUndefined();
     expect(posts("/page-comments").map((c) => c.body)).toEqual([
       { page: PAGE, id: a, ts: at(4), aliases: ["/old-foo"] },
@@ -284,7 +284,7 @@ describe("when there is nothing to ask", () => {
     add("quick brown", "hello");
     await toFront();
     expect(calls.filter((c) => !c.url.includes("/larry/status"))).toEqual([]);
-    expect(count()).toBe("Review (1)");
+    expect($("blog-annot-count").textContent).toBe("Review (1)");
   });
 
   it("works as before with the Cockpit out of reach", async () => {
@@ -295,7 +295,7 @@ describe("when there is nothing to ask", () => {
     window.dispatchEvent(new Event("focus"));
     await settle();
     expect(asks()).toHaveLength(2);
-    expect(count()).toBe("Review (1)");
+    expect(count()).toBe("1 not sent");
   });
 
   it("leaves a page with its own thread alone", async () => {

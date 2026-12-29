@@ -107,7 +107,10 @@ test("Talk records from the press on, shows the words, and sends both", async ({
   );
   await page.addInitScript(fakeMicrophone);
 
-  const talk = page.locator("#blog-annot-talk");
+  const startTalk = async () => {
+    await page.locator("#blog-annot-more").click();
+    await page.locator("#blog-annot-talk").click();
+  };
   const box = page.locator("#blog-annot-talkbox");
   const words = page.getByLabel("Your words");
   const status = box.getByRole("status");
@@ -127,7 +130,7 @@ test("Talk records from the press on, shows the words, and sends both", async ({
 
   await test.step("without a dictation client it says so, and sends the recording alone", async () => {
     await page.goto("/eulogy?annotate=1", { waitUntil: "domcontentloaded" });
-    await talk.click();
+    await startTalk();
     await expect(status).toContainText("The words can't show up live here");
     await expect(words).toBeHidden();
     await expectBarToMove();
@@ -140,7 +143,7 @@ test("Talk records from the press on, shows the words, and sends both", async ({
 
   await test.step("the box takes the bar's place in the lower half of the screen, and words come live", async () => {
     client = `(${dictationClient})()`;
-    await talk.click();
+    await startTalk();
     await expect(box).toBeVisible();
     await expect(page.locator("#blog-annot-pill")).toBeHidden();
     const { left, right, top, bottom } = await box.evaluate((el) => el.getBoundingClientRect().toJSON());
@@ -205,7 +208,7 @@ test("Talk records from the press on, shows the words, and sends both", async ({
   });
 
   await test.step("live words that stop half way are said to, and go with the whole recording, marked as a part", async () => {
-    await talk.click();
+    await startTalk();
     await expect(status).toContainText("The live words stopped");
     await expectBarToMove();
     await press("Stop and send");
