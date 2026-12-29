@@ -87,6 +87,8 @@ Served without the file, pages look fine at a glance: titles render, but link pr
 
 For content/visual PRs, include a rendered screenshot in the PR description.
 
+**Changed how `assets/js/annotate.js` looks or what it says?** Commit, then run `just screen-count <folder>`. It takes the Before and After pictures of the comment bar and comment box on made-up data, counts the words and buttons added or removed, and writes `views.json`, whose caption is the merge card's line. Use those pictures instead of the steps below. The count is a hint and blocks nothing (`tools/screen-count/README.md`).
+
 1. **Start the preview if it isn't running.** Without `--port` and `--process`, any stray server in the directory passes the check:
 
    ```bash
