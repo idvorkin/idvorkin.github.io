@@ -117,7 +117,7 @@ YOU MUST find the root cause - NEVER fix symptoms or add workarounds.
 
 - Create new PR for each task
 - **After creating a PR**, run `just update-pr-data` for dev banner
-- **Never merge PRs yourself** - user must do this
+- **Merging** follows the merge line in AGENTS.md
 - Before pushing, check PR is still open: `gh pr view <pr-number> --json state --jq '.state'`
 
 ### Post-Merge Cleanup
