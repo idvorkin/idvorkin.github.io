@@ -92,6 +92,24 @@ test("the post's orchestrator fits every width, and its table answers its check 
     await expect(solution.locator("b")).toHaveCSS("font-weight", "700");
   });
 
+  // The bug: the drop-in animation held every block that had arrived at full strength, over both dimming rules.
+  await test.step("further on, blocks already seen are fainter than the new ones, and the check box still dims its own", async () => {
+    for (let press = 0; press < 4; press++) await next.click();
+    await expect(count).toHaveText("block 5 of 9");
+    const layer = box.getByRole("checkbox", { name: "Execution" });
+    const worker = box.locator(".orc-exec").first();
+    const ledger = box.locator('.orc-brick[data-from="1"]');
+    const dispatcher = box.locator('.orc-brick[data-from="5"]').first();
+    await expect(dispatcher).toHaveCSS("opacity", "1");
+    await expect(ledger).toHaveCSS("opacity", "0.55");
+    await expect(worker).toHaveCSS("opacity", "0.55");
+    await layer.uncheck();
+    await expect(worker).toHaveCSS("opacity", "0.12");
+    await expect(ledger).toHaveCSS("opacity", "0.55");
+    await layer.check();
+    await expect(worker).toHaveCSS("opacity", "0.55");
+  });
+
   await test.step("on a phone the slider works, the drawing fits, and the table scrolls in its own box", async () => {
     await slider.click();
     await expect(title).toHaveText("4. You cannot see them");
