@@ -1,11 +1,11 @@
 import { expect, test } from "./base-test";
 
-// The script tag and the widget's attributes are in the page's own HTML, so goto is wait enough.
-// "networkidle" timed out whenever the live widget kept a connection busy.
+// The script tag and the widget's attributes are in the page's own HTML, so "domcontentloaded" is wait enough.
+// "load" and "networkidle" also wait for the live widget and other outside files, and time out when one stalls.
 test.describe("Vapi Widget on Tesla Page", () => {
   test("should load Vapi widget script and render widget element", async ({ page }) => {
     // Go to the tesla page
-    await page.goto("/tesla");
+    await page.goto("/tesla", { waitUntil: "domcontentloaded" });
 
     // Log console messages for debugging
     page.on("console", (msg) => {
@@ -51,7 +51,7 @@ test.describe("Vapi Widget on Tesla Page", () => {
   });
 
   test("verify widget has correct styling attributes", async ({ page }) => {
-    await page.goto("/tesla");
+    await page.goto("/tesla", { waitUntil: "domcontentloaded" });
 
     const vapiWidget = page.locator("vapi-widget");
 
@@ -68,7 +68,7 @@ test.describe("Vapi Widget on Tesla Page", () => {
   });
 
   test("verify widget appears in Talk to Tony section", async ({ page }) => {
-    await page.goto("/tesla");
+    await page.goto("/tesla", { waitUntil: "domcontentloaded" });
 
     // Check that the section header exists
     const tonyHeader = page.locator("h3:has-text('Talk to Tony')");
