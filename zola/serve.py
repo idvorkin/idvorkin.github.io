@@ -159,6 +159,10 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
 
 class Server(http.server.ThreadingHTTPServer):
+    # Connections waiting to be accepted. The end-to-end tests open sixty at once
+    # (ten browsers, six each); at Python's 5 the system resets the rest.
+    request_queue_size = 128
+
     def handle_error(self, request, client_address):
         # A browser or test that navigates away mid-response drops the socket;
         # that is not worth a traceback per request.
