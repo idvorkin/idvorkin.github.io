@@ -198,3 +198,21 @@ def test_only_a_save_starts_a_build(preview: Preview):
 def test_server_goes_when_the_loop_is_killed(preview: Preview):
     preview.loop.send_signal(signal.SIGKILL)
     preview.until("the server is gone", lambda: preview.get("/one") is None)
+
+
+def test_ten_browsers_at_once_are_all_answered(preview: Preview):
+    """The end-to-end tests open ten browsers together, six connections each.
+    A server too busy to accept one yet has to keep it waiting: a refused one is
+    a page without its script, or a picture that never comes."""
+    os.killpg(preview.loop.pid, signal.SIGSTOP)
+    address = ("127.0.0.1", preview.port)
+    waiting = [socket.create_connection(address, timeout=5) for _ in range(60)]
+    os.killpg(preview.loop.pid, signal.SIGCONT)
+
+    answers = []
+    for browser in waiting:
+        with browser:
+            browser.settimeout(WAIT)
+            browser.sendall(b"GET /one HTTP/1.0\r\n\r\n")
+            answers.append(browser.recv(12))
+    assert answers == [b"HTTP/1.0 200"] * 60

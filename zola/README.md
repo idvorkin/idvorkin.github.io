@@ -70,8 +70,9 @@ A difference that Jekyll gets wrong and Zola gets right goes in
 
 `uv run --with pytest pytest zola/test_build_guards.py` checks these, the sitemap
 and the feed. `uv run --with pytest pytest zola/test_watch.py` checks the preview
-loop: what counts as a save, on the system it runs on. Run it on Linux and on a
-Mac after touching `watch.py`; each has its own watcher.
+loop: what counts as a save, on the system it runs on, and that its server answers
+ten browsers at once. Run it on Linux and on a Mac after touching `watch.py` or
+`serve.py`; each has its own watcher.
 
 ## Known differences from Jekyll
 

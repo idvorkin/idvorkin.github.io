@@ -1,98 +1,74 @@
-import { expect, test } from "./base-test";
+// ABOUTME: Products from the Amazon include on its own test page, and the keyboards post which uses it.
+// ABOUTME: Amazon's pictures are the real ones: it answers a missing picture with a single pixel, not with an error.
+import { type Page, expect, test } from "./base-test";
 
-test.describe("Amazon Include Test Page", () => {
-  test("should take screenshot of full page", async ({ page }) => {
-    await page.goto("/test/include-amazon");
-    await page.waitForLoadState("networkidle");
+async function openWithout(page: Page, path: string, dropped: (host: string) => boolean) {
+  await page.route(
+    (url) => dropped(url.hostname),
+    (route) => route.abort(),
+  );
+  await page.goto(path, { waitUntil: "domcontentloaded" });
+}
 
-    // Wait for images to load
-    await page.waitForTimeout(3000);
+test("the Amazon include links every product with its own ASIN and the affiliate tag", async ({ page }) => {
+  await openWithout(page, "/test/include-amazon", (host) => host !== "localhost");
 
-    // Take full page screenshot
-    await page.screenshot({
-      path: "test-results/amazon-include-full-page.png",
-      fullPage: true,
-    });
-
-    console.log("✓ Screenshot saved to test-results/amazon-include-full-page.png");
-  });
-
-  test("should take screenshot of keyboard products section", async ({ page }) => {
-    await page.goto("/test/include-amazon");
-    await page.waitForLoadState("networkidle");
-
-    // Wait for images to load
-    await page.waitForTimeout(3000);
-
-    // Find all amazon products containers
-    const containers = page.locator(".amazon-products");
-    const count = await containers.count();
-
-    console.log(`Found ${count} amazon-products containers`);
-
-    // Screenshot the second container (keyboards)
-    if (count >= 2) {
-      await containers.nth(1).screenshot({
-        path: "test-results/keyboards-amazon-include.png",
+  await test.step("every link has an ASIN, the tag, and opens a tab of its own", async () => {
+    const links = await page.locator(".amazon-link").evaluateAll((all) =>
+      (all as HTMLAnchorElement[]).map(({ dataset, href, target, rel }) => ({
+        asin: dataset.asin,
+        href,
+        target,
+        rel,
+      })),
+    );
+    expect(links.length).toBeGreaterThanOrEqual(5);
+    for (const link of links) {
+      expect(link).toEqual({
+        asin: expect.stringMatching(/^[A-Z0-9]{10}$/),
+        href: `https://www.amazon.com/dp/${link.asin}?tag=ighe-20`,
+        target: "_blank",
+        rel: "noopener",
       });
-      console.log("✓ Keyboards screenshot saved");
     }
   });
 
-  test("should verify keyboard products render correctly", async ({ page }) => {
-    await page.goto("/test/include-amazon");
-    await page.waitForLoadState("networkidle");
+  await test.step("three ASINs in one include are three products in one row", async () => {
+    const row = page.locator(".amazon-products").nth(1).locator(".amazon-link").filter({ visible: true });
+    const asins = await row.evaluateAll((links) => links.map((link) => link.getAttribute("data-asin")));
+    expect(asins).toEqual(["B07ZWK2TQT", "B01JA6HG88", "B0FGN9GC2G"]);
+  });
+});
 
-    // Find all keyboard ASINs, in the keyboards row (the second include).
-    // B07ZWK2TQT is also the page's single-product example, so an unscoped
-    // locator matches it twice.
-    const keyboards = page.locator(".amazon-products").nth(1);
-    const expectedASINs = ["B07ZWK2TQT", "B01JA6HG88", "B0FGN9GC2G"];
+test("the keyboards post has its warning, three keyboards and two photos", async ({ page }) => {
+  test.setTimeout(90_000);
+  const needed = ["localhost", "m.media-amazon.com", "images-na.ssl-images-amazon.com"];
+  await openWithout(page, "/keyboard", (host) => !needed.includes(host));
 
-    for (const asin of expectedASINs) {
-      const product = keyboards.locator(`.amazon-link[data-asin="${asin}"]`);
-      await expect(product).toBeVisible();
-
-      // Check link has affiliate tag
-      const href = await product.getAttribute("href");
-      expect(href).toContain("tag=ighe-20");
-      expect(href).toContain(asin);
-
-      console.log(`✓ ${asin}: rendered correctly`);
-    }
+  await test.step("it shows a warning that starts with CRITICAL", async () => {
+    await expect(page.locator(".alert-warning").filter({ visible: true })).toHaveText(/^\s*CRITICAL/);
   });
 
-  test("should verify all products have proper structure", async ({ page }) => {
-    await page.goto("/test/include-amazon");
-    await page.waitForLoadState("networkidle");
+  await test.step("both photos are there once, each with a description", async () => {
+    const descriptions = await page.evaluate(() =>
+      ["/ipaste/main/20260125_091437.webp", "/dual_keyboard.jpg"].map((photo) =>
+        [...document.images].filter((image) => image.src.endsWith(photo)).map((image) => image.alt),
+      ),
+    );
+    expect(descriptions).toEqual([[expect.stringMatching(/\w/)], [expect.stringMatching(/\w/)]]);
+  });
 
-    // Find all Amazon products on the page
-    const allProducts = page.locator(".amazon-product");
-    const totalCount = await allProducts.count();
-
-    expect(totalCount).toBeGreaterThanOrEqual(5); // At least 5 products
-
-    console.log(`Found ${totalCount} products on test page`);
-
-    // Verify each product
-    for (let i = 0; i < totalCount; i++) {
-      const product = allProducts.nth(i);
-      const link = product.locator("a").first();
-
-      // Has ASIN
-      const asin = await link.getAttribute("data-asin");
-      expect(asin).toBeTruthy();
-      expect(asin).toMatch(/^[A-Z0-9]{10}$/);
-
-      // Has affiliate tag
-      const href = await link.getAttribute("href");
-      expect(href).toContain("tag=ighe-20");
-
-      // Opens in new tab securely
-      await expect(link).toHaveAttribute("target", "_blank");
-      await expect(link).toHaveAttribute("rel", "noopener");
-
-      console.log(`  ✓ Product ${i + 1} (${asin}): valid structure`);
-    }
+  await test.step("the picture of each keyboard loads from Amazon", async () => {
+    const pictures = () =>
+      page
+        .locator(".amazon-link")
+        .evaluateAll((links) =>
+          links.map((link) => [link.getAttribute("data-asin"), (link.querySelector("img")?.naturalWidth ?? 0) > 1]),
+        );
+    await expect.poll(pictures, { timeout: 20_000 }).toEqual([
+      ["B0FGN9GC2G", true],
+      ["B01JA6HG88", true],
+      ["B07ZWK2TQT", true],
+    ]);
   });
 });
