@@ -29,8 +29,8 @@ So far it's good at both of those jobs, and not good enough yet at others. [Jev]
 
 - [Two kinds of intelligence](#two-kinds-of-intelligence)
 - [Does this comment need me?](#does-this-comment-need-me)
-- [Did the card flash?](#did-the-card-flash)
-- [Where else is a judge enough?](#where-else-is-a-judge-enough)
+- [Can you see the card I'm trying to hide?](#can-you-see-the-card-im-trying-to-hide)
+- [Where else is Jev enough?](#where-else-is-jev-enough)
 - [What does fast and cheap buy you?](#what-does-fast-and-cheap-buy-you)
 - [How do you combine it?](#how-do-you-combine-it)
 - [When not to use it](#when-not-to-use-it)
@@ -53,21 +53,21 @@ Jev isn't the only decision model: OpenAI has a [Decisions API](https://develope
 
 A boring one first. Jev reads comments on public GitHub repos for me and drops the ones that are just "merged, thanks". In October and November 2026 it dropped 6 of 16 from other people. All 6 were right to drop, and it kept all 3 that needed an answer.
 
-## Did the card flash?
+<a id="did-the-card-flash"></a>
+
+## Can you see the card I'm trying to hide?
 
 Now a richer one. I practice a card change over and over, and the whole time one card has to stay hidden. If it shows, magicians call that a flash, and it's hard to tell while I'm busy doing the move. So I'm trying Jev on the video, a frame at a time: can you see any of the hidden card?
 
-I tested it on December 26, 2026, on 38 frames from four of my practice moves:
-
-- **Card changes: 20 of 20 frames right.** I fixed the question and the cut-off before seeing any of these scores.
-- **A different move: 15 of 16 right.** This is the weaker result, because I picked the question and the cut-off after trying them on those same frames. Two more frames were too unclear to count.
-- **Speed and cost:** about 0.3 seconds a frame, and about 1.4 cents for a minute of video at 4 frames a second. That's at [half price through December 31](https://docs.typesafe.ai/models), so double it after.
+In a small test in December 2026, it got 35 of 36 frames right. It takes about 0.3 seconds a frame, and a minute of video at 4 frames a second costs about three cents.
 
 It missed the frame where only an edge was showing. A flash shorter than a quarter of a second can fall between frames. It can also cry wolf: when I painted the hidden card out of four frames, one of them still came back as a flash. And this was saved frames, not live practice. TypeSafe itself says [images aren't ready for production](https://docs.typesafe.ai/images) yet.
 
 The same trick works at the front door. Todd Dailey asked it "is a person in this frame?" and [it found 23 of 23 people](https://x.com/twid/status/2110540947834769746) on their doorbell camera, where their old setup found 14 (their numbers, October 2026).
 
-## Where else is a judge enough?
+<a id="where-else-is-a-judge-enough"></a>
+
+## Where else is Jev enough?
 
 - **Did I make all my points?** [Intelliprompter](https://docs.typesafe.ai/cookbooks/intelliprompter) is a teleprompter that listens and ticks off your points as you cover them. It's one small question per point, "how much of this have they covered?", asked again as you talk.
 - **Which helper should hear this?** I talk to AI on calls, and some sentences belong with a different helper. The list of helpers is fixed, so it's a pick. It isn't good enough yet: over two calls on December 26, 2026, it caught 27 of the 42 sentences that should have gone over, and sent 10 of 73 that shouldn't have. On the second call it caught 3 of 10, and a plain word list beat it with 5 and no false alarms.
