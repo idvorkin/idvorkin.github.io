@@ -35,8 +35,10 @@ Jev is an AI that only judges. I ask it a yes-or-no question, and I get back a n
 
 ## Two kinds of intelligence
 
+The pair comes from [Thinking, Fast and Slow](https://en.wikipedia.org/wiki/Thinking,_Fast_and_Slow): System 1 is the fast gut answer, System 2 is the slow, careful thinking. TypeSafe named Jev's kind, [System One models](https://docs.typesafe.ai/concepts/system-one), after the fast one. To me an LLM is closer to System 2.
+
 - **An LLM writes.** Ask it anything, and you get words back.
-- **Jev judges.** You ask a question with a fixed set of answers (yes or no, pick one, score it, draw a box around it), and you get numbers back.
+- **A decision model judges.** You ask a question with a fixed set of answers (yes or no, pick one, score it, draw a box around it), and you get numbers back. Jev is the one I use.
 
 They're two different tools, but not two different species. Jev [starts from a pretrained language model](https://docs.typesafe.ai/introduction/machine-learning-primer) and reads plain English like one. The difference is what it was trained to give back: a decision and how likely it is to be right, instead of text. An LLM [can judge too](/ai-testing#llm-as-judge). It just has to write its verdict down.
 
