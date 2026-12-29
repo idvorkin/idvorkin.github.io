@@ -95,6 +95,8 @@ How does Facebook Deltoid tool handle this?
 - Type 1 = False Positives
 - Type 2 = False Negative
 
+In a voice check, the first lets a stranger in and the second locks me out: [Whose voice is that?](https://idvorkin-ai-tools.github.io/voice-fingerprint-field-map/) shows both, and why a perfect score on a small test means little.
+
 ### Precision vs Recall
 
 In [ML](/machine-learning), we talk about precision and recall:

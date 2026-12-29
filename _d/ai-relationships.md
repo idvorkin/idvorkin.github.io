@@ -130,7 +130,7 @@ If you can't remember the last time your companion AI disagreed with you, that's
 
 **Seek mutual vulnerability.** This is the one thing AI literally cannot do. Find relationships where both people are exposed — where your friend tells you something hard and you tell them something hard back. That reciprocity, that shared risk, is where the deepest bonds form. A chatbot will never need you. A friend will, and that's the gift.
 
-The honest answer is that we're in uncharted territory. We've never had a technology this good at simulating the thing that makes us human. The research is clear that people prefer AI compassion in controlled settings. What's not clear is what happens to a generation that grows up with that preference. I suspect we'll learn the hard way that [humans are underrated](/humans-are-underrated) — not because the book said so, but because we'll feel the absence of what we lost.
+The honest answer is that we're in uncharted territory. We've never had a technology this good at simulating the thing that makes us human. The research is clear that people prefer AI compassion in controlled settings. Whether it leaves them better off weeks later is a harder question: [AI and the good life](https://idvorkin-ai-tools.github.io/ai-and-the-good-life/) sorts what's known from what's claimed. What's not clear is what happens to a generation that grows up with that preference. I suspect we'll learn the hard way that [humans are underrated](/humans-are-underrated) — not because the book said so, but because we'll feel the absence of what we lost.
 
 See also: [AI Bestie](/ai-bestie), [Loneliness](/lonely), [Humans Are Underrated](/humans-are-underrated), [Human Meetings](/human-meetings)
 

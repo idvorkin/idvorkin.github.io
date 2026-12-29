@@ -47,7 +47,7 @@ And sometimes a raccoon skips the puzzle and tips the whole thing over. That's h
 
 ## Mischief in a mask
 
-The raccoon walks around looking like it's up to something, and gets away with it. I'd rather be a little ridiculous than a little boring: a silly hat, an $8 TEMU crazy shirt, and a [Tesla named Tony](/tesla) that makes fart sounds every time I get a text. The mascot wears mismatched Crocs for a reason.
+The raccoon walks around looking like it's up to something, and gets away with it. I'd rather be a little ridiculous than a little boring: a silly hat, an $8 TEMU crazy shirt, and a [Tesla named Tony](/tesla) that makes fart sounds every time I get a text. The mascot wears mismatched Crocs for a reason. You can try the mask on yourself: [Raccoon Face](https://idvorkin-ai-tools.github.io/raccoon-face/) copies your winks and grins.
 
 ## City slicker, garbage gourmet
 

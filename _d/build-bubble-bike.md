@@ -50,6 +50,7 @@ My [Bubble Bike](https://idvork.in/ig66/583):
   - 2 water bottle holders, Carry bubble juice concentrate
   - 3D printed for more capacity and mostly cover
   - 3D print leaks, cover in tape
+  - How to get a better print: [3D printing, explained](https://idvorkin-ai-tools.github.io/3d-printing-field-map/) and [which filament to use](https://idvorkin-ai-tools.github.io/filament-field-map/)
   - Make a funnel hole with a stopper
 
 - Problem #4 - Froth making bubbles useless

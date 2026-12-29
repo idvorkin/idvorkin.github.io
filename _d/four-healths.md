@@ -57,6 +57,8 @@ Which is why the useful thing for each dimension isn't a definition. It's a test
 
 Two of the four have a test. The other two have descriptions, which is a different thing — you can't answer a description.
 
+Researchers have a list too: [Flourishing](https://idvorkin-ai-tools.github.io/human-flourishing-explainer/) walks through one scholar's five parts of a good life, health among them.
+
 ## The Four Dimensions
 
 ### Physical Health: Your Energy Foundation

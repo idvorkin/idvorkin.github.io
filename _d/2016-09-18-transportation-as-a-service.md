@@ -55,6 +55,7 @@ Cars have had an incredible impact on our society, and it will be disrupted by t
   - More cars => More roads, more parking.
   - Cities optimize for cars, not community
   - Highways cut up neighborhoods
+    - In New York, much of that was one man: the [Robert Moses atlas](https://idvorkin-ai-tools.github.io/robert-moses-atlas/)
   - Streets used to be narrow and inviting.
   - People could come together outside.
 - Streets now optimized for cars, smaller side walks -> no sidewalk -> No foot traffic, No corner stores => Malls

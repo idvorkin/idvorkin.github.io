@@ -107,7 +107,7 @@ Even a perfect name detector would miss what I'd least want to leak. In the made
 - **Health**: "doctor follow-up for the knee", and more serious things in a real journal.
 - **Family worries**: "Dad's memory is getting worse".
 
-That's by design. None of these fit the eight categories, and the README says the label set is fixed: changing it means fine-tuning. Redaction can't fix this anyway. Delete every name, and "my wife," "money again" and "the week before the holidays" still say who and when to anyone who knows me.
+That's by design. None of these fit the eight categories, and the README says the label set is fixed: changing it means fine-tuning. Redaction can't fix this anyway. Delete every name, and "my wife," "money again" and "the week before the holidays" still say who and when to anyone who knows me. What matters is who hears it: the same fact is fine at one door and wrong at the next, which is the idea behind [agentic privacy, mapped](https://idvorkin-ai-tools.github.io/agentic-privacy-field-map/).
 
 ## What I'd actually do
 

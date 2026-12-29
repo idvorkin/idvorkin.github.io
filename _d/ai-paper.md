@@ -9,6 +9,8 @@ ai_default_image: true
 
 The original AI papers were all about training, super technical, and not that usable as a practitioner. Nowadays papers are less "mathy" and more applicable to practitioners. Here are some worth reading
 
+For this year's papers, Claude read and scored 154 of them for me: [77 on testing AI](https://idvorkin-ai-tools.github.io/ai-papers-2026-field-map/evals.html) and [77 on AI safety](https://idvorkin-ai-tools.github.io/ai-papers-2026-field-map/safety.html).
+
 <!-- prettier-ignore-start -->
 <!-- vim-markdown-toc-start -->
 
@@ -57,7 +59,7 @@ In a LLM-powered autonomous agent system, LLM functions as the agent’s brain, 
 ## Situational Awareness
 
 An [Excellent series of essays on what happens as AI gets to superintelligence](https://situational-awareness.ai/)
-The term is how aware is the LLM of its situation. The series of articles talks about how quickly we are progressing, what we need to do etc. Very, very good.
+The term is how aware is the LLM of its situation. The series of articles talks about how quickly we are progressing, what we need to do etc. Very, very good. For the race and who ends up with the power, see [structural risk, mapped](https://idvorkin-ai-tools.github.io/structural-risk-field-map/).
 
 - I. From GPT-4 to AGI: Counting the OOMs
 

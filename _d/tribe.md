@@ -47,6 +47,7 @@ Part of finding your tribe is finding [role models who inspire you](/joy#role-mo
   - She also shares TILs, and does really cool comics.
 - [Register Spill](https://registerspill.thorstenball.com/p/joy-and-curiosity-12)
   - Does a really cool Joy & Curiosity Posts
+  - His books, podcast and essays, in one place: [Thorsten Ball, mapped](https://idvorkin-ai-tools.github.io/thorsten-ball-field-map/)
 - Someone who is proud of the [microfeatures they put into their blog](https://www.jonashietala.se/blog/2024/07/09/microfeatures_in_my_blog/)
 
 ### Interesting technical/management writing:

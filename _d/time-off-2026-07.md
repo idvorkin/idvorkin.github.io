@@ -99,6 +99,8 @@ The receipt showed up at the top of the Voss gondola. Amelia and I rode up to me
 
 **Total**: 22 days, 5 countries (Iceland → Denmark → Sweden → Norway → Netherlands), back home Jul 19. All 4 Dvorkins (Igor, Tori, Zach, Amelia) the whole way — Iceland and Copenhagen just us, friends with us from Stockholm on.
 
+Why the beer costs so much and strangers trust each other: [how the Nordics work](https://idvorkin-ai-tools.github.io/scandinavia-2026/explainers/index.html#nordics).
+
 📍 [See the full route on Google Maps](https://www.google.com/maps/dir/Reykjav%C3%ADk/Copenhagen/Stockholm/Oslo/Aurland/Voss/Bergen/Amsterdam) — 8 stops in one view.
 
 {% include alert.html content="🧳 **Packing:** my reusable [packing master list](/packing) — the durable checklist every trip is trimmed from." style="info" %}
@@ -225,7 +227,7 @@ Then his daughter came around the corner, maybe eight years old. So I did a magi
 
 Somewhere in that house is a story about the random nut job who materialized in the backyard and did an incredible trick for their kid. Best moment of the day.
 
-- **Fløibanen funicular** up Mt. Fløyen — and the walk up the back way, through the yards
+- **Fløibanen funicular** up Mt. Fløyen — and the walk up the back way, through the yards ([how funiculars and gondolas work](https://idvorkin-ai-tools.github.io/guideway-field-map/))
 - Øvregaten — the street through the old Bryggen quarter
 - A meal at Marg & Bein
 

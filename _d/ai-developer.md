@@ -51,7 +51,7 @@ Focus on specific, bounded use cases with clear success criteria. AI excels at r
 
 ### 3. Your secret sauce is the evals, then the training data - your prompt has no economic value.
 
-Competitive advantage comes from rigorous evaluation frameworks and quality training data, not from hiding prompts. Invest heavily in building comprehensive test suites and data pipelines.
+Competitive advantage comes from rigorous evaluation frameworks and quality training data, not from hiding prompts. Invest heavily in building comprehensive test suites and data pipelines. Hamel Husain teaches how: look at your data, write down how it fails, and measure those failures. I [mapped his talks](https://idvorkin-ai-tools.github.io/hamel-evals-field-map/).
 
 Once the evals exist, they're the scoring function for [eval-driven hill climbing](/hill-climbing) — the agent proposes prompt variants, the evals score them, and you get to a winner faster than any human-in-the-loop iteration could.
 

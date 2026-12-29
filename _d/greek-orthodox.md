@@ -44,7 +44,7 @@ The goal differs too. Protestants emphasize salvation, a single event. Orthodoxy
 
 ### Worship: The Body, Not Just the Mind
 
-A Protestant service is mostly a sermon, some music and a pew. The Divine Liturgy works on every sense. Icons cover the walls, and the Orthodox venerate them, not worship them, as windows onto the saints. Incense stands for prayers rising. The service is chanted, and it has changed little in 1,500 years. You stand for much of it; many Orthodox churches have no pews. You cross yourself with three fingers, right shoulder before left, the reverse of Catholics.
+A Protestant service is mostly a sermon, some music and a pew. (One kind, step by step: [Your first Baptist service](https://idvorkin-ai-tools.github.io/baptist-explainer/).) The Divine Liturgy works on every sense. Icons cover the walls, and the Orthodox venerate them, not worship them, as windows onto the saints. Incense stands for prayers rising. The service is chanted, and it has changed little in 1,500 years. You stand for much of it; many Orthodox churches have no pews. You cross yourself with three fingers, right shoulder before left, the reverse of Catholics.
 
 Baptism is full immersion, three times. What surprised me: infants take communion right after. You don't need to understand a mystery to be part of it.
 

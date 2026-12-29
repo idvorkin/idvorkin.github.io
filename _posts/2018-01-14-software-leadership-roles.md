@@ -24,7 +24,7 @@ A software organization needs to fill 4 leadership roles. These roles are often 
 
 ### Four roles, or four dimensions?
 
-Reading this back years later, I don't think these are four kinds of person. They're four dimensions of one job, and every team divides them up differently. Two of the four are technical and pull in opposite directions — implementing the thing, and deciding what the thing should be — which is exactly why the line between tech lead and architect never stays put.
+Reading this back years later, I don't think these are four kinds of person. They're four dimensions of one job, and every team divides them up differently. Two of the four are technical and pull in opposite directions — implementing the thing, and deciding what the thing should be — which is exactly why the line between tech lead and architect never stays put. The titles never stayed put either: [this family tree](https://idvorkin-ai-tools.github.io/sw-job-title-family-tree-explainer/) traces 104 of them back to the 1940s.
 
 So on the chart below the architect doesn't get a bar. Setting technical direction is a _row_, and all three of the other roles carry some of it. That's the honest version of what I said above about running a team small enough that I can be the engineering manager and step into the architect seat when it needs filling.
 

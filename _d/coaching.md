@@ -314,7 +314,7 @@ If you're feeling down because you are a Disillusioned Learner or Capable but Ca
 
 Below are some other good coaching tools I need to write more details on:
 
-- Using a scale question for relative improvement not for calibration. E.g. on a scale of 1 to 10, how do you rank yourself on X! Great, why do you say that?, Great - what would you need to do to move up a point on the scale?
+- Using a scale question for relative improvement not for calibration. E.g. on a scale of 1 to 10, how do you rank yourself on X! Great, why do you say that?, Great - what would you need to do to move up a point on the scale? The number itself is weak: [1 to 10 tells you little more than 1 to 5](https://idvorkin-ai-tools.github.io/measuring-explainer/).
 
 - Imagery cards - Use cards with images on them to elicit from people what picture represents what concept, then have a discussion. E.g. which of these pictures represents leadership to you? OK, help me see how that shows a leader to you.
 

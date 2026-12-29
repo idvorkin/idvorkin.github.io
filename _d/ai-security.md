@@ -89,6 +89,8 @@ Now that we have vision models, we can do visual attacks!
 2. **Robot Impersonation**: Tricking the model into believing it's a robot rather than an AI
 3. **Advertisement Manipulation**: Making the model ignore or misinterpret advertisements
 
+The model can't tell an order from a page it was asked to read. The [instruction hierarchy](https://idvorkin-ai-tools.github.io/instruction-hierarchy-field-map/) papers try to teach it whose orders count.
+
 ### Flowbreaking
 
 [Original research from Knostic](https://www.knostic.ai/blog/introducing-a-new-class-of-ai-attacks-flowbreaking) ([my summary](https://gist.github.com/idvorkin/0fddad99910eb949da0b804ca1b5d2a6))
@@ -161,7 +163,7 @@ Attack Methodology:
 
 Key Findings:
 
-- Achieves high ASRs (Attack Success Rate) on frontier models (e.g. 86.3% on Claude 3.5 Sonnet for HarmBench) on benchmarks like AdvBench-50 and HarmBench.
+- Achieves high ASRs (Attack Success Rate) on frontier models (e.g. 86.3% on Claude 3.5 Sonnet for HarmBench) on benchmarks like AdvBench-50 and HarmBench. What that number does and doesn't mean: [HarmBench, mapped](https://idvorkin-ai-tools.github.io/harmbench-field-map/).
 - Can be used as an effective universal attack
 - Attack efficacy increases with model scale/capability
 - Degrades overall model capabilities (e.g. MMLU performance) while enabling jailbreaks
@@ -190,6 +192,8 @@ As mapped to chapters in :qa
 
 ## AI Safety/Ethics
 
+Security asks whether someone can break the model. Safety also asks what the model does when nobody attacks it, which starts with [what it can do versus whether it does what we meant](https://idvorkin-ai-tools.github.io/bridge-capability-alignment.html). The labs' own answers are in their [preparedness reports, side by side](https://idvorkin-ai-tools.github.io/bridge-preparedness-reports.html). To learn the field, I made a [ten-week study plan](https://idvorkin-ai-tools.github.io/front-door/study-plan.html) and a page per chapter of [BlueDot's Technical AI Safety course](https://idvorkin-ai-tools.github.io/technical-ai-safety-field-map/).
+
 ### Protecting Users from Mental Harm
 
 AI systems can pose psychological risks including addiction, dependency, and reality dissociation. Modern LLMs include wellbeing protection in their system prompts. Here's how [Anthropic's Claude 4.5 protects user wellbeing](https://github.com/idvorkin/CL4R1T4S/blob/main/ANTHROPIC/Claude_Sonnet-4.5_Sep-29-2025.txt#L501):
@@ -213,6 +217,8 @@ AI systems can pose psychological risks including addiction, dependency, and rea
 ### Who decides what is right
 
 Altman has a fantastic discussion on this with Tucker Carlson around what ethics should be applied
+
+OpenAI's written answer is its [Model Spec](https://idvorkin-ai-tools.github.io/model-spec-field-map/): who the model takes orders from, and what it will never do.
 
 - 6:37 What Is Morally Right and Wrong According to ChatGPT?
 

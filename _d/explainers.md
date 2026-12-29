@@ -88,7 +88,7 @@ In [CHOW](/chow) (Chat-Oriented Writing), the written artifact is a side effect 
 
 ## Explainers I've Built
 
-[All my explainers, sorted by question](https://idvorkin-ai-tools.github.io/). Three favorites to start with:
+All of them [by question](https://idvorkin-ai-tools.github.io/), or [by subject, beside my posts](/subjects). Three favorites to start with:
 
 - **[Robert Moses Atlas](https://idvorkin-ai-tools.github.io/robert-moses-atlas/)**: drag through 44 years and watch one man's roads and bridges change New York.
 - **[Activation-Energy Games](https://activation-energy-game.surge.sh/)**: short games about willpower, and why [starting is the hard part](/activation).

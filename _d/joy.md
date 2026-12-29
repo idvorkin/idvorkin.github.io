@@ -122,6 +122,7 @@ My early [ballooning](/ig66/621) adventures:
 - I wanted to push pocket them, but I can hand them out upside down and people just take them
   - Zach observed the way I give them to people is I put it into their hand and say "Here you go", and they are stunned and take it. That didn't work on a cop, he stepped away.
 - Usually by the time people read it I'm gone, but sometimes if I give them to someone in a lobby they'll catch me on the way out and be like, hey thank you so much
+- The same idea with rubber ducks: [Quack Track](https://idvorkin-ai-tools.github.io/quack-track/), where you leave a tagged duck on a parked car and watch strangers pass it along
 - Also considering printing on the back of business cards
 
 ![Collection of business card-sized inspirational cards spread on a green surface, featuring positive messages like "YOU'RE AWESOME" with colorful text and rainbow graphics, packaged for distribution](https://raw.githubusercontent.com/idvorkin/ipaste/main/20250505_065941.webp)
@@ -189,7 +190,7 @@ Also look at notes from Avner class - who was all about building rapport with a 
 
 ### Novelty, Wonder and Surprise - Break the mundane
 
-Awe isn't about the size of the thing. It's about the size of the update my mind has to make. Dacher Keltner and Jonathan Haidt call that update _accommodation_, a word they borrowed from Jean Piaget. When something new shows up, I either file it in a box I already have (assimilation: the toddler who sees a cat and says "doggy") or I rebuild the boxes (accommodation: the toddler learns cats are their own thing). Awe is what the rebuild feels like. A first-time visitor at the Grand Canyon has their sense of "how big land gets" break on the spot. A park ranger on day 500 sees the same canyon and feels nothing special, because it already fits.
+Awe isn't about the size of the thing. It's about the size of the update my mind has to make. Dacher Keltner and Jonathan Haidt call that update _accommodation_, a word they borrowed from Jean Piaget. When something new shows up, I either file it in a box I already have (assimilation: the toddler who sees a cat and says "doggy") or I rebuild the boxes (accommodation: the toddler learns cats are their own thing). Awe is what the rebuild feels like. A first-time visitor at the Grand Canyon has their sense of "how big land gets" break on the spot. A park ranger on day 500 sees the same canyon and feels nothing special, because it already fits. What the research found next is in [The science of awe](https://idvorkin-ai-tools.github.io/scandinavia-2026/explainers/science-of-awe.html).
 
 Magic is accommodation on demand. If the spectator can file my trick under "it's up his sleeve," they assimilate it and say "nice trick." When every explanation gets ruled out, they're stuck mid-rebuild, and they never finish, because they know physics didn't actually break. A good trick holds people in that moment and doesn't let them out, which is why it feels like wonder instead of learning.
 
@@ -212,7 +213,7 @@ If a stranger does something really kind for you unexpectedly, that's kind of li
 - Reacting to a smile
 - Beautiful singing
 - Singing out loud - at a concert you can't help yourself but sing along
-- Christmas Carols (Figgy Pudding!)
+- Christmas Carols (Figgy Pudding!) - here's [Larry conducting some on a pier](https://idvorkin-ai-tools.github.io/larry-carols-on-the-pier/)
 - Dancing
 
 ### Manipulation vs Augmenting Experiences

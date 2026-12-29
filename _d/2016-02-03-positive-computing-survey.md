@@ -41,6 +41,8 @@ Many positive computing apps mix and match the following features. Some apps foc
 
 [Woebot](https://woebot.io/)([CrunchBase](https://www.crunchbase.com/organization/woebot-labs)): Woebot is an automated conversational agent (chatbot) who helps you monitor mood and learn about yourself.
 
+Today's general chatbots raise the same question without being built for it: does using one leave you better off? [AI for flourishing, mapped](https://idvorkin-ai-tools.github.io/flourishing-field-map/) covers how researchers test that.
+
 #### To be categorized
 
 [Happier](https://www.happier.com/): Celebrate the good around you.
