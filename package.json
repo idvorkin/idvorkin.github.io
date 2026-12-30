@@ -1,7 +1,7 @@
 {
   "devDependencies": {
     "@biomejs/biome": "^1.9.4",
-    "@playwright/test": "^1.55.1",
+    "@playwright/test": "^1.66.1",
     "@types/d3": "^7.1.0",
     "@types/jquery": "^3.5.8",
     "@types/lodash-es": "^4.17.5",
