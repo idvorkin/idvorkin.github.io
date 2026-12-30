@@ -15,7 +15,7 @@ INSTRUCTIONS FOR CLAUDE — do not render
 - Pictures of the Cockpit and of the phone and watch apps come only from a copy with made-up data. Never photograph the live one.
 -->
 
-I have one app for everything: what needs me, what my AI is working on, my magic tricks, my packing lists, my trips, and a whiteboard we both draw on. [Larry](/larry), my AI coach, runs it, and it has one user. You can't install it, but you can take the ideas: give this page's address to your own agent and ask which ones would help you most.
+I have one app for everything: what needs me, what my AI is working on, my trips, and a whiteboard we both draw on. [Larry](/larry), my AI coach, runs it, and it has one user. You can't install it, but you can take the ideas: give this page's address to your own agent and ask which ones would help you most.
 
 {% include ai-slop.html percent="90" %}
 
@@ -68,7 +68,7 @@ If you're the person, paste this:
 
 ### A call
 
-{% include screenshots.html width="420" src1="everything-app/phone-call.webp" alt1="A live call on the phone, with the words of both sides written out: how long the paint needs to dry, and whether there is enough for two coats" caption1="A fast voice called <a href='/tesla'>Tony</a> answers at once and asks Larry when he doesn't know. The call leaves a transcript and a to-do list." %}
+{% include screenshots.html width="420" src1="everything-app/phone-call.webp" alt1="Both sides of a phone call written out as they are said: how long the paint needs to dry, and whether there is enough for two coats" caption1="A fast voice called <a href='/tesla'>Tony</a> answers at once and asks Larry when he doesn't know. The call leaves a transcript and a to-do list." %}
 
 ### Whose turn it is
 
