@@ -69,6 +69,8 @@ For how the topics fit together, see my [AI interests map](/ai-interests-map).
 
 {%include summarize-page.html src="/larry" %}
 
+{%include summarize-page.html src="/everything-app" %}
+
 {%include summarize-page.html src="/larry-cockpit" %}
 
 {%include summarize-page.html src="/igors-claws" %}
