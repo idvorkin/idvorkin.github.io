@@ -24,6 +24,6 @@ I have too many [claws](/claw), and it's a bit of a problem. I still want to use
 
 It's kind of like having five [chiefs of staff](/larry#what-its-like-using-larry-my-chief-of-staff). I'm swimming in them, and it's too easy to get confused.
 
-![The felt raccoon stuck in a paddling pool in a green WHICH ONE? t-shirt, shrugging, while five identical little robots in navy suits and red ties crowd around, all talking at once and holding up blank clipboards](/images/raccoon-too-many-claws.webp)
+![The felt raccoon stuck in a paddling pool in a green WHICH ONE? t-shirt, shrugging, while five identical little robots in navy suits and red ties crowd around, all talking at once and holding up blank clipboards](/images/raccoon-too-many-claws.webp){: width="1100" height="749"}
 
 And adding [Infinitary](https://getinfinitary.com), an app that runs a crew of AI agents for me, just makes things worse.
