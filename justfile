@@ -463,6 +463,10 @@ pw-test:
 pw-test-ui:
     npx playwright test --ui
 
+# Before and After pictures of the comment bar and box, with the words and buttons a branch adds (tools/screen-count)
+screen-count out="tmp/screen-count" before="" after="":
+    nice -n 19 node tools/screen-count/blog.mjs "{{out}}" "{{before}}" "{{after}}"
+
 # Install Playwright browsers
 pw-install:
     npx playwright install
