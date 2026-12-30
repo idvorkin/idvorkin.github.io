@@ -8,6 +8,7 @@ This file contains coding-specific conventions for the blog. For content/writing
 - Watch for changes: `just js-watch`
 - Run unit tests (fast): `just fast-test`
 - Run E2E tests: `just e2e-test`
+- Update Playwright: `just pw-update`. Stay on the newest version that is at least a week old. After a bump, each machine needs the new test browser once: `npx playwright install chromium --only-shell`
 - Run specific test: `npx vitest run src/__tests__/main.test.ts`
 - Run tests in watch mode: `just js-test-watch`
 - Check code formatting: `just js-lint`
