@@ -431,6 +431,7 @@ docker-run2:
 # - pw-test: Run all Playwright E2E tests
 # - pw-test-ui: Run tests with UI
 # - pw-install: Install Playwright browsers
+# - pw-update: Move Playwright to the newest version that is at least a week old
 
 # Run tests against Lightpanda (DOM/content tests only)
 pw-test-lightpanda:
@@ -470,6 +471,17 @@ screen-count out="tmp/screen-count" before="" after="":
 # Install Playwright browsers
 pw-install:
     npx playwright install
+
+# Move Playwright to the newest version out for at least a week, and install the browser the tests use
+pw-update:
+    #!/usr/bin/env sh
+    set -eu
+    # The week lets a bad or tampered release be caught first. npm falls back to an
+    # older version when the latest is younger than the --before date.
+    WEEK_AGO=$(node -p 'new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString()')
+    npm install --save-dev @playwright/test@latest --before="$WEEK_AGO"
+    npx playwright install chromium --only-shell
+    npx playwright --version
 
 # Run Vitest tests with GitHub Actions reporter (for CI)
 js-test-github-actions:
