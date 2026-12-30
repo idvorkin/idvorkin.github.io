@@ -62,7 +62,7 @@ If you're the person, paste this:
 
 ### The same thing on my phone and my watch
 
-{% include screenshots.html width="320" src1="everything-app/phone-home.webp" alt1="The phone app's home screen: a grid of pictures on dark tiles, such as a raccoon on the phone, a stopwatch, a folded map, a playing card, a gravestone that says Igor, a mailbox and a raccoon at an easel" caption1="Home: a picture for every part, from a call to a gym timer to my own <a href='/eulogy'>eulogy</a>" src2="everything-app/phone-inbox.webp" alt2="The Inbox on the phone: a button that goes through the two quick questions, then the shed question with its pictures" caption2="The Inbox, with the same shed" %}
+{% include screenshots.html width="320" src1="everything-app/phone-home.webp" alt1="The phone app's home screen: a grid of pictures on dark tiles, such as a raccoon on the phone, a stopwatch, a folded map, a playing card, two gravestones that say Igor, a mailbox and a raccoon at an easel" caption1="Home: a picture for every part, from a call to a gym timer to my own <a href='/eulogy'>eulogy</a>" src2="everything-app/phone-inbox.webp" alt2="The Inbox on the phone: a button that goes through the two quick questions, then the shed question with its pictures" caption2="The Inbox, with the same shed" %}
 
 {% include screenshots.html width="220" src1="everything-app/watch-choice.webp" alt1="On a watch: Which paint for the shed? Barn red, marked Recommended, and Done" caption1="The question on my watch" src2="everything-app/watch-undo.webp" alt2="On a watch: Barn red with a check mark, and an Undo button" caption2="Answered, with a way back" %}
 
