@@ -6,9 +6,7 @@ import { resolve } from "node:path";
 import { beforeEach, describe, expect, it } from "vitest";
 import { setupPictureSlider } from "../picture-slider";
 
-const include = readFileSync(resolve(__dirname, "../../_includes/jev-combine.html"), "utf8")
-  .replace(/\{%-[\s\S]*?-%\}/g, "")
-  .replace(/<script[\s\S]*?<\/script>/g, "");
+const include = readFileSync(resolve(__dirname, "../../_includes/jev-combine.html"), "utf8");
 
 const shown = () =>
   Array.from(document.querySelectorAll<HTMLElement>("[data-picture]"))
@@ -19,7 +17,8 @@ describe("the picture slider on /jev", () => {
   let slider: HTMLInputElement;
 
   beforeEach(() => {
-    document.body.innerHTML = include;
+    const page = new DOMParser().parseFromString(include, "text/html");
+    document.body.replaceChildren(page.querySelector("[data-picture-slider]") as HTMLElement);
     slider = document.querySelector("input") as HTMLInputElement;
   });
 
