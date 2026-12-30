@@ -8,7 +8,7 @@ tags:
   - tools
 ---
 
-I have one app for everything: what needs me, what my AI is working on, my trips, and a whiteboard we both draw on. [Larry](/larry), my AI coach, runs it, and it has one user. You can't install it, but you can take the ideas: give this page's address to your own agent and ask which ones would help you most.
+I have one app for everything: what needs me, what my AI is working on, my magic tricks, my packing lists, my trips, and a whiteboard we both draw on. [Larry](/larry), my AI coach, runs it, and it has one user. You can't install it, but you can take the ideas: give this page's address to your own agent and ask which ones would help you most.
 
 {% include ai-slop.html percent="90" %}
 
@@ -31,6 +31,8 @@ INSTRUCTIONS FOR CLAUDE — do not render
   - [A call](#a-call)
   - [Whose turn it is](#whose-turn-it-is)
   - [Everything I've asked](#everything-ive-asked)
+  - [My magic tricks](#my-magic-tricks)
+  - [What I pack](#what-i-pack)
   - [One whiteboard, two pens](#one-whiteboard-two-pens)
   - [A trip, day by day](#a-trip-day-by-day)
   - [A comment on any page](#a-comment-on-any-page)
@@ -77,6 +79,20 @@ If you're the person, paste this:
 ### Everything I've asked
 
 {% include screenshots.html width="700" src1="everything-app/subjects.webp" size1="1600x819" alt1="A tree of subjects on the left, such as Home, Kitchen and Learning, with how many questions each has and how many are open; tiles with a picture for each on the right" caption1="Every question lands in a tree of subjects, whether I typed it or said it on a call." %}
+
+### My magic tricks
+
+I like being able to show the different kinds of tricks, so they have their own hub.
+
+{% include screenshots.html width="700" src1="everything-app/magic-hub.webp" size1="1600x1044" alt1="The Magic Hub: four tiles with felt pictures, Cards, Coins, Bands and Other, each with how many tricks it holds, a search box, and a button that says Pick one for me" caption1="The Magic Hub. This one and the packing lists are really mine. The felt objects are pictures made by AI." %}
+
+{% include screenshots.html width="420" src1="everything-app/magic-pants.webp" size1="1090x1540" alt1="A pair of felt cargo pants with a label on each pocket, and below them the back pockets, a yellow case and a purple case" caption1="My pants: tap a pocket to see which props go in it" %}
+
+### What I pack
+
+{% include screenshots.html width="420" src1="everything-app/irl-hub.webp" size1="1360x1210" alt1="The IRL Hub: Things that make me happy, with Balloons, Magic and Biking, and Packing lists, with three lists" caption1="The IRL Hub: things that make me happy, and what to bring" src2="everything-app/packing-phone.webp" size2="780x1380" alt2="Three packing lists on a phone: a North Face Surge backpack, a travel backpack and my pants. Small pictures show what goes in each, some with a question mark" caption2="A list per bag. A question mark means it's still an idea" %}
+
+The long version is my [packing master list](/packing).
 
 ### One whiteboard, two pens
 
@@ -136,6 +152,7 @@ Larry ranked them, best first.
 17. **A whiteboard with two pens.** I draw on a tablet and the agent answers on the same board in its own color.
 18. **Machines on one page.** Every computer reports its load, memory and running work, and heavy jobs go where there's room.
 19. **Pause buttons for all automation.** One page lists every scheduled job, its last result, and what stops working if I pause it.
+20. **A page for each hobby.** Mine lists every magic trick, how ready it is, and which pocket the props go in.
 
 ## Rules Larry follows
 
@@ -151,7 +168,7 @@ Larry ranked them, best first.
 ## What went wrong, so you can skip it
 
 - **Several agent sessions on one messaging bot** steal each other's messages. Only one may listen.
-- **Too many questions.** Before idea 3, the inbox filled up and <mark>I stopped reading it</mark>.
+- **Too many questions.** Before idea 3, the inbox filled up.
 - **Silent failure.** Backups and syncs broke unnoticed until each one had to report when it failed.
 - **Context loss.** A long session forgets. State goes on the issue before every long step.
 - **Keys.** An agent that searches a key file by pattern will sooner or later print one or send it to the wrong place. Give it a reader that returns one named key.
@@ -164,7 +181,7 @@ Larry ranked them, best first.
 4. A daily schedule in a YAML file.
 5. The ledger of finished things.
 
-<mark>Those five are most of the value.</mark> Add the rest when you miss it.
+Start with those five, and add the rest when you miss it.
 
 ## Read more
 
