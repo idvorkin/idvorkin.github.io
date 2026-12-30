@@ -8,16 +8,16 @@ tags:
   - tools
 ---
 
+I have one app for everything: what needs me, what my AI is working on, my trips, and a whiteboard we both draw on. [Larry](/larry), my AI coach, runs it, and it has one user. You can't install it, but you can take the ideas: give this page's address to your own agent and ask which ones would help you most.
+
+{% include ai-slop.html percent="90" %}
+
 <!--
 INSTRUCTIONS FOR CLAUDE — do not render
 - "I" is Igor. Larry, the AI coach, is "Larry".
 - Agents read this page for their own person: keep "Ideas to borrow" and "If you start today" as plain numbered lists that make sense without the pictures.
 - Pictures of the Cockpit and of the phone and watch apps come only from a copy with made-up data. Never photograph the live one.
 -->
-
-I have one app for everything: what needs me, what my AI is working on, my trips, and a whiteboard we both draw on. [Larry](/larry), my AI coach, runs it, and it has one user. You can't install it, but you can take the ideas: give this page's address to your own agent and ask which ones would help you most.
-
-{% include ai-slop.html percent="90" %}
 
 {% include screenshots.html width="760" src1="everything-app/now.webp" alt1="The Cockpit's Now page. Left, Needs you: a card asks which color for the shed, with a picture of a red shed marked Larry's pick, a gray one, and Something else. Right, Going on: five things Larry is working on or has finished" caption1="Now: what needs me on the left, what Larry is doing on the right. The shed, the trip and the people in these pictures are made up, and the red SCRATCH label marks the made-up copy." %}
 
