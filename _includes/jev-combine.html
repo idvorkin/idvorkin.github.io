@@ -1,0 +1,390 @@
+{%- comment -%} The picture in "How do you combine it?" on /jev, in two versions
+that share one spot: felt characters, shown first and without JavaScript, and a
+drawing. src/picture-slider.ts shows the slider and switches them. No
+parameters. Used by: _d/jev.md {%- endcomment -%}
+<style>
+  .jpick {
+    clear: both;
+    max-width: 840px;
+    margin: 1.25em auto;
+  }
+  /* Both pictures share one grid cell, so switching never moves the text below. */
+  .jpick .jpick-stage {
+    display: grid;
+    align-items: start;
+  }
+  .jpick [data-picture] {
+    grid-area: 1 / 1;
+    width: 100%;
+    margin: 0 auto;
+  }
+  .jpick [data-picture].is-off {
+    visibility: hidden;
+  }
+  .jpick .jpick-control {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+    font-size: 15px;
+  }
+  .jpick:not(.is-live) .jpick-control {
+    display: none;
+  }
+  .jpick .jpick-control span {
+    cursor: pointer;
+  }
+  .jpick .jpick-control span.is-shown {
+    font-weight: 700;
+  }
+  .jpick input {
+    width: 72px;
+    height: 44px;
+    margin: 0;
+    cursor: pointer;
+  }
+  .jfelt {
+    --jf-ink: #1b1f24;
+    --jf-soft: #5a636e;
+    --jf-rule: #d8dbe0;
+    --jf-paper: #ffffff;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    max-width: 840px;
+    margin: 1.25em auto;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+      sans-serif;
+    font-size: 15px;
+    line-height: 1.35;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-bs-theme="light"]) .jfelt {
+      --jf-ink: #e6e8eb;
+      --jf-soft: #aab2bc;
+      --jf-rule: #3a4049;
+      --jf-paper: #1e2228;
+    }
+  }
+  [data-bs-theme="dark"] .jfelt {
+    --jf-ink: #e6e8eb;
+    --jf-soft: #aab2bc;
+    --jf-rule: #3a4049;
+    --jf-paper: #1e2228;
+  }
+  @media (max-width: 640px) {
+    .jfelt {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.75rem;
+    }
+  }
+  .jfelt figure {
+    margin: 0;
+    padding: 0.6rem 0.7rem 0.75rem;
+    background: var(--jf-paper);
+    border: 1px solid var(--jf-rule);
+    border-radius: 6px;
+    color: var(--jf-ink);
+  }
+  .jfelt .jf-title {
+    margin: 0 0 0.4rem;
+    font-size: 17px;
+    font-weight: 700;
+  }
+  .jfelt img {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: #fff;
+    border-radius: 4px;
+  }
+  .jfelt figcaption {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem;
+    margin-top: 0.55rem;
+  }
+  .jfelt figcaption b {
+    display: block;
+  }
+  .jfelt strong {
+    color: inherit;
+  }
+  .jfelt figcaption span {
+    display: block;
+    margin-top: 0.15rem;
+  }
+  .jhalf {
+    --jh-ink: #1b1f24;
+    --jh-soft: #5a636e;
+    --jh-rule: #d8dbe0;
+    --jh-paper: #ffffff;
+    --jh-gut: #8f6010;
+    --jh-gut-bg: #f8f0e0;
+    --jh-slow: #2a6685;
+    --jh-slow-bg: #e3eff5;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    max-width: 840px;
+    margin: 1.25em auto;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+      sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-bs-theme="light"]) .jhalf {
+      --jh-ink: #e6e8eb;
+      --jh-soft: #aab2bc;
+      --jh-rule: #3a4049;
+      --jh-paper: #1e2228;
+      --jh-gut: #e0b35a;
+      --jh-gut-bg: #3a3020;
+      --jh-slow: #7fb7d6;
+      --jh-slow-bg: #22333d;
+    }
+  }
+  [data-bs-theme="dark"] .jhalf {
+    --jh-ink: #e6e8eb;
+    --jh-soft: #aab2bc;
+    --jh-rule: #3a4049;
+    --jh-paper: #1e2228;
+    --jh-gut: #e0b35a;
+    --jh-gut-bg: #3a3020;
+    --jh-slow: #7fb7d6;
+    --jh-slow-bg: #22333d;
+  }
+  @media (max-width: 640px) {
+    .jhalf {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.75rem;
+    }
+  }
+  .jhalf svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: var(--jh-paper);
+    border: 1px solid var(--jh-rule);
+    border-radius: 6px;
+  }
+  .jhalf text {
+    fill: var(--jh-ink);
+    font-size: 15px;
+  }
+  .jhalf .jh-title {
+    font-size: 17px;
+    font-weight: 700;
+  }
+  .jhalf .jh-cap {
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .jhalf .jh-num {
+    font-size: 26px;
+    font-weight: 700;
+  }
+  .jhalf .jh-b {
+    font-weight: 700;
+  }
+  .jhalf .jh-small {
+    font-size: 13px;
+    fill: var(--jh-soft);
+  }
+  .jhalf .jh-mid {
+    text-anchor: middle;
+  }
+  .jhalf .jh-end {
+    text-anchor: end;
+  }
+  .jhalf .jh-gut {
+    fill: var(--jh-gut);
+  }
+  .jhalf .jh-slow {
+    fill: var(--jh-slow);
+  }
+  .jhalf .jh-gut-bg {
+    fill: var(--jh-gut-bg);
+  }
+  .jhalf .jh-slow-bg {
+    fill: var(--jh-slow-bg);
+  }
+  .jhalf .jh-box {
+    fill: var(--jh-paper);
+    stroke: var(--jh-slow);
+    stroke-width: 2;
+  }
+  .jhalf .jh-line {
+    fill: none;
+    stroke: var(--jh-gut);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .jhalf .jh-cross {
+    fill: none;
+    stroke: var(--jh-slow);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+</style>
+<div class="jpick" data-picture-slider>
+  <div class="jpick-stage">
+    <div class="jfelt" data-picture="Felt characters">
+      <figure>
+        <p class="jf-title">From code</p>
+        <img
+          src="/images/jev-owl-and-code-robot.webp"
+          width="1248"
+          height="832"
+          alt="The small felt owl in a judge's wig holds up a paddle that says 0.9. A blue felt robot answers with a green check mark."
+        />
+        <figcaption>
+          <div>
+            <b>Jev</b
+            ><span
+              >Sees a video frame. &#8220;Can you see the hidden card?&#8221;
+              <strong>0.9</strong></span
+            >
+          </div>
+          <div>
+            <b>My code</b
+            ><span
+              >&#8220;Is 0.9 over my cut&#8209;off?&#8221;
+              <strong>Yes</strong></span
+            >
+          </div>
+        </figcaption>
+      </figure>
+      <figure>
+        <p class="jf-title">From a bigger model</p>
+        <img
+          src="/images/jev-owl-and-big-tortoise.webp"
+          width="1248"
+          height="832"
+          alt="The same owl holds up a paddle that says 0.5 to a huge old felt tortoise with gold glasses, a gold watch and a pile of books."
+        />
+        <figcaption>
+          <div>
+            <b>Jev</b
+            ><span
+              >Reads a comment. &#8220;Does this need me?&#8221;
+              <strong>0.02</strong> or <strong>0.97</strong> is clear:
+              done</span
+            >
+          </div>
+          <div>
+            <b>The big, slow, expensive AI</b
+            ><span>Gets only the doubtful ones, like <strong>0.5</strong></span>
+          </div>
+        </figcaption>
+      </figure>
+    </div>
+    <div class="jhalf" data-picture="Drawing" hidden>
+      <svg
+        viewBox="0 0 360 352"
+        role="img"
+        aria-label="From code. Jev is asked of a video frame: can you see the hidden card? It gives 0.9. Code then asks: is that over my cut-off? Yes."
+      >
+        <text x="16" y="28" class="jh-title">From code</text>
+        <rect x="8" y="42" width="344" height="172" rx="4" class="jh-gut-bg" />
+        <text x="20" y="63" class="jh-cap jh-gut">
+          System 1: Jev&#8217;s gut answer
+        </text>
+        <g class="jh-line">
+          <rect x="21" y="78" width="56" height="42" rx="3" />
+          <path
+            d="M31 78v42M67 78v42M21 88.500h10M21 99h10M21 109.500h10M67 88.500h10M67 99h10M67 109.500h10"
+          />
+          <rect
+            x="42"
+            y="86"
+            width="14"
+            height="26"
+            rx="2"
+            stroke-dasharray="3 4"
+          />
+        </g>
+        <text x="90" y="94" class="jh-small">A video frame</text>
+        <text x="90" y="114" class="jh-b">Can you see the hidden card?</text>
+        <text x="298" y="160" class="jh-num jh-mid">0.9</text>
+        <path d="M30 176H330M30 170v12M330 170v12" class="jh-line" />
+        <circle cx="300" cy="176" r="7" class="jh-gut" />
+        <text x="30" y="201" class="jh-small jh-mid">0</text>
+        <text x="330" y="201" class="jh-small jh-mid">1</text>
+        <rect
+          x="8"
+          y="218"
+          width="344"
+          height="126"
+          rx="4"
+          class="jh-slow-bg"
+        />
+        <text x="20" y="239" class="jh-cap jh-slow">System 2: my code</text>
+        <path d="M300 187V258M293 250l7 8 7-8" class="jh-cross" />
+        <rect x="20" y="264" width="320" height="64" rx="6" class="jh-box" />
+        <text x="36" y="302" class="jh-b">Is 0.9 over my cut-off?</text>
+        <path d="M262 297l6 7 12-15" class="jh-cross" />
+        <text x="290" y="302" class="jh-b jh-slow">Yes</text>
+      </svg>
+      <svg
+        viewBox="0 0 360 352"
+        role="img"
+        aria-label="From a bigger model. Jev is asked of a comment: does this need me? 0.02 and 0.97 are clear, so they are done. 0.5 is doubtful, so it goes to the big, slow, expensive AI."
+      >
+        <text x="16" y="28" class="jh-title">From a bigger model</text>
+        <rect x="8" y="42" width="344" height="172" rx="4" class="jh-gut-bg" />
+        <text x="20" y="63" class="jh-cap jh-gut">
+          System 1: Jev&#8217;s gut answer
+        </text>
+        <path
+          d="M25 78H73a4 4 0 0 1 4 4V106a4 4 0 0 1-4 4H45L35 120V110H25a4 4 0 0 1-4-4V82a4 4 0 0 1 4-4ZM32 90H66M32 99H56"
+          class="jh-line"
+        />
+        <text x="90" y="94" class="jh-small">A comment</text>
+        <text x="90" y="114" class="jh-b">Does this need me?</text>
+        <text x="20" y="160" class="jh-num">0.02</text>
+        <text x="180" y="160" class="jh-num jh-mid">0.5</text>
+        <text x="340" y="160" class="jh-num jh-end">0.97</text>
+        <path d="M30 176H330M30 170v12M330 170v12" class="jh-line" />
+        <circle cx="36" cy="176" r="7" class="jh-gut" />
+        <circle cx="180" cy="176" r="7" class="jh-gut" />
+        <circle cx="321" cy="176" r="7" class="jh-gut" />
+        <text x="20" y="203">Clear: done</text>
+        <text x="180" y="203" class="jh-mid">Doubtful</text>
+        <text x="340" y="203" class="jh-end">Clear: done</text>
+        <rect
+          x="8"
+          y="218"
+          width="344"
+          height="126"
+          rx="4"
+          class="jh-slow-bg"
+        />
+        <text x="20" y="239" class="jh-cap jh-slow">System 2: a big AI</text>
+        <path d="M180 211V258M173 250l7 8 7-8" class="jh-cross" />
+        <rect x="20" y="264" width="320" height="64" rx="6" class="jh-box" />
+        <text x="180" y="291" class="jh-b jh-mid">
+          The big, slow, expensive AI
+        </text>
+        <text x="180" y="313" class="jh-mid">works it out</text>
+      </svg>
+    </div>
+  </div>
+  <div class="jpick-control">
+    <span data-end="0">Felt characters</span>
+    <input
+      type="range"
+      min="0"
+      max="1"
+      step="1"
+      value="0"
+      autocomplete="off"
+      aria-label="Picture"
+      aria-valuetext="Felt characters"
+    />
+    <span data-end="1">Drawing</span>
+  </div>
+</div>
+<script type="module" src="/assets/js/picture-slider.js"></script>

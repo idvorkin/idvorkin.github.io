@@ -87,8 +87,10 @@ Almeida thinks people [focus "too much on speed and cost and not enough on relia
 
 A gut answer is only half of thinking. System 2 has to come from somewhere:
 
-- **From code.** Almeida's recipe is ["AI (system one) + software (system two)"](https://x.com/CompleteSkeptic/status/2110248520343261385). Your rules stay in code, and the model gets only the small questions code can't answer. For the card flash, Jev scores a frame, and code checks the score against my cut-off.
-- **From a bigger model.** Jev takes the clear calls, and only the doubtful ones go to an expensive LLM. In [one synthetic test](/ai-testing#humans-dont-agree-either) that scored 98.8%, against 99.0% for the LLM alone, at under a quarter of the cost.
+{% include jev-combine.html %}
+
+- **From code.** Almeida's recipe is ["AI (system one) + software (system two)"](https://x.com/CompleteSkeptic/status/2110248520343261385).
+- **From a bigger model.** In [one synthetic test](/ai-testing#humans-dont-agree-either) that scored 98.8%, against 99.0% for the LLM alone, at under a quarter of the cost.
 
 ## When not to use it
 

@@ -11,6 +11,7 @@ export default defineConfig({
         index: resolve(__dirname, "src/index.ts"),
         "den-viewer": resolve(__dirname, "src/den-viewer.ts"),
         "anxiety-animations": resolve(__dirname, "src/anxiety-animations.ts"),
+        "picture-slider": resolve(__dirname, "src/picture-slider.ts"),
       },
       fileName: (_format, entryName) => `${entryName}.js`,
       formats: ["es"],
