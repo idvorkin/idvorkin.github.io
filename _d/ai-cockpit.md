@@ -154,7 +154,7 @@ I didn't build this. I gave the requirements and Claude built it itself. The iro
 
 **Why it matters for the cockpit:** Without this, you're blind. You don't know which agent finished, which one is stuck, which PR needs review. With it, one glance tells you where to focus attention.
 
-There's now a phone-sized companion to this, built by Larry: [the Cockpit](/larry-cockpit) folds open PRs, unfinished issues, running agents and the decisions waiting on me into one page I can read from anywhere on Tailscale.
+There's now a phone-sized companion to this, built by Larry: [the Cockpit](/larry-cockpit) folds open PRs, unfinished issues, running agents and the decisions waiting on me into one page I can read from anywhere on Tailscale. [My Everything App](/everything-app) shows what it does now.
 
 ### GitHub Views - The Triage Queue
 

@@ -1,0 +1,49 @@
+{%- comment -%} One or two pictures side by side, each with its own caption;
+they stack on a phone. Params: src1, size1, alt1, caption1, src2, size2, alt2,
+caption2 (src is a path under /images/), width in pixels per picture (default
+700). size is the file's real "WIDTHxHEIGHT": the pictures load late, and without
+it the page jumps and a tap in the contents lands in the wrong place.
+image-zoom.ts makes each one open full size. {%- endcomment -%} {%- assign
+shot_width = include.width | default: 700 -%} {%- assign size1 = include.size1 |
+split: "x" -%} {%- assign size2 = include.size2 | split: "x" -%}
+<div
+  class="screenshots"
+  style="
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: center;
+    margin: 1.5em 0;
+  "
+>
+  <figure style="margin:0;flex:1 1 220px;max-width:{{ shot_width }}px">
+    <img
+      src="/images/{{ include.src1 }}"
+      alt="{{ include.alt1 }}"
+      width="{{ size1[0] }}"
+      height="{{ size1[1] }}"
+      loading="lazy"
+      decoding="async"
+      style="display: block; width: 100%; height: auto; border-radius: 10px"
+    />
+    <figcaption style="font-size: 0.9em; margin-top: 6px">
+      {{ include.caption1 }}
+    </figcaption>
+  </figure>
+  {%- if include.src2 -%}
+  <figure style="margin:0;flex:1 1 220px;max-width:{{ shot_width }}px">
+    <img
+      src="/images/{{ include.src2 }}"
+      alt="{{ include.alt2 }}"
+      width="{{ size2[0] }}"
+      height="{{ size2[1] }}"
+      loading="lazy"
+      decoding="async"
+      style="display: block; width: 100%; height: auto; border-radius: 10px"
+    />
+    <figcaption style="font-size: 0.9em; margin-top: 6px">
+      {{ include.caption2 }}
+    </figcaption>
+  </figure>
+  {%- endif -%}
+</div>
