@@ -41,6 +41,9 @@ test.describe("the picture slider on /jev", () => {
       await page.goto("/jev");
       const block = page.locator("[data-picture-slider]");
       await expect(block.locator('[data-picture="Felt characters"]')).toBeVisible();
+      for (const picture of await block.locator("img").all()) {
+        await expect.poll(() => picture.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+      }
       await expect(block.locator('[data-picture="Drawing"]')).toBeHidden();
       await expect(block.locator("input")).toBeHidden();
     });
