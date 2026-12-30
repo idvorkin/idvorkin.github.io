@@ -66,7 +66,7 @@ Repo-mode distinctions (AI-Tools vs Human-Supervised) and the fork-push workflow
 - **Branch off `upstream/main`, not `origin/main`.** The fork (`origin`) lags, and a PR from a stale base errors "No commits between". Use `git fetch upstream && git checkout -b <branch> upstream/main`.
 - **Give Igor the `/files` link**, `https://github.com/idvorkin/idvorkin.github.io/pull/<N>/files`, not the PR overview. It opens the diff.
 - **Superseding a PR you opened on `idvorkin/*`? Close it yourself:** `gh pr close <N> --repo idvorkin/<repo> --comment "Superseded by #M — …"`. That works for the `idvorkin-ai-tools` actor on PRs it authored. Don't leave orphan PRs for Igor to clean up.
-- **Don't run `gh pr merge` on `idvorkin/*`.** Branch protection and required reviews block self-merge, which is correct and intentional — Igor approves the merge. Ask, don't try.
+- **A merge to main publishes the site.** Only a major change waits for Igor's yes: a new post, a post rewritten or removed, or a change to how the site looks or works. Small changes such as typos and small cleanup, tests, documents about the repo and tools merge once their checks pass, as the merge rule in chop-conventions `dev-inner-loop/guardrails.md` says.
 
 ### Backlinks index is CI-generated — never commit it
 
