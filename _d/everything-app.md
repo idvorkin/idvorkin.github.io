@@ -19,7 +19,7 @@ INSTRUCTIONS FOR CLAUDE — do not render
 - Pictures of the Cockpit and of the phone and watch apps come only from a copy with made-up data. Never photograph the live one.
 -->
 
-{% include screenshots.html width="760" src1="everything-app/now.webp" alt1="The Cockpit's Now page. Left, Needs you: a card asks which color for the shed, with a picture of a red shed marked Larry's pick, a gray one, and Something else. Right, Going on: five things Larry is working on or has finished" caption1="Now: what needs me on the left, what Larry is doing on the right. The shed, the trip and the people in these pictures are made up, and the red SCRATCH label marks the made-up copy." %}
+{% include screenshots.html width="760" src1="everything-app/now.webp" size1="1600x987" alt1="The Cockpit's Now page. Left, Needs you: a card asks which color for the shed, with a picture of a red shed marked Larry's pick, a gray one, and Something else. Right, Going on: five things Larry is working on or has finished" caption1="Now: what needs me on the left, what Larry is doing on the right. The shed, the trip and the people in these pictures are made up, and the red SCRATCH label marks the made-up copy." %}
 
 <!-- prettier-ignore-start -->
 <!-- vim-markdown-toc-start -->
@@ -58,45 +58,45 @@ If you're the person, paste this:
 
 ### A question I can answer with one tap
 
-{% include screenshots.html width="560" src1="everything-app/question.webp" alt1="A chat about shed paint. I ask what it would look like in red, Larry answers, and a card below shows the red shed and the gray shed as two buttons, with Something else under them" caption1="Larry puts the question on a card: the choices, his own pick, and how long it will take me. My tap goes back into the chat it came from." %}
+{% include screenshots.html width="560" src1="everything-app/question.webp" size1="1390x1355" alt1="A chat about shed paint. I ask what it would look like in red, Larry answers, and a card below shows the red shed and the gray shed as two buttons, with Something else under them" caption1="Larry puts the question on a card: the choices, his own pick, and how long it will take me. My tap goes back into the chat it came from." %}
 
 ### The same thing on my phone and my watch
 
-{% include screenshots.html width="320" src1="everything-app/phone-home.webp" alt1="The phone app's home screen: a grid of pictures on dark tiles, such as a raccoon on the phone, a stopwatch, a folded map, a playing card, two gravestones that say Igor, a mailbox and a raccoon at an easel" caption1="Home: a picture for every part, from a call to a gym timer to my own <a href='/eulogy'>eulogy</a>" src2="everything-app/phone-inbox.webp" alt2="The Inbox on the phone: a button that goes through the two quick questions, then the shed question with its pictures" caption2="The Inbox, with the same shed" %}
+{% include screenshots.html width="320" src1="everything-app/phone-home.webp" size1="800x1288" alt1="The phone app's home screen: a grid of pictures on dark tiles, such as a raccoon on the phone, a stopwatch, a folded map, a playing card, two gravestones that say Igor, a mailbox and a raccoon at an easel" caption1="Home: a picture for every part, from a call to a gym timer to my own <a href='/eulogy'>eulogy</a>" src2="everything-app/phone-inbox.webp" size2="800x1288" alt2="The Inbox on the phone: a button that goes through the two quick questions, then the shed question with its pictures" caption2="The Inbox, with the same shed" %}
 
-{% include screenshots.html width="220" src1="everything-app/watch-choice.webp" alt1="On a watch: Which paint for the shed? Barn red, marked Recommended, and Done" caption1="The question on my watch" src2="everything-app/watch-undo.webp" alt2="On a watch: Barn red with a check mark, and an Undo button" caption2="Answered, with a way back" %}
+{% include screenshots.html width="220" src1="everything-app/watch-choice.webp" size1="416x496" alt1="On a watch: Which paint for the shed? Barn red, marked Recommended, and Done" caption1="The question on my watch" src2="everything-app/watch-undo.webp" size2="416x496" alt2="On a watch: Barn red with a check mark, and an Undo button" caption2="Answered, with a way back" %}
 
 ### A call
 
-{% include screenshots.html width="420" src1="everything-app/phone-call.webp" alt1="Both sides of a phone call written out as they are said: how long the paint needs to dry, and whether there is enough for two coats" caption1="A fast voice called <a href='/tesla'>Tony</a> answers at once and asks Larry when he doesn't know. The call leaves a transcript and a to-do list." %}
+{% include screenshots.html width="420" src1="everything-app/phone-call.webp" size1="1000x433" alt1="Both sides of a phone call written out as they are said: how long the paint needs to dry, and whether there is enough for two coats" caption1="A fast voice called <a href='/tesla'>Tony</a> answers at once and asks Larry when he doesn't know. The call leaves a transcript and a to-do list." %}
 
 ### Whose turn it is
 
-{% include screenshots.html width="700" src1="everything-app/waiting-on-larry.webp" alt1="A page titled Waiting on Larry: one thing blocked by a shop that answers on Monday, and two being worked on, each with what I said when I asked" caption1="Everything open waits on me or on Larry. This is Larry's side, with what I said when I asked." %}
+{% include screenshots.html width="700" src1="everything-app/waiting-on-larry.webp" size1="1600x946" alt1="A page titled Waiting on Larry: one thing blocked by a shop that answers on Monday, and two being worked on, each with what I said when I asked" caption1="Everything open waits on me or on Larry. This is Larry's side, with what I said when I asked." %}
 
 ### Everything I've asked
 
-{% include screenshots.html width="700" src1="everything-app/subjects.webp" alt1="A tree of subjects on the left, such as Home, Kitchen and Learning, with how many questions each has and how many are open; tiles with a picture for each on the right" caption1="Every question lands in a tree of subjects, whether I typed it or said it on a call." %}
+{% include screenshots.html width="700" src1="everything-app/subjects.webp" size1="1600x819" alt1="A tree of subjects on the left, such as Home, Kitchen and Learning, with how many questions each has and how many are open; tiles with a picture for each on the right" caption1="Every question lands in a tree of subjects, whether I typed it or said it on a call." %}
 
 ### One whiteboard, two pens
 
-{% include screenshots.html width="420" src1="everything-app/board-question.webp" alt1="A hand-drawn garden plan: a shed, a faucet and three beds, under the question Can the beds water themselves?" caption1="My pen: the question" src2="everything-app/board-answer.webp" alt2="The same drawing with purple lines added from the faucet to each bed, and the words one timer, no app, and 30 ft of hose" caption2="Larry's pen: the answer, in purple" %}
+{% include screenshots.html width="420" src1="everything-app/board-question.webp" size1="1400x1254" alt1="A hand-drawn garden plan: a shed, a faucet and three beds, under the question Can the beds water themselves?" caption1="My pen: the question" src2="everything-app/board-answer.webp" size2="1400x1254" alt2="The same drawing with purple lines added from the faucet to each bed, and the words one timer, no app, and 30 ft of hose" caption2="Larry's pen: the answer, in purple" %}
 
 ### A trip, day by day
 
-{% include screenshots.html width="560" src1="everything-app/trip-day.webp" alt1="Day 2 of a weekend in Lisbon: a box to tell Larry about the day, a question about its best moment, a map with numbered stops, and a slider that plays the day back" caption1="My phone's location turns into days, with a map that plays back. Larry asks for the story while I still remember it." %}
+{% include screenshots.html width="560" src1="everything-app/trip-day.webp" size1="1500x1490" alt1="Day 2 of a weekend in Lisbon: a box to tell Larry about the day, a question about its best moment, a map with numbered stops, and a slider that plays the day back" caption1="My phone's location turns into days, with a map that plays back. Larry asks for the story while I still remember it." %}
 
 ### A comment on any page
 
-{% include screenshots.html width="560" src1="everything-app/comment.webp" alt1="A line of this post is selected and a comment box is open under it, with the line quoted, a comment typed in, and a Send button" caption1="I select a line, say what's wrong, and Larry gets the comment with the line and the page. It's <a href='/blog-editing-workflow'>how I edit this blog</a>." %}
+{% include screenshots.html width="560" src1="everything-app/comment.webp" size1="1400x820" alt1="A line of this post is selected and a comment box is open under it, with the line quoted, a comment typed in, and a Send button" caption1="I select a line, say what's wrong, and Larry gets the comment with the line and the page. It's <a href='/blog-editing-workflow'>how I edit this blog</a>." %}
 
 ### A pause button for everything that runs by itself
 
-{% include screenshots.html width="560" src1="everything-app/scheduled.webp" alt1="A page titled Scheduled lists nine jobs, such as Disk space, Concert dates and Weather, each with its last result and a Pause button. Disk space failed, in red; Concert dates is paused and has a Resume button" caption1="Every scheduled job, what it last found, and a button to stop it. The one that failed says so in red." %}
+{% include screenshots.html width="560" src1="everything-app/scheduled.webp" size1="1400x1435" alt1="A page titled Scheduled lists nine jobs, such as Disk space, Concert dates and Weather, each with its last result and a Pause button. Disk space failed, in red; Concert dates is paused and has a Resume button" caption1="Every scheduled job, what it last found, and a button to stop it. The one that failed says so in red." %}
 
 ### Every computer on one page
 
-{% include screenshots.html width="700" src1="everything-app/machines.webp" alt1="A page about three computers. The one called studio is open: memory, disk, power and network, the agents working on it, and its servers. One called garage has not been heard from since the morning" caption1="Three computers, how busy each one is, and which one went quiet." %}
+{% include screenshots.html width="700" src1="everything-app/machines.webp" size1="1600x821" alt1="A page about three computers. The one called studio is open: memory, disk, power and network, the agents working on it, and its servers. One called garage has not been heard from since the morning" caption1="Three computers, how busy each one is, and which one went quiet." %}
 
 ## How it's built
 
