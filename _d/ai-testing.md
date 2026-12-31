@@ -142,6 +142,10 @@ instruction formatting
 - Update the instruction documentation to make it more structured and clear,
   following a markdown format for better readability.
 
+A great AI eval, from [Kevin Jeffries](https://www.youtube.com/@kevjeffriess): each model gets the same prompt for a 3D-printed tower under 75 grams, and the tower that holds the most weight wins, with boxes of filament, roughly 1 kg each, stacked on top of the weight plates. Gemini Neon's held 30 lb, ChatGPT Astra 6.3's held 76.6, and Claude Opus 5.6's was still standing at 90 when the weights ran out.
+
+{% include youtube.html src="fmOQR72MzVc" %}
+
 ### Testing the model bound to its harness
 
 Evals used to be prompt in, completion out. In the agentic era that's the wrong unit — the thing doing the work is the model plus its tools, its environment, and its permission envelope, and the model and the harness get cross-trained together. Swap the harness and the same weights score differently, so harness-bound performance is the thing that actually matters. [AI Eval Tools](/ai-eval-tools) calls this agent-in-a-workdir.
