@@ -296,7 +296,7 @@ let's see if we can simulate him, step #1, let's bring the site down into markdo
 - **They broke it once already**: on December 28 I clicked that what I ask for never waits for a label from [Larry](/larry), my AI life coach. A label says whether new work fits my focus for the week. The agents changed that later, and one of them found no card that told me.
 - **Where it's from**: the card below, in [Infinitary](https://getinfinitary.com), the app that runs a crew of AI agents for me.
 
-<img src="/images/my-yes-is-final-rule.webp" alt="Part of a card from my agents. The rule, in your words: When I say yes, it's decided. If you disagree, tell me once. Don't go to other agents or people behind my back. What it changes: We broke this once already. On December 28 you clicked that your asks never wait for Larry's label. We changed that later, and I found no card that told you." width="1230" height="320" loading="lazy" decoding="async" style="max-width:720px;width:100%;height:auto;" />
+![Part of a card from my agents. The rule, in your words: When I say yes, it's decided. If you disagree, tell me once. Don't go to other agents or people behind my back. What it changes: We broke this once already. On December 28 you clicked that your asks never wait for Larry's label. We changed that later, and I found no card that told you.](/images/my-yes-is-final-rule.webp)
 
 ### 2026-12-22
 
