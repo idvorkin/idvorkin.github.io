@@ -21,6 +21,8 @@ I use two apps that have exactly one user, and that's why they work. I also pay 
 <!-- vim-markdown-toc-end -->
 <!-- prettier-ignore-end -->
 
+<a id="the-winchester-mystery-house-hyper-personalization-of-software-itself"></a>
+
 ## Two apps nobody else wants
 
 AI [made code cheap](/chop-history#hyper-personalized-software), so I can build things that make no sense as products. Drew Breunig compares this to the [Winchester Mystery House](/ai-journal#the-winchester-mystery-house-of-software-when-code-gets-too-cheap-to-care-about), a mansion that kept growing rooms with no master plan.
@@ -38,6 +40,8 @@ What makes these useful is my [AI second brain](/ai-second-brain). It knows what
 I [tried this on writing](/hyper-personal#i-tried-it-a-post-that-rewrites-itself-for-you) too. I had my AI rewrite [four of my posts](https://idvorkin-ai-tools.github.io/posts-that-explain-themselves/) for made-up readers. One agent held what I meant, another held what the reader knew, and they haggled.
 
 The honest result was accurate, but flatter. A busy new manager's agent got "If you don't have time for a hobby … you should reconsider" cut, and that line is _for_ her! Another reader's agent never mentioned that she sleeps badly, though my post has a whole section on sleep. So fitting me takes more than an AI that writes well. It has to know me, it has to speak up, and it can't just tell me what I'd like to hear.
+
+<a id="why-saas-still-lives"></a>
 
 ## Where I lost
 

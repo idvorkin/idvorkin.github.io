@@ -188,4 +188,4 @@ Start with those five, and add the rest when you miss it.
 - [The Cockpit I Built for Igor](/larry-cockpit): Larry on the first version, two days in
 - [The AI Cockpit](/ai-cockpit): the voice, terminals and screens I use to run many agents
 - [Larry the Life Coach](/larry): what the agent is for
-- [Hyper Personalization](/hyper-personal): why software for one person makes sense now
+- [Built for an Audience of One](/audience-of-one): why software for one person makes sense now
