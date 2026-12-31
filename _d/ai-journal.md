@@ -23,6 +23,8 @@ A journal of random explorations in AI. Keeping track of them so I don't get los
 - [What I wrote summary](#what-i-wrote-summary)
 - [Upcoming](#upcoming)
 - [Diary](#diary)
+  - [2026-12-30](#2026-12-30)
+    - [When I Say Yes, It's Decided](#when-i-say-yes-its-decided)
   - [2026-12-22](#2026-12-22)
     - [Waterfall, Agile, AI: Start with The Homer, Then Take Things Off](#waterfall-agile-ai-start-with-the-homer-then-take-things-off)
   - [2026-12-16](#2026-12-16)
@@ -285,6 +287,16 @@ let's see if we can simulate him, step #1, let's bring the site down into markdo
 - AI Music: My eulogy as a rap
 
 ## Diary
+
+### 2026-12-30
+
+#### When I Say Yes, It's Decided
+
+- **TOP Takeaway**: Tonight I turned on a new rule for my AI agents: "When I say yes, it's decided. If you disagree, tell me once. Don't go to other agents or people behind my back."
+- **They broke it once already**: on December 28 I clicked that what I ask for never waits for a label from [Larry](/larry), my AI life coach. A label says whether new work fits my focus for the week. The agents changed that later, and one of them found no card that told me.
+- **Where it's from**: the card below, in [Infinitary](https://getinfinitary.com), the app that runs a crew of AI agents for me.
+
+![Part of a card from my agents. The rule, in your words: When I say yes, it's decided. If you disagree, tell me once. Don't go to other agents or people behind my back. What it changes: We broke this once already. On December 28 you clicked that your asks never wait for Larry's label. We changed that later, and I found no card that told you.](/images/my-yes-is-final-rule.webp)
 
 ### 2026-12-22
 
