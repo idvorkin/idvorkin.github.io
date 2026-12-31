@@ -16,13 +16,15 @@ Jeff Bezos has a personal chef who knows he hates capers and loves dill, a butle
 
 **The big shift is the price.** AI makes personal attention so cheap that everyone can have what Bezos pays for. It also goes further than his staff ever could. His chef doesn't know what last week's pasta did to his blood sugar, his trainer doesn't see his HRV trend, and his doctor can't look for patterns across ten years of journals and location data. So hyper-personalization brings the old kind to everyone, and adds kinds nobody could buy at any price.
 
-And it isn't only words. AI can make you images, podcasts, songs and TikToks, even a YouTube channel with an audience of one.
+And it isn't only words. AI can make you images, podcasts, songs and TikToks, even a YouTube channel with an [audience of one](/audience-of-one).
 
 **Learning is the headline win.** If you wanted to pick up a new skill, you used to get the average textbook, plus whatever attention a teacher could spare across 30 kids. Now you can have a tutor who knows which misconception is blocking _you_, skips what you already grok, and explains the next idea in words you already use. The kid stuck on chapter 4 and the kid three chapters ahead get different explanations from the same source, each starting where they are. That's a step-function improvement in how fast humans can learn anything.
 
 Then there's **coaching**, with a life coach who has read your journal, knows how you slept, and sees what you're struggling with this season. There are **experiences**, like a children's book starring your kid, a podcast that walks you through the 7 Habits in your own dialect, or a workout matched to today's HRV. And there's **entertainment**: jokes in your sense of humor, and memes that hit because they fit your taste.
 
 It changes things for creators too. Today a book says the same words to every reader. Tomorrow you write one source, and a 14-year-old, a CEO and a domain expert each read their own version of it, checked against what you meant. You make something true once, and it lands a thousand different ways without you having to write it a thousand times.
+
+{% include moved-anchors.html to="/audience-of-one" anchors="the-winchester-mystery-house-hyper-personalization-of-software-itself why-saas-still-lives" %}
 
 <!-- prettier-ignore-start -->
 <!-- vim-markdown-toc-start -->
@@ -32,13 +34,11 @@ It changes things for creators too. Today a book says the same words to every re
   - [It's everywhere once you start looking](#its-everywhere-once-you-start-looking)
   - [Already happening online — the ML-ranking progression](#already-happening-online--the-ml-ranking-progression)
   - [Hyper-personalization can go into dimensions you weren't thinking.](#hyper-personalization-can-go-into-dimensions-you-werent-thinking)
-  - [The Winchester Mystery House: Hyper-Personalization of Software Itself](#the-winchester-mystery-house-hyper-personalization-of-software-itself)
   - [Your AI Second Brain — The Ultimate Personalization](#your-ai-second-brain--the-ultimate-personalization)
   - [I tried it: a post that rewrites itself for you](#i-tried-it-a-post-that-rewrites-itself-for-you)
   - [Hyper-personalization to your group or tribe](#hyper-personalization-to-your-group-or-tribe)
 - [Downside of hyper personalization](#downside-of-hyper-personalization)
   - [We want shared experiences](#we-want-shared-experiences)
-  - [Why SaaS still lives](#why-saas-still-lives)
   - [Choice Paralysis](#choice-paralysis)
   - [Open questions](#open-questions)
 
@@ -95,20 +95,6 @@ Old hyper-personalization was _more human attention paid to fewer people_. New h
 
 Old hyper-personalization was tailored to your _measurements_. New hyper-personalization is tailored to your _taste_ — and your taste shows up in signals you didn't know you were sending.
 
-### The Winchester Mystery House: Hyper-Personalization of Software Itself
-
-When AI makes code cheap enough, hyper-personalization escapes from content into the tools themselves. Instead of choosing from pre-built software, individuals build sprawling, idiosyncratic systems tailored to their exact needs — no master plan, just continuous building. Drew Breunig calls this the [Winchester Mystery House pattern](/ai-journal#the-winchester-mystery-house-of-software-when-code-gets-too-cheap-to-care-about): software as a 500-room mansion built for an audience of one. The feedback loop collapses — you prompt, you review, you use — so the tools evolve to fit you perfectly.
-
-{% include repo_image_float_right.html src="hyper-personal/grabber-native-tiles.webp" alt="Grabber Native home-screen tiles: a raccoon on the phone, a raccoon at a whiteboard, a cockpit gauge, a mailbox, a map, a stopwatch" %}
-
-Two of mine have exactly one user, and that's why they work. [Context Grabber](/side-quests#context-grabber) ([GitHub](https://github.com/idvorkin/context-grabber)) started as an iPhone app that exports my HealthKit and location data so my AI coach can see my body, not just my words. Grabber Native, the Swift rewrite, kept growing: a native shell around my Cockpit, a whiteboard on the iPad where my coach draws back, an article reader with a chat per article, and a share sheet that sends anything straight to the coach.
-
-[Cockpit](/larry-cockpit) is my decision dashboard. My coach files the decisions waiting on me into an Inbox, each thread holds our chat about it, and every gist, page or PR it hands me lands as a find next to the question that asked for it. (These shots run on a demo profile, not my real board.)
-
-<div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a href="/images/hyper-personal/cockpit-demo-inbox.webp"><img src="/images/hyper-personal/cockpit-demo-inbox.webp" alt="Cockpit on a phone, demo data: an Inbox with two decisions waiting, under collapsed Agents, Pull Requests and Since You Slept panels" style="max-width:240px;width:100%;border-radius:10px" /></a><a href="/images/hyper-personal/cockpit-demo-chat.webp"><img src="/images/hyper-personal/cockpit-demo-chat.webp" alt="A Cockpit thread, demo data: the request, its answer link, the find it produced, and a short chat with the agent" style="max-width:240px;width:100%;border-radius:10px" /></a></div>
-
-No product manager would ship either. Who else wants a dashboard inside their health exporter, or a coach that draws on their whiteboard? Built for an audience of one, they fit me exactly and would make no sense as products. Those are the successes; for where building it myself lost, see the voice keyboard under [why SaaS still lives](#why-saas-still-lives). The rest of the house is in my [pet projects](/pet-projects).
-
 ### Your AI Second Brain — The Ultimate Personalization
 
 The most powerful form of hyper-personalization isn't a product customized for you — it's an [AI second brain](/ai-second-brain) that knows your entire context: what you've read, what you've written, your health data, your goals, your patterns. When AI has that depth of context, everything it does for you becomes hyper-personalized by default. Your life coach knows your actual struggles. Your reading assistant knows your taste. Your coding assistant knows your codebase and conventions. The second brain is the foundation layer that makes all other personalization possible.
@@ -143,15 +129,6 @@ Stories go there too: when generation is cheap, a story can be told to an [audie
 
 - There is something wonderful about everyone knowing the same thing.
 - Like when someone gives you a quote from a movie that you know and enjoy.
-
-### Why SaaS still lives
-
-If anyone can build the exact fix for their exact problem in an afternoon, why would anyone keep paying for SaaS? I build my own tools all the time, and I still pay for plenty of software. Two reasons:
-
-1. **Software rots.** The afternoon build is the cheap part. Then the API you call changes its auth, the library you depend on ships a breaking major version, the OS updates, a security hole shows up in a transitive dependency, the data format drifts. Nobody is on call for your one-off tool. You are the maintainer, forever, for an audience of one. A vendor spreads that upkeep across thousands of customers; you pay the whole bill yourself, usually on the morning you needed the tool to just work. I feel this with my own [pet projects](/pet-projects): the builds are fun, the upkeep is where the time goes.
-2. **I don't know the optimal solution.** Even if I could build the best version, I don't know what it is. I know my problem, not the solution space, and the best practices are what I'm paying for. A vendor has watched thousands of customers hit the problem and seen the edge cases and the obvious fixes that failed; my own build is capped by what I knew to ask for. The voice keyboard is my counter-example to [Context Grabber and Cockpit](#the-winchester-mystery-house-hyper-personalization-of-software-itself). I could build one this week: record, transcribe, paste. Making it good takes a huge amount of tuning I don't know how to do, and I'm not even sure how [Wispr Flow](/ai-cockpit#voice-input---the-primary-interface) did it. So I pay.
-
-The flip side, honestly: DIY wins when the problem is narrow, the tool is small enough to rewrite instead of maintain, nothing bad happens when it breaks, and the fit matters more than the features. That covers most of my personal tooling. It rarely covers payroll, security, or anything other people depend on.
 
 ### Choice Paralysis
 
