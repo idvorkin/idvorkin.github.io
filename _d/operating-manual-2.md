@@ -59,6 +59,10 @@ I've learned what I like, how I want to spend my energy, and how I want to be th
   - [Financial Security](#financial-security)
     - [The point of money](#the-point-of-money)
 - [Career](#career)
+- [Appendix: old calendars](#appendix-old-calendars)
+  - [Calendar - 2024 H2](#calendar---2024-h2)
+  - [Calendar - 2023 Q3](#calendar---2023-q3)
+  - [Calendar - 2022](#calendar---2022)
 
 <!-- vim-markdown-toc-end -->
 <!-- prettier-ignore-end -->
@@ -106,6 +110,8 @@ Real habit-building is like climbing with anchors. Expect you’ll miss a few da
 ## Calendar
 
 As a younger man I hated calendars and structure. I still don't love them, but I have limited decision making/discipline energy/capability per day, and when I'm out of that energy, I just vegetate. So TL;DR: figure out what you want, and schedule it. Then don't think about it.
+
+My old calendars are in [the appendix](#appendix-old-calendars).
 
 ## Morning Routine
 
@@ -327,3 +333,83 @@ Money isn't just to make piles; it's to enable you to do stuff. Stuff does not e
 ## Career
 
 See the [manager book appendix](/manager-book-appendix#igors-career)
+
+## Appendix: old calendars
+
+### Calendar - 2024 H2
+
+| Day | Early AM    | Evening       |
+| --- | ----------- | ------------- |
+| M   | 5am Trainer | Free          |
+| T   | Off         | Free          |
+| W   | 6am Trainer | Free          |
+| Th  | Self Gym    | Magic w/Clive |
+| F   | 1H Swings   | Movie Night   |
+| Sa  | [l31](l31)  | Free          |
+| Su  | [l32](l32)  | Free          |
+
+<div/>
+
+- l31
+- 2H Swings
+- Coffee Shop Writing
+
+<div/>
+
+- l32
+- Stretching/Free Gym
+- Coffee Shop
+- Weekly Journal
+- Family Blog Post
+
+### Calendar - 2023 Q3
+
+| Day | Early AM  | Evening       |
+| --- | --------- | ------------- |
+| M   | 2H Swings | Free          |
+| T   | Trainer   | Zach Date     |
+| W   | 1H Swings | Improv        |
+| Th  | 2H Swings | Magic w/Clive |
+| F   | 1H Swings | Movie Night   |
+| Sa  | [l1](l1)  | Free          |
+| Su  | [l2](l2)  | Free          |
+
+<div/>
+
+- l1
+- Trainer
+- Coffee Shop Writing
+
+<div/>
+
+- l2
+- Stretching/Free Gym
+- Coffee Shop
+- Weekly Journal
+- Family Blog Post
+
+### Calendar - 2022
+
+| Day | Early AM         | Evening       |
+| --- | ---------------- | ------------- |
+| M   | Crazy Early Work | Free          |
+| T   | Trainer          | Zach Date     |
+| W   | Stair Climber    | Amelia Date   |
+| Th  | Self Gym         | Magic w/Clive |
+| F   | Run              | Movie Night   |
+| Sa  | [l21](l21)       | Free          |
+| Su  | [l22](l22)       | Free          |
+
+<div/>
+
+- l21
+- Trainer
+- Coffee Shop Writing
+
+<div/>
+
+- l22
+- Stretching/Free Gym
+- Coffee Shop
+- Weekly Journal
+- Family Blog Post
