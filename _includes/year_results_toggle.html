@@ -1,0 +1,73 @@
+{% comment %} Button that folds a plan down to its year_result.html boxes and
+their headings. {% endcomment %}
+<style>
+  .year-result {
+    border-left: 6px solid;
+    border-radius: 6px;
+    padding: 10px 16px 12px;
+    margin: 0 0 1rem;
+    display: flow-root;
+  }
+  .year-result-label {
+    display: block;
+    margin-bottom: 4px;
+  }
+  .year-result-green {
+    border-color: #2da44e;
+    background: rgba(45, 164, 78, 0.13);
+  }
+  .year-result-yellow {
+    border-color: #d4a72c;
+    background: rgba(212, 167, 44, 0.16);
+  }
+  .year-result-red {
+    border-color: #cf222e;
+    background: rgba(207, 34, 46, 0.11);
+  }
+  .year-results-toggle {
+    font: inherit;
+    font-weight: 600;
+    padding: 8px 16px;
+    margin: 0 0 1rem;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+  }
+  .year-results-only > :not(.year-result-keep) {
+    display: none !important;
+  }
+</style>
+<button
+  type="button"
+  class="year-results-toggle year-result-keep"
+  aria-pressed="false"
+>
+  Show just the {{ include.year }} results
+</button>
+<script>
+  (() => {
+    const button = document.querySelector(".year-results-toggle");
+    const label = button.textContent;
+    button.addEventListener("click", () => {
+      const body = document.querySelector(".year-result").parentElement;
+      const on = body.classList.toggle("year-results-only");
+      const open = []; // headings above the current block, outermost first
+      for (const el of body.children) {
+        if (el.contains(button)) el.classList.add("year-result-keep");
+        const level = /^H[1-6]$/.test(el.tagName) ? Number(el.tagName[1]) : 0;
+        if (level) {
+          while (open.length && open[open.length - 1].level >= level)
+            open.pop();
+          open.push({ level, el });
+        } else if (el.classList.contains("year-result")) {
+          for (const h of [el, ...open.map(o => o.el)])
+            h.classList.add("year-result-keep");
+        }
+      }
+      button.setAttribute("aria-pressed", String(on));
+      button.textContent = on ? "Show the whole plan" : label;
+    });
+  })();
+</script>
