@@ -29,7 +29,9 @@ AI [made code cheap](/chop-history#hyper-personalized-software), so I can build 
 
 [Context Grabber](/side-quests#context-grabber) started as an iPhone app that exports my health and location data, so my AI coach can see my body as well as my words. The rewrite, Grabber Native, kept growing. It has a whiteboard on the iPad where my coach draws back, and an article reader with a chat for each article.
 
-[Cockpit](/larry-cockpit) is my decision dashboard. My coach files the decisions waiting on me into an inbox, and everything it makes for me lands next to the question that asked for it.
+The [Engine](/larry-cockpit), called the Cockpit until the end of 2026, is my decision dashboard. My coach files the decisions waiting on me into an inbox, and everything it makes for me lands next to the question that asked for it.
+
+Together the two have become [my everything app](/everything-app): what needs me, my magic tricks, my packing lists, my trips and my printers, all in one place.
 
 No product manager would ship either. Who else wants a dashboard inside their health exporter, or a coach that draws on their whiteboard? I didn't need to do user research, because I prompt it, I use it, and I know right away if it's wrong.
 
