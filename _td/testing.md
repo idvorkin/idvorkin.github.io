@@ -45,6 +45,7 @@ If it's not tested, it doesn't work. When your tests passing lets you deploy wit
 Software needs to work, and if it's not tested, it doesn't work. In the rare event it works today, I assure you it'll stop working after you make a change. If you can't make a change safely, your system will go to shit instantly.
 
 Making code testable forces better design:
+
 - Small, focused functions with clear inputs and outputs
 - Separation of concerns - business logic separate from UI/database/external services
 - Dependency injection instead of global state
@@ -102,6 +103,7 @@ Very related to [design](/design)
 - **Regression Role**: Catches integration breakages between components
 
 #### The Humble Object Pattern
+
 When dealing with external dependencies that are hard to test (like UI, hardware, etc.):
 
 1. Extract all logic from the hard-to-test component into a testable service
@@ -109,16 +111,17 @@ When dealing with external dependencies that are hard to test (like UI, hardware
 3. The humble component becomes a thin adapter that's so simple it may not need tests
 
 **Example**:
+
 - Instead of testing UI rendering directly, extract business logic into a testable view model
 - UI component becomes a simple "humble" translator between view model and screen
 
 **Common uses**:
+
 - UI rendering
 - Hardware interfaces
 - File system operations
 - Network calls
 - Database access
-
 
 ### Snapshot Tests - Validating UX
 
@@ -128,7 +131,6 @@ When dealing with external dependencies that are hard to test (like UI, hardware
 - **Maintenance**: Updates needed when intentional changes occur
 - **Example**: Capturing rendered HTML of a React component
 - **Regression Role**: Catches unintended changes in output format
-
 
 ### Unit Tests - The code does what the developer wants
 
@@ -199,6 +201,8 @@ This injects invalid or unexpected input data into the API and tries to crash th
 ### The role of a QA team
 
 ### Cost of tests vs cost of development
+
+Slow tests get skipped, and useless ones get trusted. [Useless Tests](/useless-tests) is what we found when a full run took six hours.
 
 ### Cost to change the tests
 
