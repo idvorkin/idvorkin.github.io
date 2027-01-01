@@ -30,6 +30,7 @@ import subprocess
 import sys
 import threading
 import time
+from collections.abc import Callable
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -60,12 +61,22 @@ class Watcher:
     """What Inotify and Kqueue share: self.fd turns readable on a change, and
     _read() returns the paths that changed, without those no build reads."""
 
+    def __init__(self) -> None:
+        self.woken, self._wake = os.pipe()
+
+    def wake(self, why: str) -> None:
+        """End wait() without a file change; `why` stands where the file's name would."""
+        os.write(self._wake, why.encode())
+
     def wait(self) -> list[Path]:
         """Block until something changed, then gather the whole burst."""
         changed: list[Path] = []
         timeout = None
-        while select.select([self.fd], [], [], timeout)[0]:
-            changed += self._read()
+        while ready := select.select([self.fd, self.woken], [], [], timeout)[0]:
+            if self.fd in ready:
+                changed += self._read()
+            if self.woken in ready:
+                changed.append(Path(os.read(self.woken, 4096).decode()))
             timeout = QUIET
             if not changed:
                 timeout = None  # only ignored names so far: keep waiting
@@ -76,6 +87,7 @@ class Inotify(Watcher):
     """Linux: just enough of inotify(7) through libc, no dependency."""
 
     def __init__(self):
+        super().__init__()
         self.libc = ctypes.CDLL(None, use_errno=True)
         self.fd = self.libc.inotify_init1(os.O_CLOEXEC)
         if self.fd < 0:
@@ -119,6 +131,7 @@ class Kqueue(Watcher):
     tells which."""
 
     def __init__(self):
+        super().__init__()
         # A Mac shell allows 256 open files by default.
         soft, hard = resource.getrlimit(resource.RLIMIT_NOFILE)
         if soft < 10240:
@@ -241,10 +254,11 @@ class DevBanner:
     (diff_base.py). The changed pages are re-read before every build, so the
     first save of a post shows its "Diff vs main"; the PR is looked up off
     the rebuild path (a gh call costs about a rebuild), once a minute until
-    one turns up, and the next build shows it."""
+    one turns up, and then `found` is called so a build shows it at once."""
 
-    def __init__(self, src: Path):
+    def __init__(self, src: Path, found: Callable[[str], None]):
         self.src = src
+        self.found = found
         self.branch = (
             os.environ.get("BRANCH")
             or diff_base.git(src, "rev-parse", "--abbrev-ref", "HEAD").strip()
@@ -266,6 +280,7 @@ class DevBanner:
             self.pr = diff_base.pr_number(self.src, self.branch)
             if self.pr is None:
                 time.sleep(60)
+        self.found(f"pull request {self.pr}")
 
     def build(self, cache: convert.Cache) -> dict:
         sha, pages = diff_base.changed(self.src, self.branch)
@@ -283,8 +298,8 @@ def die_with_parent() -> None:
 def main() -> None:
     port = sys.argv[1]
     src = build.SRC
-    banner = DevBanner(src)
     notify = Kqueue() if MAC else Inotify()
+    banner = DevBanner(src, notify.wake)
     notify.add(src, root=True)
     for t in TREES:
         if (src / t).is_dir():
