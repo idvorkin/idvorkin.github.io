@@ -50,7 +50,7 @@ their headings. {% endcomment %}
   (() => {
     const button = document.querySelector(".year-results-toggle");
     const label = button.textContent;
-    button.addEventListener("click", () => {
+    const toggle = () => {
       const body = document.querySelector(".year-result").parentElement;
       const on = body.classList.toggle("year-results-only");
       const open = []; // headings above the current block, outermost first
@@ -68,6 +68,16 @@ their headings. {% endcomment %}
       }
       button.setAttribute("aria-pressed", String(on));
       button.textContent = on ? "Show the whole plan" : label;
+      return on;
+    };
+    button.addEventListener("click", () => {
+      const url = new URL(location.href);
+      if (toggle()) url.searchParams.set("show", "results");
+      else url.searchParams.delete("show");
+      history.replaceState(history.state, "", url); // so the link can be shared
     });
+    // ?show=results opens folded. The script runs before the rest of the page exists, so wait for it.
+    if (new URLSearchParams(location.search).get("show") === "results")
+      document.addEventListener("DOMContentLoaded", toggle);
   })();
 </script>

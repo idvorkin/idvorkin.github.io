@@ -19,6 +19,7 @@ You don't really understand something until you can play with it. That's the pre
 <!-- prettier-ignore-start -->
 <!-- vim-markdown-toc-start -->
 
+- [Vibe Learning](#vibe-learning)
 - [Why Now: AI Changed Everything](#why-now-ai-changed-everything)
   - [AI Makes Explainers Trivially Easy to Build](#ai-makes-explainers-trivially-easy-to-build)
   - [AI Makes Explainers Critically Necessary](#ai-makes-explainers-critically-necessary)
@@ -37,6 +38,12 @@ You don't really understand something until you can play with it. That's the pre
 <!-- prettier-ignore-end -->
 
 {% include alert.html content="Why you should be doing this now: AI made explainers both trivially easy to build AND critically necessary. If you're [CHOPing](/chop) and not building explainers, you're accumulating [cognitive debt](/ai-native-vocab#cognitive-debt) you'll never pay down." style="warning" %}
+
+## Vibe Learning
+
+Vibe learning is having AI teach me concepts. For example, being able to understand quantum computing, or some new math stuff I don't understand. An explainer is a good way to do it, because I can play with the idea instead of just reading about it.
+
+It's not the same as being [the vibe novice](/vibe-novice). There I'm vibe coding in a domain I know nothing about, like 3D printing, and I want to make something. With vibe learning I want to understand something.
 
 ## Why Now: AI Changed Everything
 

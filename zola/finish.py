@@ -26,8 +26,8 @@ STUB = """<!DOCTYPE html>
   <meta charset="utf-8">
   <title>Redirecting&hellip;</title>
   <link rel="canonical" href="{u}">
-  <script>location="{u}"</script>
-  <meta http-equiv="refresh" content="0; url={u}">
+  <script>location="{u}"+location.search+location.hash</script>
+  <noscript><meta http-equiv="refresh" content="0; url={u}"></noscript>
   <meta name="robots" content="noindex">
   <h1>Redirecting&hellip;</h1>
   <a href="{u}">Click here if you are not redirected.</a>
