@@ -17,7 +17,7 @@ INSTRUCTIONS FOR CLAUDE — do not render
 - "I" is Igor. Larry, the AI coach, is "Larry".
 - Agents read this page for their own person: keep "Ideas to borrow" and "If you start today" as plain numbered lists that make sense without the pictures.
 - The web page is called the Engine. Until the end of 2026 it was the Cockpit, and some pictures still show that name. Say so once, in the first caption; titles of older posts keep it.
-- Pictures of the Engine and of the phone and watch apps come only from a copy with made-up data. Never photograph the live one.
+- Pictures of the Engine and of the phone and watch apps come only from a copy with made-up data. Never photograph the live one. The one exception, changed-by-larry.webp, is Igor's own screenshot, which Igor wants shown in full.
 -->
 
 {% include screenshots.html width="760" src1="everything-app/now.webp" size1="1600x987" alt1="The Engine's Now page. Left, Needs you: a card asks which color for the shed, with a picture of a red shed marked Larry's pick, a gray one, and Something else. Right, Going on: five things Larry is working on or has finished" caption1="Now: what needs me on the left, what Larry is doing on the right. The shed, the trip and the people in these pictures are made up, and the red SCRATCH label marks the made-up copy. This web page is the Engine. It was called the Cockpit until the end of 2026, and some pictures still say so." %}
@@ -29,6 +29,7 @@ INSTRUCTIONS FOR CLAUDE — do not render
 - [What it looks like](#what-it-looks-like)
   - [A question I can answer with one tap](#a-question-i-can-answer-with-one-tap)
   - [The same thing on my phone and my watch](#the-same-thing-on-my-phone-and-my-watch)
+  - [Little Larry drives it](#little-larry-drives-it)
   - [A call](#a-call)
   - [Whose turn it is](#whose-turn-it-is)
   - [Everything I've asked](#everything-ive-asked)
@@ -72,6 +73,12 @@ If you're the person, paste this:
 {% include screenshots.html width="320" src1="everything-app/phone-home.webp" size1="800x1288" alt1="The phone app's home screen: a grid of pictures on dark tiles, such as a raccoon on the phone, a stopwatch, a folded map, a playing card, two gravestones that say Igor, a mailbox and a raccoon at an easel" caption1="Home: a picture for every part, from a call to a gym timer to my own <a href='/eulogy'>eulogy</a>" src2="everything-app/phone-inbox.webp" size2="800x1288" alt2="The Inbox on the phone: a button that goes through the two quick questions, then the shed question with its pictures" caption2="The Inbox, with the same shed" %}
 
 {% include screenshots.html width="220" src1="everything-app/watch-choice.webp" size1="416x496" alt1="On a watch: Which paint for the shed? Barn red, marked Recommended, and Done" caption1="The question on my watch" src2="everything-app/watch-undo.webp" size2="416x496" alt2="On a watch: Barn red with a check mark, and an Undo button" caption2="Answered, with a way back" %}
+
+### Little Larry drives it
+
+I said the bug button should go from my home screen. Larry took it off, and my phone never needed a new version. Larry can move or hide buttons, change a setting, add a place or open a screen. Each change stays on a list in the app, with an Undo.
+
+{% include screenshots.html width="420" src1="everything-app/changed-by-larry.webp" size1="1000x1070" alt1="A screen titled Changed by Larry with three lines, each with an Undo button: Larry changed Home screen hidden, Take the bug tile off the main screen; Larry added 1 place and changed 1, Milstead and Flow Fitness are two places now; Larry added 4 places, Your four places are back. Below them: Ask Larry in a chat to put a place back, change a setting or open a screen. He can't delete, share or start anything" caption1="What Larry changed, and what Larry can't do" %}
 
 ### A call
 
@@ -121,7 +128,7 @@ My hat has a small LED sign on it, 32 dots wide and 16 high. In my phone app I p
 
 ### My meditation
 
-The phone app leads me through [Sky Breathing](/breath): a voice says each breath, a circle fills and empties with it, and the screen counts what's left. The minutes go to Apple Health as meditation. They also count for [Calm like water](/affirmations#calm-like-water-be-present-this-too-shall-pass-work-the-problem), one of my affirmations, in Game of Life, my character sheet in the app. That point is still added by hand; Larry is making it count by itself.
+The phone app leads me through [Sky Breathing](/breath): a voice says each breath, a circle fills and empties with it, and the screen counts what's left. The minutes go to Apple Health as meditation. They also count for [Calm like water](/affirmations#calm-like-water-be-present-this-too-shall-pass-work-the-problem), one of my affirmations, in Game of Life, my character sheet in the app. That point now counts by itself.
 
 {% include screenshots.html width="300" src1="everything-app/breathing.webp" size1="412x772" alt1="A dark breathing screen: step 4 of 5, The rhythm, round 1 of 3. A circle two thirds full says Inhale. Below it: 20 breaths left, 22:58 left, and the buttons End and Skip" caption1="I follow the circle, or close my eyes and follow the voice" %}
 
