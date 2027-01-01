@@ -7,9 +7,12 @@ tags:
   - how igor ticks
   - emotional intelligence
 permalink: /mind-at-work
+imagefeatureblob: blog/raccoon-body-at-home-mind-at-work.webp
 ---
 
 I have a problem, an [addiction](/addiction), an addiction so detrimental to quality of life, it should be described as a disease. This disease is not being present. There are many symptoms of the disease, but today I'm going to talk about my most frequent symptoms, my body at home, but my mind at work.
+
+{% include blob_image_float_right.html src="blog/raccoon-body-at-home-mind-at-work.webp" alt="Felt raccoon in rainbow glasses and a HOME shirt slumped in an armchair, its head open like a lid, while its brain floats off in a necktie and types on a laptop" %}
 
 Imagine if you had to work 80 hours a week, every week, but you wasted 40 of those hours being stuck and making no progress. That's what happens when my body is at home, but my mind is at work. It's obvious this flares up when things are going poorly at work, and non-obvious when things are going well. Having my mind at work is a waste - my life outside of work suffers, and no work is completed. Ironically, work suffers because you never clear your head.
 
