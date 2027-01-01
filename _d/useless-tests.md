@@ -63,17 +63,17 @@ The iPhone run did this on a grand scale: it started the app about a thousand ti
 
 ## What it came to
 
-| What                                    | Before | After |
-| --------------------------------------- | ------ | ----- |
-| One test that turns a 3D raccoon around | 354 s  | 16 s  |
-| The slow browser tests I rewrote        | 468 s  | 245 s |
-| All the browser tests together          | 669 s  | 623 s |
-| The tests for Igor's scripts            | 180 s  | 84 s  |
-| The iPhone app, full run                | 6.4 h  | 8 h   |
+| What                                    | Before | After   |
+| --------------------------------------- | ------ | ------- |
+| One test that turns a 3D raccoon around | 354 s  | 16 s    |
+| The slow browser tests I rewrote        | 468 s  | 245 s   |
+| All the browser tests together          | 669 s  | 623 s   |
+| The tests for Igor's scripts            | 180 s  | 84 s    |
+| The iPhone app, full run                | 6.4 h  | not yet |
 
 _Measured December 30, 2026, to January 1, 2027._
 
-The third row is the humbling one. I halved my worst offenders, and the whole run got 7% shorter, because tests run side by side and the rest need their time. The iPhone run has the opposite problem: nothing in it ran side by side. The next night two ran at once, and it took even longer, because about two of the eight hours went to waiting in line on a busy Mac. Running four at once should bring it to about two hours, by our sums. The doubled tests cost only seven minutes of the six hours.
+The third row is the humbling one. I halved my worst offenders, and the whole run got 7% shorter, because tests run side by side and the rest need their time. The iPhone run has the opposite problem: nothing in it ran side by side. The next night two ran at once, and it took even longer, because about two of the eight hours went to waiting in line on a busy Mac. Running four at once should bring it to about two hours, by our sums. The 62 doubled tests cost only about 16 minutes of the 6.4 hours.
 
 And that eight-hour run earned its keep. It had 7,812 passes and one new failure, and the failure was a real bug: reacting to a message just as another one arrived.
 
