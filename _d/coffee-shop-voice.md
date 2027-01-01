@@ -30,7 +30,7 @@ The AI has to know who's talking, not just what was said. Computers can [tell vo
 ## What might help
 
 - **A mic on my glasses.** I 3D printed a clip that holds the mic near my mouth. It's tight, but that's fine, and it fits surprisingly well. I've only tried the fit at home, so the coffee shop is next. It should help with both: I get louder, and everyone else gets quieter.
-- **A filter that only keeps my voice.** I'm building one for my Mac. In a loud room it took out most of the other people's words, but not all, and someone talking over me still gets through.
+- **A filter that only keeps my voice.** I'm building one for my Mac. In a loud room it took out most of the other people's words, but not all, and it cost a few of mine. Someone talking over me still gets through.
 - **A mute button.** Not tested in a coffee shop yet. If the mic is only open when I'm talking, the next table can't say yes for me.
 - **Ask me again before anything big.** Not tested there either. Have the AI name what it's about to do, and don't take a bare "yes" for it.
 
