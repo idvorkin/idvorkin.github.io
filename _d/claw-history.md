@@ -84,7 +84,9 @@ Larry asked me for every decision in our chat, and I lost them. So in two days h
 
 ## September 2026: Larry turns into a ticket system, and back
 
-The model under Larry changed, and he started answering in ticket numbers. The work got done, and I stopped liking him. The next model brought him back. I learned that [how an agent talks to me](/interaction-model) matters as much as what it can do.
+With Opus 5, Larry started to speak gibberish: ticket numbers, commit codes and task names. The work got done, and I stopped liking him. Opus 5.5 brought him back to being wonderful! I learned that [how an agent talks to me](/interaction-model) matters as much as what it can do.
+
+{% include den_strip.html num="9" %}
 
 ## Fall 2026: I call, and we draw
 
