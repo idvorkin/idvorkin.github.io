@@ -853,7 +853,7 @@ Just jot down a few rough thoughts and grab some face-to-face time with me. We'l
 
 Often, when folks think of career development, they fixate on their job title and compensation. Those aspects are important, but I encourage folks I support that career is only [one aspect of life](https://bit.ly/igor-wlb-manifesto), and they should look at their life holistically
 
-{%include blob_image.html src="blog/career-convo.svg" %}
+{%include blob_image.html src="blog/career-convo.svg" alt="Two pie charts. A normal career chat is job title and compensation. A big picture career chat also has health, hobbies, and friends and family." %}
 
 ### How do you have a difficult conversation
 
