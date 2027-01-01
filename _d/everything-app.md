@@ -44,6 +44,7 @@ INSTRUCTIONS FOR CLAUDE — do not render
   - [A comment on any page](#a-comment-on-any-page)
   - [A pause button for everything that runs by itself](#a-pause-button-for-everything-that-runs-by-itself)
   - [Every computer on one page](#every-computer-on-one-page)
+  - [What changes together](#what-changes-together)
 - [How it's built](#how-its-built)
 - [Ideas to borrow](#ideas-to-borrow)
 - [Rules Larry follows](#rules-larry-follows)
@@ -152,6 +153,10 @@ The phone app leads me through [Sky Breathing](/breath): a voice says each breat
 
 {% include screenshots.html width="700" src1="everything-app/machines.webp" size1="1600x821" alt1="A page about three computers. The one called studio is open: memory, disk, power and network, the agents working on it, and its servers. One called garage has not been heard from since the morning" caption1="Three computers, how busy each one is, and which one went quiet." %}
 
+### What changes together
+
+On a call I said I'd done my morning routine, and nothing counted it. So Larry keeps a graph: when one thing changes, it lists what else has to. A call can change my [affirmations](/affirmations), my weight or a date with a friend. Every five minutes a watcher gives new calls and chats to a small model, which looks for things I said that belong on one of those lists. Larry checks each find before it counts. In the first test, on lines I'd really said, it found 17 of 18 and made up 3. Every miss goes into the test.
+
 ## How it's built
 
 One long-running coding agent session, Larry, runs on a Linux VM. The Engine, a private web page, is where the two of us meet. My phone, watch and tablet, voice calls and a messaging bot all lead into the same threads. All of it is reachable only over a private network ([Tailscale](/ai-cockpit#tailscale---the-network)).
@@ -192,6 +197,7 @@ Larry ranked them, best first.
 19. **Pause buttons for all automation.** One page lists every scheduled job, its last result, and what stops working if I pause it.
 20. **A page for each hobby.** Mine lists every magic trick, how ready it is, and which pocket the props go in.
 21. **Your own page for a gadget.** My LED hat came with an app. The agent wrote a page that talks to the hat, so I can ask for whatever is missing.
+22. **A graph of what changes together.** When one thing changes, the agent looks up what else has to, and does it. A link that was missed goes into the graph.
 
 ## Rules Larry follows
 
