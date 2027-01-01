@@ -237,7 +237,7 @@ Humorous side note: after a coding binge where I did 60 hours of vibing two week
 
 ### The Coffee Shop
 
-Unfortunately I can't use voice here, but I really enjoy being at a coffee shop - seeing the people, the ambient noise, all that jazz. There's something about the energy of a public space that keeps me focused.
+Unfortunately I can't use voice here ([yet, here's what I've tried](/coffee-shop-voice)), but I really enjoy being at a coffee shop - seeing the people, the ambient noise, all that jazz. There's something about the energy of a public space that keeps me focused.
 
 ### The Desktop Setup
 
