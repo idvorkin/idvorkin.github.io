@@ -197,6 +197,9 @@ https://css-tricks.com/line-clampin/
 /* Float-right blog images that remain readable on mobile */
 .float-right-img {
   float: right;
+  /* Stay on top of an alert box that runs under the picture. */
+  position: relative;
+  z-index: 1;
   /* Smaller on desktop: between 140px and 220px, ~20% of content width */
   max-width: clamp(140px, 20%, 220px);
   width: 100%;
