@@ -164,7 +164,7 @@ That's my job 1. He doesn't get into checking agents that are part of the produc
 
 ### Kun Chen, December 2026
 
-Kun makes no-mistakes and Infinitary, and used to be an L8 engineer at Meta. How he sums up his day at the end of [Agentic Engineering: State of the Art](https://youtu.be/qAfbI1Y8hzk?t=7385) (December 13):
+Kun makes no-mistakes and [Infinitary](/infinitary), and used to be an L8 engineer at Meta. How he sums up his day at the end of [Agentic Engineering: State of the Art](https://youtu.be/qAfbI1Y8hzk?t=7385) (December 13):
 
 > How I articulate inputs to a single orchestrator first mate. How I apply my judgment and give feedback to the agent one decision at a time.
 

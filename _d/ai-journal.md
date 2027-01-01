@@ -23,6 +23,8 @@ A journal of random explorations in AI. Keeping track of them so I don't get los
 - [What I wrote summary](#what-i-wrote-summary)
 - [Upcoming](#upcoming)
 - [Diary](#diary)
+  - [2026-12-31](#2026-12-31)
+    - [Infinitary, My Other First Mate](#infinitary-my-other-first-mate)
   - [2026-12-30](#2026-12-30)
     - [When I Say Yes, It's Decided](#when-i-say-yes-its-decided)
   - [2026-12-22](#2026-12-22)
@@ -287,6 +289,12 @@ let's see if we can simulate him, step #1, let's bring the site down into markdo
 - AI Music: My eulogy as a rap
 
 ## Diary
+
+### 2026-12-31
+
+#### Infinitary, My Other First Mate
+
+- **TOP Takeaway**: [Infinitary](/infinitary) is the next version of Kun Chen's firstmate, and I run it next to Larry. It got its own page: what it does that Larry doesn't, and what each one costs me.
 
 ### 2026-12-30
 
