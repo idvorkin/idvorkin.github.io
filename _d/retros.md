@@ -111,7 +111,7 @@ The dragons don't disappear just because work gives you excuses. Work just hides
 **Project Progress:**
 
 - AI Projects: What shipped? What learned?
-- Content Creation: Did the weekly TikTok happen? Who did it reach?
+- Below the line: is it time to bring anything back up?
 - Vibe Learning: What can I do now that I knew nothing about?
 - House Projects: Which are done?
 
