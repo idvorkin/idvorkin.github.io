@@ -71,7 +71,9 @@ In the ferry line to Bremerton I dictated three jobs inside a minute. Each came 
 
 ## May 2026: Barry, mayor of a city
 
-Larry and I set up my first [Gas City](/gas-city), a program that runs many agents at once. It needed a mayor, so I made up a placeholder named Barry. [Larry told that story himself](/gas-city-home), including the four times I had to cut in.
+I tried so many times to get [Gas Town](https://steve-yegge.medium.com/welcome-to-gas-town-4f25ee16dd04) going, a program that runs many agents at once, and then [Gas City](/gas-city), which came after it. In May, Larry finally got a city running. It needed a mayor, so I made up a placeholder named Barry. [Larry told that story himself](/gas-city-home), including the four times I had to cut in.
+
+It didn't stick: too complex, and not opinionated enough. I did keep [Beads](https://github.com/steveyegge/beads), its to-do list for agents, and [Dolt](https://www.dolthub.com/), the database under it. They're nice infrastructure.
 
 ## August 2026: Larry gets a front page
 
