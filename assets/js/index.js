@@ -1062,7 +1062,11 @@ function ze(e = 0) {
     ".post-content img",
     "article img",
     ".markdown-body img",
-    "main img"
+    "main img",
+    ".screenshots img",
+    // screenshots.html: figures, not paragraphs
+    ".picture-stack img"
+    // blob_image_stack_float_right.html
   ], n = document.querySelectorAll(t.join(", "));
   console.log(`🔍 Found ${n.length} images to process`);
   let o = 0;

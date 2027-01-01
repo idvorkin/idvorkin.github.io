@@ -47,6 +47,8 @@ export function enableImageZoom(retryCount = 0) {
     "article img",
     ".markdown-body img",
     "main img",
+    ".screenshots img", // screenshots.html: figures, not paragraphs
+    ".picture-stack img", // blob_image_stack_float_right.html
   ];
 
   const images = document.querySelectorAll(contentSelectors.join(", "));
