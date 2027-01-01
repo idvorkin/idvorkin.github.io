@@ -22,7 +22,7 @@ When you work at a tech company and receive RSUs, it's easy to accidentally beco
 <strong>Interactive Calculator:</strong> Use the <a href="https://tax-calculator-mu-nine.vercel.app/" target="_blank">Tax Calculator</a> to plug in your actual numbers and get personalized tax estimates for your specific situation!
 </div>
 
-<figure class="float-end w-50 ms-3 mb-3">
+<figure class="float-img float-end w-50 ms-3 mb-3">
   <img
     src="https://raw.githubusercontent.com/idvorkin/ipaste/main/20250803_104012.webp"
     alt="Market concentration treemap showing the dominance of AAPL, NVDA, MSFT, AMZN, GOOG, META, and TSLA in the index"
