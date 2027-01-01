@@ -2,6 +2,7 @@
 layout: post
 title: "Voice Calls in a Coffee Shop: Two Problems, Not One"
 permalink: /coffee-shop-voice
+imagefeatureblob: blog/igor-mic-clip-glasses.webp
 tags:
   - ai
   - how igor chops
@@ -9,9 +10,7 @@ tags:
 
 I talk to my agents on a [voice call](/creating-at-the-speed-of-thought#two-channels-at-once), but in a coffee shop [I can't use voice](/how-igor-chops#the-coffee-shop). It's really two problems: the noise, and the other people. They need different fixes.
 
-<!-- TODO before publishing: move this picture to the blob repo, and set imagefeatureblob to it. -->
-
-<img src="/images/draft/mic-clip.jpg" alt="Igor in rainbow glasses with a red 3D printed clip on the arm, holding a small white microphone beside the cheek" style="float:right;width:45%;max-width:320px;margin:0 0 1em 1em;border-radius:4px;" />
+{% include blob_image_float_right.html src="blog/igor-mic-clip-glasses.webp" alt="Igor in rainbow glasses with a red 3D printed clip on the arm, holding a small white microphone beside the cheek" %}
 
 {% include ai-slop.html percent="90" %}
 
@@ -29,15 +28,13 @@ I talk to my agents on a [voice call](/creating-at-the-speed-of-thought#two-chan
 
 Here's the design: the longest arm should put the mic 5.5 cm from my mouth. In the picture of me it's still hanging by my ear, so I need to turn it forward.
 
-<img src="/images/draft/mic-clip-design.webp" alt="Drawing of the mic clip on glasses from the side and the front: an arm from the temple to beside the mouth, turning in steps of 15 degrees, with the mic 5.5 cm from the mouth on the longest arm" style="max-width:100%;width:420px;height:auto;border-radius:4px;" />
+<img src="https://github.com/idvorkin/blob/raw/master/blog/mic-clip-glasses-design.webp" alt="Drawing of the mic clip on glasses from the side and the front: an arm from the temple to beside the mouth, turning in steps of 15 degrees, with the mic 5.5 cm from the mouth on the longest arm" style="max-width:100%;width:420px;height:auto;border-radius:4px;" />
 
 I'm a little obsessed with this, so I built [Audio Debugger](https://github.com/idvorkin/audio-debugger) to record all my mics at once and score them:
 
-<img src="/images/draft/mic-compare.webp" alt="Audio Debugger comparing four mics recorded at once: S70 on USB scores 100, the MacBook Air mic 97, AirPods 95 with 7 dropouts, and Private Mic 85 with 23, above their waveforms and spectrum" style="max-width:100%;height:auto;border-radius:4px;" />
+<img src="https://github.com/idvorkin/blob/raw/master/blog/audio-debugger-mic-compare.webp" alt="Audio Debugger comparing four mics recorded at once: S70 on USB scores 100, the MacBook Air mic 97, AirPods 95 with 7 dropouts, and Private Mic 85 with 23, above their waveforms and spectrum" style="max-width:100%;height:auto;border-radius:4px;" />
 
 The mic on my glasses (the S70) won with no dropouts. My AirPods were the loudest over the noise, but they dropped bits of speech and lose everything above 12 kHz. This was at home, with nobody else talking, so it says nothing yet about problem two.
-
-<!-- TODO(igor): After a coffee shop call with the clip: did it work? -->
 
 ## What I've tried: software
 
