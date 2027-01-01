@@ -79,6 +79,8 @@ For how the topics fit together, see my [AI interests map](/ai-interests-map).
 
 {%include summarize-page.html src="/claw" %}
 
+{%include summarize-page.html src="/claw-history" %}
+
 {%include summarize-page.html src="/gas-city" %}
 
 {%include summarize-page.html src="/gas-city-home" %}

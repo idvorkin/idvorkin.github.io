@@ -13,7 +13,7 @@ redirect_from:
   - /three-claws
 ---
 
-Here's my concrete setup. I run three [claws](/claw), persistent AI entities with names, memory, and a domain each: life, work, transportation. This post is the roster, so I can link straight to it when something I made is signed by one of them, and the argument for why I build my own rather than running something off the shelf. If you want the "what is a claw" background first, read [/claw](/claw); this is the instance, not the theory.
+Here's my concrete setup. I run three [claws](/claw), persistent AI entities with names, memory, and a domain each: life, work, transportation. This post is the roster, so I can link straight to it when something I made is signed by one of them, and the argument for why I build my own rather than running something off the shelf. If you want the "what is a claw" background first, read [/claw](/claw); this is the instance, not the theory. How they came to be, year by year, is in [A History of My Claws](/claw-history).
 
 {% include ai-slop.html percent="55" %}
 
