@@ -10,6 +10,8 @@ tags:
 
 Everyone can code now, except they can't. I'm a coder, so I look at vibe coding and it's amazing, AI can do anything. Then I try the same thing in 3D printing, where I'm the novice, and I can see where people get stuck. So why can't a novice [create at the speed of thought](/creating-at-the-speed-of-thought), and how do you get them there as fast as possible?
 
+The vibe novice is about being able to vibe code in a domain I know nothing about. Having AI teach me a concept, like quantum computing, is a different thing. I call that [vibe learning](/explainers#vibe-learning).
+
 {% include ai-slop.html percent="90" %}
 
 {% include alert.html content="This is an open brainstorming piece. I'm still working out what I'm trying to say." style="info" %}
@@ -64,7 +66,7 @@ This is where I think AI can move you along. You can use [AI to train you](/ai-o
 
 The details probably change with the domain.
 
-Say I don't know anything about quantum physics. How are you going to teach it to me when I don't even know what to ask? People who make courses have to think about that. Maybe AI could start by giving me a lot of quick true/false questions. I'd like to figure this out, because my own [explainers](/explainers) aren't usually great.
+Say I don't know anything about quantum physics. How are you going to teach it to me when I don't even know what to ask? People who make courses have to think about that. Maybe AI could start by giving me a lot of quick true/false questions. I'd like to figure this out, because my own [explainers](/explainers) aren't usually great. That's the [vibe learning](/explainers#vibe-learning) half of the problem.
 
 ## You still need the reps
 
