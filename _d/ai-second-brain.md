@@ -203,7 +203,7 @@ You need _some_ system for capture. But you don't need an elaborate organization
 
 The AI second brain isn't complete. Real gaps remain:
 
-- **Memory across conversations is fragile.** Context windows end. Sessions expire. Important context gets lost between conversations unless you explicitly persist it.
+- **Memory across conversations is fragile.** Context windows end. Sessions expire. Important context gets lost between conversations unless you explicitly persist it. [My everything app](/everything-app#what-changes-together) now has a graph of what should change when something else does, and a watcher that reads my calls and chats for updates nobody wrote down. It still misses some.
 - **No unified layer across tools.** My blog, chat history, health data, email, and documents all live in different systems. There's no single AI that can see across all of them simultaneously.
 - **Privacy and trust tension.** The more AI knows about you, the more useful it is. Also the more risky. Where does your second brain live? Who can access it? This is unresolved. When researchers tested [assistants that remember you](https://idvorkin-ai-tools.github.io/agentic-privacy-field-map/guide/bridge.html), every model told something to someone who shouldn't have heard it.
 - **Capture is still mostly manual.** I have to paste links into Randy, write journal entries, push code. The debrief still requires initiative. Ambient capture (AI that listens and captures automatically) exists but raises its own questions.
