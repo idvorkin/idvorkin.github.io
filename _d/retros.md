@@ -47,7 +47,6 @@ The dragons don't disappear just because work gives you excuses. Work just hides
 - Sleep window (9pm-5am): X/7 nights
 - Meditation: X/5 days
 - Balloons: X/5 days
-- Home by 6pm: X/5 days
 - Weight, and did I skip the junk food?
 
 **Adjust for next week:** What blocked me? What needs protection from work demands?
