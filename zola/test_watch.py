@@ -58,7 +58,7 @@ def free_port() -> int:
 
 
 class Preview:
-    def __init__(self, tmp: Path, python: str):
+    def __init__(self, tmp: Path, python: str, **more: str):
         self.site, self.port = tmp / "site", free_port()
         self.log = tmp / "log"
         work = tmp / "work"
@@ -76,6 +76,7 @@ class Preview:
             "CONVERT_PY": "1",
             "PAGEFIND": "",
             "JEKYLL_CONFIG": "_config.yml",
+            **more,
         }
         with self.log.open("w") as log:
             self.loop = subprocess.Popen(
@@ -116,8 +117,7 @@ class Preview:
         tmp.rename(p)
 
 
-@pytest.fixture
-def preview(tmp_path: Path, python: str) -> Iterator[Preview]:
+def small_site(tmp_path: Path) -> Path:
     site = tmp_path / "site"
     for d in "_d _posts _td _ig66 _test _data _includes images".split():
         (site / d).mkdir(parents=True)
@@ -135,15 +135,25 @@ def preview(tmp_path: Path, python: str) -> Iterator[Preview]:
     git(site, "commit", "-qm", "main")
     git(site, "update-ref", "refs/remotes/origin/main", "HEAD")
     git(site, "checkout", "-qb", "feature")
-    p = Preview(tmp_path, python)
-    p.until("the start", lambda: p.loop.poll() is not None or bool(p.get("/one")))
-    assert p.loop.poll() is None, f"the loop died:\n{p.log.read_text()}"
-    yield p
+    return site
+
+
+def stop(p: Preview) -> None:
     try:
         os.killpg(p.loop.pid, signal.SIGKILL)
     except (ProcessLookupError, PermissionError):
         pass  # all gone; macOS says EPERM while the dead loop is not reaped
     p.loop.wait()
+
+
+@pytest.fixture
+def preview(tmp_path: Path, python: str) -> Iterator[Preview]:
+    small_site(tmp_path)
+    p = Preview(tmp_path, python)
+    p.until("the start", lambda: p.loop.poll() is not None or bool(p.get("/one")))
+    assert p.loop.poll() is None, f"the loop died:\n{p.log.read_text()}"
+    yield p
+    stop(p)
 
 
 def test_every_kind_of_save_is_served(preview: Preview):
@@ -216,3 +226,23 @@ def test_ten_browsers_at_once_are_all_answered(preview: Preview):
             browser.sendall(b"GET /one HTTP/1.0\r\n\r\n")
             answers.append(browser.recv(12))
     assert answers == [b"HTTP/1.0 200"] * 60
+
+
+def test_a_pull_request_opened_later_shows_without_a_save(tmp_path: Path, python: str):
+    """A preview is often up before its pull request. The number has to reach the
+    page by itself: nobody edits a post that is waiting to be read."""
+    site = small_site(tmp_path)
+    write(site / "_d/one.md", post("/one", "PR {{ site.data.git.pr_number }}."))
+    opened, gh = tmp_path / "opened", tmp_path / "bin/gh"
+    write(gh, f"#!/bin/sh\nwhile [ ! -e '{opened}' ]; do sleep 0.1; done\necho 1297\n")
+    gh.chmod(0o755)
+    p = Preview(
+        tmp_path, python, PR_NUMBER="", PATH=f"{gh.parent}:{os.environ['PATH']}"
+    )
+    try:
+        p.shows("/one", "PR .")
+        opened.touch()
+        p.shows("/one", "PR 1297.")
+        p.until("its rebuild", lambda: p.rebuilds() == ["pull request 1297"])
+    finally:
+        stop(p)
