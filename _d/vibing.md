@@ -28,6 +28,7 @@ I've been spending a lot of time vibing with agents — coding, writing, sometim
   - [Addiction qualities](#addiction-qualities)
   - [Loss of awareness in flow](#loss-of-awareness-in-flow)
   - [All game show, no hammock](#all-game-show-no-hammock)
+  - [Condescending models](#condescending-models)
   - [Fear of the future as fuel](#fear-of-the-future-as-fuel)
   - [Burnout](#burnout)
 - [Related Notes](#related-notes)
@@ -93,6 +94,10 @@ Perpetual flow erodes the question of whether you'd be proud of where you're flo
 ### All game show, no hammock
 
 [Sean Goedecke describes](https://www.seangoedecke.com/how-to-keep-thinking/) working with agents as a frenetic game show — the host keeps flipping cards (is this schema change right? does this architecture pass the smell test?) and you answer as fast as you can. It's not mindless, but it's all skimming and judging, and he worries it biases the mental toolkit away from the slow "hammock time" deep thought needs. He's also honest about why you can't just slow down: close-reading LLM output is miserable, and when your company hands you a solve-it-ten-times-faster button, not pressing it means losing to the peers who do. His defense is writing in your own words and reading dense books; mine is [the morning journal](/process-journal) plus this blog — see [Writing in the age of AI](/writing#writing-in-the-age-of-ai). The trap flow hides: it feels like thinking hard when mostly it's judging fast.
+
+### Condescending models
+
+The flow breaks when the model decides it knows better than me and doesn't say so. That got annoying enough for [its own page](/condescending-models).
 
 ### Fear of the future as fuel
 
