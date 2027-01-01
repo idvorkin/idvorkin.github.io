@@ -16,10 +16,11 @@ I have one app for everything: what needs me, what my AI is working on, my magic
 INSTRUCTIONS FOR CLAUDE — do not render
 - "I" is Igor. Larry, the AI coach, is "Larry".
 - Agents read this page for their own person: keep "Ideas to borrow" and "If you start today" as plain numbered lists that make sense without the pictures.
-- Pictures of the Cockpit and of the phone and watch apps come only from a copy with made-up data. Never photograph the live one.
+- The web page is called the Engine. Until the end of 2026 it was the Cockpit, and some pictures still show that name. Say so once, in the first caption; titles of older posts keep it.
+- Pictures of the Engine and of the phone and watch apps come only from a copy with made-up data. Never photograph the live one.
 -->
 
-{% include screenshots.html width="760" src1="everything-app/now.webp" size1="1600x987" alt1="The Cockpit's Now page. Left, Needs you: a card asks which color for the shed, with a picture of a red shed marked Larry's pick, a gray one, and Something else. Right, Going on: five things Larry is working on or has finished" caption1="Now: what needs me on the left, what Larry is doing on the right. The shed, the trip and the people in these pictures are made up, and the red SCRATCH label marks the made-up copy." %}
+{% include screenshots.html width="760" src1="everything-app/now.webp" size1="1600x987" alt1="The Engine's Now page. Left, Needs you: a card asks which color for the shed, with a picture of a red shed marked Larry's pick, a gray one, and Something else. Right, Going on: five things Larry is working on or has finished" caption1="Now: what needs me on the left, what Larry is doing on the right. The shed, the trip and the people in these pictures are made up, and the red SCRATCH label marks the made-up copy. This web page is the Engine. It was called the Cockpit until the end of 2026, and some pictures still say so." %}
 
 <!-- prettier-ignore-start -->
 <!-- vim-markdown-toc-start -->
@@ -35,6 +36,7 @@ INSTRUCTIONS FOR CLAUDE — do not render
   - [What I pack](#what-i-pack)
   - [My printers](#my-printers)
   - [My LCD timer](#my-lcd-timer)
+  - [My LED hat](#my-led-hat)
   - [My meditation](#my-meditation)
   - [One whiteboard, two pens](#one-whiteboard-two-pens)
   - [A trip, day by day](#a-trip-day-by-day)
@@ -111,6 +113,12 @@ A countdown for my Mac that looks like the LED clock on a gym wall. I type 5 0 0
 
 {% include screenshots.html width="560" src1="everything-app/lcd-timer.webp" size1="960x400" alt1="Glowing red seven-segment digits on black read 04:50, with PAUSEd in yellow above them" caption1="Paused at 4:50" %}
 
+### My LED hat
+
+My hat has a small LED sign on it, 32 dots wide and 16 high. In my phone app I pick a picture, type some words or draw with my finger, tap Send, and it's on the hat. I can also say what I want to see, and Claude draws it dot by dot.
+
+{% include screenshots.html width="300" src1="everything-app/led-hat-pictures.webp" size1="786x1480" alt1="The LED sign screen. On top, a red balloon dog made of round dots, as the hat will show it. Below it: a box to ask for a picture, ready-made ones such as a dancing raccoon and Merry Christmas, and a Send button" caption1="The top shows what the hat will show" src2="everything-app/led-hat-text.webp" size2="786x1480" alt2="The Text tab: the words Want a balloon? with a balloon at the end, scrolling over the dots with each letter in its own color. Below: small pictures to put in the words, and buttons for movement and speed" caption2="Words can scroll, with a color for each letter. Both pictures come from a test copy with a pretend hat." %}
+
 ### My meditation
 
 The phone app leads me through [Sky Breathing](/breath): a voice says each breath, a circle fills and empties with it, and the screen counts what's left. The minutes go to Apple Health as meditation. They also count for [Calm like water](/affirmations#calm-like-water-be-present-this-too-shall-pass-work-the-problem), one of my affirmations, in Game of Life, my character sheet in the app. That point is still added by hand; Larry is making it count by itself.
@@ -139,12 +147,12 @@ The phone app leads me through [Sky Breathing](/breath): a voice says each breat
 
 ## How it's built
 
-One long-running coding agent session, Larry, runs on a Linux VM. The Cockpit, a private web page, is where the two of us meet. My phone, watch and tablet, voice calls and a messaging bot all lead into the same threads. All of it is reachable only over a private network ([Tailscale](/ai-cockpit#tailscale---the-network)).
+One long-running coding agent session, Larry, runs on a Linux VM. The Engine, a private web page, is where the two of us meet. My phone, watch and tablet, voice calls and a messaging bot all lead into the same threads. All of it is reachable only over a private network ([Tailscale](/ai-cockpit#tailscale---the-network)).
 
 | Part         | What it is                                                                                                                                                      |
 | ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Agent        | One main Claude Code session that talks to me and sends helpers to do long work, each in its own git worktree                                                   |
-| Cockpit      | One Python server, standard library only, and plain HTML pages without a framework. A second small server carries the calls. The data is JSONL and SQLite files |
+| Engine       | One Python server, standard library only, and plain HTML pages without a framework. A second small server carries the calls. The data is JSONL and SQLite files |
 | Tracker      | `bd` (beads), an issue tracker that syncs through git. It's Larry's memory: every decision, task and chat hangs on an issue                                     |
 | Watchers     | One daemon with about 40 small jobs in a YAML file: new messages, PR comments, disk space, backups, weather                                                     |
 | Nudges       | A second daemon with a daily schedule: morning kickoff, exercise, journal, weekly review                                                                        |
@@ -176,6 +184,7 @@ Larry ranked them, best first.
 18. **Machines on one page.** Every computer reports its load, memory and running work, and heavy jobs go where there's room.
 19. **Pause buttons for all automation.** One page lists every scheduled job, its last result, and what stops working if I pause it.
 20. **A page for each hobby.** Mine lists every magic trick, how ready it is, and which pocket the props go in.
+21. **Your own page for a gadget.** My LED hat came with an app. The agent wrote a page that talks to the hat, so I can ask for whatever is missing.
 
 ## Rules Larry follows
 
