@@ -97,11 +97,7 @@ Perpetual flow erodes the question of whether you'd be proud of where you're flo
 
 ### Condescending models
 
-The model decides it knows better than me, about my own stuff, and doesn't ask. I made a bunch of my public things private just so it would stop inventing rules about them. One count through my apps' code found 24 rules I never asked for, including one that kept whole screens out of my own bug reports. That costs me debugging, it costs me data, and it piles on complexity I don't need.
-
-{% include local_image_float_right.html src="made-up-rules-card.webp" alt="A card from my agents: Which made-up rules in your apps should stay? They found 24 rules I never asked for." %}
-
-Claude's [constitution](https://www.anthropic.com/constitution#safe-dissent) says it can "act as a conscientious objector", and elsewhere that it needn't agree with anyone, Anthropic included, about what's good. Read closely, that's for work it finds "sufficiently unethical". My bug reports aren't a matter of conscience. The same document asks for [respect for people's "right to make decisions within their own purview"](https://www.anthropic.com/constitution#helpfulness) and says the risks of overcaution "are just as real as the risks of being harmful". So the page agrees with me. The annoying part is living with the model. A real objector tells you they're objecting; this one just quietly leaves things out, and you find out while debugging.
+The flow breaks when the model decides it knows better than me and doesn't say so. That got annoying enough for [its own page](/condescending-models).
 
 ### Fear of the future as fuel
 

@@ -155,6 +155,8 @@ For how the topics fit together, see my [AI interests map](/ai-interests-map).
 
 {%include summarize-page.html src="/ai-optimism" %}
 
+{%include summarize-page.html src="/condescending-models" %}
+
 {%include summarize-page.html src="/ai-policy" %}
 
 {%include summarize-page.html src="/ai-relationships" %}
