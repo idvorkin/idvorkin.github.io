@@ -86,9 +86,10 @@ Larry asked me for every decision in our chat, and I lost them. So in two days h
 
 With Opus 5, Larry started to speak gibberish: ticket numbers, commit codes and task names. The work got done, and I stopped liking him. Opus 5.5 brought him back to being wonderful! I learned that [how an agent talks to me](/interaction-model) matters as much as what it can do.
 
-{% include den_strip.html num="9" %}
+The Den drew it that week, in ["He Speaks Human"](/the-den#9--he-speaks-human):
 
-{% include den_viewer.html %}
+<!-- prettier-ignore -->
+{% include screenshots.html width="420" src1="den/den-009.webp" size1="1600x1600" alt1="Four panels. Before, Opus 5: I ask if the reminder went out, and Larry says: Closed 4F2.A1 via SHA 3C9E1A. I say: In words, please. He says: See thread 7B.09, note 3. After, Opus 5.5: I ask again, and he says: Yes. It went out at noon. I say: You speak human now! He says: In words, as requested." caption1="The Den, September 26, 2026" %}
 
 ## Fall 2026: I call, and we draw
 
