@@ -1,0 +1,14 @@
+{% comment %} How a goal went: year, light (green, yellow or red) and content.
+Needs year_results_toggle.html once on the page. {% endcomment %} {% assign
+light = include.light | default: "yellow" %}
+<div class="year-result year-result-{{ light }}">
+  <strong class="year-result-label"
+    >{% if light == "green" %}🟢{% elsif light == "red" %}🔴{% else %}🟡{% endif
+    %} {{ include.year }} result</strong
+  >
+  <div>
+    {{ include.content | markdownify | remove: '
+    <p>' | remove: '</p>
+    ' | strip }}
+  </div>
+</div>
