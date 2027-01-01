@@ -24,4 +24,15 @@ describe("enableImageZoom", () => {
     expect(lightbox).toHaveBeenCalledTimes(1);
     expect(document.querySelector("a.glightbox > img")).not.toBeNull();
   });
+
+  it("opens the pictures of every include, also those outside a paragraph", async () => {
+    document.body.innerHTML =
+      '<div id="content-holder"><div class="screenshots"><figure><img src="/b.webp" alt="B"></figure></div>' +
+      '<div class="picture-stack"><img src="/c.webp" alt="C"></div>' +
+      '<figure><div class="den-frame"><img src="/d.webp" alt="D"></div></figure></div>';
+    const { enableImageZoom } = await import("../image-zoom");
+    enableImageZoom();
+    vi.runAllTimers();
+    expect(document.querySelectorAll("a.glightbox > img")).toHaveLength(2);
+  });
 });

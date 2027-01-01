@@ -128,7 +128,7 @@ Fascinating, the impact of log linear money depends on your happiness [paper](ht
 
 ### Believing the market only goes up
 
-{%include blob_image.html src="gdp-delta-1960-2020.png" %}
+{%include blob_image.html src="gdp-delta-1960-2020.png" alt="US economic growth per year, 1960 to 2019: mostly between 2 and 6 percent, below zero in 1974, 1982 and 2009." %}
 
 ### Keeping a mortgage you can pay off since interest rates are low
 
