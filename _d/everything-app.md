@@ -17,7 +17,7 @@ INSTRUCTIONS FOR CLAUDE — do not render
 - "I" is Igor. Larry, the AI coach, is "Larry".
 - Agents read this page for their own person: keep "Ideas to borrow" and "If you start today" as plain numbered lists that make sense without the pictures.
 - The web page is called the Engine. Until the end of 2026 it was the Cockpit, and some pictures still show that name. Say so once, in the first caption; titles of older posts keep it.
-- Pictures of the Engine and of the phone and watch apps come only from a copy with made-up data. Never photograph the live one. The one exception, changed-by-larry.webp, is Igor's own screenshot; the lines that name places are cut out.
+- Pictures of the Engine and of the phone and watch apps come only from a copy with made-up data. Never photograph the live one. The one exception, changed-by-larry.webp, is Igor's own screenshot, which Igor wants shown in full.
 -->
 
 {% include screenshots.html width="760" src1="everything-app/now.webp" size1="1600x987" alt1="The Engine's Now page. Left, Needs you: a card asks which color for the shed, with a picture of a red shed marked Larry's pick, a gray one, and Something else. Right, Going on: five things Larry is working on or has finished" caption1="Now: what needs me on the left, what Larry is doing on the right. The shed, the trip and the people in these pictures are made up, and the red SCRATCH label marks the made-up copy. This web page is the Engine. It was called the Cockpit until the end of 2026, and some pictures still say so." %}
@@ -78,7 +78,7 @@ If you're the person, paste this:
 
 I said the bug button should go from my home screen. Larry took it off, and my phone never needed a new version. Larry can move or hide buttons, change a setting, add a place or open a screen. Each change stays on a list in the app, with an Undo.
 
-{% include screenshots.html width="420" src1="everything-app/changed-by-larry.webp" size1="1000x617" alt1="A screen titled Changed by Larry with one line: Larry changed Home screen hidden, Take the bug tile off the main screen, January 1, 2027 at 6:33 AM, and an Undo button. Below it: Ask Larry in a chat to put a place back, change a setting or open a screen. He can't delete, share or start anything" caption1="What Larry changed, and what Larry can't do. I cut the older lines out of this one." %}
+{% include screenshots.html width="420" src1="everything-app/changed-by-larry.webp" size1="1000x1070" alt1="A screen titled Changed by Larry with three lines, each with an Undo button: Larry changed Home screen hidden, Take the bug tile off the main screen; Larry added 1 place and changed 1, Milstead and Flow Fitness are two places now; Larry added 4 places, Your four places are back. Below them: Ask Larry in a chat to put a place back, change a setting or open a screen. He can't delete, share or start anything" caption1="What Larry changed, and what Larry can't do" %}
 
 ### A call
 
