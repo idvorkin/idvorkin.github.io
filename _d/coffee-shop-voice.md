@@ -9,7 +9,9 @@ tags:
 
 I talk to my agents on a [voice call](/creating-at-the-speed-of-thought#two-channels-at-once), but in a coffee shop [I can't use voice](/how-igor-chops#the-coffee-shop). It's really two problems: the noise, and the other people. They need different fixes.
 
-<!-- TODO(igor): MAIN PICTURE GOES HERE: you with the mic clipped to your glasses. Use blob_image_float_right.html, and set imagefeatureblob to the same picture. -->
+<!-- TODO before publishing: move this picture to the blob repo, and set imagefeatureblob to it. -->
+
+<img src="/images/draft/mic-clip.jpg" alt="Igor in rainbow glasses with a red 3D printed clip on the arm, holding a small white microphone beside the cheek" style="float:right;width:45%;max-width:320px;margin:0 0 1em 1em;border-radius:4px;" />
 
 {% include ai-slop.html percent="90" %}
 
@@ -23,7 +25,7 @@ I talk to my agents on a [voice call](/creating-at-the-speed-of-thought#two-chan
 
 1. **A mic closer to me, on USB and not Bluetooth.** When an app opens the mic on my AirPods, they drop into Bluetooth's hands-free mode, and the noise removal eats the start of short words. My "twelve" came out as "of". You can hear it in [When AirPods eat your words](https://idvorkin-ai-tools.github.io/airpods-mic-explainer/): zero usable answers on the AirPods, and whole words from a USB mic.
 2. **A lapel mic clipped to my shirt.** [Much better](/ai-cockpit#the-mic-matters-more-than-i-thought), but even that's not good enough. It still picks up other people.
-3. **A mic clipped to my glasses.** So I 3D printed a clip that puts the mic right by my mouth. The closer it is, the louder I am next to everybody else. It's tight, but that's fine, and it fits surprisingly well. I've only tried the fit at home. The coffee shop is next.
+3. **A mic clipped to my glasses.** So I 3D printed a clip that moves the mic up from my shirt to beside my face. The closer it is, the louder I am next to everybody else. It's tight, but that's fine, and it fits surprisingly well. I've only tried the fit at home. The coffee shop is next.
 
 <!-- TODO(igor): After a coffee shop call with the clip: did it work? -->
 
