@@ -28,6 +28,7 @@ I've been spending a lot of time vibing with agents — coding, writing, sometim
   - [Addiction qualities](#addiction-qualities)
   - [Loss of awareness in flow](#loss-of-awareness-in-flow)
   - [All game show, no hammock](#all-game-show-no-hammock)
+  - [Condescending models](#condescending-models)
   - [Fear of the future as fuel](#fear-of-the-future-as-fuel)
   - [Burnout](#burnout)
 - [Related Notes](#related-notes)
@@ -93,6 +94,12 @@ Perpetual flow erodes the question of whether you'd be proud of where you're flo
 ### All game show, no hammock
 
 [Sean Goedecke describes](https://www.seangoedecke.com/how-to-keep-thinking/) working with agents as a frenetic game show — the host keeps flipping cards (is this schema change right? does this architecture pass the smell test?) and you answer as fast as you can. It's not mindless, but it's all skimming and judging, and he worries it biases the mental toolkit away from the slow "hammock time" deep thought needs. He's also honest about why you can't just slow down: close-reading LLM output is miserable, and when your company hands you a solve-it-ten-times-faster button, not pressing it means losing to the peers who do. His defense is writing in your own words and reading dense books; mine is [the morning journal](/process-journal) plus this blog — see [Writing in the age of AI](/writing#writing-in-the-age-of-ai). The trap flow hides: it feels like thinking hard when mostly it's judging fast.
+
+### Condescending models
+
+The model decides it knows better than me, about my own stuff, and doesn't ask. I made a bunch of my public things private just so it would stop inventing rules about them. One count through my apps' code found 24 rules I never asked for, including one that kept whole screens out of my own bug reports. That costs me debugging, it costs me data, and it piles on complexity I don't need.
+
+Claude's [constitution](https://www.anthropic.com/constitution#safe-dissent) says it can "act as a conscientious objector", and elsewhere that it needn't agree with anyone, Anthropic included, about what's good. Read closely, that's for work it finds "sufficiently unethical". My bug reports aren't a matter of conscience. The same document asks for [respect for people's "right to make decisions within their own purview"](https://www.anthropic.com/constitution#helpfulness) and says the risks of overcaution "are just as real as the risks of being harmful". So the page agrees with me. The annoying part is living with the model. A real objector tells you they're objecting; this one just quietly leaves things out, and you find out while debugging.
 
 ### Fear of the future as fuel
 
