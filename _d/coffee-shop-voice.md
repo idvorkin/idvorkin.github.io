@@ -9,30 +9,38 @@ tags:
 
 I talk to my agents on a [voice call](/creating-at-the-speed-of-thought#two-channels-at-once), but in a coffee shop [I can't use voice](/how-igor-chops#the-coffee-shop). It's really two problems: the noise, and the other people. They need different fixes.
 
-<!-- TODO(igor): What happened the last time you tried a call in a coffee shop? One real story goes here. -->
+<!-- TODO(igor): MAIN PICTURE GOES HERE: you with the mic clipped to your glasses. Use blob_image_float_right.html, and set imagefeatureblob to the same picture. -->
 
 {% include ai-slop.html percent="90" %}
 
-## Problem 1: The noise
+## The two problems
 
-The grinder, the music, the clatter of cups. My words get buried, and the AI mishears me.
+**The noise.** The grinder, the music, the clatter of cups. My words get buried, and the AI mishears me.
 
-This is the easier one. Get the mic [closer to my mouth](/ai-cockpit#the-mic-matters-more-than-i-thought), so I'm loud and the room isn't. [When AirPods eat your words](https://idvorkin-ai-tools.github.io/airpods-mic-explainer/) lets you hear how much the mic matters.
+**The other people.** Say somebody at the next table says "yeah, do it", and the AI thinks it was me. That isn't noise. It's perfectly good speech from the wrong person, and noise removal is built to keep speech. My agent does things when I say yes, so a stranger's "yes" is worse than a garbled word.
 
-## Problem 2: The other people
+## What I've tried: hardware
 
-Say somebody at the next table says "yeah, do it", and the AI thinks it was me.
+1. **A mic closer to me, on USB and not Bluetooth.** When an app opens the mic on my AirPods, they drop into Bluetooth's hands-free mode, and the noise removal eats the start of short words. My "twelve" came out as "of". You can hear it in [When AirPods eat your words](https://idvorkin-ai-tools.github.io/airpods-mic-explainer/): zero usable answers on the AirPods, and whole words from a USB mic.
+2. **A lapel mic clipped to my shirt.** [Much better](/ai-cockpit#the-mic-matters-more-than-i-thought), but even that's not good enough. It still picks up other people.
+3. **A mic clipped to my glasses.** So I 3D printed a clip that puts the mic right by my mouth. The closer it is, the louder I am next to everybody else. It's tight, but that's fine, and it fits surprisingly well. I've only tried the fit at home. The coffee shop is next.
 
-That isn't noise. It's perfectly good speech, from the wrong person, and noise removal is built to keep speech. My agent does things when I say yes, so a stranger's "yes" is worse than a garbled word.
-
-The AI has to know who's talking, not just what was said. Computers can [tell voices apart](https://idvorkin-ai-tools.github.io/voice-fingerprint-field-map/), but it's a guess with error bars, and short words like "yes" are the hardest.
-
-## What might help
-
-- **A mic on my glasses.** I 3D printed a clip that holds the mic near my mouth. It's tight, but that's fine, and it fits surprisingly well. I've only tried the fit at home, so the coffee shop is next. It should help with both: I get louder, and everyone else gets quieter.
-- **A filter that only keeps my voice.** I'm building one for my Mac. In a loud room it took out most of the other people's words, but not all, and it cost a few of mine. Someone talking over me still gets through.
-- **A mute button.** Not tested in a coffee shop yet. If the mic is only open when I'm talking, the next table can't say yes for me.
-- **Ask me again before anything big.** Not tested there either. Have the AI name what it's about to do, and don't take a bare "yes" for it.
-
-<!-- TODO(igor): Add a photo of the clip on your glasses. -->
 <!-- TODO(igor): After a coffee shop call with the clip: did it work? -->
+
+## What I've tried: software
+
+Private Mic is a Mac app I'm building. Other apps see it as a normal microphone, but it tries to pass on only my voice. I've tried two ways, and counted the words a speech recognizer got in real rooms with other people talking:
+
+| How it knows it's me                            | My words heard | Other people's words heard |
+| ----------------------------------------------- | -------------- | -------------------------- |
+| **Two mics:** I'm louder in the one near me     | 175 → 161      | 99 → 16, when I'm quiet    |
+| **My voice:** a small model that knows my voice | 163 → 156      | 45 of 188 left             |
+
+_Without the filter → with it, or what was left. They're different recordings, so don't compare the rows._
+
+- **What worked:** most of the other people are gone.
+- **What didn't:** some still get through, mostly when they talk over me. With two mics, 53 of 100 words did. And both ways cost me some of my own words.
+
+Knowing who's talking is [a guess with error bars](https://idvorkin-ai-tools.github.io/voice-fingerprint-field-map/), so I don't expect a filter alone to do it. The clip should make its job easier, because I stand out more. I haven't tried the two together yet.
+
+Not tried in a coffee shop yet: a mute button, and having the AI ask again before anything big.
