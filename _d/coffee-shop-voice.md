@@ -27,6 +27,10 @@ I talk to my agents on a [voice call](/creating-at-the-speed-of-thought#two-chan
 2. **A lapel mic clipped to my shirt.** [Much better](/ai-cockpit#the-mic-matters-more-than-i-thought), but even that's not good enough. It still picks up other people.
 3. **A mic clipped to my glasses.** So I 3D printed a clip that moves the mic up from my shirt to beside my face. The closer it is, the louder I am next to everybody else. It's tight, but that's fine, and it fits surprisingly well. I've only tried the fit at home. The coffee shop is next.
 
+Here's the design: the longest arm should put the mic 5.5 cm from my mouth. In the picture of me it's still hanging by my ear, so I need to turn it forward.
+
+<img src="/images/draft/mic-clip-design.webp" alt="Drawing of the mic clip on glasses from the side and the front: an arm from the temple to beside the mouth, turning in steps of 15 degrees, with the mic 5.5 cm from the mouth on the longest arm" style="max-width:100%;width:420px;height:auto;border-radius:4px;" />
+
 I'm a little obsessed with this, so I built [Audio Debugger](https://github.com/idvorkin/audio-debugger) to record all my mics at once and score them:
 
 <img src="/images/draft/mic-compare.webp" alt="Audio Debugger comparing four mics recorded at once: S70 on USB scores 100, the MacBook Air mic 97, AirPods 95 with 7 dropouts, and Private Mic 85 with 23, above their waveforms and spectrum" style="max-width:100%;height:auto;border-radius:4px;" />
