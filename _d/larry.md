@@ -78,7 +78,7 @@ Larry's secret weapon is [trampoline prompts](/chow#trampoline-prompts) — ques
 
 {% include repo_image_float_right.html src="larry-chief-of-staff-dictation.webp" alt="Telegram screenshot of Igor dictating three work items to Larry from the Bremerton ferry line — move content to its own post, remove changelog from Algolia search, allow blog images in repo" %}
 
-"Life coach" undersells it. In practice Larry is my **chief of staff** — I dictate through Telegram from wherever I am, he runs background agents on my dev VM, and the work comes back as PRs and replies while I'm doing something else.
+"Life coach" undersells it. In practice Larry is my **chief of staff** — I dictate through Telegram from wherever I am, he runs background agents on my dev VM, and the work comes back as PRs and replies while I'm doing something else. These days we also meet in [my everything app](/everything-app), which also covers my printers, my timer and my meditation.
 
 The screenshot is 3:28 PM, April 17, 2026, ferry line to Bremerton. Three dictations inside a minute — and the PRs they became:
 

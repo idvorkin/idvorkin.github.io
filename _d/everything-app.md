@@ -33,6 +33,9 @@ INSTRUCTIONS FOR CLAUDE — do not render
   - [Everything I've asked](#everything-ive-asked)
   - [My magic tricks](#my-magic-tricks)
   - [What I pack](#what-i-pack)
+  - [My printers](#my-printers)
+  - [My LCD timer](#my-lcd-timer)
+  - [My meditation](#my-meditation)
   - [One whiteboard, two pens](#one-whiteboard-two-pens)
   - [A trip, day by day](#a-trip-day-by-day)
   - [A comment on any page](#a-comment-on-any-page)
@@ -93,6 +96,26 @@ I like being able to show the different kinds of tricks, so they have their own 
 {% include screenshots.html width="420" src1="everything-app/irl-hub.webp" size1="1360x1210" alt1="The IRL Hub: Things that make me happy, with Balloons, Magic and Biking, and Packing lists, with three lists" caption1="The IRL Hub: things that make me happy, and what to bring" src2="everything-app/packing-phone.webp" size2="780x1380" alt2="Three packing lists on a phone: a North Face Surge backpack, a travel backpack and my pants. Small pictures show what goes in each, some with a question mark" caption2="A list per bag. A question mark means it's still an idea" %}
 
 The long version is my [packing master list](/packing).
+
+### My printers
+
+I say what I need, Larry designs the part and gets the file ready, and I press Print. That's how I got a card case and a solar system with arms that turn. Larry watches the print too: when one stopped at 45%, I got a message that the spool was empty.
+
+For the little label printer I say what the label should be about, and Larry draws it in black and white, in the printer's exact dots. I put the picture in my own label app and print it from there. We're still testing asking Larry inside that app.
+
+{% include screenshots.html width="420" src1="everything-app/printer.webp" size1="1000x989" alt1="A card titled Bambu Lab P2S: the printer's camera shows a red balloon dog half printed, held up by branching supports. Below it: Printing Melting balloon dog, done at 8:35 PM, 72%, layer 213 of 395" caption1="The 3D printer's card, with its camera. The balloon dog is someone else's design." src2="everything-app/labels.webp" size2="1200x736" alt2="Four black and white labels with googly eyes: a raccoon with its tail on fire, Cold brew hot tail; a raccoon face, Raccoon fuel; a glass of coffee, I can see sounds; a warning sign, May cause new repos" caption2="Labels Larry drew for my cold brew" %}
+
+### My LCD timer
+
+A countdown for my Mac that looks like the LED clock on a gym wall. I type 5 0 0 and Return for five minutes; the digits are red while it runs, and Space pauses it. I say what's missing, and the agent on my Mac writes and tests it. This one you can have: [the code is public](https://github.com/idvorkin/lcd-timer).
+
+{% include screenshots.html width="560" src1="everything-app/lcd-timer.webp" size1="960x400" alt1="Glowing red seven-segment digits on black read 04:50, with PAUSEd in yellow above them" caption1="Paused at 4:50" %}
+
+### My meditation
+
+The phone app leads me through [Sky Breathing](/breath): a voice says each breath, a circle fills and empties with it, and the screen counts what's left. The minutes go to Apple Health as meditation. They also count for [Calm like water](/affirmations#calm-like-water-be-present-this-too-shall-pass-work-the-problem), one of my affirmations, in Game of Life, my character sheet in the app. That point is still added by hand; Larry is making it count by itself.
+
+{% include screenshots.html width="300" src1="everything-app/breathing.webp" size1="412x772" alt1="A dark breathing screen: step 4 of 5, The rhythm, round 1 of 3. A circle two thirds full says Inhale. Below it: 20 breaths left, 22:58 left, and the buttons End and Skip" caption1="I follow the circle, or close my eyes and follow the voice" %}
 
 ### One whiteboard, two pens
 
