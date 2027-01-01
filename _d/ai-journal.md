@@ -23,6 +23,8 @@ A journal of random explorations in AI. Keeping track of them so I don't get los
 - [What I wrote summary](#what-i-wrote-summary)
 - [Upcoming](#upcoming)
 - [Diary](#diary)
+  - [2026-12-31](#2026-12-31)
+    - [Infinitary: What Kun's First Mate Does That Larry Doesn't](#infinitary-what-kuns-first-mate-does-that-larry-doesnt)
   - [2026-12-30](#2026-12-30)
     - [When I Say Yes, It's Decided](#when-i-say-yes-its-decided)
   - [2026-12-22](#2026-12-22)
@@ -287,6 +289,20 @@ let's see if we can simulate him, step #1, let's bring the site down into markdo
 - AI Music: My eulogy as a rap
 
 ## Diary
+
+### 2026-12-31
+
+#### Infinitary: What Kun's First Mate Does That Larry Doesn't
+
+- **TOP Takeaway**: [Infinitary](https://getinfinitary.com) is the next version of [firstmate](https://github.com/kunchenguid/firstmate), by [Kun Chen](/how-igor-chops#kun-chen), the less crazy version of Steve Yegge. You talk to one first mate, and it runs the crew. I run it next to [Larry](/larry), so I keep comparing the two.
+- **Many machines, many accounts**: work goes to whichever of [my computers](https://docs.getinfinitary.com/your-other-computers/) takes it, and when one Claude account runs out, [its tasks move to another](https://docs.getinfinitary.com/subscriptions-and-quota/). Larry only tells me how much I have left.
+- **Cards vs chat**: decisions come back as a deck of cards. With Larry I mostly chat.
+- **Call it**: you can [talk to the first mate out loud](https://docs.getinfinitary.com/the-first-mate/). Larry does that too.
+- **Detailed tracking on everything**: every task keeps what I asked, what changed, the evidence and what I decided.
+- **Settings per GitHub project**: [where it runs, how careful it is, and whether it asks before merging](https://docs.getinfinitary.com/projects/).
+- **Definitely out there**: there's a first mate and a crew, and the first mate is a glowing cube with eyes. This is what it looks like when nobody's talking to it:
+
+![Infinitary's idle screen, dark grey. In the middle floats a purple wireframe cube with two glowing eyes, the first mate. On the left, four small faint shapes are tasks on Igor's MacBook Air. On the right, dozens of tiny shapes form a spiral with arrows between them: the tasks on the other Mac.](/images/infinitary-idle-screen.webp)
 
 ### 2026-12-30
 
