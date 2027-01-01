@@ -88,6 +88,8 @@ With Opus 5, Larry started to speak gibberish: ticket numbers, commit codes and 
 
 {% include den_strip.html num="9" %}
 
+{% include den_viewer.html %}
+
 ## Fall 2026: I call, and we draw
 
 Context Grabber grew from a health exporter into the way I reach Larry. I could call from the lock screen, then chat, and then [draw with him on one whiteboard](/everything-app#one-whiteboard-two-pens). On one call we practiced [my magic patter in Russian and French](/ai-journal#are-you-using-llms-to-their-full-potential).
