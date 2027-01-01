@@ -267,7 +267,7 @@ Most of these moves I've been circling on this blog for years under other names.
 | Present                  | Search Inside Yourself                                     | [/siy](/siy)                                   |
 | Present                  | the attention-switching cost                               | [/mind-at-work](/mind-at-work)                 |
 | Values                   | my eulogy; my affirmations list                            | [/eulogy](/eulogy)                             |
-| Committed action, HARD   | the annual goals audit; this year's plan                   | [/goals](/goals), [/y26](/y26)                 |
+| Committed action, HARD   | the annual goals audit; this year's plan                   | [/goals](/goals), [/y27](/y27)                 |
 | Self-compassion          | Class Act; compassion turned inward                        | [/class-act](/class-act), [/curious](/curious) |
 | Emotions as allies       | emotional literacy                                         | [/emotions](/emotions)                         |
 | Fusion, avoidance, shame | shame notes; Chapter 28 is the sharpest tool I have for it | [/shame](/shame)                               |
