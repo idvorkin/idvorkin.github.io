@@ -194,15 +194,21 @@ https://css-tricks.com/line-clampin/
   object-fit: cover;
 }
 
+/* Every floating picture stays on top of an alert box that runs under it.
+   .float-img is for a picture with its own size; the others bring a size. */
+.float-img,
+.float-right-img,
+.youtube-float-left {
+  position: relative;
+  z-index: 1;
+}
+
 /* Float-right blog images that remain readable on mobile */
 .float-right-img {
   /* headings are positioned, so they would lie over the picture and take its taps */
   position: relative;
   z-index: 1;
   float: right;
-  /* Stay on top of an alert box that runs under the picture. */
-  position: relative;
-  z-index: 1;
   /* Smaller on desktop: between 140px and 220px, ~20% of content width */
   max-width: clamp(140px, 20%, 220px);
   width: 100%;
@@ -220,6 +226,21 @@ https://css-tricks.com/line-clampin/
     width: auto;
     margin: 0 0 0.5rem 0.75rem;
   }
+}
+
+/* Bigger float-right pictures, used with .float-img: half the text, or a stack
+   of labeled pictures that takes the full width on a phone. */
+img.float-img.float-right-half {
+  float: right;
+  width: 50%;
+  max-width: 350px;
+  margin: 0 0 1em 1em;
+}
+
+.float-right-stack {
+  float: right;
+  width: min(100%, max(52%, 370px));
+  margin: 0 0 1em 1em;
 }
 
 /* Float-left YouTube embeds - vertical (9:16) shorts format */

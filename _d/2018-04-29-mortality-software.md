@@ -54,7 +54,7 @@ Mortality is a word avoided. But, earlier or later, we all face it. Life is fini
 <!-- vim-markdown-toc-end -->
 <!-- prettier-ignore-end -->
 
-<img src="https://raw.githubusercontent.com/idvorkin/ipaste/main/20250427_060414.webp" style="float:right;max-width:350px;width:50%;margin:0 0 1em 1em;" />
+<img src="https://raw.githubusercontent.com/idvorkin/ipaste/main/20250427_060414.webp" class="float-img float-right-half" />
 
 In a poem
 
