@@ -1063,8 +1063,8 @@ function ze(e = 0) {
     "article img",
     ".markdown-body img",
     "main img",
-    ".screenshots img",
-    // screenshots.html: figures, not paragraphs
+    "#content-holder figure img",
+    // pictures with a caption: they are in no paragraph
     ".picture-stack img"
     // blob_image_stack_float_right.html
   ], n = document.querySelectorAll(t.join(", "));
@@ -1072,7 +1072,7 @@ function ze(e = 0) {
   let o = 0;
   n.forEach((r, i) => {
     const s = r;
-    if (s.parentElement?.tagName === "A") {
+    if (s.closest("a, button, .den-frame")) {
       console.log(`⏭️ Skipping image ${i + 1} - already wrapped`);
       return;
     }

@@ -47,7 +47,7 @@ export function enableImageZoom(retryCount = 0) {
     "article img",
     ".markdown-body img",
     "main img",
-    ".screenshots img", // screenshots.html: figures, not paragraphs
+    "#content-holder figure img", // pictures with a caption: they are in no paragraph
     ".picture-stack img", // blob_image_stack_float_right.html
   ];
 
@@ -59,8 +59,8 @@ export function enableImageZoom(retryCount = 0) {
   images.forEach((img, index) => {
     const imageElement = img as HTMLImageElement;
 
-    // Skip if already wrapped in a link
-    if (imageElement.parentElement?.tagName === "A") {
+    // Skip if already in a link, or if the picture has a viewer of its own (The Den)
+    if (imageElement.closest("a, button, .den-frame")) {
       console.log(`⏭️ Skipping image ${index + 1} - already wrapped`);
       return;
     }
