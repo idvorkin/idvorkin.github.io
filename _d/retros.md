@@ -47,6 +47,7 @@ The dragons don't disappear just because work gives you excuses. Work just hides
 - Sleep window (9pm-5am): X/7 nights
 - Meditation: X/5 days
 - Balloons: X/5 days
+- Magic for people: X/3
 - Weight, and did I skip the junk food?
 
 **Reread:** [Body at home, mind at work](/mind-at-work). How did I do this week?
