@@ -40,6 +40,7 @@ A sermon shows how to do both. It's written for _this_ congregation, given _this
 
 ## What I don't know
 
+- **Privacy and command.** Imagine we both have employees. Who should they listen to?
 - <mark>How big can the group get? Two people is easy to picture, and a whole country is broadcast TV again.</mark>
 - <mark>Who gets to be the author? In a family somebody ends up holding the remote, and now that somebody is telling the AI what to make.</mark>
 - <mark>Does being fitted together make a group closer, or does it just save us the argument? The argument might have been the good part.</mark>
