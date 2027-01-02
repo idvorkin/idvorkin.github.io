@@ -26,7 +26,7 @@ Most talk about [hyper-personalization](/hyper-personal) is about _you_: your tu
 
 Start with two people and dinner. What should we cook tonight, given both our preferences and Tuesday's slow-carb constraint? A family wants a movie everyone will sit through. A team wants a code-review style the whole squad will accept.
 
-<p><mark>[Gap: Igor's own example goes here, from a family, a couple or a team.]</mark></p>
+What's great is that we all have our own [personal chef](/hyper-personal) now, who can make it for us exactly as we want to see it!
 
 ## What we lose if everyone gets their own
 
